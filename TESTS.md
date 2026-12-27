@@ -1,5 +1,26 @@
-# Vérifications de la version modulaire
+# Vérifications de LexAscend 0.3 — évaluation C1 (27 décembre 2026)
 
+Base GitHub vérifiée : `a609c52ddd86e93707cf3184995ade10ca412785`. Aucune écriture GitHub pendant la préparation et les tests de cette version.
+
+| Contrôle final 0.3 | Résultat |
+|---|---|
+| Compilation et publication statique locale (`npm run prepare:pages`) | Réussies ; 26 ressources précachées |
+| Tests unitaires anciens et nouveaux | 13/13 réussis |
+| Tests navigateur (version compilée) | 17/17 réussis |
+| Tests navigateur (serveur de développement) | 15 réussis ; 2 tests PWA volontairement désactivés |
+| Simulation 2 sujets complets avec API et fichiers audio | Réussie ; seul C1 indicatif affiché, 0 XP |
+| Clé absente, correction malformée, absence de compensation | Réussis ; aucune note artificielle |
+| Anciennes productions : erreur Gemini | Réussie ; aucune note de secours ni XP |
+| Installation PWA / manifest / sous-chemin /LexAscend/ | Réussis sur serveur local ; évaluation ouverte après rechargement hors ligne |
+| Contrôle visuel ordinateur 1366 × 920 et mobile 390 × 844 | Modale lisible et défilante ; test mobile sans débordement horizontal |
+
+Les 10 anciens scénarios de navigateur demeurent dans `tests/app.spec.js`. Les 7 nouveaux scénarios sont dans `tests/assessment.spec.js`, les 8 tests unitaires nouveaux dans `tests/assessment.test.js`. Les tests automatisés simulent Gemini, Firebase, la synthèse vocale de l'évaluation et les notes attribuées ; les fichiers WAV de test sont des signaux synthétiques, pas des échantillons de candidats. L'import et la conversion WAV sont testés ; la captation depuis un véritable microphone et la notation réelle par votre clé Gemini doivent être essayées sur votre appareil. Les tests fonctionnels ne constituent pas une validation psychométrique, pédagogique ni une certification CECRL. Les sources et le plan de validation figurent dans `EVALUATION_C1.md`.
+
+Relancer : `npm ci`, `npm run prepare:pages`, `npm test`, `npx playwright install chromium`, `npm run test:e2e`.
+
+---
+
+## Historique : tests de la version 0.2 (architecture)
 Date de validation : 27 décembre 2026.
 Source : commit GitHub 2fa4ad0b709f6d57f5c8019633b57239674fea0b.
 Les six fichiers d'origine ont été récupérés et leur SHA de blob Git contrôlé.

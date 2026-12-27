@@ -13,8 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-CLKUVhVq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-COqTScjt.css">
+  <script type="module" crossorigin src="./assets/index-B6fZ07SF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DwA_Y6ug.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -99,7 +99,7 @@
         <span id="hdr-timer-pill" class="hidden sm:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">25:00</span>
         <span id="hdr-grade" class="hidden lg:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">Legal Intern</span>
         <span id="hdr-credits" class="font-mono text-[10px] px-2 py-1 rounded bg-gold-pale text-gold font-semibold border border-gold/30">50 Cr</span>
-        <span id="hdr-cefr" class="font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold">A2</span>
+        <span id="hdr-cefr" class="font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold" title="C1 non évalué">C1 —</span>
         <span id="hdr-streak" class="font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
       </div>
     </header>
@@ -119,19 +119,19 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-start-guided" class="px-4 py-2 rounded-md bg-oxford hover:bg-oxford-hover text-white text-xs font-medium transition">Ma séance du jour (20 min)</button>
-              <button type="button" id="btn-start-diag" class="px-3.5 py-2 rounded-md border border-hairline bg-paper hover:border-oxford text-xs font-medium transition">Diagnostic initial</button>
+              <button type="button" id="btn-start-diag" class="px-3.5 py-2 rounded-md border border-hairline bg-paper hover:border-oxford text-xs font-medium transition">Évaluation C1</button>
             </div>
           </div>
           <div class="space-y-1.5 pt-2 border-t border-hairline">
             <div class="flex justify-between items-baseline text-xs">
-              <span>Progression annuelle vers <strong class="text-oxford">C1 · Equity Partner</strong></span>
+              <span>Progression annuelle vers <strong class="text-oxford">Equity Partner</strong></span>
               <span id="dash-xp-txt" class="font-mono text-[11px] text-muted">0 / 25 000 XP (0%)</span>
             </div>
             <div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden">
               <div id="dash-xp-bar" class="h-full bg-oxford transition-all duration-500" style="width:0%"></div>
             </div>
             <div class="flex justify-between font-mono text-[9px] text-muted">
-              <span>A2</span><span>A2+ (2k)</span><span>B1 (5k)</span><span>B1+ (9.5k)</span><span>B2 (14.5k)</span><span>B2+ (19.5k)</span><span class="text-oxford font-semibold">C1 (25k)</span>
+              <span>0</span><span>2k</span><span>5k</span><span>9,5k</span><span>14,5k</span><span>19,5k</span><span class="text-oxford font-semibold">25k XP</span>
             </div>
           </div>
           <div class="space-y-1.5">
@@ -143,8 +143,8 @@
           </div>
           <div class="p-3.5 rounded-lg bg-paper/70 border border-hairline space-y-2">
             <div class="flex justify-between items-center font-mono text-[10px]">
-              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Critères requis pour le palier A2+</span>
-              <span class="text-muted">Double validation XP + Maîtrise réelle</span>
+              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Objectifs d’entraînement</span>
+              <span class="text-muted">Activité et entraînement</span>
             </div>
             <div id="dash-cefr-reqs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
           </div>
@@ -161,9 +161,9 @@
             <p id="kpi-grade-sub" class="text-[11px] text-muted mt-0.5 truncate">Legal Intern</p>
           </div>
           <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Niveau CECRL</p>
-            <p id="kpi-cefr" class="font-mono text-2xl font-semibold text-oxford mt-1">A2</p>
-            <p class="text-[11px] text-muted mt-0.5">Double validation</p>
+            <p class="font-mono text-[9.5px] uppercase text-muted">Bilan C1 indicatif</p>
+            <p id="kpi-cefr" class="font-mono text-lg font-semibold text-oxford mt-1">Non évalué</p>
+            <p id="kpi-cefr-sub" class="text-[11px] text-muted mt-0.5">Évaluation formative</p>
           </div>
           <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
             <p class="font-mono text-[9.5px] uppercase text-muted">Précision moyenne</p>
@@ -214,7 +214,7 @@
           <div class="lg:col-span-2 bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-hairline">
               <h2 class="font-serif text-xl font-medium">Répartition par compétence</h2>
-              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Examen Blanc →</button>
+              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Quiz blanc →</button>
             </div>
             <div id="dash-skills" class="space-y-2.5 text-xs"></div>
           </div>
@@ -512,7 +512,7 @@
       <section id="view-exercises" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">48 QCM · Redlines · Upgrade C1 · Emails BLUF · Match · Examen Blanc</p>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">48 QCM · Redlines · Upgrade C1 · Emails BLUF · Match · Quiz blanc</p>
             <h1 class="font-serif text-3xl font-medium tracking-tight">Entraînement &amp; Ateliers</h1>
           </div>
           <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
@@ -521,7 +521,7 @@
             <button type="button" data-extab="upgrade" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Upgrade C1</button>
             <button type="button" data-extab="bluf" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Emails BLUF</button>
             <button type="button" data-extab="match" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Match</button>
-            <button type="button" data-extab="mock" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Examen Blanc</button>
+            <button type="button" data-extab="mock" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Quiz blanc</button>
           </div>
         </div>
 
@@ -1061,17 +1061,16 @@
   </div>
 
 
-    <!-- MODALE DIAGNOSTIC -->
-  <div id="modal-diag" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-surface border border-hairline rounded-xl w-full max-w-xl p-6 card-paper space-y-4">
+    <!-- ÉVALUATION C1 FORMATIVE -->
+  <div id="modal-diag" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+    <div id="diag-panel" class="bg-surface border border-hairline rounded-xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 card-paper space-y-4">
       <div class="flex justify-between items-center pb-2 border-b border-hairline">
-        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Bilan initial par pilier</p><h2 class="font-serif text-2xl font-medium">Test de diagnostic</h2></div>
-        <button type="button" id="btn-close-diag" class="px-2 py-1 text-muted hover:text-ink">✕</button>
+        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Compétences linguistiques</p><h2 id="diag-title" class="font-serif text-2xl font-medium">Évaluation C1</h2></div>
+        <button type="button" id="btn-close-diag" aria-label="Fermer l’évaluation C1" class="px-3 py-2 text-muted hover:text-ink">✕</button>
       </div>
       <div id="diag-body" class="space-y-4 text-xs"></div>
     </div>
   </div>
-
 
     <!-- LIGHTBOX PLANCHES -->
   <div id="lex-lightbox" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-[4px] flex items-center justify-center p-4">

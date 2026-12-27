@@ -2,7 +2,8 @@
 import { switchView } from "../app/navigation.js";
 import { renderBadgeIcon } from "../components/badge.js";
 import { BADGES } from "../data/rewards.js";
-import { getCefrTier, getGrade, getNextCefrTier } from "../services/progression.js";
+import { getTrainingTier, getGrade, getNextTrainingTier } from "../services/progression.js";
+import { assessHistory, SKILLS, skillStatus } from "../services/assessment.js";
 import { getDueFlashcards, refreshDueCounters } from "../services/spaced-repetition.js";
 import { saveState } from "../services/storage.js";
 import { appState } from "../state/store.js";
@@ -34,17 +35,17 @@ export function renderAnalyticsChart() {
   const dv = Object.values(appState.profile.dictBest || {});
   setHTML('dash-analytics-kpis', `
     <div class="p-3 rounded-lg border border-hairline bg-paper/45"><p class="font-mono text-[9.5px] uppercase text-muted">Temps actif (anti-AFK)</p><p class="font-mono text-lg font-semibold">${mins>=60?`${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`:`${mins} min`}</p></div>
-    <div class="p-3 rounded-lg border border-hairline bg-paper/45"><p class="font-mono text-[9.5px] uppercase text-muted">Meilleur Exam Blanc</p><p class="font-mono text-lg font-semibold text-oxford">${bestMock}</p></div>
+    <div class="p-3 rounded-lg border border-hairline bg-paper/45"><p class="font-mono text-[9.5px] uppercase text-muted">Meilleur quiz blanc</p><p class="font-mono text-lg font-semibold text-oxford">${bestMock}</p></div>
     <div class="p-3 rounded-lg border border-hairline bg-paper/45"><p class="font-mono text-[9.5px] uppercase text-muted">Moyenne Dictées</p><p class="font-mono text-lg font-semibold">${dv.length?`${Math.round(dv.reduce((a,b)=>a+b,0)/dv.length)}%`:'—'}</p></div>
     <div class="p-3 rounded-lg border border-hairline bg-paper/45"><p class="font-mono text-[9.5px] uppercase text-muted">Emails BLUF / Long</p><p class="font-mono text-lg font-semibold">${Object.keys(appState.profile.blufBest||{}).length} / ${Object.keys(appState.profile.rlLongDone||{}).length}</p></div>`);
 }
 
 export function syncUI() {
-  const p = appState.profile, g = getGrade(p.xp), cefr = getCefrTier(p), nextCefr = getNextCefrTier(p);
+  const p = appState.profile, g = getGrade(p.xp), training = getTrainingTier(p), nextTraining = getNextTrainingTier(p), assessment = assessHistory(p.assessmentHistory);
   setText('side-name', p.name); setText('side-firm', p.firm); setText('side-initials', p.initials);
   setText('hdr-accent-lbl', p.accent === 'MIX' ? 'UK/US' : (p.accent || 'UK'));
   setText('hdr-grade', g.name); setText('hdr-credits', `${p.credits || 0} Cr`);
-  setText('hdr-cefr', cefr.lvl); setText('hdr-streak', `${p.streak || 1} j`);
+  setText('hdr-cefr', assessment.status==='convergent'?'C1 ?':'C1 —'); if($('hdr-cefr'))$('hdr-cefr').title=assessment.label; setText('hdr-streak', `${p.streak || 1} j`);
   setText('dash-kicker', `${g.name.toUpperCase()} · ${String(p.firm||'').toUpperCase()}`);
   setText('dash-greet', `Bonjour, ${String(p.name||'Élève').split(' ')[0]}.`);
   const tb = $('dash-title-badge'); if (tb) { if (p.title) { tb.classList.remove('hidden'); tb.textContent = `Titre honorifique : ${p.title}`; } else tb.classList.add('hidden'); }
@@ -55,22 +56,23 @@ export function syncUI() {
   setText('dash-daily-txt', `${dXp} / ${dGoal} XP${dXp >= dGoal ? ' · Objectif atteint ✓' : ''}`);
   const dbEl = $('dash-daily-bar'); if (dbEl) dbEl.style.width = `${Math.min(100, Math.round((dXp / dGoal) * 100))}%`;
   setText('kpi-xp', (p.xp || 0).toLocaleString('fr-FR')); setText('kpi-grade-sub', g.name);
-  setText('kpi-cefr', cefr.lvl);
+  setText('kpi-cefr', assessment.short); setText('kpi-cefr-sub', 'Évaluation formative · non certifiée');
   const acc = p.attempted ? Math.round((p.correct / p.attempted) * 100) : null;
   setText('kpi-acc', acc === null ? '—' : `${acc}%`); setText('kpi-acc-sub', `${p.attempted || 0} question${p.attempted > 1 ? 's' : ''}`);
   setText('kpi-streak', `${p.streak || 1} j`); setText('kpi-shields', `${p.shields || 0} bouclier${p.shields > 1 ? 's' : ''}`);
   setHTML('kpi-week-dots', Array.from({ length:7 }, (_, i) => { const k = todayKey(i - 6); return `<span title="${k}" class="w-3.5 h-1.5 rounded-sm ${p.heatmap?.[k] ? 'bg-oxford' : 'bg-hairline'}"></span>`; }).join(''));
-  if (nextCefr) {
-    setText('dash-cefr-req-title', `Critères requis pour le palier ${nextCefr.lvl}`);
-    setHTML('dash-cefr-reqs', nextCefr.reqs.map(r => { const v = r.val(p), ok = v >= r.tgt; return `<span class="px-2 py-0.5 rounded border font-mono text-[10px] ${ok ? 'border-oxford/40 bg-oxford-pale/60 text-oxford font-semibold' : 'border-hairline bg-surface text-muted'}">${ok ? '✓ ' : ''}${escHtml(r.lbl)} : ${Math.min(v, r.tgt)}${r.u || ''}/${r.tgt}${r.u || ''}</span>`; }).join(''));
-  } else { setText('dash-cefr-req-title', 'Niveau C1 atteint !'); setHTML('dash-cefr-reqs', '<span class="text-oxford font-medium">Toutes les exigences de maîtrise sont validées.</span>'); }
-  // Diag card
+  if (nextTraining) {
+    setText('dash-cefr-req-title', `Objectifs d’entraînement · ${nextTraining.lvl}`);
+    setHTML('dash-cefr-reqs', nextTraining.reqs.map(r => { const v = r.val(p), ok = v >= r.tgt; return `<span class="px-2 py-0.5 rounded border font-mono text-[10px] ${ok ? 'border-oxford/40 bg-oxford-pale/60 text-oxford font-semibold' : 'border-hairline bg-surface text-muted'}">${ok ? '✓ ' : ''}${escHtml(r.lbl)} : ${Math.min(v, r.tgt)}${r.u || ''}/${r.tgt}${r.u || ''}</span>`; }).join(''));
+  } else { setText('dash-cefr-req-title', 'Parcours d’entraînement terminé'); setHTML('dash-cefr-reqs', '<span class="text-oxford font-medium">Objectifs d’activité atteints. Évaluation C1 distincte.</span>'); }
+  // Language evidence is independent of XP and activity milestones.
   const dc = $('dash-diag-card');
   if (dc) {
-    if (p.diagnostic) {
-      dc.classList.remove('hidden');
-      dc.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-mono text-[10px] uppercase text-slatex font-semibold">Diagnostic par pilier (${escHtml(p.diagnostic.date)})</span><div class="flex flex-wrap gap-2 font-mono text-[11px]">${Object.entries(p.diagnostic.scores).map(([k, v]) => `<span class="px-2 py-0.5 rounded bg-slatex-pale text-slatex">${escHtml(k)} : <strong>${v}</strong></span>`).join('')}</div></div>`;
-    } else dc.classList.add('hidden');
+    dc.classList.remove('hidden');
+    const statuses = {met:'Atteint',below:'À renforcer',missing:'Non évalué',review:'À revoir'};
+    const tone = {met:'text-oxford bg-oxford-pale',below:'text-burgundy bg-burgundy-pale',missing:'text-muted bg-paper',review:'text-gold bg-gold-pale'};
+    dc.innerHTML = `<div class="space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Évaluation C1 · indépendante des XP</p><p class="font-serif text-xl">${escHtml(assessment.label)}</p></div><button id="dash-assessment-open" type="button" class="px-3 py-1.5 rounded bg-oxford text-white font-medium text-xs">Voir les sujets →</button></div><div class="grid grid-cols-2 md:grid-cols-4 gap-2">${SKILLS.map(([key,label])=>`<div class="p-2.5 rounded border border-hairline bg-paper/50"><p class="text-xs font-medium mb-2">${escHtml(label)}</p><div class="flex flex-wrap gap-1">${assessment.latest.map((r,i)=>{const st=skillStatus(r,key);return `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] ${tone[st]}">${i?'B':'A'} · ${statuses[st]}</span>`;}).join('')}</div></div>`).join('')}</div><p class="text-[11px] text-muted">Indices formatifs, seuils locaux non étalonnés. Aucun niveau n’est déduit des XP, et une compétence manquante ne peut pas être compensée.</p>${p.diagnostic?'<p class="text-[11px] text-muted">Ancien diagnostic (6 questions) conservé dans le profil, sans effet sur cette évaluation.</p>':''}</div>`;
+    on('dash-assessment-open','click',()=> $('btn-start-diag')?.click());
   }
   // Smart reco
   const dueCnt = getDueFlashcards().length, openErr = (p.errorLog || []).filter(e => !e.resolved).length;
@@ -107,7 +109,7 @@ export function syncUI() {
     ['T1 · Socle B1', '40 drills A2→B1 + 15 QCM + 2 MOOCs', Math.min(100, Math.round(((Object.keys(p.fndDone).length/40)+(Object.keys(p.moocDone).length/2))/2*100))],
     ['T2 · Réflexes B1+', '5 dictées + 25 fiches SM-2 + 4 Redlines', Math.min(100, Math.round(((Object.values(p.dictBest).filter(x=>x>=70).length/5)+(Object.values(p.fcStatus).filter(x=>x==='master').length/25))/2*100))],
     ['T3 · Culture B2', '6 MOOCs + 5 essais + 3 BLUF', Math.min(100, Math.round(((Object.keys(p.moocDone).length/6)+(Object.keys(p.blufBest).length/3))/2*100))],
-    ['T4 · Cabinet C1', '10 MOOCs + 2 Partner + 15 dictées', Math.min(100, Math.round(((Object.keys(p.moocDone).length/10)+((p.partnerHistory||[]).length/2))/2*100))]
+    ['T4 · Cabinet', '10 MOOCs + 2 Partner + 15 dictées', Math.min(100, Math.round(((Object.keys(p.moocDone).length/10)+((p.partnerHistory||[]).length/2))/2*100))]
   ];
   setHTML('dash-roadmap', qData.map(([t, d, pctQ]) => `<div class="p-3 rounded-lg border border-hairline bg-paper/45 space-y-1.5"><div class="flex justify-between font-mono text-[10px]"><span class="font-semibold text-oxford">${t}</span><span>${pctQ}%</span></div><p class="text-[11px] text-muted">${d}</p><div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-oxford" style="width:${pctQ}%"></div></div></div>`).join(''));
   if ((p.doubleXpUntil || 0) > Date.now()) { $('hdr-focus-pill')?.classList.remove('hidden'); setText('hdr-focus-pill', `×1.5 · ${fmtTime(Math.ceil((p.doubleXpUntil - Date.now()) / 1000))}`); } else $('hdr-focus-pill')?.classList.add('hidden');
