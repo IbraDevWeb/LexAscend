@@ -1,0 +1,52 @@
+// LexAscend — services/firebase.js
+import { FIREBASE_CFG_STORAGE } from "../config/settings.js";
+import { syncUI } from "../pages/dashboard.js";
+import { applyTheme } from "./theme.js";
+import { normalizeProfile } from "../state/profile.js";
+import { appState } from "../state/store.js";
+
+export async function syncToCloud() {
+  try {
+    if (!appState.db || !appState.auth?.currentUser) return;
+    const uid = appState.auth.currentUser.uid;
+    appState.userId = uid;
+    appState.profile.uid = uid;
+    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'lexascend';
+    await setDoc(doc(appState.db, 'artifacts', appId, 'public', 'data', 'profiles', uid), JSON.parse(JSON.stringify(appState.profile)));
+  } catch {}
+}
+
+export const getCustomFirebaseCfg = () => { try { return (localStorage.getItem(FIREBASE_CFG_STORAGE) || '').trim(); } catch { return ''; } };
+
+export async function initCloud() {
+  try {
+    const rawCfg = (typeof __firebase_config !== 'undefined' && __firebase_config) ? __firebase_config : getCustomFirebaseCfg();
+    if (!rawCfg) return;
+    const cfg = typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg;
+    if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+    const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+    const { getFirestore, collection, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+    const app = initializeApp(cfg);
+    appState.auth = getAuth(app); appState.db = getFirestore(app);
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(appState.auth, __initial_auth_token);
+    else await signInAnonymously(appState.auth);
+    appState.userId = appState.auth.currentUser?.uid || appState.userId; appState.profile.uid = appState.userId; appState.cloudReady = true;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'lexascend';
+    onSnapshot(collection(appState.db, 'artifacts', appId, 'public', 'data', 'profiles'), (snap) => {
+      const remote = [];
+      snap.forEach(d => remote.push(normalizeProfile(d.data())));
+      const mine = remote.find(r => r.uid === appState.userId);
+      if (mine) {
+        const rvLocal = appState.profile.resetVersion || 0, rvRem = mine.resetVersion || 0;
+        if (rvRem > rvLocal || (rvRem === rvLocal && (mine.updatedAt || 0) > (appState.profile.updatedAt || 0))) {
+          appState.profile = mine; applyTheme(appState.profile.theme);
+        }
+      }
+      appState.allProfiles = [appState.profile, ...remote.filter(r => r.uid !== appState.userId)];
+      syncUI();
+    }, () => { appState.cloudReady = false; });
+    syncToCloud();
+  } catch { appState.cloudReady = false; }
+}

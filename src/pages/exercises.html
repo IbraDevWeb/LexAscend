@@ -1,0 +1,121 @@
+      <!-- 7. ENTRAÎNEMENT & ATELIERS -->
+      <section id="view-exercises" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">48 QCM · Redlines · Upgrade C1 · Emails BLUF · Match · Examen Blanc</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Entraînement &amp; Ateliers</h1>
+          </div>
+          <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
+            <button type="button" data-extab="qcm" class="extab-btn is-active px-2.5 py-1.5 rounded">QCM</button>
+            <button type="button" data-extab="redline" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Redlining</button>
+            <button type="button" data-extab="upgrade" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Upgrade C1</button>
+            <button type="button" data-extab="bluf" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Emails BLUF</button>
+            <button type="button" data-extab="match" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Match</button>
+            <button type="button" data-extab="mock" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Examen Blanc</button>
+          </div>
+        </div>
+
+        <div id="ex-panel-qcm" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="ex-cat" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+                <option value="ALL">Tous thèmes</option><option value="Faux-amis">Faux-amis</option><option value="Contrats & M&A">Contrats &amp; M&amp;A</option><option value="Corporate & Contentieux">Corporate &amp; Contentieux</option><option value="Grammaire avancée">Grammaire avancée</option>
+              </select>
+              <select id="ex-lvl" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+                <option value="ALL">Tous niveaux</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded border border-hairline bg-surface cursor-pointer"><input id="ex-review-only" type="checkbox" class="accent-oxford" />À revoir uniquement</label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="ex-gen-topic" type="text" placeholder="Thème IA..." class="px-2.5 py-1.5 rounded border border-hairline bg-surface w-28 outline-none focus:border-oxford" />
+              <button type="button" id="btn-ex-gen" class="px-3 py-1.5 rounded bg-oxford text-white font-medium disabled:opacity-60">+5 QCM</button>
+            </div>
+          </div>
+          <div id="ex-card" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4"></div>
+          <div class="flex justify-between items-center text-xs">
+            <button type="button" id="btn-ex-prev" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford">← Préc.</button>
+            <span id="ex-counter" class="font-mono text-[11px] text-muted">1 / 48</span>
+            <button type="button" id="btn-ex-next" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford">Suiv. →</button>
+          </div>
+        </div>
+
+        <div id="ex-panel-redline" class="hidden space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex gap-1 bg-surface border border-hairline rounded-md p-0.5">
+                <button type="button" id="rl-mode-short" class="px-2.5 py-1 rounded bg-oxford text-white font-medium text-[11px]">Courtes (12)</button>
+                <button type="button" id="rl-mode-long" class="px-2.5 py-1 rounded text-muted hover:text-ink text-[11px]">Longues multi-pièges (6)</button>
+              </div>
+              <span id="rl-progress" class="font-mono text-oxford font-semibold">0 / 12 clauses maîtrisées</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-rl-prev" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford">← Préc.</button>
+              <button type="button" id="btn-rl-next" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford">Suiv. →</button>
+            </div>
+          </div>
+          <div id="rl-card" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4"></div>
+        </div>
+
+        <div id="ex-panel-upgrade" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-hairline">
+            <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Reformulation exécutive</p><h2 class="font-serif text-2xl font-medium">Atelier « Upgrade to C1 »</h2></div>
+            <div class="flex items-center gap-2">
+              <span id="upg-best-badge" class="font-mono text-[10px] text-muted"></span>
+              <select id="upg-select" class="px-2.5 py-1.5 rounded border border-hairline bg-paper text-xs outline-none"></select>
+            </div>
+          </div>
+          <div id="upg-prompt" class="p-4 rounded-lg border border-hairline bg-paper/55 font-serif text-lg"></div>
+          <textarea id="upg-input" rows="3" placeholder="Reformulez cette phrase en anglais juridique C1 de cabinet..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-base outline-none focus:border-oxford"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-upg-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (Gemini)</button>
+            <button type="button" id="btn-upg-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle C1</button>
+            <button type="button" id="btn-upg-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
+          </div>
+          <div id="upg-res" class="hidden space-y-3 text-xs"></div>
+        </div>
+
+        <div id="ex-panel-bluf" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-hairline">
+            <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Bottom Line Up Front · Jour 1 en cabinet</p><h2 class="font-serif text-2xl font-medium">Atelier Emails Clients &amp; Mémos BLUF</h2></div>
+            <div class="flex items-center gap-2">
+              <span id="bluf-best-badge" class="font-mono text-[10px] text-muted"></span>
+              <select id="bluf-select" class="px-2.5 py-1.5 rounded border border-hairline bg-paper text-xs outline-none"></select>
+              <button type="button" id="btn-print-bluf" class="no-print px-2.5 py-1.5 rounded border border-hairline hover:border-oxford text-xs">PDF</button>
+            </div>
+          </div>
+          <div id="bluf-brief" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-[11px] font-mono text-muted">
+              <span>Rédigez votre email (5–8 lignes, conclusion dès la 1re phrase · brouillon sauvegardé)</span>
+              <span id="bluf-word-cnt">0 mot</span>
+            </div>
+            <textarea id="bluf-input" rows="6" placeholder="Dear [Name],&#10;&#10;In summary, ..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-sm sm:text-base outline-none focus:border-oxford"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-bluf-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (4 critères BLUF)</button>
+            <button type="button" id="btn-bluf-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle Cabinet C1</button>
+            <button type="button" id="btn-bluf-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
+          </div>
+          <div id="bluf-res" class="hidden space-y-3 text-xs"></div>
+        </div>
+
+        <div id="ex-panel-match" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-hairline">
+            <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Match Express · 8 séries</p><h2 class="font-serif text-2xl font-medium">Associer termes EN ↔ FR</h2></div>
+            <div class="flex items-center gap-2 text-xs">
+              <select id="match-select" class="px-2.5 py-1.5 rounded border border-hairline bg-paper outline-none"></select>
+              <span id="match-stats" class="font-mono text-oxford font-semibold">0/8 · 0s</span>
+              <button type="button" id="btn-match-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">↺</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="match-en" class="space-y-2"></div>
+            <div id="match-fr" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="ex-panel-mock" class="hidden space-y-4">
+          <div id="mock-box" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-5"></div>
+        </div>
+      </section>
+

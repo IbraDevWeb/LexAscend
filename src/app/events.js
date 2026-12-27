@@ -1,0 +1,430 @@
+// LexAscend — app/events.js
+import { switchView } from "./navigation.js";
+import { closeChrono, openChrono } from "../components/chrono.js";
+import { openDiagnostic } from "../components/diagnostic.js";
+import { openGuidedSession } from "../components/guided.js";
+import { renderPlateInner } from "../components/media-plates.js";
+import { buildPodcastQueue, playPodcastItem, stopPodcast } from "../components/podcast.js";
+import { populateFirms } from "../components/profile.js";
+import { runGlobalSearch } from "../components/search.js";
+import { POD_SPEEDS } from "../config/preferences.js";
+import { APIKEY_STORAGE, FIREBASE_CFG_STORAGE } from "../config/settings.js";
+import { BLUF_TASKS, MATCH_SETS, UPGRADES } from "../data/exercises.js";
+import { FOUNDATIONS } from "../data/foundations.js";
+import { LANDMARK_CASES } from "../data/rewards.js";
+import { appendLiveMsg, blobToB64, renderChat, renderShadowCard, sendChatMessage, sendLiveTurn, startLiveSession, stopLiveSession, toggleLiveRec } from "../pages/conversation.js";
+import { addCardQuick, renderArticle, renderCommercial, renderTimeline } from "../pages/culture.js";
+import { loadDict, playDictation, renderDictationList } from "../pages/dictation.js";
+import { renderErrorLog } from "../pages/errors.js";
+import { awardBestScore, renderBluf, renderExercise, renderMatch, renderRedline, renderUpgrade } from "../pages/exercises.js";
+import { getFcFiltered, renderFlashcard } from "../pages/flashcards.js";
+import { renderFoundation } from "../pages/foundations.js";
+import { renderLeaderboard, startDuel } from "../pages/leaderboard.js";
+import { renderMoocs } from "../pages/moocs.js";
+import { renderLegalDict, renderMarketTable } from "../pages/reference.js";
+import { renderRewards } from "../pages/rewards.js";
+import { cycleAccentMode, speakText } from "../services/audio.js";
+import { getCustomFirebaseCfg, initCloud } from "../services/firebase.js";
+import { callGemini, getApiKey } from "../services/gemini.js";
+import { addXP, logError, resolveError } from "../services/progression.js";
+import { downloadPwaAsset } from "../services/pwa.js";
+import { rateSM2 } from "../services/spaced-repetition.js";
+import { saveState } from "../services/storage.js";
+import { applyTheme } from "../services/theme.js";
+import { getDictations, getFlashcards } from "../state/content.js";
+import { createFreshProfile, normalizeProfile } from "../state/profile.js";
+import { appState } from "../state/store.js";
+import { $, $$, escHtml, on, setHTML, setText, setVal } from "../utils/dom.js";
+import { copyText, playChime, setBtnLoading, spawnGoldParticles, toast } from "../utils/feedback.js";
+import { fmtTime, isoWeekKey, safeParseJSON, todayKey } from "../utils/format.js";
+import { printSection } from "../utils/print.js";
+import { buildC1ChecklistHtml, diffLCS, tokNorm } from "../utils/text-analysis.js";
+
+export function bindEvents() {
+  ['click','keydown','touchstart','pointerdown'].forEach(ev => window.addEventListener(ev, () => { appState.lastActivityTs = Date.now(); }, { passive:true }));
+  $$('[data-view]').forEach(b => on(b, 'click', () => switchView(b.dataset.view)));
+  on('btn-go-lb', 'click', () => switchView('leaderboard'));
+  on('btn-go-mock', 'click', () => { switchView('exercises'); $$('.extab-btn').find(x=>x.dataset.extab==='mock')?.click(); });
+  on('btn-go-rewards', 'click', () => switchView('rewards'));
+  on('btn-mob-more', 'click', () => $('mob-drawer')?.classList.remove('hidden'));
+  on('btn-mob-close', 'click', () => $('mob-drawer')?.classList.add('hidden'));
+  on('btn-mob-profile', 'click', () => { $('mob-drawer')?.classList.add('hidden'); $('btn-open-profile')?.click(); });
+  on('btn-hdr-accent', 'click', cycleAccentMode);
+  on('btn-hdr-search', 'click', () => { $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); });
+  on('btn-close-search', 'click', () => $('modal-search')?.classList.add('hidden'));
+  on('sr-input', 'input', runGlobalSearch);
+  on('btn-start-guided', 'click', openGuidedSession);
+  on('btn-close-guided', 'click', () => $('modal-guided')?.classList.add('hidden'));
+  on('btn-start-diag', 'click', openDiagnostic);
+  on('btn-close-diag', 'click', () => $('modal-diag')?.classList.add('hidden'));
+  // Timer
+  $$('.btn-tpreset').forEach(b => on(b, 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesTotal = appState.sesRemain = Number(b.dataset.tmin) * 60; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); }));
+  on('btn-timer-toggle', 'click', () => {
+    if (appState.sesRunning) { clearInterval(appState.sesTimer); appState.sesRunning = false; setText('btn-timer-toggle','Reprendre'); return; }
+    appState.sesRunning = true; setText('btn-timer-toggle','Pause');
+    appState.sesTimer = setInterval(() => { appState.sesRemain -= 1; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); if (appState.sesRemain <= 0) { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesRemain = appState.sesTotal; addXP(15,'oral',{cr:8}); toast('Session terminée ! +15 XP', 'gold'); playChime('level'); setText('btn-timer-toggle','Démarrer'); } }, 1000);
+  });
+  on('btn-timer-reset', 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesRemain = appState.sesTotal; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); });
+  // Podcast
+  on('btn-hdr-podcast', 'click', () => {
+    const bar = $('podcast-bar');
+    if (bar?.classList.contains('hidden')) { appState.podActive = true; if (!appState.podQueue.length) { appState.podQueue = buildPodcastQueue($('pod-source')?.value || 'moocs'); appState.podIdx = 0; appState.podChunkIdx = 0; } const it = appState.podQueue[appState.podIdx]; if (it) { setText('pod-meta',`${it.meta} · ${appState.podIdx+1}/${appState.podQueue.length}`); setText('pod-title',it.title); } bar.classList.remove('hidden'); }
+    else { stopPodcast(); appState.podActive = false; bar?.classList.add('hidden'); }
+  });
+  on('btn-pod-close', 'click', () => { stopPodcast(); appState.podActive = false; $('podcast-bar')?.classList.add('hidden'); });
+  on('btn-pod-toggle', 'click', () => { if (appState.podAudio && appState.podPlaying) stopPodcast(); else if (appState.podAudio?.paused && appState.podActive) { appState.podPlaying = true; appState.podAudio.playbackRate = appState.podSpeed; appState.podAudio.play().catch(()=>{}); setText('btn-pod-toggle','Pause'); setText('pod-status',`Lecture ${appState.podSpeed}×`); } else playPodcastItem(); });
+  on('btn-pod-next', 'click', () => { appState.podIdx += 1; appState.podChunkIdx = 0; playPodcastItem(); });
+  on('btn-pod-prev', 'click', () => { appState.podIdx -= 1; appState.podChunkIdx = 0; playPodcastItem(); });
+  on('pod-source', 'change', e => { stopPodcast(); appState.podQueue = buildPodcastQueue(e.target.value); appState.podIdx = 0; appState.podChunkIdx = 0; playPodcastItem(); });
+  on('btn-pod-speed', 'click', () => { appState.podSpeed = POD_SPEEDS[(POD_SPEEDS.indexOf(appState.podSpeed)+1)%POD_SPEEDS.length]; setText('btn-pod-speed',`${appState.podSpeed}×`); if (appState.podAudio) appState.podAudio.playbackRate = appState.podSpeed; });
+  // Rewards
+  $$('.rwd-tab-btn').forEach(b => on(b, 'click', () => { const t = b.dataset.rwdtab; $$('.rwd-tab-btn').forEach(x=>{const a=x.dataset.rwdtab===t; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['rituals','badges','cases','shop'].forEach(k=>$(`rwd-panel-${k}`)?.classList.toggle('hidden',k!==t)); }));
+  on('bdg-cat', 'change', renderRewards); on('bdg-state', 'change', renderRewards);
+  on('btn-claim-chest', 'click', () => {
+    if (appState.profile.lastChestDate === todayKey()) return;
+    appState.profile.lastChestDate = todayKey(); const d = appState.profile.chestDay; appState.profile.chestDay = (d + 1) % 7;
+    if (d === 0) appState.profile.credits += 20; else if (d === 1) appState.profile.credits += 25; else if (d === 2) appState.profile.credits += 30;
+    else if (d === 3) appState.profile.doubleXpTokens = (appState.profile.doubleXpTokens||0)+1;
+    else if (d === 4) appState.profile.credits += 40; else if (d === 5) appState.profile.shields = (appState.profile.shields||0)+1;
+    else { const rem = LANDMARK_CASES.filter(c=>!appState.profile.cases.includes(c.id)); if (rem.length) appState.profile.cases.push(rem[0].id); else appState.profile.credits += 60; }
+    playChime('level'); spawnGoldParticles(12); toast(`Coffre du jour J${d+1} ouvert !`, 'gold'); saveState(); renderRewards();
+  });
+  on('btn-use-focus', 'click', () => { if ((appState.profile.doubleXpTokens||0)<1) return toast('Aucun jeton.', 'err'); appState.profile.doubleXpTokens -= 1; appState.profile.doubleXpUntil = Date.now() + 900000; playChime('level'); toast('Focus ×1.5 activé pour 15 min !', 'gold'); saveState(); renderRewards(); });
+  on('btn-buy-shield', 'click', () => { if (appState.profile.credits < 60) return toast('60 Cr requis.', 'err'); appState.profile.credits -= 60; appState.profile.shields = (appState.profile.shields||0)+1; toast('Bouclier acquis !', 'ok'); saveState(); renderRewards(); });
+  on('btn-buy-focus', 'click', () => { if (appState.profile.credits < 45) return toast('45 Cr requis.', 'err'); appState.profile.credits -= 45; appState.profile.doubleXpTokens = (appState.profile.doubleXpTokens||0)+1; toast('Jeton Focus acquis !', 'ok'); saveState(); renderRewards(); });
+  on('btn-buy-case', 'click', () => { if (appState.profile.credits < 35) return toast('35 Cr requis.', 'err'); const rem = LANDMARK_CASES.filter(c=>!appState.profile.cases.includes(c.id)); if (!rem.length) return toast('Collection complète !', 'gold'); appState.profile.credits -= 35; const pick = rem[Math.floor(Math.random()*rem.length)]; appState.profile.cases.push(pick.id); playChime('level'); spawnGoldParticles(10); toast(`Arrêt révélé : ${pick.title} !`, 'gold'); saveState(); renderRewards(); });
+  // Foundations
+  $$('.fnd-cat-btn').forEach(b => on(b, 'click', () => { appState.fndCat = b.dataset.fndcat; appState.fndIdx = 0; $$('.fnd-cat-btn').forEach(x=>{const a=x.dataset.fndcat===appState.fndCat; x.className=`fnd-cat-btn px-3 py-1.5 rounded ${a?'bg-oxford text-white font-medium':'border border-hairline bg-surface text-muted hover:text-ink'}`;}); renderFoundation(); }));
+  on('btn-fnd-prev', 'click', () => { appState.fndIdx -= 1; renderFoundation(); });
+  on('btn-fnd-next', 'click', () => { appState.fndIdx += 1; renderFoundation(); });
+  on('btn-fnd-tts', 'click', () => { const list = appState.fndCat==='ALL'?FOUNDATIONS:FOUNDATIONS.filter(x=>x.cat===appState.fndCat); if (list[appState.fndIdx]) speakText(list[appState.fndIdx].ex); });
+  // MOOCs & Culture
+  const toggleVis = () => { appState.visualMode = appState.visualMode==='photo'?'engraving':'photo'; saveState(true); renderMoocs(); renderArticle(); renderTimeline(); renderCommercial(); };
+  on('btn-mooc-style', 'click', toggleVis); on('btn-cult-style', 'click', toggleVis);
+  on('mooc-filter-jur', 'change', renderMoocs); on('mooc-filter-state', 'change', renderMoocs); on('mooc-search', 'input', renderMoocs);
+  on('btn-mooc-gen', 'click', async () => {
+    const topic = ($('mooc-gen-topic')?.value || '').trim(); if (!topic) return toast('Indiquez un thème.', 'info');
+    setBtnLoading('btn-mooc-gen', true, 'Génération…');
+    try {
+      const raw = await callGemini({ parts:[{ text:`Crée un Mini-MOOC de droit anglo-saxon sur : "${topic}"` }], system:'Réponds STRICT JSON: {"title":"...","jur":"US|UK|Global","tag":"...","desc":"FR court","comp":"Comparaison FR/Common Law","lessons":[{"t":"1. ...","body":"EN 2-3 phrases"},{"t":"2. ...","body":"EN"},{"t":"3. ...","body":"EN"}],"quiz":{"q":"EN question","opts":["a","b","c"],"a":0}}', json:true });
+      const o = safeParseJSON(raw); if (!o?.lessons?.length) throw new Error('Format invalide.');
+      appState.customMoocs.unshift({ id:`cm-${Date.now()}`, ...o }); setVal('mooc-gen-topic',''); saveState(); renderMoocs(); toast('Mini-MOOC généré (3 leçons) !', 'gold');
+    } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-mooc-gen', false); }
+  });
+  $$('.culttab-btn').forEach(b => on(b, 'click', () => { appState.cultTab = b.dataset.culttab; $$('.culttab-btn').forEach(x=>{const a=x.dataset.culttab===appState.cultTab; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); $('cult-panel-essays')?.classList.toggle('hidden',appState.cultTab!=='essays'); $('cult-panel-comm')?.classList.toggle('hidden',appState.cultTab!=='comm'); }));
+  on('btn-art-gen', 'click', async () => {
+    const topic = ($('art-gen-topic')?.value || '').trim(); if (!topic) return toast('Indiquez un sujet.', 'info');
+    setBtnLoading('btn-art-gen', true, 'Génération…');
+    try {
+      const raw = await callGemini({ parts:[{ text:`Essai C1 court sur : "${topic}"` }], system:'Réponds STRICT JSON: {"tag":"...","title":"EN","body":"EN avec 2 termes [[term|FR]]","q":"EN question","opts":["ok","b","c"],"a":0}', json:true });
+      const o = safeParseJSON(raw); if (!o?.body) throw new Error('Format invalide.');
+      appState.customArticles.unshift({ id:`ca-${Date.now()}`, ...o }); appState.artIdx = 0; setVal('art-gen-topic',''); saveState(); renderArticle(); toast('Essai C1 généré !', 'gold');
+    } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-art-gen', false); }
+  });
+  // Lightbox
+  on('btn-lb-close', 'click', () => $('lex-lightbox')?.classList.add('hidden'));
+  on('lex-lightbox', 'click', e => { if (e.target.id === 'lex-lightbox') $('lex-lightbox').classList.add('hidden'); });
+  on('btn-lb-mode', 'click', () => { appState.lbMode = appState.lbMode==='photo'?'engraving':'photo'; if (appState.lbCurrent) setHTML('lb-img-wrap', renderPlateInner(appState.lbCurrent, appState.lbMode)); });
+  // Reference
+  $$('.reftab-btn').forEach(b => on(b, 'click', () => { const t = b.dataset.reftab; $$('.reftab-btn').forEach(x=>{const a=x.dataset.reftab===t; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['gram','dict','fx','tpl'].forEach(k=>$(`ref-panel-${k}`)?.classList.toggle('hidden',k!==t)); }));
+  on('ldict-cat', 'change', renderLegalDict); on('ldict-search', 'input', renderLegalDict); on('fx-search', 'input', renderMarketTable);
+  on('btn-print-ref', 'click', () => printSection('reference')); on('btn-print-err', 'click', () => printSection('errors')); on('btn-print-bluf', 'click', () => printSection('bluf'));
+  // Exercises
+  $$('.extab-btn').forEach(b => on(b, 'click', () => { const t = b.dataset.extab; $$('.extab-btn').forEach(x=>{const a=x.dataset.extab===t; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['qcm','redline','upgrade','bluf','match','mock'].forEach(k=>$(`ex-panel-${k}`)?.classList.toggle('hidden',k!==t)); if (t==='bluf') renderBluf(); }));
+  on('ex-cat', 'change', () => { appState.exIdx=0; renderExercise(); }); on('ex-lvl', 'change', () => { appState.exIdx=0; renderExercise(); }); on('ex-review-only', 'change', () => { appState.exIdx=0; renderExercise(); });
+  on('btn-ex-prev', 'click', () => { appState.exIdx -= 1; renderExercise(); }); on('btn-ex-next', 'click', () => { appState.exIdx += 1; renderExercise(); });
+  on('btn-ex-gen', 'click', async () => {
+    const topic = ($('ex-gen-topic')?.value || 'M&A').trim(); setBtnLoading('btn-ex-gen', true, '…');
+    try {
+      const raw = await callGemini({ parts:[{ text:`Génère 5 QCM juridiques C1 sur "${topic}"` }], system:'STRICT JSON array: [{"cat":"Contrats & M&A","lvl":"B2","q":"EN","opts":["a","b","c"],"a":0,"exp":"FR"}]', json:true });
+      const arr = safeParseJSON(raw); if (!Array.isArray(arr) || !arr.length) throw new Error('Format invalide.');
+      arr.forEach((x,i) => appState.customExercises.push({ id:`cq-${Date.now()}-${i}`, ...x })); saveState(); renderExercise(); toast(`${arr.length} QCM ajoutés !`, 'gold');
+    } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-ex-gen', false); }
+  });
+  on('rl-mode-short', 'click', () => { appState.rlMode='short'; renderRedline(); });
+  on('rl-mode-long', 'click', () => { appState.rlMode='long'; appState.rlLongFound=new Set(); renderRedline(); });
+  on('btn-rl-prev', 'click', () => { if (appState.rlMode==='long') { appState.rlLongIdx-=1; appState.rlLongFound=new Set(); } else appState.rlIdx-=1; renderRedline(); });
+  on('btn-rl-next', 'click', () => { if (appState.rlMode==='long') { appState.rlLongIdx+=1; appState.rlLongFound=new Set(); } else appState.rlIdx+=1; renderRedline(); });
+  // Upgrade C1 (anti-farming + C1 checklist)
+  on('upg-select', 'change', e => { appState.upgIdx = UPGRADES.findIndex(x=>x.id===e.target.value); if (appState.upgIdx<0) appState.upgIdx=0; setVal('upg-input',''); $('upg-res')?.classList.add('hidden'); renderUpgrade(); });
+  on('btn-upg-model', 'click', () => { const u = UPGRADES[appState.upgIdx], d = ($('upg-input')?.value||'').trim(), r = $('upg-res'); if (r) { r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><p class="font-mono text-[10px] uppercase text-oxford font-semibold mb-1">Modèle Cabinet C1</p><p class="font-serif text-base">${escHtml(u.c1)}</p></div>${d?buildC1ChecklistHtml(d,u.keys):''}`; } });
+  on('btn-upg-tts', 'click', () => speakText(UPGRADES[appState.upgIdx]?.c1));
+  on('btn-upg-eval', 'click', async () => {
+    const ans = ($('upg-input')?.value || '').trim(); if (!ans) return toast('Saisissez votre reformulation.', 'info');
+    const u = UPGRADES[appState.upgIdx]; setBtnLoading('btn-upg-eval', true, 'Évaluation…');
+    let o = null, apiErr = '';
+    try {
+      const raw = await callGemini({ parts:[{ text:`B1: ${u.b1}\nStudent: ${ans}\nModel: ${u.c1}` }], system:'Senior legal English editor. STRICT JSON: {"score":78,"feedback":"concise French coaching","upgrade":"refined EN C1 keeping student intent"}', json:true });
+      o = safeParseJSON(raw);
+    } catch (e) { apiErr = e.message; }
+    if (!o?.upgrade) {
+      const hits = (u.keys || []).filter(k => ans.toLowerCase().includes(k.toLowerCase())).length;
+      const sc = Math.min(82, 52 + hits * 8);
+      o = { score: sc, feedback: `Note indicative locale (${hits}/${(u.keys||[]).length} repères C1 détectés).`, upgrade: u.c1 };
+    }
+    const rewardMsg = awardBestScore('upgBest', u.id, Number(o.score) || 70, 18, 8, 'writing');
+    const r = $('upg-res'); if (r) {
+      r.classList.remove('hidden');
+      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — note indicative locale affichée.</div>`:''}
+      <div class="p-3.5 rounded-lg border border-gold/40 bg-gold-pale/40 space-y-1"><div class="flex justify-between"><span class="font-mono text-[10px] text-gold font-semibold">Score : ${o.score}/100</span><span class="font-mono text-[10px] text-oxford">${escHtml(rewardMsg)}</span></div><p>${escHtml(o.feedback)}</p></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5"><div class="p-3 rounded border border-hairline bg-paper/50"><p class="font-mono text-[9.5px] uppercase text-muted mb-1">Votre brouillon</p><p class="font-serif text-sm">${escHtml(ans)}</p></div><div class="p-3 rounded border border-oxford/35 bg-oxford-pale/25"><p class="font-mono text-[9.5px] uppercase text-oxford font-semibold mb-1">Version C1 suggérée</p><p class="font-serif text-sm">${escHtml(o.upgrade)}</p></div></div>
+      ${buildC1ChecklistHtml(ans, u.keys)}`;
+    }
+    playChime('ok'); renderUpgrade(); setBtnLoading('btn-upg-eval', false);
+  });
+  // BLUF (saved drafts + anti-farming + visible error + C1 checklist)
+  on('bluf-select', 'change', e => { appState.blufIdx = BLUF_TASKS.findIndex(x=>x.id===e.target.value); if (appState.blufIdx<0) appState.blufIdx=0; $('bluf-res')?.classList.add('hidden'); renderBluf(); });
+  on('bluf-input', 'input', e => {
+    const b = BLUF_TASKS[appState.blufIdx]; const v = String(e.target.value || '');
+    if (b) { appState.profile.blufDrafts[b.id] = v; saveState(true); }
+    const wc = v.trim().split(/\s+/).filter(Boolean).length; setText('bluf-word-cnt', `${wc} mot${wc>1?'s':''}`);
+  });
+  on('btn-bluf-model', 'click', () => {
+    const b = BLUF_TASKS[appState.blufIdx], d = ($('bluf-input')?.value||'').trim(), r = $('bluf-res');
+    if (r) { r.classList.remove('hidden'); r.innerHTML = `<div class="p-4 rounded-lg border border-oxford/35 bg-oxford-pale/30 space-y-1"><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Modèle Cabinet C1 (BLUF)</p><p class="font-serif text-sm whitespace-pre-wrap leading-relaxed">${escHtml(b.modelC1)}</p></div>${d?buildC1ChecklistHtml(d,b.keys):''}`; }
+  });
+  on('btn-bluf-tts', 'click', () => speakText(BLUF_TASKS[appState.blufIdx]?.modelC1));
+  on('btn-bluf-eval', 'click', async () => {
+    const draft = ($('bluf-input')?.value || '').trim(); if (!draft) return toast('Rédigez d’abord votre email.', 'info');
+    const b = BLUF_TASKS[appState.blufIdx]; setBtnLoading('btn-bluf-eval', true, 'Évaluation…');
+    let o = null, apiErr = '';
+    try {
+      const raw = await callGemini({ parts:[{ text:`Contexte: ${b.context}\nFaits: ${b.facts.join(' | ')}\nEmail:\n${draft}\nModèle:\n${b.modelC1}` }], system:'Associé senior UK/US. JSON strict: {"total":78,"concision":20,"hedging":19,"legal":20,"commercial":19,"feedback":"conseil FR concis","upgradedEmail":"version C1 corrigée EN"}. Chaque critère /25.', json:true });
+      o = safeParseJSON(raw);
+    } catch (e) { apiErr = e.message; }
+    if (!o?.upgradedEmail) {
+      const wc = draft.split(/\s+/).filter(Boolean).length, hits = (b.keys||[]).filter(k=>draft.toLowerCase().includes(k.toLowerCase())).length;
+      const cS = wc>=40&&wc<=135?20:14, hS = /would|subject to|may we|please confirm/i.test(draft)?19:14, lS = Math.min(22, 12+hits*2), cmS = 16;
+      o = { total: cS+hS+lS+cmS, concision:cS, hedging:hS, legal:lS, commercial:cmS, feedback:`Évaluation indicative locale (${wc} mots, ${hits}/${(b.keys||[]).length} termes clés détectés). Visez 50–110 mots avec la conclusion dès la 1re phrase.`, upgradedEmail:b.modelC1 };
+    }
+    const rewardMsg = awardBestScore('blufBest', b.id, Number(o.total) || 70, 24, 10, 'writing');
+    const r = $('bluf-res'); if (r) {
+      r.classList.remove('hidden');
+      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — note indicative locale affichée ci-dessous.</div>`:''}
+      <div class="p-4 rounded-lg border border-gold/45 bg-gold-pale/40 space-y-2">
+        <div class="flex flex-wrap justify-between items-center gap-2"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Note BLUF · ${escHtml(rewardMsg)}</span><strong class="font-mono text-xl text-oxford">${o.total}/100</strong></div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-[10px]">
+          <div class="p-2 rounded bg-surface border border-hairline">Concision <strong>${o.concision}/25</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Hedging <strong>${o.hedging}/25</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Juridique <strong>${o.legal}/25</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Commercial <strong>${o.commercial}/25</strong></div>
+        </div>
+        <p>${escHtml(o.feedback)}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <div class="p-3.5 rounded-lg border border-hairline bg-paper/50 space-y-1"><p class="font-mono text-[10px] uppercase text-muted">Votre brouillon</p><p class="font-serif text-sm whitespace-pre-wrap">${escHtml(draft)}</p></div>
+        <div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/25 space-y-1"><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Version améliorée C1</p><p class="font-serif text-sm whitespace-pre-wrap leading-relaxed">${escHtml(o.upgradedEmail)}</p></div>
+      </div>
+      ${buildC1ChecklistHtml(draft, b.keys)}`;
+    }
+    playChime('level'); spawnGoldParticles(8); renderBluf(); setBtnLoading('btn-bluf-eval', false);
+  });
+  // Match
+  on('match-select', 'change', e => { appState.matchCur = MATCH_SETS.find(x=>x.id===e.target.value)||MATCH_SETS[0]; appState.matchMatched.clear(); appState.matchSelEn=null; clearInterval(appState.matchTimer); appState.matchTimer=null; appState.matchSec=0; renderMatch(); });
+  on('btn-match-reset', 'click', () => { appState.matchMatched.clear(); appState.matchSelEn=null; clearInterval(appState.matchTimer); appState.matchTimer=null; appState.matchSec=0; renderMatch(); });
+  // Flashcards SM-2
+  on('fc-deck', 'change', e => { appState.fcDeck = e.target.value; appState.fcIdx = 0; appState.fcOrder = []; renderFlashcard(); });
+  on('fc-due-only', 'change', () => { appState.fcIdx = 0; renderFlashcard(); });
+  on('btn-fc-dir', 'click', () => { appState.fcReverse = !appState.fcReverse; setText('btn-fc-dir', appState.fcReverse?'FR → EN':'EN → FR'); renderFlashcard(); });
+  on('btn-fc-shuffle', 'click', () => { appState.fcOrder = getFlashcards().map(c=>c.id).sort(()=>Math.random()-0.5); appState.fcIdx = 0; renderFlashcard(); toast('Fiches mélangées.', 'info'); });
+  on('btn-fc-add-toggle', 'click', () => $('fc-add-box')?.classList.toggle('hidden'));
+  on('btn-fc-save', 'click', () => {
+    const d = ($('fc-new-deck')?.value||'Perso').trim(), en = ($('fc-new-en')?.value||'').trim(), fr = ($('fc-new-fr')?.value||'').trim();
+    if (!en || !fr) return toast('Remplissez EN et FR.', 'info');
+    addCardQuick(d, en, fr, 'Fiche personnelle'); setVal('fc-new-en',''); setVal('fc-new-fr',''); renderFlashcard();
+  });
+  on('fc-scene', 'click', e => { if (e.target.closest('#btn-fc-tts')) return; appState.fcFlipped = !appState.fcFlipped; $('fc-inner')?.classList.toggle('is-flipped', appState.fcFlipped); });
+  on('btn-fc-tts', 'click', e => { e.stopPropagation(); const c = getFcFiltered()[appState.fcIdx]; if (c) speakText(c.en); });
+  $$('.btn-fc-rate').forEach(b => on(b, 'click', () => {
+    const list = getFcFiltered(), c = list[appState.fcIdx]; if (!c) return;
+    const rate = b.dataset.rate, wasM = appState.profile.fcStatus[c.id] === 'master';
+    rateSM2(c.id, rate); appState.profile.daily.fc = (appState.profile.daily.fc || 0) + 1;
+    addXP(wasM ? 2 : (rate==='master'?6:3), 'vocab', { noBoost: wasM });
+    playChime(rate==='again'?'err':'ok'); appState.fcIdx += 1; renderFlashcard();
+  }));
+  on('btn-fc-prev', 'click', () => { appState.fcIdx -= 1; renderFlashcard(); }); on('btn-fc-next', 'click', () => { appState.fcIdx += 1; renderFlashcard(); });
+  // Dictations
+  on('dict-lvl-filter', 'change', renderDictationList);
+  on('btn-dict-prev', 'click', () => { const l=getDictations(), i=l.findIndex(x=>x.id===appState.dictActiveId); loadDict(l[(i-1+l.length)%l.length].id); });
+  on('btn-dict-next', 'click', () => { const l=getDictations(), i=l.findIndex(x=>x.id===appState.dictActiveId); loadDict(l[(i+1)%l.length].id); });
+  on('btn-dict-play', 'click', () => playDictation(1)); on('btn-dict-slow', 'click', () => playDictation(0.8)); on('btn-dict-fast', 'click', () => playDictation(1.15));
+  on('btn-dict-pause', 'click', () => { if (!appState.dictAudio) return; if (appState.dictAudio.paused) { appState.dictAudio.play().catch(()=>{}); setText('btn-dict-pause','Pause'); setText('dict-status',`Lecture ${appState.dictSpeed}×`); } else { appState.dictAudio.pause(); setText('btn-dict-pause','Reprendre'); setText('dict-status','En pause'); } });
+  on('btn-dict-stop', 'click', () => { if (appState.dictAudio) { appState.dictAudio.pause(); appState.dictAudio.currentTime = 0; } clearInterval(appState.dictProgressTimer); setText('dict-status','Arrêté'); setText('btn-dict-pause','Pause'); const pf=$('dict-prog-fill'); if (pf) pf.style.width='0%'; });
+  on('dict-seek-bar', 'click', e => { if (!appState.dictAudio || !appState.dictAudio.duration) return; const r = e.currentTarget.getBoundingClientRect(); appState.dictAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * appState.dictAudio.duration; });
+  on('btn-dict-clear', 'click', () => { setVal('dict-input',''); $('dict-result')?.classList.add('hidden'); });
+  on('btn-dict-reveal', 'click', () => { const d = getDictations().find(x=>x.id===appState.dictActiveId), r = $('dict-result'); if (d && r) { r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><strong>Corrigé :</strong> <span class="font-serif text-sm">${escHtml(d.text)}</span></div>`; } });
+  on('btn-dict-check', 'click', () => {
+    const d = getDictations().find(x=>x.id===appState.dictActiveId), u = ($('dict-input')?.value||'').trim();
+    if (!d || !u) return toast('Saisissez votre transcription.', 'info');
+    const tol = !!$('dict-tol-toggle')?.checked;
+    const res = diffLCS(d.text, u, tol);
+    const box = $('dict-result'); if (box) {
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="p-3.5 rounded-lg border ${res.pct>=70?'border-oxford/40 bg-oxford-pale/30':'border-burgundy/40 bg-burgundy-pale/30'} space-y-2"><div class="flex justify-between font-mono text-[11px] font-semibold"><span>Précision LCS : ${res.pct}% (${res.ok}/${res.total} mots)</span>${res.variantOk?`<span class="text-slatex">${res.variantOk} var. UK/US tolérée(s)</span>`:''}</div><p class="font-serif text-sm leading-relaxed">${res.tokens.map(tk=>tk.st==='ok'?`<span class="text-oxford">${escHtml(tk.t)}</span>`:tk.st==='miss'?`<span class="bg-gold-pale text-gold px-1 rounded underline decoration-dotted">${escHtml(tk.t)}</span>`:`<span class="bg-burgundy-pale text-burgundy line-through px-1 rounded">${escHtml(tk.t)}</span>`).join(' ')}</p></div>`;
+    }
+    const prev = appState.profile.dictBest[d.id] || 0;
+    if (res.pct > prev) appState.profile.dictBest[d.id] = res.pct;
+    if (res.pct >= 70) {
+      if (!appState.profile.dictWeekClaimed[d.id]) { appState.profile.dictWeekClaimed[d.id] = isoWeekKey(); appState.profile.weekly.dict = (appState.profile.weekly.dict||0) + 1; addXP(res.pct>=90?28:20, 'oral', { cr:10 }); }
+      else if (appState.profile.dictWeekClaimed[d.id] !== isoWeekKey()) { appState.profile.dictWeekClaimed[d.id] = isoWeekKey(); appState.profile.weekly.dict = (appState.profile.weekly.dict||0) + 1; addXP(15, 'oral', { cr:6 }); }
+      else addXP(4, 'oral', { noBoost:true });
+      playChime('ok');
+    } else {
+      res.missed.slice(0, 3).forEach(w => logError({ key:`dict:${tokNorm(w,true)}`, type:'dictation', title:`Mot manqué en dictée : ${d.title}`, answer:w, tip:'Réécoutez lentement (0.8×).' }));
+      playChime('err');
+    }
+    renderDictationList();
+  });
+  on('btn-dict-gen', 'click', async () => {
+    const topic = ($('dict-gen-topic')?.value || 'M&A').trim(); setBtnLoading('btn-dict-gen', true, '…');
+    try {
+      const raw = await callGemini({ parts:[{ text:`Rédige 1 phrase juridique anglaise (20-30 mots) sur "${topic}"` }], system:'STRICT JSON: {"lvl":"B2","cat":"IA","title":"FR court","text":"EN sentence"}', json:true });
+      const o = safeParseJSON(raw); if (!o?.text) throw new Error('Format invalide.');
+      const id = `cd-${Date.now()}`; appState.customDictations.unshift({ id, ...o }); appState.dictActiveId = id; setVal('dict-gen-topic',''); saveState(); renderDictationList(); toast('Dictée ajoutée !', 'gold');
+    } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-dict-gen', false); }
+  });
+  // Conversation tabs
+  $$('.ctab-btn').forEach(b => on(b, 'click', () => { const t = b.dataset.ctab; $$('.ctab-btn').forEach(x=>{const a=x.dataset.ctab===t; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['live','partner','shadow','chat'].forEach(k=>$(`conv-panel-${k}`)?.classList.toggle('hidden',k!==t)); }));
+  on('btn-live-start', 'click', startLiveSession); on('btn-live-stop', 'click', stopLiveSession); on('btn-live-talk', 'click', toggleLiveRec);
+  on('btn-live-text-send', 'click', () => { const v = ($('live-text-input')?.value||'').trim(); if (!v || !appState.liveActive) return toast('Démarrez d’abord la session.', 'info'); setVal('live-text-input',''); sendLiveTurn(v, appState.liveSessionId, false); });
+  on('live-text-input', 'keydown', e => { if (e.key === 'Enter') $('btn-live-text-send')?.click(); });
+  on('btn-live-copy', 'click', () => copyText(appState.liveHist.map(m=>`${m.r}: ${m.t}`).join('\n')));
+  on('btn-live-bilan', 'click', async () => {
+    if (!appState.liveHist.length) return toast('Aucun échange à analyser.', 'info');
+    setBtnLoading('btn-live-bilan', true, 'Bilan…');
+    try { const txt = await callGemini({ parts:[{ text: appState.liveHist.map(m=>`${m.r}: ${m.t}`).join('\n') }], system:'Donne un bilan C1 structuré en français (3 points forts, 3 axes d’amélioration concrets, 3 expressions C1 à retenir).' }); appendLiveMsg('ai', 'Bilan de session C1', txt); }
+    catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-live-bilan', false); }
+  });
+  $$('.sh-cat-btn').forEach(b => on(b, 'click', () => { appState.shadowCat = b.dataset.shcat; appState.shadowIdx = 0; renderShadowCard(); }));
+  $$('.btn-chat-seed').forEach(b => on(b, 'click', () => { setVal('chat-input', b.dataset.seed); $('chat-input')?.focus(); }));
+  on('btn-chat-clear', 'click', () => { appState.chatHist = []; renderChat(); });
+  on('btn-chat-send', 'click', () => { const v = ($('chat-input')?.value||'').trim(); if (!v) return; setVal('chat-input',''); sendChatMessage(v); });
+  on('chat-input', 'keydown', e => { if (e.key === 'Enter') $('btn-chat-send')?.click(); });
+  on('btn-chat-mic', 'click', async () => {
+    if (appState.chatRec && appState.chatRec.state === 'recording') return;
+    try {
+      appState.chatCanceled = false; appState.chatStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+      appState.chatChunks = []; appState.chatRec = new MediaRecorder(appState.chatStream);
+      appState.chatRec.ondataavailable = e => { if (e.data.size) appState.chatChunks.push(e.data); };
+      appState.chatRec.onstop = async () => {
+        appState.chatStream?.getTracks().forEach(t=>t.stop()); appState.chatStream = null; $('chat-mic-bar')?.classList.add('hidden');
+        if (appState.chatCanceled || !appState.chatChunks.length) return;
+        const blob = new Blob(appState.chatChunks, { type: appState.chatRec.mimeType || 'audio/webm' });
+        sendChatMessage('', { inlineData:{ mimeType: blob.type || 'audio/webm', data: await blobToB64(blob) } });
+      };
+      appState.chatRec.start(); $('chat-mic-bar')?.classList.remove('hidden');
+    } catch { toast('Micro refusé.', 'err'); }
+  });
+  on('btn-chat-mic-send', 'click', () => { appState.chatCanceled = false; try { appState.chatRec?.stop(); } catch {} });
+  on('btn-chat-mic-cancel', 'click', () => { appState.chatCanceled = true; try { appState.chatRec?.stop(); } catch {} });
+  // Errors
+  on('err-filter', 'change', renderErrorLog);
+  on('btn-err-purge', 'click', () => { appState.profile.errorLog = appState.profile.errorLog.filter(e=>!e.resolved); saveState(); renderErrorLog(); toast('Erreurs résolues purgées.', 'info'); });
+  on('btn-err-drill', 'click', () => {
+    const open = appState.profile.errorLog.filter(e=>!e.resolved).slice(0, 6);
+    if (!open.length) return toast('Aucune erreur ouverte !', 'ok');
+    appState.errDrillState = { list:open, idx:0 };
+    const box = $('err-drill-box'); box?.classList.remove('hidden');
+    const step = () => {
+      if (!appState.errDrillState || appState.errDrillState.idx >= appState.errDrillState.list.length) { box?.classList.add('hidden'); toast('Session anti-erreurs bouclée !', 'gold'); return; }
+      const e = appState.errDrillState.list[appState.errDrillState.idx];
+      box.innerHTML = `<p class="font-mono text-[10px] uppercase text-oxford font-semibold">Révision ${appState.errDrillState.idx+1}/${appState.errDrillState.list.length}</p><p class="font-serif text-lg">${escHtml(e.title)}</p><div id="ed-ans" class="hidden p-3 rounded border border-oxford/30 bg-oxford-pale/30 text-xs"><strong>Attendu :</strong> ${escHtml(e.answer)} — ${escHtml(e.tip)}</div><div class="flex gap-2 text-xs"><button type="button" id="btn-ed-show" class="px-3 py-1.5 rounded border border-oxford text-oxford">Voir réponse</button><button type="button" id="btn-ed-ok" class="px-3 py-1.5 rounded bg-oxford text-white">Compris ✓</button><button type="button" id="btn-ed-skip" class="px-3 py-1.5 rounded border border-hairline">Suivante</button></div>`;
+      on('btn-ed-show', 'click', () => $('ed-ans')?.classList.remove('hidden'));
+      on('btn-ed-ok', 'click', () => { resolveError(e.key); addXP(5,'vocab',{noBoost:true}); appState.errDrillState.idx++; saveState(true); renderErrorLog(); step(); });
+      on('btn-ed-skip', 'click', () => { appState.errDrillState.idx++; step(); });
+    }; step();
+  });
+  // Leaderboard & Duels
+  $$('.lb-tab-btn').forEach(b => on(b, 'click', () => { appState.lbTab = b.dataset.lbtab; $$('.lb-tab-btn').forEach(x=>{const a=x.dataset.lbtab===appState.lbTab; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['overview','duels','nego'].forEach(k=>$(`lb-panel-${k}`)?.classList.toggle('hidden',k!==appState.lbTab)); }));
+  on('lb-cohort-only', 'change', renderLeaderboard);
+  on('btn-open-chrono', 'click', openChrono); on('btn-close-chrono', 'click', closeChrono);
+  on('btn-duel-new', 'click', () => startDuel(`CH-${Math.floor(1000 + Math.random() * 9000)}`));
+  on('btn-duel-join', 'click', () => { const c = ($('duel-code-in')?.value||'').trim().toUpperCase(); if (!/^CH-\d{4}$/.test(c)) return toast('Format attendu : CH-XXXX', 'err'); startDuel(c); });
+  // Profile Modal
+  on('btn-open-profile', 'click', () => {
+    populateFirms();
+    setVal('prof-name', appState.profile.name); setVal('prof-initials', appState.profile.initials); setVal('prof-cohort', appState.profile.cohort);
+    setVal('prof-goal', appState.profile.dailyGoal); setVal('prof-accent', appState.profile.accent || 'UK'); $('prof-sound').checked = !!appState.profile.soundOn;
+    setVal('prof-apikey', getApiKey());
+    setVal('prof-fbcfg', getCustomFirebaseCfg());
+    const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
+    if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }
+    else { sel.value = '__CUSTOM__'; setVal('prof-firm-custom', appState.profile.firm); $('prof-firm-custom-wrap')?.classList.remove('hidden'); }
+    $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.remove('hidden');
+  });
+  on('prof-firm', 'change', e => $('prof-firm-custom-wrap')?.classList.toggle('hidden', e.target.value !== '__CUSTOM__'));
+  on('btn-close-profile', 'click', () => $('modal-profile')?.classList.add('hidden'));
+  on('btn-save-profile', 'click', () => {
+    appState.profile.name = ($('prof-name')?.value||'Élève-Avocat').trim();
+    appState.profile.initials = ($('prof-initials')?.value||'EA').trim().toUpperCase().slice(0,3);
+    const fSel = $('prof-firm')?.value; appState.profile.firm = fSel === '__CUSTOM__' ? (($('prof-firm-custom')?.value||'Cabinet').trim()) : fSel;
+    appState.profile.cohort = ($('prof-cohort')?.value||'EFB-2026').trim().toUpperCase();
+    appState.profile.dailyGoal = Math.max(30, Number($('prof-goal')?.value) || 100);
+    appState.profile.accent = $('prof-accent')?.value || 'UK'; appState.profile.soundOn = !!$('prof-sound')?.checked;
+    try { const ak = ($('prof-apikey')?.value||'').trim(); if (ak) localStorage.setItem(APIKEY_STORAGE, ak); else localStorage.removeItem(APIKEY_STORAGE); } catch {}
+    try {
+      const fbRaw = ($('prof-fbcfg')?.value||'').trim();
+      const prevFb = getCustomFirebaseCfg();
+      if (fbRaw) {
+        const parsed = JSON.parse(fbRaw);
+        if (!parsed?.apiKey || !parsed?.projectId) throw new Error('JSON Firebase incomplet (apiKey et projectId requis).');
+        localStorage.setItem(FIREBASE_CFG_STORAGE, JSON.stringify(parsed));
+        if (!appState.cloudReady) initCloud();
+        else if (fbRaw !== prevFb) toast('Config Firebase modifiée — rechargez la page.', 'info');
+      } else localStorage.removeItem(FIREBASE_CFG_STORAGE);
+    } catch (err) { return toast(`Config Firebase invalide : ${err.message}`, 'err'); }
+    saveState(); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
+  });
+  on('btn-pwa-install', 'click', async () => {
+    if (!appState.pwaDeferredPrompt) return;
+    appState.pwaDeferredPrompt.prompt();
+    await appState.pwaDeferredPrompt.userChoice.catch(() => {});
+    appState.pwaDeferredPrompt = null; $('btn-pwa-install')?.classList.add('hidden');
+  });
+  on('btn-dl-manifest', 'click', () => downloadPwaAsset('manifest.json'));
+  on('btn-dl-sw', 'click', () => downloadPwaAsset('sw.js'));
+  on('btn-dl-svg', 'click', () => downloadPwaAsset('icon.svg'));
+  on('btn-dl-png192', 'click', () => downloadPwaAsset('icon-192.png'));
+  on('btn-dl-png512', 'click', () => downloadPwaAsset('icon-512.png'));
+  on('btn-export-json', 'click', () => {
+    const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }, null, 2)], { type:'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lexascend-${todayKey()}.json`; a.click(); toast('Sauvegarde JSON exportée.', 'ok');
+  });
+  on('inp-import-json', 'change', async e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text()); if (!data?.profile) throw new Error('Fichier invalide.');
+      const nextRv = (appState.profile.resetVersion || 0) + 1;
+      appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
+      appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
+      appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
+      applyTheme(appState.profile.theme); saveState(); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
+    } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
+  });
+  on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
+  on('btn-reset-cancel', 'click', () => $('reset-confirm-box')?.classList.add('hidden'));
+  on('btn-reset-confirm', 'click', () => {
+    const nextRv = (appState.profile.resetVersion || 0) + 1;
+    appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
+    applyTheme('oxford'); saveState(); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+  });
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    const inInput = /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); return; }
+    if (e.key === 'Escape') { closeChrono(); ['modal-profile','modal-search','modal-guided','modal-diag','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
+    if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playDictation(appState.dictSpeed); return; }
+    if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
+    if (inInput) return;
+    if (appState.currentView === 'flashcards') {
+      if (e.code === 'Space') { e.preventDefault(); appState.fcFlipped = !appState.fcFlipped; $('fc-inner')?.classList.toggle('is-flipped', appState.fcFlipped); }
+      if (e.key === '1') $$('.btn-fc-rate')[0]?.click(); if (e.key === '2') $$('.btn-fc-rate')[1]?.click(); if (e.key === '3') $$('.btn-fc-rate')[2]?.click();
+      if (e.key === 'ArrowRight') { appState.fcIdx++; renderFlashcard(); } if (e.key === 'ArrowLeft') { appState.fcIdx--; renderFlashcard(); }
+    } else if (appState.currentView === 'exercises' && !$('ex-panel-qcm')?.classList.contains('hidden')) {
+      if (['1','2','3'].includes(e.key)) $$('.btn-ex-opt')[Number(e.key)-1]?.click();
+      if (e.key === 'ArrowRight') { appState.exIdx++; renderExercise(); } if (e.key === 'ArrowLeft') { appState.exIdx--; renderExercise(); }
+    } else if (appState.currentView === 'conversation' && appState.liveActive && e.code === 'Space') {
+      e.preventDefault(); toggleLiveRec();
+    }
+  });
+}

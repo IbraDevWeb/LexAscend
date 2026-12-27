@@ -1,0 +1,39 @@
+// LexAscend — app/navigation.js
+import { VIEWS } from "../config/settings.js";
+import { renderChat, renderPartnerBox, renderShadowCard } from "../pages/conversation.js";
+import { renderArticle, renderCommercial, renderTimeline } from "../pages/culture.js";
+import { syncUI } from "../pages/dashboard.js";
+import { renderDictationList } from "../pages/dictation.js";
+import { renderErrorLog } from "../pages/errors.js";
+import { renderBluf, renderExercise, renderMatch, renderMockBox, renderRedline, renderUpgrade } from "../pages/exercises.js";
+import { renderFlashcard } from "../pages/flashcards.js";
+import { renderFoundation } from "../pages/foundations.js";
+import { renderDuels, renderLeaderboard, renderNego } from "../pages/leaderboard.js";
+import { renderMoocs } from "../pages/moocs.js";
+import { renderGrammar, renderLegalDict, renderMarketTable, renderTemplates } from "../pages/reference.js";
+import { renderRewards } from "../pages/rewards.js";
+import { appState } from "../state/store.js";
+import { $, $$, setText } from "../utils/dom.js";
+
+export function switchView(id) {
+  if (!VIEWS[id]) return;
+  appState.currentView = id;
+  $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
+  $$('.nav-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
+  $$('.mob-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
+  setText('hdr-view-label', VIEWS[id]);
+  $('mob-drawer')?.classList.add('hidden');
+  if (id === 'rewards') renderRewards();
+  if (id === 'foundations') renderFoundation();
+  if (id === 'moocs') renderMoocs();
+  if (id === 'culture') { renderArticle(); renderTimeline(); renderCommercial(); }
+  if (id === 'reference') { renderGrammar(); renderLegalDict(); renderMarketTable(); renderTemplates(); }
+  if (id === 'exercises') { renderExercise(); renderRedline(); renderUpgrade(); renderBluf(); renderMatch(); renderMockBox(); }
+  if (id === 'flashcards') renderFlashcard();
+  if (id === 'dictation') renderDictationList();
+  if (id === 'conversation') { renderChat(); renderPartnerBox(); renderShadowCard(); }
+  if (id === 'errors') renderErrorLog();
+  if (id === 'leaderboard') { renderLeaderboard(); renderDuels(); renderNego(); }
+  syncUI();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}

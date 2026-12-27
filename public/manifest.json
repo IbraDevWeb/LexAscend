@@ -1,0 +1,67 @@
+{
+  "name": "LexAscend — Objectif C1 & Anglais Juridique",
+  "short_name": "LexAscend",
+  "description": "Préparation annuelle A2/B1 vers C1 en anglais juridique et culture de cabinet anglo-saxon.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1B4332",
+  "background_color": "#F7F5F0",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Oral & Gemini",
+      "short_name": "Oral",
+      "url": "./?view=conversation",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Fiches SM-2",
+      "short_name": "Fiches",
+      "url": "./?view=flashcards",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dictées audio",
+      "short_name": "Dictées",
+      "url": "./?view=dictation",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+# LexAscend — architecture modulaire
+
+Refonte **technique**, sans nouvelle interface ni modification volontaire des contenus pédagogiques.
+Cette architecture est issue du [commit 2fa4ad0](https://github.com/IbraDevWeb/LexAscend/tree/2fa4ad0b709f6d57f5c8019633b57239674fea0b) et de la version locale validée.
+
+## 1. Tester immédiatement sur Windows
+
+1. Depuis un clone Git, exécuter `npm ci` puis `npm run build` pour générer `dist/`. Si tu utilises le ZIP de test qui contient déjà `dist/`, extraire **tout** le ZIP dans un dossier.
+2. Double-cliquer sur `Lancer-LexAscend.bat`.
+3. Ouvrir si nécessaire http://127.0.0.1:4173/ dans le navigateur.
+4. Pour arrêter, fermer la fenêtre du serveur ou utiliser Ctrl+C.
+
+Le lanceur nécessite **Node.js (20.19+ conseillé, 22+ recommandé) ou Python 3** déjà installé.
+Le dossier `dist/` est fourni dans le ZIP de test et généré localement depuis un clone Git.
+
+Alternative, depuis un terminal dans le dossier du projet :
+
+```bash
+node scripts/serve-dist.mjs --open
+```
+
+Ou avec Python :
+
+```bash
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Ne pas ouvrir directement `dist/index.html` en double-cliquant : les modules ES et la PWA nécessitent un serveur HTTP local. Si le port 4173 est occupé, utiliser `node scripts/serve-dist.mjs --port 4180 --open`.
+
+### Récupérer une progression du site actuel
+
+Les données locales sont liées à l'origine web : celles du site GitHub Pages n'apparaîtront pas automatiquement sur localhost.
+
+- Sur l'ancien site : **Profil & Sauvegarde → Exporter JSON**.
+- Sur la version locale : **Profil & Sauvegarde → Importer JSON**.
+- La clé Gemini et la configuration Firebase ne sont pas incluses dans cet export. Renseigner une clé de test personnelle si nécessaire ; préférer un projet Firebase de test.
+
+Les appels Gemini, la synchronisation Firebase et les photos d'archives restent des fonctionnalités réseau. Le reste de l'application, les styles et les polices sont disponibles localement.
+
+## 2. Développer et modifier le projet
+
+Prérequis : Node.js >= 20.19 et npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Vite ouvre l'application à l'adresse indiquée dans le terminal (par défaut http://localhost:5173).
+Modifier les fichiers de `src/`. Le serveur de développement recharge les modules, le CSS et les fragments HTML.
+Le service worker est désactivé en développement pour éviter qu'un cache antérieur ne masque les changements.
+
+```bash
+npm test             # tests unitaires
+npm run build        # génère dist/ et son cache PWA
+npm run preview      # serveur de prévisualisation Vite
+# ou npm start : serveur local sans dépendances
+```
+
+Pour exécuter les tests navigateur :
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Les tests navigateur utilisent le build `dist/`, à produire avant leur lancement. Ils simulent Gemini et bloquent les requêtes vers les autres services externes : aucune clé ou API payante n'est nécessaire.
+
+## 3. Arborescence
+
+```text
+LexAscend/
+├── index.html                 # HTML compilé pour GitHub Pages (généré)
+├── assets/                    # ressources compilées (générées)
+├── src/
+│   ├── index.template.html    # squelette HTML ; fragments insérés par Vite
+│   ├── main.js                # point d'entrée de l'application
+│   ├── app/                   # navigation et liaison des événements
+│   ├── components/            # sidebar, header, modales, podcast, etc.
+│   ├── pages/                 # 12 écrans HTML + logique par fonctionnalité
+│   ├── config/                # constantes, préférences, modèles d'API
+│   ├── data/                  # corpus et contenus pédagogiques existants
+│   ├── services/              # Gemini, audio/TTS, Firebase, stockage, XP, SM-2, PWA
+│   ├── state/                 # état partagé, profils, contenus personnalisés
+│   ├── styles/                # Tailwind et feuille de style historique
+│   └── utils/                 # DOM, dates, texte, feedback, impression
+├── public/                    # ressources PWA, manifest, icônes, licences
+├── scripts/                   # serveur local et génération du SW de production
+├── tests/                     # unitaires + tests navigateur Playwright
+├── dist/                      # build local, ignoré par Git
+├── vite.config.js
+├── tailwind.config.js
+├── postcss.config.js
+├── playwright.config.js
+├── package.json
+├── package-lock.json
+├── Lancer-LexAscend.bat
+└── TESTS.md
+```
+
+### Où modifier quoi ?
+
+| Besoin | Fichier/dossier |
+|---|---|
+| Ajouter un QCM ou exercice de redlining | `src/data/exercises.js` |
+| Ajouter une fiche | `src/data/flashcards.js` |
+| Ajouter ou corriger un cours | `src/data/moocs.js` |
+| Modifier l'apparence du tableau de bord | `src/pages/dashboard.html` |
+| Modifier le calcul de progression et les XP | `src/services/progression.js`, `src/data/progression.js` |
+| Modifier le fonctionnement des révisions espacées | `src/services/spaced-repetition.js` |
+| Modifier la configuration Gemini | `src/config/settings.js`, `src/services/gemini.js`, `src/services/audio.js` |
+| Modifier les thèmes | `src/styles/main.css`, `src/services/theme.js` |
+| Gérer les données et le profil | `src/state/`, `src/services/storage.js` |
+| Modifier les interactions | `src/app/events.js`, modules de page concernés |
+
+## 4. Choix techniques
+
+- JavaScript natif et **modules ES** (imports/exports nommés), sans migration vers React ou autre framework.
+- Les fragments HTML sont assemblés lors du développement et du build. Le navigateur reçoit un document HTML normal, sans dépendance de rendu.
+- Tailwind CSS compilé avec PostCSS. Plus de script Tailwind chargé depuis un CDN.
+- Les familles de polices d'origine (Inter, Newsreader, IBM Plex Mono) sont hébergées localement via Fontsource ; leurs licences OFL figurent dans `public/licenses/`.
+- L'état historique mutable est centralisé dans `src/state/store.js`. Les clés de stockage et le format de sauvegarde sont maintenus. Les dépendances de synchronisation/rendering sont encore partiellement circulaires, héritées de la logique initiale : elles sont un sujet de refactorisation ultérieure.
+- Le service worker de production précache l'HTML, le JavaScript, le CSS et les ressources locales de chaque build ; il est versionné à partir du contenu. Il ne met pas en cache les appels Gemini/Firebase.
+- Le fichier `package-lock.json` fixe les dépendances, `node_modules/` reste ignoré par Git.
+- `dist/` est ignoré par Git. Les fichiers de publication générés sont copiés à la racine avec `npm run prepare:pages`.
+
+## 5. Déploiement GitHub Pages
+
+Le site conserve une publication statique depuis la racine du dépôt. Le code à modifier se trouve dans `src/` et `public/` ; le fichier `index.html`, `assets/`, les icônes, le manifest, les licences et le service worker à la racine sont générés.
+
+Pour chaque mise à jour :
+
+```bash
+npm ci
+npm test
+npm run prepare:pages
+npm run test:e2e
+```
+
+La commande `prepare:pages` reconstruit `dist/`, puis copie l'intégralité des ressources publiques à la racine. Après vérification, commiter les sources **et** les fichiers générés, puis fusionner la branche de travail dans `main`. Ne pas modifier directement les fichiers générés. Aucun changement de configuration GitHub Pages n'est nécessaire si la publication utilise `main` / racine.
+
+La configuration Vite utilise une base relative pour permettre le sous-chemin `/LexAscend/`.
+
+## 6. Périmètre et limites de cette étape
+
+La logique pédagogique, les contenus, l'interface et les règles de progression d'origine sont conservés.
+Ce n'est pas une refonte de la sécurité ni une certification pédagogique : la gestion de la clé Gemini côté navigateur et les règles Firebase doivent être traitées lors d'une phase séparée. Le diagnostic, l'attribution d'XP et le profil de démonstration n'ont pas volontairement été modifiés.
+Les tests Gemini utilisent des réponses simulées ; le service externe réel, ses modèles et les autorisations Firebase n'ont pas été vérifiés avec des identifiants réels.

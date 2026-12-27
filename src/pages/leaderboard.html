@@ -1,0 +1,63 @@
+      <!-- 12. CLASSEMENT & DUO -->
+      <section id="view-leaderboard" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Émulation binôme · Duels · Négociations Duo</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Classement &amp; Défis</h1>
+          </div>
+          <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
+            <button type="button" data-lbtab="overview" class="lb-tab-btn is-active px-2.5 py-1.5 rounded">Classement</button>
+            <button type="button" data-lbtab="duels" class="lb-tab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Duels CH-XXXX</button>
+            <button type="button" data-lbtab="nego" class="lb-tab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Négociations (4)</button>
+          </div>
+        </div>
+
+        <div id="lb-panel-overview" class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
+              <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-hairline">
+                <h2 class="font-serif text-xl font-medium">Tableau des scores</h2>
+                <div class="flex items-center gap-2 text-xs">
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input id="lb-cohort-only" type="checkbox" class="accent-oxford" />Mon binôme</label>
+                  <button type="button" id="btn-open-chrono" class="px-3 py-1 rounded bg-oxford text-white font-medium">Défi Chrono 60s</button>
+                </div>
+              </div>
+              <div id="lb-table" class="space-y-2 text-xs"></div>
+            </div>
+            <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
+              <h2 class="font-serif text-xl font-medium pb-2 border-b border-hairline">Objectif coopératif</h2>
+              <div id="lb-coop" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
+              <h2 class="font-serif text-xl font-medium pb-2 border-b border-hairline">Comparateur par compétence</h2>
+              <div id="lb-compare" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
+              <h2 class="font-serif text-xl font-medium pb-2 border-b border-hairline">Activité récente du binôme</h2>
+              <div id="lb-activity" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lb-panel-duels" class="hidden space-y-4">
+          <div class="bg-surface border border-hairline rounded-xl p-5 card-paper flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="space-y-1">
+              <p class="font-serif text-xl font-medium">Duels à graine identique</p>
+              <p class="text-muted">Même série de 10 QCM dans le même ordre pour les deux camarades.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-duel-new" class="px-3.5 py-2 rounded bg-oxford text-white font-medium">Créer un duel</button>
+              <input id="duel-code-in" type="text" placeholder="CH-XXXX" class="px-2.5 py-2 rounded border border-hairline bg-paper font-mono w-28 uppercase outline-none" />
+              <button type="button" id="btn-duel-join" class="px-3 py-2 rounded border border-oxford text-oxford hover:bg-oxford-pale/40">Rejoindre</button>
+            </div>
+          </div>
+          <div id="duel-stage" class="hidden bg-surface border border-oxford/40 rounded-xl p-5 card-paper space-y-3"></div>
+          <div id="duel-history" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+
+        <div id="lb-panel-nego" class="hidden space-y-4">
+          <div id="nego-box" class="bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4"></div>
+        </div>
+      </section>

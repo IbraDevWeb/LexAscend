@@ -1,0 +1,27 @@
+  <!-- BARRE PODCAST ON-THE-GO -->
+  <div id="podcast-bar" class="hidden no-print fixed bottom-16 md:bottom-4 left-3 right-3 md:left-auto md:right-5 md:w-[390px] z-[35] bg-surface/95 border border-oxford/40 rounded-xl p-3.5 pod-bar space-y-2.5 text-xs">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <p id="pod-meta" class="font-mono text-[9.5px] uppercase tracking-wider text-oxford font-semibold">PODCAST · 1/10</p>
+        <p id="pod-title" class="font-serif text-sm font-medium truncate">Écoute continue</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="pod-source" class="px-1.5 py-0.5 rounded border border-hairline bg-paper font-mono text-[9.5px] outline-none">
+          <option value="moocs">Leçons MOOC</option><option value="essays">Essais C1</option><option value="flashcards">Fiches maîtrisées</option><option value="comm">Commercial Awareness</option>
+        </select>
+        <button type="button" id="btn-pod-close" class="px-1.5 py-0.5 text-muted hover:text-ink">✕</button>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-pod-prev" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏮</button>
+        <button type="button" id="btn-pod-toggle" class="px-3.5 py-1.5 rounded bg-oxford text-white font-medium">Lecture</button>
+        <button type="button" id="btn-pod-next" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏭</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="pod-status" class="font-mono text-[9.5px] text-muted truncate max-w-[96px]">Prêt</span>
+        <button type="button" id="btn-pod-speed" class="px-2 py-1 rounded border border-hairline bg-paper font-mono text-[10px] font-semibold">1.0×</button>
+      </div>
+    </div>
+  </div>
+
