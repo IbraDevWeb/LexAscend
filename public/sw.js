@@ -42,6 +42,25 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  if (url.pathname === new URL('./watch.json', self.registration.scope).pathname) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (!response.ok) throw new Error('watch unavailable');
+        await cache.put(new URL('./watch.json', self.registration.scope).href, response.clone());
+        return response;
+      } catch {
+        const cached = await cache.match(new URL('./watch.json', self.registration.scope).href);
+        if (!cached) return Response.error();
+        const headers = new Headers(cached.headers);
+        headers.set('X-LexAscend-Offline', '1');
+        return new Response(await cached.blob(), {status:200, headers});
+      }
+    })());
+    return;
+  }
+
   if (ASSET_URLS.has(url.href)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

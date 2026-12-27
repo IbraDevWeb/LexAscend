@@ -1,0 +1,64 @@
+<section id="view-watch" class="view-section hidden space-y-5">
+  <div class="editorial-hero briefing-hero">
+    <div class="editorial-copy">
+      <p class="editorial-kicker">ENGLISH IN PRACTICE</p>
+      <h1 class="editorial-title" lang="en">Legal &amp; Economic<br class="hidden sm:block"> Briefing</h1>
+      <p>Suivez l’actualité institutionnelle en anglais, développez votre vocabulaire et entraînez-vous à l’analyse de documents authentiques.</p>
+      <div class="hero-actions"><button type="button" id="watch-refresh" class="editorial-primary">↻ Actualiser la veille</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
+    </div>
+    <div class="editorial-image"><img src="/media/lexascend-briefing.webp" alt="" width="1200" height="800" loading="eager"></div>
+  </div>
+  <div id="watch-status" class="watch-status" role="status">Chargement des publications…</div>
+  <div class="watch-layout">
+    <div class="min-w-0 space-y-4">
+      <div class="watch-toolbar card-paper">
+        <div class="watch-filters" aria-label="Thème">
+          <button type="button" data-watch-category="all" aria-pressed="true" class="watch-filter">Tout</button>
+          <button type="button" data-watch-category="legal" aria-pressed="false" class="watch-filter">Juridique</button>
+          <button type="button" data-watch-category="economy" aria-pressed="false" class="watch-filter">Économie</button>
+        </div>
+        <div class="watch-input-row">
+          <label class="watch-field"><span>Rechercher</span><input id="watch-query" type="search" placeholder="Ex. competition, interest rates…" autocomplete="off"></label>
+          <label class="watch-field"><span>Zone</span><select id="watch-region"><option value="all">Toutes</option><option value="UK">Royaume-Uni</option><option value="US">États-Unis</option><option value="EU">Union européenne</option></select></label>
+          <label class="watch-field"><span>Lecture</span><select id="watch-reading"><option value="all">Toutes</option><option value="unread">À lire</option><option value="saved">Favoris</option><option value="read">Lus</option></select></label>
+        </div>
+        <p id="watch-result-count" class="text-xs text-muted" aria-live="polite"></p>
+      </div>
+      <div id="watch-list" class="watch-list" aria-label="Publications anglophones"></div>
+      <button id="watch-more" type="button" class="watch-secondary hidden w-full">Afficher plus de publications</button>
+    </div>
+    <div role="complementary" class="watch-side space-y-4">
+      <div class="watch-panel card-paper">
+        <p class="section-eyebrow">Mon espace de lecture</p>
+        <h2 class="font-serif text-2xl">Reading notebook</h2>
+        <div class="reading-stats">
+          <button data-watch-quick="saved" type="button"><strong id="watch-saved-count">0</strong><span>Favoris</span></button>
+          <button data-watch-quick="read" type="button"><strong id="watch-read-count">0</strong><span>Lus</span></button>
+        </div>
+        <p class="text-sm text-muted leading-relaxed">Sélectionnez « Fiche C1 » sous un titre pour préparer une note de synthèse en anglais. Vos notes restent dans ce navigateur.</p>
+        <button id="watch-export" type="button" class="watch-secondary w-full mt-3">Exporter le carnet (.md)</button>
+      </div>
+      <div class="watch-panel card-paper">
+        <h2 class="font-serif text-xl">Sources officielles</h2>
+        <p class="text-xs text-muted mt-1">Dates de collecte, pas dates de publication.</p>
+        <div id="watch-sources" class="mt-3 space-y-3"></div>
+        <p id="watch-local-help" class="source-note hidden">Pour collecter les flux en local : <code>python scripts/update-watch.py</code>, puis recharger la veille.</p>
+        <p class="source-note">Les titres renvoient à leur publication d’origine. La portée de la veille dépend des flux disponibles ; ce n’est ni un conseil juridique ni financier.</p>
+      </div>
+    </div>
+  </div>
+  <dialog id="watch-notebook" class="watch-dialog">
+    <form method="dialog" class="space-y-4">
+      <div class="flex items-start justify-between gap-3"><div><p class="section-eyebrow">Fiche de lecture · C1</p><h2 id="watch-note-title" class="font-serif text-2xl leading-tight" lang="en"></h2></div><button type="submit" class="watch-secondary" aria-label="Fermer la fiche">✕</button></div>
+      <a id="watch-note-link" class="watch-link" target="_blank" rel="noopener noreferrer">Ouvrir la source ↗</a>
+      <div class="watch-prompt" lang="en">
+        <h3 class="font-semibold">Briefing exercise</h3>
+        <ol class="list-decimal pl-5 space-y-1 mt-2"><li>Summarise the key facts in three sentences.</li><li id="watch-note-question">Identify the main issue and its implications.</li><li>Explain the meaning of three specialist terms in context.</li><li>Write a concise recommendation or follow-up question, distinguishing facts from your own analysis.</li></ol>
+      </div>
+      <label class="watch-field"><span>Notes personnelles (en anglais)</span><textarea id="watch-notes" maxlength="6000" rows="7" placeholder="Key facts, implications, vocabulary…"></textarea></label>
+      <div class="flex flex-wrap gap-2"><button type="button" id="watch-note-save" class="watch-primary">Enregistrer les notes</button><button type="button" id="watch-note-read" class="watch-secondary">Marquer comme lu</button></div>
+      <p id="watch-note-status" class="text-xs text-muted" role="status"></p>
+      <p class="text-xs text-muted">Entraînement autonome, non noté dans le bilan C1. Aucune note n’est envoyée aux services IA.</p>
+    </form>
+  </dialog>
+</section>

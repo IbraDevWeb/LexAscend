@@ -4,6 +4,7 @@ import { switchView } from "./app/navigation.js";
 import { VIEWS } from "./config/settings.js";
 import { renderChat, renderPartnerBox, renderShadowCard } from "./pages/conversation.js";
 import { renderArticle, renderCommercial, renderTimeline } from "./pages/culture.js";
+import { initWatch } from "./pages/watch.js";
 import { syncUI } from "./pages/dashboard.js";
 import { renderDictationList } from "./pages/dictation.js";
 import { renderErrorLog } from "./pages/errors.js";
@@ -78,11 +79,15 @@ renderNego();
 
 syncUI();
 
+initWatch();
+
 initCloud();
 
 registerPWA();
 
-try { const uv = new URLSearchParams(window.location.search).get('view'); if (uv && VIEWS[uv]) switchView(uv); } catch {}
+try { const uv = new URLSearchParams(window.location.search).get('view'); if (uv && VIEWS[uv]) switchView(uv, {history:false}); } catch {}
+
+window.addEventListener('popstate', () => { const view = new URLSearchParams(location.search).get('view'); switchView(VIEWS[view] ? view : 'dashboard', {history:false}); });
 
 setInterval(trackStudyMinute, 60000);
 

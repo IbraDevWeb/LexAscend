@@ -1,0 +1,7 @@
+[
+  {"id":"judiciary","name":"Courts and Tribunals Judiciary","category":"legal","region":"UK","host":"www.judiciary.uk","feed":"https://www.judiciary.uk/judgments/feed/","site":"https://www.judiciary.uk/rss-feeds/","topic":"Case law"},
+  {"id":"ftc","name":"Federal Trade Commission","category":"legal","region":"US","host":"www.ftc.gov","feed":"https://www.ftc.gov/feeds/press-release-competition.xml","site":"https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds","topic":"Competition law"},
+  {"id":"fed","name":"Federal Reserve","category":"economy","region":"US","host":"www.federalreserve.gov","feed":"https://www.federalreserve.gov/feeds/press_monetary.xml","site":"https://www.federalreserve.gov/feeds/feeds.htm","topic":"Monetary policy"},
+  {"id":"boe","name":"Bank of England","category":"economy","region":"UK","host":"www.bankofengland.co.uk","feed":"https://www.bankofengland.co.uk/rss/news","site":"https://www.bankofengland.co.uk/rss","topic":"UK economy"},
+  {"id":"ecb","name":"European Central Bank","category":"economy","region":"EU","host":"www.ecb.europa.eu","feed":"https://www.ecb.europa.eu/rss/press.html","site":"https://www.ecb.europa.eu/home/html/rss.en.html","topic":"European economy"}
+]

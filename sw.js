@@ -1,6 +1,6 @@
 // The production build replaces these two values with a hash and asset list.
-const BUILD_ID = 'e534686daff500aa';
-const PRE_CACHE = ["./.nojekyll","./assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2","./assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2","./assets/ibm-plex-mono-latin-600-normal-CFPHnSnT.woff2","./assets/index-B6fZ07SF.js","./assets/index-DwA_Y6ug.css","./assets/inter-latin-400-normal-BUn-TCDi.woff2","./assets/inter-latin-500-normal-Blzu4CY6.woff2","./assets/inter-latin-600-normal-Wun7TJiI.woff2","./assets/inter-latin-700-normal-BjA58v-Z.woff2","./assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2","./assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2","./assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2","./assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2","./assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2","./assets/newsreader-latin-opsz-normal-D38HFczc.woff2","./assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2","./assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./licenses/ibm-plex-mono-OFL.txt","./licenses/inter-OFL.txt","./licenses/newsreader-OFL.txt","./manifest.json"];
+const BUILD_ID = '6e87a37b9054e7b9';
+const PRE_CACHE = ["./.nojekyll","./assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2","./assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2","./assets/ibm-plex-mono-latin-600-normal-CFPHnSnT.woff2","./assets/index-CQCJ5i4G.css","./assets/index-CV9VuKKX.js","./assets/inter-latin-400-normal-BUn-TCDi.woff2","./assets/inter-latin-500-normal-Blzu4CY6.woff2","./assets/inter-latin-600-normal-Wun7TJiI.woff2","./assets/inter-latin-700-normal-BjA58v-Z.woff2","./assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2","./assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2","./assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2","./assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2","./assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2","./assets/newsreader-latin-opsz-normal-D38HFczc.woff2","./assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2","./assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./licenses/ibm-plex-mono-OFL.txt","./licenses/inter-OFL.txt","./licenses/newsreader-OFL.txt","./manifest.json","./media/lexascend-briefing.webp","./media/lexascend-study.webp","./watch.json"];
 const CACHE_PREFIX = 'lexascend-shell:' + self.registration.scope + ':';
 const CACHE_NAME = CACHE_PREFIX + BUILD_ID;
 const SHELL_URL = new URL('./index.html', self.registration.scope).href;
@@ -37,6 +37,25 @@ self.addEventListener('fetch', event => {
       } catch {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match(SHELL_URL)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (url.pathname === new URL('./watch.json', self.registration.scope).pathname) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (!response.ok) throw new Error('watch unavailable');
+        await cache.put(new URL('./watch.json', self.registration.scope).href, response.clone());
+        return response;
+      } catch {
+        const cached = await cache.match(new URL('./watch.json', self.registration.scope).href);
+        if (!cached) return Response.error();
+        const headers = new Headers(cached.headers);
+        headers.set('X-LexAscend-Offline', '1');
+        return new Response(await cached.blob(), {status:200, headers});
       }
     })());
     return;

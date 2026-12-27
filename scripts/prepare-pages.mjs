@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 // GitHub Pages serves the root of main. Copy only generated public assets;
 // keep the modular source of truth in src/ and public/.
 const dist = resolve('dist');
-const expected = ['.nojekyll', 'assets', 'icon-192.png', 'icon-512.png', 'icon.svg', 'index.html', 'licenses', 'manifest.json', 'sw.js'];
+const expected = ['.nojekyll', 'assets', 'icon-192.png', 'icon-512.png', 'icon.svg', 'index.html', 'licenses', 'manifest.json', 'media', 'sw.js', 'watch.json'];
 if (!existsSync(resolve(dist, 'index.html')) || !existsSync(resolve(dist, 'sw.js'))) {
   throw new Error('Run npm run build first.');
 }
@@ -17,7 +17,7 @@ if (!readFileSync(resolve(dist, 'index.html'), 'utf8').includes('./assets/')) {
 }
 for (const name of expected) {
   const target = resolve(name);
-  if (name === 'assets' || name === 'licenses') rmSync(target, { recursive: true, force: true });
+  if (name === 'assets' || name === 'licenses' || name === 'media') rmSync(target, { recursive: true, force: true });
   cpSync(resolve(dist, name), target, { recursive: true, force: true });
 }
 console.log('GitHub Pages files prepared at repository root.');

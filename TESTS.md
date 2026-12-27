@@ -1,3 +1,25 @@
+# Vérifications de LexAscend 0.4 — expérience utilisateur et veille (27 décembre 2026)
+
+Base locale : version C1 publiée, commit `37436180feeaccc42f24e7cc2b9857d64085c165`. Pas d’écriture GitHub pour cette étape.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation finale et préparation GitHub Pages | Réussies ; 29 assets locaux précachés |
+| Tests unitaires anciens et nouveaux | 16/16 réussis |
+| Tests Playwright sur build de production final | 21/21 réussis |
+| Tests Playwright sur serveur de développement | 18 réussis ; 3 tests PWA dépendant du build désactivés |
+| Collecte réelle des flux RSS/Atom | 5/5 collectés ; 40 articles |
+| Filtres combinés, recherche, favoris, notes, export | Réussis en navigateur |
+| Hors connexion et sous-chemin /LexAscend/ | Réussis ; copie de veille et images disponibles, indication hors connexion |
+| Contrôle visuel ordinateur 1366 × 920 et mobile 390 × 844 | Réussi sur accueil, veille et fiche mobile ; pas de débordement horizontal constaté sur les vues testées |
+| Nouvelle planification GitHub Actions | Code préparé, non déployé ni exécuté sur GitHub |
+
+Les scénarios de la v0.3 sont conservés. Trois tests unitaires supplémentaires figurent dans `tests/watch.test.js`, quatre tests navigateur dans `tests/watch.spec.js`. Les demandes Gemini et Firebase sont simulées, les cinq flux RSS/Atom ont été réellement collectés. Le sous-chemin GitHub Pages a été testé sur un serveur local, non sur la production. Le nouveau fichier batch Windows n’a pas été exécuté sur Windows ; le script Python a réellement collecté les flux dans l’environnement de test.
+
+Relancer : `npm ci`, `npm run prepare:pages`, `npm test`, `npx playwright install chromium`, `npm run test:e2e`. Pour une collecte réelle : `python scripts/update-watch.py`.
+
+---
+
 # Vérifications de LexAscend 0.3 — évaluation C1 (27 décembre 2026)
 
 Base GitHub vérifiée : `a609c52ddd86e93707cf3184995ade10ca412785`. Aucune écriture GitHub pendant la préparation et les tests de cette version.

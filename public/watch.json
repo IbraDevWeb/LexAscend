@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-27T15:05:11Z",
+  "sources": {
+    "boe": {
+      "status": "ok",
+      "lastSuccess": "2026-12-27T15:05:11Z"
+    },
+    "ecb": {
+      "status": "ok",
+      "lastSuccess": "2026-12-27T15:05:11Z"
+    },
+    "fed": {
+      "status": "ok",
+      "lastSuccess": "2026-12-27T15:05:11Z"
+    },
+    "ftc": {
+      "status": "ok",
+      "lastSuccess": "2026-12-27T15:05:11Z"
+    },
+    "judiciary": {
+      "status": "ok",
+      "lastSuccess": "2026-12-27T15:05:11Z"
+    }
+  },
+  "articles": [
+    {
+      "source": "ecb",
+      "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+      "published": "2026-12-24T07:00:00Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "Kerry Brown -v- Justice Secretary",
+      "url": "https://www.judiciary.uk/judgments/kerry-brown-v-justice-secretary/",
+      "published": "2026-12-23T16:37:21Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "R -v- Mark Tyrrell",
+      "url": "https://www.judiciary.uk/judgments/r-v-mark-tyrrell/",
+      "published": "2026-12-23T14:08:19Z"
+    },
+    {
+      "source": "boe",
+      "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+      "published": "2026-12-23T14:00:00Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "In the matter of: Thames Water Utilities Holdings Ltd",
+      "url": "https://www.judiciary.uk/judgments/in-the-matter-of-thames-water-utilities-holdings-ltd/",
+      "published": "2026-12-23T10:42:54Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "Witness IIA126 -v- Chair of the independent inquiry relating to Afghanistan",
+      "url": "https://www.judiciary.uk/judgments/witness-iia126-v-chair-of-the-independent-inquiry-relating-to-afghanistan-2/",
+      "published": "2026-12-22T12:20:56Z"
+    },
+    {
+      "source": "ftc",
+      "title": "Federal Trade Commission Approves Order Preserving Competition in Market for Wound Care Products",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/federal-trade-commission-approves-order-preserving-competition-market-wound-care-products",
+      "published": "2026-12-22T12:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "Bank of England statement: Persia International Bank Plc",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
+      "published": "2026-12-22T09:10:00Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "Justice Secretary -v- Ratcliffe",
+      "url": "https://www.judiciary.uk/judgments/justice-secretary-v-ratcliffe/",
+      "published": "2026-12-21T16:03:53Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "R -v- Liam O’Hagan and Sean O’Hagan",
+      "url": "https://www.judiciary.uk/judgments/r-v-liam-ohagan-and-sean-ohagan/",
+      "published": "2026-12-21T15:48:08Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "Reiter -v- Bauer-Reiter",
+      "url": "https://www.judiciary.uk/judgments/reiter-v-bauer-reiter/",
+      "published": "2026-12-21T15:41:02Z"
+    },
+    {
+      "source": "boe",
+      "title": "Minutes of the Money Market Committee meeting – December 2026",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
+      "published": "2026-12-21T12:38:39Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "Save Wimbledon Park Limited -v- Mayor of London",
+      "url": "https://www.judiciary.uk/judgments/save-wimbledon-park-limited-v-mayor-of-london/",
+      "published": "2026-12-21T12:25:04Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Order Puts Private Equity Roll-up to Sleep by Requiring U.S. Anesthesia Partners to Unwind Acquisition Spree in Texas",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-order-puts-private-equity-roll-sleep-requiring-us-anesthesia-partners-unwind-acquisition-spree",
+      "published": "2026-12-21T12:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+      "published": "2026-12-21T11:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+      "published": "2026-12-21T11:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Philip R. Lane: The December 2026 monetary policy decision",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+      "published": "2026-12-21T00:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "published": "2026-12-18T14:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
+      "published": "2026-12-18T10:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "ECB wage tracker at 2.7% in 2027",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+      "published": "2026-12-18T09:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
+      "published": "2026-12-17T15:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+      "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "published": "2026-12-17T14:00:00Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Monetary policy decisions",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "published": "2026-12-17T13:15:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC, DOJ Issue Antitrust Policy Statement on ‘Reverse Acquihires’",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires",
+      "published": "2026-12-17T12:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "Monetary Policy Committee dates for 2028",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
+      "published": "2026-12-17T12:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "published": "2026-12-17T12:00:00Z"
+    },
+    {
+      "source": "boe",
+      "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
+      "url": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
+      "published": "2026-12-17T12:00:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "Statements on the Closing of the FTC’s Investigation of Sysco’s Proposed Acquisition of Restaurant Depot",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/statements-closing-ftcs-investigation-syscos-proposed-acquisition-restaurant-depot",
+      "published": "2026-12-16T12:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "published": "2026-12-09T19:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "published": "2026-12-09T19:00:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Order Will Help Preserve Competition in Markets for Retina Specialists",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-order-will-help-preserve-competition-markets-retina-specialists",
+      "published": "2026-12-09T12:00:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC, States Move to Block Cintas’s Acquisition of Rival UniFirst",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-move-block-cintass-acquisition-rival-unifirst",
+      "published": "2026-12-03T12:00:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Releases Annual Report on Ethanol Market Concentration",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-releases-annual-report-ethanol-market-concentration",
+      "published": "2026-12-02T12:00:00Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Finalizes Order Resolving Antitrust Concerns Stemming from Beretta, Ruger Stock Purchase Deal",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/11/ftc-finalizes-order-resolving-antitrust-concerns-stemming-beretta-ruger-stock-purchase-deal",
+      "published": "2026-11-25T12:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "published": "2026-11-24T19:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "published": "2026-11-18T19:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+      "published": "2026-11-12T17:45:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "published": "2026-10-28T18:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+      "published": "2026-10-13T18:00:00Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+      "published": "2026-10-07T18:00:00Z"
+    }
+  ]
+}

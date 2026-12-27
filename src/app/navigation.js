@@ -1,4 +1,5 @@
 // LexAscend — app/navigation.js
+import { renderWatch } from '../pages/watch.js';
 import { VIEWS } from "../config/settings.js";
 import { renderChat, renderPartnerBox, renderShadowCard } from "../pages/conversation.js";
 import { renderArticle, renderCommercial, renderTimeline } from "../pages/culture.js";
@@ -15,14 +16,21 @@ import { renderRewards } from "../pages/rewards.js";
 import { appState } from "../state/store.js";
 import { $, $$, setText } from "../utils/dom.js";
 
-export function switchView(id) {
+export function switchView(id, {history = true} = {}) {
   if (!VIEWS[id]) return;
+  if (history && id !== appState.currentView) {
+    const url = new URL(location.href);
+    if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
+    window.history.pushState(null, '', url);
+  }
   appState.currentView = id;
   $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
   $$('.nav-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
   $$('.mob-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
+  $$('[data-view]').forEach(b => { if (b.matches('.nav-btn,.mob-btn,.mob-drawer-btn')) { if (b.dataset.view===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); } });
   setText('hdr-view-label', VIEWS[id]);
   $('mob-drawer')?.classList.add('hidden');
+  if (id === 'watch') renderWatch();
   if (id === 'rewards') renderRewards();
   if (id === 'foundations') renderFoundation();
   if (id === 'moocs') renderMoocs();
@@ -35,5 +43,5 @@ export function switchView(id) {
   if (id === 'errors') renderErrorLog();
   if (id === 'leaderboard') { renderLeaderboard(); renderDuels(); renderNego(); }
   syncUI();
-  window.scrollTo({ top:0, behavior:'smooth' });
+  window.scrollTo({ top:0, behavior:'instant' });
 }

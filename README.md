@@ -1,7 +1,8 @@
-# LexAscend — architecture modulaire · v0.3
+# LexAscend — expérience utilisateur & veille · v0.4
 
-Version 0.3 : **évaluation C1 formative** refondue, séparée des XP et des paliers d'entraînement. Les autres cours et exercices restent disponibles. Voir [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole, les seuils locaux, les grilles, les sources et les limites.
-Cette version part du [commit a609c52](https://github.com/IbraDevWeb/LexAscend/commit/a609c52ddd86e93707cf3184995ade10ca412785) de l’architecture publiée et correspond à la version C1 validée localement avant intégration dans GitHub.
+Version 0.4 : nouvelle présentation éditoriale, parcours plus accessibles sur ordinateur et mobile, veille juridique et économique anglophone avec carnet de lecture. Construite à partir du [commit 3743618](https://github.com/IbraDevWeb/LexAscend/commit/37436180feeaccc42f24e7cc2b9857d64085c165) (évaluation C1 publiée). Aucun changement apporté au référentiel C1, à ses grilles, aux seuils ni au stockage principal.
+
+Voir [VEILLE.md](VEILLE.md) pour le fonctionnement, les sources et les limites, [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole C1 et [TESTS.md](TESTS.md) pour les vérifications.
 
 ## 1. Tester immédiatement sur Windows
 
@@ -11,6 +12,8 @@ Cette version part du [commit a609c52](https://github.com/IbraDevWeb/LexAscend/c
 4. Pour arrêter, fermer la fenêtre du serveur ou utiliser Ctrl+C.
 
 Le lanceur nécessite **Node.js (20.19+ conseillé, 22+ recommandé) ou Python 3** déjà installé.
+La veille fonctionne immédiatement avec la collecte RSS incluse dans le ZIP (sans clé API). Dans la section Veille, le bouton Recharger recharge la copie locale. Pour collecter les flux à nouveau : double-cliquer sur `Actualiser-Veille.bat` (Python 3 requis) ou exécuter `python scripts/update-watch.py` depuis la racine du projet. Après publication, la tâche GitHub Actions planifiée peut renouveler le fichier du dépôt.
+
 Le dossier `dist/` est fourni dans le ZIP de test et généré localement depuis un clone Git. Pour essayer l'évaluation, ouvrir le tableau de bord puis Évaluation C1. Une clé Gemini locale est nécessaire pour les productions ; une voix anglaise locale permet l'écoute sans clé.
 
 Alternative, depuis un terminal dans le dossier du projet :
@@ -35,7 +38,7 @@ Les données locales sont liées à l'origine web : celles du site GitHub Pages 
 - Sur la version locale : **Profil & Sauvegarde → Importer JSON**.
 - La clé Gemini et la configuration Firebase ne sont pas incluses dans cet export. Renseigner une clé de test personnelle si nécessaire ; préférer un projet Firebase de test.
 
-Les appels Gemini, la synchronisation Firebase et les photos d'archives restent des fonctionnalités réseau. Le reste de l'application, les styles et les polices sont disponibles localement.
+Les appels Gemini, la synchronisation Firebase, les articles originaux de veille et les photos d'archives restent des fonctionnalités réseau. Les deux nouvelles illustrations et les métadonnées de veille sont intégrées localement. Le reste de l'application, les styles et les polices sont disponibles localement.
 
 ## 2. Développer et modifier le projet
 
@@ -77,14 +80,14 @@ LexAscend/
 │   ├── main.js                # point d'entrée de l'application
 │   ├── app/                   # navigation et liaison des événements
 │   ├── components/            # sidebar, header, modales, podcast, etc.
-│   ├── pages/                 # 12 écrans HTML + logique par fonctionnalité
+│   ├── pages/                 # 13 écrans HTML + logique par fonctionnalité
 │   ├── config/                # constantes, préférences, modèles d'API
 │   ├── data/                  # corpus et contenus pédagogiques existants
 │   ├── services/              # Gemini, audio/TTS, Firebase, stockage, XP, SM-2, PWA, évaluation C1
 │   ├── state/                 # état partagé, profils, contenus personnalisés
-│   ├── styles/                # Tailwind et feuille de style historique
+│   ├── styles/                # Tailwind et système visuel éditorial
 │   └── utils/                 # DOM, dates, texte, feedback, impression
-├── public/                    # ressources PWA, manifest, icônes, licences
+├── public/                    # ressources PWA, images WebP, snapshot de veille, licences
 ├── scripts/                   # serveur local et génération du SW de production
 ├── tests/                     # unitaires + tests navigateur Playwright
 ├── dist/                      # build local, ignoré par Git
@@ -106,6 +109,8 @@ LexAscend/
 | Ajouter une fiche | `src/data/flashcards.js` |
 | Ajouter ou corriger un cours | `src/data/moocs.js` |
 | Modifier l'apparence du tableau de bord | `src/pages/dashboard.html` |
+| Modifier les sources de veille | `src/data/watch-sources.json` |
+| Collecte et publication de la veille | `scripts/update-watch.py`, `.github/workflows/watch.yml` |
 | Modifier les sujets C1 et leurs grilles | `src/data/assessment.js` |
 | Modifier les seuils formatifs, double correction, décision | `src/services/assessment.js`, `src/services/assessment-rating.js` |
 | Modifier le calcul de progression et les XP | `src/services/progression.js`, `src/data/progression.js` |
@@ -128,7 +133,7 @@ LexAscend/
 
 ## 5. Déploiement GitHub Pages
 
-Le site conserve une publication statique depuis la racine du dépôt. Le code à modifier se trouve dans `src/` et `public/` ; le fichier `index.html`, `assets/`, les icônes, le manifest, les licences et le service worker à la racine sont générés.
+Le site conserve une publication statique depuis la racine du dépôt. Le code à modifier se trouve dans `src/` et `public/` ; le fichier `index.html`, `assets/`, les icônes, le manifest, les licences, les médias, le snapshot et le service worker à la racine sont générés.
 
 Pour chaque mise à jour :
 
@@ -145,6 +150,6 @@ La configuration Vite utilise une base relative pour permettre le sous-chemin `/
 
 ## 6. Périmètre et limites de cette étape
 
-La logique pédagogique, les contenus, l'interface et les règles de progression d'origine sont conservés.
+La logique pédagogique, les contenus et les règles de progression de la v0.3 sont conservés ; l'interface a été modernisée.
 Cette étape ne constitue pas un étalonnage ni une certification CECRL. Ce n'est pas une refonte de la sécurité : la gestion de la clé Gemini côté navigateur et les règles Firebase doivent être traitées lors d'une phase séparée. Le diagnostic antérieur est conservé sans effet sur la nouvelle estimation C1. Le calcul de carrière par XP reste ludique ; les corrections non exploitables des productions n'attribuent plus de note ni d'XP.
 Les tests Gemini utilisent des réponses simulées ; le service externe réel, ses modèles et les autorisations Firebase n'ont pas été vérifiés avec des identifiants réels.

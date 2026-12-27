@@ -17,7 +17,7 @@ export const GEMINI_TTS_FALLBACK = 'gemini-3.8-flash-tts';
 
 export const VIEWS = {
   dashboard:"VUE D'ENSEMBLE", rewards:'CARRIÈRE & RÉCOMPENSES', foundations:'SOCLE A2 → B1',
-  moocs:'MINI-MOOCS US & UK', culture:'CULTURE & HISTOIRE', reference:'MÉMENTO & MODÈLES',
+  moocs:'MINI-MOOCS US & UK', culture:'CULTURE & HISTOIRE', watch:'VEILLE ANGLOPHONE', reference:'MÉMENTO & MODÈLES',
   exercises:'ENTRAÎNEMENT & ATELIERS', flashcards:'FICHES SM-2', dictation:'DICTÉES AUDIO',
   conversation:'ORAL & GEMINI', errors:"CARNET D'ERREURS", leaderboard:'CLASSEMENT & DUO'
 };
