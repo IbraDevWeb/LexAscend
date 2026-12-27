@@ -1,4 +1,5 @@
 // LexAscend — state/profile.js
+import { normalizeHistory } from "../services/assessment.js";
 import { BLUF_TASKS, UPGRADES } from "../data/exercises.js";
 import { isoWeekKey, migrateWeekKey, todayKey } from "../utils/format.js";
 
@@ -20,7 +21,7 @@ export const createFreshProfile = (uid = 'local-user', keep = null) => ({
   weekly: { week: isoWeekKey(), xp:0, qcm:0, dict:0, mooc:0, claimed:{} },
   weeklyHist: {}, studyMinutes: 0,
   badges: { first: true }, badgesClaimed: {}, cases: [],
-  mockHistory: [], errorLog: [], diagnostic: null,
+  mockHistory: [], errorLog: [], diagnostic: null, assessmentHistory: [], assessmentSeen: {},
   shadowDone: {}, partnerHistory: [], duels: [],
   secretNight: false, updatedAt: Date.now(), resetVersion: keep?.resetVersion || 0
 });
@@ -30,6 +31,8 @@ export function normalizeProfile(raw) {
   ['exMastered','exWrong','rlDone','rlLongDone','commDone','fcStatus','fcSM2','dictBest','dictWeekClaimed','moocDone','moocLessons','artRead','tlStudied','gramDone','fndDone','matchBest','upgBest','blufBest','blufDrafts','badges','badgesClaimed','heatmap','shadowDone','weeklyHist'].forEach(k => { if (!p[k] || typeof p[k] !== 'object') p[k] = {}; });
   if (!Array.isArray(p.ownedThemes) || !p.ownedThemes.includes('oxford')) p.ownedThemes = ['oxford', ...(Array.isArray(p.ownedThemes) ? p.ownedThemes : [])];
   ['ownedTitles','cases','mockHistory','errorLog','partnerHistory','duels'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
+  p.assessmentHistory = normalizeHistory(p.assessmentHistory);
+  p.assessmentSeen = Object.fromEntries(["A","B"].map(id=>[id, Math.max(Number.isInteger(p.assessmentSeen?.[id]) && p.assessmentSeen[id]>=0 ? p.assessmentSeen[id] : 0, ...p.assessmentHistory.filter(r=>r.formId===id).map(r=>r.attempt))]));
   // Migrate legacy week keys (2026-W5 -> 2026-W05)
   const migHist = {};
   Object.entries(p.weeklyHist).forEach(([k, v]) => { const nk = migrateWeekKey(k); migHist[nk] = migHist[nk] ? { ...v, ...migHist[nk] } : v; });

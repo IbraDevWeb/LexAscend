@@ -9,19 +9,19 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-start-guided" class="px-4 py-2 rounded-md bg-oxford hover:bg-oxford-hover text-white text-xs font-medium transition">Ma séance du jour (20 min)</button>
-              <button type="button" id="btn-start-diag" class="px-3.5 py-2 rounded-md border border-hairline bg-paper hover:border-oxford text-xs font-medium transition">Diagnostic initial</button>
+              <button type="button" id="btn-start-diag" class="px-3.5 py-2 rounded-md border border-hairline bg-paper hover:border-oxford text-xs font-medium transition">Évaluation C1</button>
             </div>
           </div>
           <div class="space-y-1.5 pt-2 border-t border-hairline">
             <div class="flex justify-between items-baseline text-xs">
-              <span>Progression annuelle vers <strong class="text-oxford">C1 · Equity Partner</strong></span>
+              <span>Progression annuelle vers <strong class="text-oxford">Equity Partner</strong></span>
               <span id="dash-xp-txt" class="font-mono text-[11px] text-muted">0 / 25 000 XP (0%)</span>
             </div>
             <div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden">
               <div id="dash-xp-bar" class="h-full bg-oxford transition-all duration-500" style="width:0%"></div>
             </div>
             <div class="flex justify-between font-mono text-[9px] text-muted">
-              <span>A2</span><span>A2+ (2k)</span><span>B1 (5k)</span><span>B1+ (9.5k)</span><span>B2 (14.5k)</span><span>B2+ (19.5k)</span><span class="text-oxford font-semibold">C1 (25k)</span>
+              <span>0</span><span>2k</span><span>5k</span><span>9,5k</span><span>14,5k</span><span>19,5k</span><span class="text-oxford font-semibold">25k XP</span>
             </div>
           </div>
           <div class="space-y-1.5">
@@ -33,8 +33,8 @@
           </div>
           <div class="p-3.5 rounded-lg bg-paper/70 border border-hairline space-y-2">
             <div class="flex justify-between items-center font-mono text-[10px]">
-              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Critères requis pour le palier A2+</span>
-              <span class="text-muted">Double validation XP + Maîtrise réelle</span>
+              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Objectifs d’entraînement</span>
+              <span class="text-muted">Activité et entraînement</span>
             </div>
             <div id="dash-cefr-reqs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
           </div>
@@ -51,9 +51,9 @@
             <p id="kpi-grade-sub" class="text-[11px] text-muted mt-0.5 truncate">Legal Intern</p>
           </div>
           <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Niveau CECRL</p>
-            <p id="kpi-cefr" class="font-mono text-2xl font-semibold text-oxford mt-1">A2</p>
-            <p class="text-[11px] text-muted mt-0.5">Double validation</p>
+            <p class="font-mono text-[9.5px] uppercase text-muted">Bilan C1 indicatif</p>
+            <p id="kpi-cefr" class="font-mono text-lg font-semibold text-oxford mt-1">Non évalué</p>
+            <p id="kpi-cefr-sub" class="text-[11px] text-muted mt-0.5">Évaluation formative</p>
           </div>
           <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
             <p class="font-mono text-[9.5px] uppercase text-muted">Précision moyenne</p>
@@ -104,7 +104,7 @@
           <div class="lg:col-span-2 bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-hairline">
               <h2 class="font-serif text-xl font-medium">Répartition par compétence</h2>
-              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Examen Blanc →</button>
+              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Quiz blanc →</button>
             </div>
             <div id="dash-skills" class="space-y-2.5 text-xs"></div>
           </div>

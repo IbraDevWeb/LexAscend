@@ -1,7 +1,7 @@
-# LexAscend — architecture modulaire
+# LexAscend — architecture modulaire · v0.3
 
-Refonte **technique**, sans nouvelle interface ni modification volontaire des contenus pédagogiques.
-Cette architecture est issue du [commit 2fa4ad0](https://github.com/IbraDevWeb/LexAscend/tree/2fa4ad0b709f6d57f5c8019633b57239674fea0b) et de la version locale validée.
+Version 0.3 : **évaluation C1 formative** refondue, séparée des XP et des paliers d'entraînement. Les autres cours et exercices restent disponibles. Voir [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole, les seuils locaux, les grilles, les sources et les limites.
+Cette version part du [commit a609c52](https://github.com/IbraDevWeb/LexAscend/commit/a609c52ddd86e93707cf3184995ade10ca412785) de l’architecture publiée et correspond à la version C1 validée localement avant intégration dans GitHub.
 
 ## 1. Tester immédiatement sur Windows
 
@@ -11,7 +11,7 @@ Cette architecture est issue du [commit 2fa4ad0](https://github.com/IbraDevWeb/L
 4. Pour arrêter, fermer la fenêtre du serveur ou utiliser Ctrl+C.
 
 Le lanceur nécessite **Node.js (20.19+ conseillé, 22+ recommandé) ou Python 3** déjà installé.
-Le dossier `dist/` est fourni dans le ZIP de test et généré localement depuis un clone Git.
+Le dossier `dist/` est fourni dans le ZIP de test et généré localement depuis un clone Git. Pour essayer l'évaluation, ouvrir le tableau de bord puis Évaluation C1. Une clé Gemini locale est nécessaire pour les productions ; une voix anglaise locale permet l'écoute sans clé.
 
 Alternative, depuis un terminal dans le dossier du projet :
 
@@ -80,7 +80,7 @@ LexAscend/
 │   ├── pages/                 # 12 écrans HTML + logique par fonctionnalité
 │   ├── config/                # constantes, préférences, modèles d'API
 │   ├── data/                  # corpus et contenus pédagogiques existants
-│   ├── services/              # Gemini, audio/TTS, Firebase, stockage, XP, SM-2, PWA
+│   ├── services/              # Gemini, audio/TTS, Firebase, stockage, XP, SM-2, PWA, évaluation C1
 │   ├── state/                 # état partagé, profils, contenus personnalisés
 │   ├── styles/                # Tailwind et feuille de style historique
 │   └── utils/                 # DOM, dates, texte, feedback, impression
@@ -106,6 +106,8 @@ LexAscend/
 | Ajouter une fiche | `src/data/flashcards.js` |
 | Ajouter ou corriger un cours | `src/data/moocs.js` |
 | Modifier l'apparence du tableau de bord | `src/pages/dashboard.html` |
+| Modifier les sujets C1 et leurs grilles | `src/data/assessment.js` |
+| Modifier les seuils formatifs, double correction, décision | `src/services/assessment.js`, `src/services/assessment-rating.js` |
 | Modifier le calcul de progression et les XP | `src/services/progression.js`, `src/data/progression.js` |
 | Modifier le fonctionnement des révisions espacées | `src/services/spaced-repetition.js` |
 | Modifier la configuration Gemini | `src/config/settings.js`, `src/services/gemini.js`, `src/services/audio.js` |
@@ -144,5 +146,5 @@ La configuration Vite utilise une base relative pour permettre le sous-chemin `/
 ## 6. Périmètre et limites de cette étape
 
 La logique pédagogique, les contenus, l'interface et les règles de progression d'origine sont conservés.
-Ce n'est pas une refonte de la sécurité ni une certification pédagogique : la gestion de la clé Gemini côté navigateur et les règles Firebase doivent être traitées lors d'une phase séparée. Le diagnostic, l'attribution d'XP et le profil de démonstration n'ont pas volontairement été modifiés.
+Cette étape ne constitue pas un étalonnage ni une certification CECRL. Ce n'est pas une refonte de la sécurité : la gestion de la clé Gemini côté navigateur et les règles Firebase doivent être traitées lors d'une phase séparée. Le diagnostic antérieur est conservé sans effet sur la nouvelle estimation C1. Le calcul de carrière par XP reste ludique ; les corrections non exploitables des productions n'attribuent plus de note ni d'XP.
 Les tests Gemini utilisent des réponses simulées ; le service externe réel, ses modèles et les autorisations Firebase n'ont pas été vérifiés avec des identifiants réels.

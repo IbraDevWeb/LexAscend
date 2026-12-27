@@ -1,3 +1,4 @@
+import { isTrainingRating } from "../services/training-rating.js";
 // LexAscend — pages/conversation.js
 import { SHADOWING } from "../data/conversation.js";
 import { PARTNER_DEALS } from "../data/roleplay.js";
@@ -104,7 +105,7 @@ export function renderPartnerBox() {
   const box = $('partner-box'); if (!box) return;
   if (!appState.partnerState) {
     const hist = (appState.profile.partnerHistory || []).slice(0, 5);
-    box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-hairline"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">4 étapes chronométrées · Grille /100</p><h2 class="font-serif text-2xl font-medium">Simulation d’entretien Partner</h2></div><select id="pt-deal" class="px-2.5 py-1.5 rounded border border-hairline bg-paper text-xs">${PARTNER_DEALS.map(d=>`<option value="${d.id}">${escHtml(d.title)}</option>`).join('')}</select></div>
+    box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-hairline"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">4 réponses écrites · entraînement non certifiant</p><h2 class="font-serif text-2xl font-medium">Simulation d’entretien Partner</h2></div><select id="pt-deal" class="px-2.5 py-1.5 rounded border border-hairline bg-paper text-xs">${PARTNER_DEALS.map(d=>`<option value="${d.id}">${escHtml(d.title)}</option>`).join('')}</select></div>
     <p class="text-xs text-muted">1. Pitch · 2. Expérience STAR · 3. Deal Case M&amp;A/IA · 4. Négociation &amp; vos questions à l’associé.</p>
     <button type="button" id="btn-pt-start" class="px-5 py-2.5 rounded bg-oxford text-white text-xs font-medium">Lancer l’entretien</button>
     ${hist.length?`<div class="pt-3 border-t border-hairline space-y-1.5 text-xs"><p class="font-mono text-[10px] uppercase text-muted">Entretiens passés</p>${hist.map(h=>`<div class="flex justify-between p-2 rounded border border-hairline bg-paper/45"><span>${escHtml(h.date)} · ${escHtml(h.deal)}</span><strong class="font-mono text-oxford">${h.score}/100</strong></div>`).join('')}</div>`:''}`;
@@ -122,7 +123,11 @@ export function renderPartnerBox() {
   }
   if (appState.partnerState.done) {
     const sc = appState.partnerState.eval;
-    box.innerHTML = `<div class="space-y-3 text-xs"><div class="flex justify-between items-center pb-2 border-b border-hairline"><p class="font-serif text-2xl font-medium">Bilan Partner</p><strong class="font-mono text-2xl text-oxford">${sc.total}/100</strong></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-[10px]"><div class="p-2 rounded bg-paper border border-hairline">Fluidité<br><strong>${sc.fluency}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Juridique<br><strong>${sc.legal}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">BLUF<br><strong>${sc.bluf}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Idiomes C1<br><strong>${sc.idioms}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Business<br><strong>${sc.commercial}/20</strong></div></div><p class="p-3 rounded border border-gold/35 bg-gold-pale/45">${escHtml(sc.feedback)}</p><button type="button" id="btn-pt-exit" class="px-4 py-2 rounded bg-oxford text-white font-medium">Terminer</button></div>`;
+    if(!sc){
+      box.innerHTML = `<div class="space-y-3"><h2 class="font-serif text-2xl">Bilan Partner — non évalué</h2><p class="text-sm">Correction indisponible ou incohérente. Aucune note ni XP attribué. Cet exercice écrit ne mesure pas l’expression orale.</p><button id="btn-pt-exit" type="button" class="px-4 py-2 rounded bg-oxford text-white">Terminer</button></div>`;
+      on('btn-pt-exit','click',()=>{appState.partnerState=null;renderPartnerBox();});return;
+    }
+    box.innerHTML = `<div class="space-y-3 text-xs"><div class="flex justify-between items-center pb-2 border-b border-hairline"><p class="font-serif text-2xl font-medium">Bilan Partner · entraînement écrit</p><strong class="font-mono text-2xl text-oxford">${sc.total}/100</strong></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-[10px]"><div class="p-2 rounded bg-paper border border-hairline">Aisance rédactionnelle<br><strong>${sc.fluency}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Juridique<br><strong>${sc.legal}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">BLUF<br><strong>${sc.bluf}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Lexique et registre<br><strong>${sc.idioms}/20</strong></div><div class="p-2 rounded bg-paper border border-hairline">Business<br><strong>${sc.commercial}/20</strong></div></div><p class="p-3 rounded border border-gold/35 bg-gold-pale/45">${escHtml(sc.feedback)}</p><button type="button" id="btn-pt-exit" class="px-4 py-2 rounded bg-oxford text-white font-medium">Terminer</button></div>`;
     on('btn-pt-exit', 'click', () => { appState.partnerState = null; renderPartnerBox(); });
     return;
   }
@@ -137,16 +142,14 @@ export function renderPartnerBox() {
     setBtnLoading('btn-pt-next', true, 'Évaluation Partner…');
     let ev = null, warn = '';
     try {
-      const raw = await callGemini({ parts:[{ text:`Deal:${appState.partnerState.deal.title}\nAnswers:\n${appState.partnerState.answers.map((x,i)=>`Q${i+1}: ${x}`).join('\n')}` }], system:'Senior Partner UK/US. Rate strictly in JSON: {"total":72,"fluency":14,"legal":15,"bluf":14,"idioms":14,"commercial":15,"feedback":"concise French coaching"}', json:true });
+      const raw = await callGemini({ parts:[{ text:`Deal:${appState.partnerState.deal.title}\nAnswers:\n${appState.partnerState.answers.map((x,i)=>`Q${i+1}: ${x}`).join('\n')}` }], system:'Senior Partner UK/US. Assess only written answers; fluency means written clarity, never spoken fluency. Rate strictly in JSON: {"total":72,"fluency":14,"legal":15,"bluf":14,"idioms":14,"commercial":15,"feedback":"concise French coaching"}', json:true });
       ev = safeParseJSON(raw);
     } catch (e) { warn = ` (Mode hors ligne : ${e.message})`; }
-    if (!ev?.total) {
-      const words = appState.partnerState.answers.join(' ').split(/\s+/).length;
-      const b = Math.min(16, Math.max(10, Math.round(words / 8)));
-      ev = { total: b*5, fluency:b, legal:b, bluf:b, idioms:b, commercial:b, feedback:`Note indicative locale (${words} mots).${warn}` };
+    if (!isTrainingRating(ev,['fluency','legal','bluf','idioms','commercial'],20)) {
+      appState.partnerState.eval=null;appState.partnerState.done=true;renderPartnerBox();return;
     }
     appState.profile.partnerHistory.unshift({ date:todayKey(), deal:appState.partnerState.deal.title.slice(0,32), score:ev.total });
-    addXP(40, 'oral', { cr:20 }); appState.partnerState.eval = ev; appState.partnerState.done = true; playChime('level'); spawnGoldParticles(12); renderPartnerBox();
+    addXP(40, 'writing', { cr:20 }); appState.partnerState.eval = ev; appState.partnerState.done = true; playChime('level'); spawnGoldParticles(12); renderPartnerBox();
   });
 }
 

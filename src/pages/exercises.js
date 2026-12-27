@@ -110,12 +110,13 @@ export function renderBluf() {
 }
 
 export function awardBestScore(mapKey, id, score, fullXP, fullCr, skill) {
+  if (!Number.isInteger(score) || score<0 || score>100) return 'Non évalué · aucun XP';
   if (!appState.profile[mapKey]) appState.profile[mapKey] = {};
   const prev = appState.profile[mapKey][id];
   if (prev === undefined) {
     appState.profile[mapKey][id] = score; appState.profile.daily.ai = (appState.profile.daily.ai || 0) + 1;
     addXP(fullXP, skill, { cr: fullCr });
-    return `1re validation : +${fullXP} XP & +${fullCr} Cr`;
+    return `1re correction : +${fullXP} XP & +${fullCr} Cr`;
   } else if (score > prev) {
     appState.profile[mapKey][id] = score;
     addXP(10, skill, { cr: 4 });
@@ -152,7 +153,7 @@ export function renderMockBox() {
   const box = $('mock-box'); if (!box) return;
   if (!appState.mockState) {
     const hist = (appState.profile.mockHistory || []).slice(0, 5);
-    box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-3"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Évaluation périodique</p><h2 class="font-serif text-2xl font-medium">Examen Blanc C1 (15 épreuves · 10 min)</h2><p class="text-xs text-muted mt-1">12 QCM + 3 clauses Redlining avec bulletin détaillé imprimable PDF.</p></div><button type="button" id="btn-mock-start" class="px-5 py-2.5 rounded bg-oxford text-white text-xs font-medium">Passer l’examen →</button></div>${hist.length?`<div class="pt-3 border-t border-hairline space-y-1.5 text-xs"><p class="font-mono text-[10px] uppercase text-muted">Historique récent</p>${hist.map(h=>`<div class="flex justify-between p-2 rounded border border-hairline bg-paper/45"><span>${escHtml(h.date)}</span><strong class="font-mono text-oxford">${h.score}/15 (${Math.round(h.score/15*100)}%)</strong></div>`).join('')}</div>`:''}`;
+    box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-3"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Entraînement périodique · QCM uniquement</p><h2 class="font-serif text-2xl font-medium">Quiz blanc C1 (15 épreuves · 10 min)</h2><p class="text-xs text-muted mt-1">12 QCM + 3 clauses Redlining avec bulletin détaillé imprimable PDF.</p></div><button type="button" id="btn-mock-start" class="px-5 py-2.5 rounded bg-oxford text-white text-xs font-medium">Passer l’examen →</button></div>${hist.length?`<div class="pt-3 border-t border-hairline space-y-1.5 text-xs"><p class="font-mono text-[10px] uppercase text-muted">Historique récent</p>${hist.map(h=>`<div class="flex justify-between p-2 rounded border border-hairline bg-paper/45"><span>${escHtml(h.date)}</span><strong class="font-mono text-oxford">${h.score}/15 (${Math.round(h.score/15*100)}%)</strong></div>`).join('')}</div>`:''}`;
     on('btn-mock-start', 'click', startMockExam);
     return;
   }

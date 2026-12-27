@@ -1,5 +1,5 @@
 // LexAscend — services/progression.js
-import { CAREER_GRADES, CEFR_TIERS } from "../data/progression.js";
+import { CAREER_GRADES, TRAINING_TIERS } from "../data/progression.js";
 import { BADGES } from "../data/rewards.js";
 import { refreshDueCounters } from "./spaced-repetition.js";
 import { saveState } from "./storage.js";
@@ -11,13 +11,13 @@ export const getGrade = (xp = 0) => { let g = CAREER_GRADES[0]; for (const c of 
 
 export const getNextGrade = (xp = 0) => CAREER_GRADES.find(c => c.xp > xp) || null;
 
-export const getCefrTier = (p = appState.profile) => {
-  let cur = CEFR_TIERS[0];
-  for (const t of CEFR_TIERS) { if (t.reqs.every(r => r.val(p) >= r.tgt)) cur = t; else break; }
+export const getTrainingTier = (p = appState.profile) => {
+  let cur = TRAINING_TIERS[0];
+  for (const t of TRAINING_TIERS) { if (t.reqs.every(r => r.val(p) >= r.tgt)) cur = t; else break; }
   return cur;
 };
 
-export const getNextCefrTier = (p = appState.profile) => CEFR_TIERS.find(t => !t.reqs.every(r => r.val(p) >= r.tgt)) || null;
+export const getNextTrainingTier = (p = appState.profile) => TRAINING_TIERS.find(t => !t.reqs.every(r => r.val(p) >= r.tgt)) || null;
 
 export const ensureStats = () => { if (!appState.profile.stats) appState.profile.stats = { vocab:0, grammar:0, oral:0, mooc:0, culture:0, writing:0 }; };
 
@@ -25,7 +25,7 @@ export function addXP(rawAmt, skill = 'vocab', opts = {}) {
   ensureStats();
   const mult = (!opts.noBoost && (appState.profile.doubleXpUntil || 0) > Date.now()) ? 1.5 : 1;
   const amt = Math.round(rawAmt * mult);
-  const oldGrade = getGrade(appState.profile.xp).name, oldCefr = getCefrTier().lvl;
+  const oldGrade = getGrade(appState.profile.xp).name, oldTraining = getTrainingTier().lvl;
   appState.profile.xp = (appState.profile.xp || 0) + amt;
   if (opts.cr) appState.profile.credits = (appState.profile.credits || 0) + opts.cr;
   if (appState.profile.stats[skill] !== undefined) appState.profile.stats[skill] += amt;
@@ -39,9 +39,9 @@ export function addXP(rawAmt, skill = 'vocab', opts = {}) {
   if (!appState.profile.weeklyHist[wk]) appState.profile.weeklyHist[wk] = { xp:0, att:0, cor:0, dictSum:0, dictCnt:0, mins:0 };
   appState.profile.weeklyHist[wk].xp = (appState.profile.weeklyHist[wk].xp || 0) + amt;
   checkBadges();
-  const newGrade = getGrade(appState.profile.xp).name, newCefr = getCefrTier().lvl;
+  const newGrade = getGrade(appState.profile.xp).name, newTraining = getTrainingTier().lvl;
   if (newGrade !== oldGrade) { toast(`Promotion ! Nouveau grade : ${newGrade}`, 'gold'); playChime('level'); spawnGoldParticles(14); }
-  if (newCefr !== oldCefr) { toast(`Palier CECRL atteint : ${newCefr} !`, 'gold'); playChime('level'); spawnGoldParticles(16); }
+  if (newTraining !== oldTraining) { toast(`Palier d’entraînement atteint : ${newTraining} !`, 'gold'); playChime('level'); spawnGoldParticles(16); }
   saveState();
   return amt;
 }

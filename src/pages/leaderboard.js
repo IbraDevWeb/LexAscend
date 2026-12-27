@@ -2,7 +2,7 @@
 import { EXERCISES } from "../data/exercises.js";
 import { NEGO_CASES } from "../data/roleplay.js";
 import { speakText } from "../services/audio.js";
-import { addXP, getCefrTier, getGrade } from "../services/progression.js";
+import { addXP, getTrainingTier, getGrade } from "../services/progression.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML } from "../utils/dom.js";
 import { copyText, playChime } from "../utils/feedback.js";
@@ -11,7 +11,7 @@ import { todayKey } from "../utils/format.js";
 export function renderLeaderboard() {
   const cohortOnly = !!$('lb-cohort-only')?.checked;
   const list = [...appState.allProfiles].filter(x => !cohortOnly || x.cohort === appState.profile.cohort).sort((a, b) => (b.xp || 0) - (a.xp || 0));
-  setHTML('lb-table', list.map((u, i) => `<div class="p-3 rounded-lg border ${u.uid===appState.profile.uid?'border-oxford/45 bg-oxford-pale/30':'border-hairline bg-paper/45'} flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="font-mono text-sm font-semibold w-5">#${i+1}</span><span class="w-8 h-8 rounded bg-surface border border-hairline font-mono text-[10px] font-semibold flex items-center justify-center">${escHtml(u.initials||'EA')}</span><div><p class="font-medium">${escHtml(u.name)} ${u.uid===appState.profile.uid?'(Moi)':''}</p><p class="text-[10px] text-muted">${escHtml(u.firm)} · ${getGrade(u.xp||0).name}</p></div></div><div class="text-right font-mono"><p class="font-semibold">${(u.xp||0).toLocaleString('fr-FR')} XP</p><p class="text-[9.5px] text-muted">${u.streak||1} j · ${getCefrTier(u).lvl}</p></div></div>`).join(''));
+  setHTML('lb-table', list.map((u, i) => `<div class="p-3 rounded-lg border ${u.uid===appState.profile.uid?'border-oxford/45 bg-oxford-pale/30':'border-hairline bg-paper/45'} flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="font-mono text-sm font-semibold w-5">#${i+1}</span><span class="w-8 h-8 rounded bg-surface border border-hairline font-mono text-[10px] font-semibold flex items-center justify-center">${escHtml(u.initials||'EA')}</span><div><p class="font-medium">${escHtml(u.name)} ${u.uid===appState.profile.uid?'(Moi)':''}</p><p class="text-[10px] text-muted">${escHtml(u.firm)} · ${getGrade(u.xp||0).name}</p></div></div><div class="text-right font-mono"><p class="font-semibold">${(u.xp||0).toLocaleString('fr-FR')} XP</p><p class="text-[9.5px] text-muted">${u.streak||1} j · ${getTrainingTier(u).lvl}</p></div></div>`).join(''));
   const partner = appState.allProfiles.find(x => x.uid !== appState.profile.uid);
   const coopXp = (appState.profile.weekly?.xp || 0) + (partner?.weekly?.xp || 0);
   setHTML('lb-coop', `<p class="text-muted">Objectif commun hebdomadaire : <strong>600 XP</strong></p><p class="font-mono text-2xl font-semibold text-oxford">${coopXp} / 600 XP</p><div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden"><div class="h-full bg-oxford" style="width:${Math.min(100,Math.round(coopXp/6))}%"></div></div><p class="font-mono text-[10px] text-muted">Série duo du jour : ${(partner ? 2 : 1)}/2 actifs</p>`);

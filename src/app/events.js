@@ -1,7 +1,8 @@
+import { isScore, isFeedback, isTrainingRating } from "../services/training-rating.js";
 // LexAscend — app/events.js
 import { switchView } from "./navigation.js";
 import { closeChrono, openChrono } from "../components/chrono.js";
-import { openDiagnostic } from "../components/diagnostic.js";
+import { openDiagnostic, closeDiagnostic } from "../components/diagnostic.js";
 import { openGuidedSession } from "../components/guided.js";
 import { renderPlateInner } from "../components/media-plates.js";
 import { buildPodcastQueue, playPodcastItem, stopPodcast } from "../components/podcast.js";
@@ -56,7 +57,7 @@ export function bindEvents() {
   on('btn-start-guided', 'click', openGuidedSession);
   on('btn-close-guided', 'click', () => $('modal-guided')?.classList.add('hidden'));
   on('btn-start-diag', 'click', openDiagnostic);
-  on('btn-close-diag', 'click', () => $('modal-diag')?.classList.add('hidden'));
+  on('btn-close-diag', 'click', () => closeDiagnostic());
   // Timer
   $$('.btn-tpreset').forEach(b => on(b, 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesTotal = appState.sesRemain = Number(b.dataset.tmin) * 60; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); }));
   on('btn-timer-toggle', 'click', () => {
@@ -157,16 +158,16 @@ export function bindEvents() {
       const raw = await callGemini({ parts:[{ text:`B1: ${u.b1}\nStudent: ${ans}\nModel: ${u.c1}` }], system:'Senior legal English editor. STRICT JSON: {"score":78,"feedback":"concise French coaching","upgrade":"refined EN C1 keeping student intent"}', json:true });
       o = safeParseJSON(raw);
     } catch (e) { apiErr = e.message; }
-    if (!o?.upgrade) {
-      const hits = (u.keys || []).filter(k => ans.toLowerCase().includes(k.toLowerCase())).length;
-      const sc = Math.min(82, 52 + hits * 8);
-      o = { score: sc, feedback: `Note indicative locale (${hits}/${(u.keys||[]).length} repères C1 détectés).`, upgrade: u.c1 };
+    const valid = isScore(o?.score) && isFeedback(o?.feedback) && isFeedback(o?.upgrade);
+    if (!valid) {
+      apiErr ||= 'Réponse de correction non exploitable.';
+      o = {score:null,feedback:'Aucune note attribuée. Comparez votre brouillon au modèle et utilisez la checklist pour vous entraîner.',upgrade:u.c1};
     }
-    const rewardMsg = awardBestScore('upgBest', u.id, Number(o.score) || 70, 18, 8, 'writing');
+    const rewardMsg = valid ? awardBestScore('upgBest', u.id, o.score, 18, 8, 'writing') : 'Aucun XP attribué';
     const r = $('upg-res'); if (r) {
       r.classList.remove('hidden');
-      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — note indicative locale affichée.</div>`:''}
-      <div class="p-3.5 rounded-lg border border-gold/40 bg-gold-pale/40 space-y-1"><div class="flex justify-between"><span class="font-mono text-[10px] text-gold font-semibold">Score : ${o.score}/100</span><span class="font-mono text-[10px] text-oxford">${escHtml(rewardMsg)}</span></div><p>${escHtml(o.feedback)}</p></div>
+      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — aucune note attribuée.</div>`:''}
+      <div class="p-3.5 rounded-lg border border-gold/40 bg-gold-pale/40 space-y-1"><div class="flex justify-between"><span class="font-mono text-[10px] text-gold font-semibold">Note d’entraînement : ${o.score===null?'Non évalué':o.score+'/100'}</span><span class="font-mono text-[10px] text-oxford">${escHtml(rewardMsg)}</span></div><p>${escHtml(o.feedback)}</p></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5"><div class="p-3 rounded border border-hairline bg-paper/50"><p class="font-mono text-[9.5px] uppercase text-muted mb-1">Votre brouillon</p><p class="font-serif text-sm">${escHtml(ans)}</p></div><div class="p-3 rounded border border-oxford/35 bg-oxford-pale/25"><p class="font-mono text-[9.5px] uppercase text-oxford font-semibold mb-1">Version C1 suggérée</p><p class="font-serif text-sm">${escHtml(o.upgrade)}</p></div></div>
       ${buildC1ChecklistHtml(ans, u.keys)}`;
     }
@@ -192,22 +193,22 @@ export function bindEvents() {
       const raw = await callGemini({ parts:[{ text:`Contexte: ${b.context}\nFaits: ${b.facts.join(' | ')}\nEmail:\n${draft}\nModèle:\n${b.modelC1}` }], system:'Associé senior UK/US. JSON strict: {"total":78,"concision":20,"hedging":19,"legal":20,"commercial":19,"feedback":"conseil FR concis","upgradedEmail":"version C1 corrigée EN"}. Chaque critère /25.', json:true });
       o = safeParseJSON(raw);
     } catch (e) { apiErr = e.message; }
-    if (!o?.upgradedEmail) {
-      const wc = draft.split(/\s+/).filter(Boolean).length, hits = (b.keys||[]).filter(k=>draft.toLowerCase().includes(k.toLowerCase())).length;
-      const cS = wc>=40&&wc<=135?20:14, hS = /would|subject to|may we|please confirm/i.test(draft)?19:14, lS = Math.min(22, 12+hits*2), cmS = 16;
-      o = { total: cS+hS+lS+cmS, concision:cS, hedging:hS, legal:lS, commercial:cmS, feedback:`Évaluation indicative locale (${wc} mots, ${hits}/${(b.keys||[]).length} termes clés détectés). Visez 50–110 mots avec la conclusion dès la 1re phrase.`, upgradedEmail:b.modelC1 };
+    const valid = isTrainingRating(o,['concision','hedging','legal','commercial'],25) && isFeedback(o?.upgradedEmail);
+    if (!valid) {
+      apiErr ||= 'Réponse de correction non exploitable.';
+      o = {total:null,concision:null,hedging:null,legal:null,commercial:null,feedback:'Aucune note attribuée. Comparez votre rédaction au modèle, sans validation automatique.',upgradedEmail:b.modelC1};
     }
-    const rewardMsg = awardBestScore('blufBest', b.id, Number(o.total) || 70, 24, 10, 'writing');
+    const rewardMsg = valid ? awardBestScore('blufBest', b.id, o.total, 24, 10, 'writing') : 'Aucun XP attribué';
     const r = $('bluf-res'); if (r) {
       r.classList.remove('hidden');
-      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — note indicative locale affichée ci-dessous.</div>`:''}
+      r.innerHTML = `${apiErr?`<div class="p-2.5 rounded border border-burgundy/35 bg-burgundy-pale/35 text-[11px]"><strong>Mode hors ligne / API indisponible</strong> (${escHtml(apiErr)}) — aucune note attribuée.</div>`:''}
       <div class="p-4 rounded-lg border border-gold/45 bg-gold-pale/40 space-y-2">
-        <div class="flex flex-wrap justify-between items-center gap-2"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Note BLUF · ${escHtml(rewardMsg)}</span><strong class="font-mono text-xl text-oxford">${o.total}/100</strong></div>
+        <div class="flex flex-wrap justify-between items-center gap-2"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Note BLUF d’entraînement · ${escHtml(rewardMsg)}</span><strong class="font-mono text-xl text-oxford">${o.total===null?'Non évalué':o.total+'/100'}</strong></div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-[10px]">
-          <div class="p-2 rounded bg-surface border border-hairline">Concision <strong>${o.concision}/25</strong></div>
-          <div class="p-2 rounded bg-surface border border-hairline">Hedging <strong>${o.hedging}/25</strong></div>
-          <div class="p-2 rounded bg-surface border border-hairline">Juridique <strong>${o.legal}/25</strong></div>
-          <div class="p-2 rounded bg-surface border border-hairline">Commercial <strong>${o.commercial}/25</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Concision <strong>${o.concision===null?'—':o.concision+'/25'}</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Hedging <strong>${o.hedging===null?'—':o.hedging+'/25'}</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Juridique <strong>${o.legal===null?'—':o.legal+'/25'}</strong></div>
+          <div class="p-2 rounded bg-surface border border-hairline">Commercial <strong>${o.commercial===null?'—':o.commercial+'/25'}</strong></div>
         </div>
         <p>${escHtml(o.feedback)}</p>
       </div>
@@ -412,7 +413,7 @@ export function bindEvents() {
   document.addEventListener('keydown', e => {
     const inInput = /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); return; }
-    if (e.key === 'Escape') { closeChrono(); ['modal-profile','modal-search','modal-guided','modal-diag','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
+    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } closeChrono(); ['modal-profile','modal-search','modal-guided','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playDictation(appState.dictSpeed); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
     if (inInput) return;

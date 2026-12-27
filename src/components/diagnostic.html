@@ -1,11 +1,10 @@
-  <!-- MODALE DIAGNOSTIC -->
-  <div id="modal-diag" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-surface border border-hairline rounded-xl w-full max-w-xl p-6 card-paper space-y-4">
+  <!-- ÉVALUATION C1 FORMATIVE -->
+  <div id="modal-diag" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+    <div id="diag-panel" class="bg-surface border border-hairline rounded-xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 card-paper space-y-4">
       <div class="flex justify-between items-center pb-2 border-b border-hairline">
-        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Bilan initial par pilier</p><h2 class="font-serif text-2xl font-medium">Test de diagnostic</h2></div>
-        <button type="button" id="btn-close-diag" class="px-2 py-1 text-muted hover:text-ink">✕</button>
+        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Compétences linguistiques</p><h2 id="diag-title" class="font-serif text-2xl font-medium">Évaluation C1</h2></div>
+        <button type="button" id="btn-close-diag" aria-label="Fermer l’évaluation C1" class="px-3 py-2 text-muted hover:text-ink">✕</button>
       </div>
       <div id="diag-body" class="space-y-4 text-xs"></div>
     </div>
   </div>
-
