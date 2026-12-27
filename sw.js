@@ -1,51 +1,51 @@
-const CACHE_NAME = 'lexascend-shell-v1';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
-const OPT_ASSETS = ['./icon-192.png', './icon-512.png'];
-const API_BYPASS = ['generativelanguage.googleapis.com', 'firestore.googleapis.com', 'identitytoolkit.googleapis.com', 'firebaseinstallations.googleapis.com', 'securetoken.googleapis.com'];
+// The production build replaces these two values with a hash and asset list.
+const BUILD_ID = '8dc06e780fb66131';
+const PRE_CACHE = ["./.nojekyll","./assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2","./assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2","./assets/ibm-plex-mono-latin-600-normal-CFPHnSnT.woff2","./assets/index-CLKUVhVq.js","./assets/index-COqTScjt.css","./assets/inter-latin-400-normal-BUn-TCDi.woff2","./assets/inter-latin-500-normal-Blzu4CY6.woff2","./assets/inter-latin-600-normal-Wun7TJiI.woff2","./assets/inter-latin-700-normal-BjA58v-Z.woff2","./assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2","./assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2","./assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2","./assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2","./assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2","./assets/newsreader-latin-opsz-normal-D38HFczc.woff2","./assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2","./assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./licenses/ibm-plex-mono-OFL.txt","./licenses/inter-OFL.txt","./licenses/newsreader-OFL.txt","./manifest.json"];
+const CACHE_PREFIX = 'lexascend-shell:' + self.registration.scope + ':';
+const CACHE_NAME = CACHE_PREFIX + BUILD_ID;
+const SHELL_URL = new URL('./index.html', self.registration.scope).href;
+const ASSET_URLS = new Set(PRE_CACHE.map(path => new URL(path, self.registration.scope).href));
 
-self.addEventListener('install', (event) => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(CORE_ASSETS).catch(() => {});
-    await Promise.allSettled(OPT_ASSETS.map((u) => cache.add(u)));
-    self.skipWaiting();
-  })());
+self.addEventListener('install', event => {
+  // A new release is not activated until all local assets have been cached.
+  event.waitUntil(caches.open(CACHE_NAME)
+    .then(cache => cache.addAll([...ASSET_URLS]))
+    .then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    await Promise.all(keys
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = req.url || '';
-  if (!url.startsWith('http')) return;
-  if (API_BYPASS.some((h) => url.includes(h))) return;
-  if (req.mode === 'navigate') {
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  // Never cache Gemini calls, Firebase data, audio uploads or unrelated URLs.
+  if (!url.href.startsWith(self.registration.scope)) return;
+
+  if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(req);
-        if (fresh && fresh.ok) { const c = await caches.open(CACHE_NAME); c.put('./index.html', fresh.clone()); }
-        return fresh;
+        return await fetch(request);
       } catch {
-        const c = await caches.open(CACHE_NAME);
-        return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(SHELL_URL)) || Response.error();
       }
     })());
     return;
   }
-  event.respondWith((async () => {
-    const c = await caches.open(CACHE_NAME);
-    const cached = await c.match(req);
-    const net = fetch(req).then((res) => {
-      if (res && (res.ok || res.type === 'opaque')) c.put(req, res.clone()).catch(() => {});
-      return res;
-    }).catch(() => cached);
-    return cached || net;
-  })());
+
+  if (ASSET_URLS.has(url.href)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      return (await cache.match(request)) || fetch(request);
+    })());
+  }
 });

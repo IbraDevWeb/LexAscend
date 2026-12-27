@@ -1,0 +1,12 @@
+  <!-- MODALE DÉFI CHRONO -->
+  <div id="modal-chrono" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-xl w-full max-w-lg p-6 card-paper space-y-4">
+      <div class="flex justify-between items-center pb-2 border-b border-hairline">
+        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Défi Chrono · 60 secondes</p><h2 class="font-serif text-2xl font-medium">Sprint juridique</h2></div>
+        <div class="flex items-center gap-3"><span id="chrono-timer" class="font-mono text-2xl font-semibold text-oxford">60s</span><button type="button" id="btn-close-chrono" class="px-2 py-1 text-muted hover:text-ink">✕</button></div>
+      </div>
+      <div class="h-1.5 rounded-full bg-paper overflow-hidden"><div id="chrono-bar" class="h-full bg-oxford transition-all duration-1000" style="width:100%"></div></div>
+      <div id="chrono-body" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+

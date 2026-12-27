@@ -1,0 +1,20 @@
+      <!-- 11. CARNET D'ERREURS -->
+      <section id="view-errors" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Centralisation automatique · QCM · Redlines · Dictées · Notes Gemini</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Carnet d’erreurs</h1>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <select id="err-filter" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+              <option value="OPEN">À corriger</option><option value="ALL">Toutes</option><option value="qcm">QCM</option><option value="redline">Redlining</option><option value="dictation">Dictées</option><option value="gemini">Notes C1</option>
+            </select>
+            <button type="button" id="btn-err-drill" class="px-3.5 py-1.5 rounded bg-oxford text-white font-medium">Session anti-erreurs</button>
+            <button type="button" id="btn-print-err" class="no-print px-3 py-1.5 rounded border border-hairline hover:border-oxford">Imprimer PDF</button>
+            <button type="button" id="btn-err-purge" class="px-3 py-1.5 rounded border border-hairline hover:border-burgundy text-muted">Purger résolues</button>
+          </div>
+        </div>
+        <div id="err-drill-box" class="hidden bg-surface border border-oxford/40 rounded-xl p-5 card-paper space-y-3"></div>
+        <div id="err-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </section>
+

@@ -1,0 +1,111 @@
+      <!-- 10. ORAL & CONVERSATION GEMINI (100% REST) -->
+      <section id="view-conversation" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">100% REST · Zéro WebSocket · Voix studio Gemini TTS</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Oral &amp; Gemini</h1>
+          </div>
+          <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
+            <button type="button" data-ctab="live" class="ctab-btn is-active px-2.5 py-1.5 rounded">Oral direct</button>
+            <button type="button" data-ctab="partner" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Entretien Partner</button>
+            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation</button>
+            <button type="button" data-ctab="chat" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Écrit &amp; Vocal</button>
+          </div>
+        </div>
+
+        <!-- LIVE -->
+        <div id="conv-panel-live" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4 text-xs">
+            <div class="space-y-1.5">
+              <label class="font-mono text-[9.5px] uppercase text-muted">Scénario d’entretien</label>
+              <select id="live-scenario" class="w-full px-2.5 py-2 rounded border border-hairline bg-paper outline-none">
+                <option value="free">Discussion libre (Cabinet)</option>
+                <option value="interview">Entretien Magic Circle / US</option>
+                <option value="negotiation">Négociation SPA / Clause</option>
+                <option value="news">Actualité M&amp;A / Régulation</option>
+                <option value="client">Appel client urgent</option>
+                <option value="pleading">Argumentation / Plaidoirie</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="font-mono text-[9.5px] uppercase text-muted">Voix naturelle Gemini</label>
+              <select id="live-voice" class="w-full px-2.5 py-2 rounded border border-hairline bg-paper outline-none">
+                <option value="GLOBAL">Accent global (en-tête)</option>
+                <option value="Aoede">Aoede — UK posée</option><option value="Charon">Charon — UK grave</option>
+                <option value="Kore">Kore — US claire</option><option value="Puck">Puck — US vive</option><option value="Fenrir">Fenrir — US ferme</option>
+              </select>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="live-handsfree" type="checkbox" class="accent-oxford" /><span>Mode mains libres (silence ~1.8s)</span></label>
+            <div class="py-4 border-y border-hairline flex flex-col items-center gap-2.5">
+              <div id="live-wave" class="flex items-center gap-1.5 h-7 wave-idle"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></div>
+              <p id="live-status" class="font-mono text-[10px] text-muted text-center">Prêt à démarrer</p>
+            </div>
+            <div class="space-y-2">
+              <button type="button" id="btn-live-start" class="w-full py-2.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Démarrer la session</button>
+              <button type="button" id="btn-live-talk" disabled class="w-full py-2 rounded border border-oxford text-oxford hover:bg-oxford-pale/40 font-medium disabled:opacity-40">Prendre la parole (Espace)</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-live-bilan" disabled class="py-1.5 rounded border border-hairline hover:border-gold text-gold disabled:opacity-40">Bilan C1</button>
+                <button type="button" id="btn-live-stop" disabled class="py-1.5 rounded border border-hairline hover:border-burgundy text-muted disabled:opacity-40">Arrêter</button>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-8 bg-surface border border-hairline rounded-xl p-5 card-paper flex flex-col justify-between gap-3 min-h-[420px]">
+            <div class="flex justify-between items-center pb-2 border-b border-hairline">
+              <span class="font-mono text-[10px] uppercase text-muted">Transcription &amp; notes C1</span>
+              <button type="button" id="btn-live-copy" class="font-mono text-[10px] text-oxford hover:underline">Copier</button>
+            </div>
+            <div id="live-log" class="flex-1 overflow-y-auto space-y-2.5 max-h-[340px] text-xs"><p class="text-muted text-center py-10">Démarrez une session pour entendre Gemini vous poser la première question en anglais.</p></div>
+            <div class="flex gap-2 pt-2 border-t border-hairline text-xs">
+              <input id="live-text-input" type="text" placeholder="Réponse écrite de secours si le micro est indisponible..." class="flex-1 px-3 py-2 rounded border border-hairline bg-paper outline-none focus:border-oxford" />
+              <button type="button" id="btn-live-text-send" class="px-3.5 py-2 rounded bg-oxford text-white font-medium">Envoyer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTNER 4 ÉTAPES -->
+        <div id="conv-panel-partner" class="hidden space-y-4">
+          <div id="partner-box" class="bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4"></div>
+        </div>
+
+        <!-- PRONONCIATION & SHADOWING -->
+        <div id="conv-panel-shadow" class="hidden space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-shcat="stress" class="sh-cat-btn px-3 py-1.5 rounded bg-oxford text-white font-medium">Accentuation juridique (10)</button>
+              <button type="button" data-shcat="ed" class="sh-cat-btn px-3 py-1.5 rounded border border-hairline bg-surface text-muted hover:text-ink">Terminaisons -ed (8)</button>
+              <button type="button" data-shcat="th" class="sh-cat-btn px-3 py-1.5 rounded border border-hairline bg-surface text-muted hover:text-ink">Sons TH &amp; H (6)</button>
+              <button type="button" data-shcat="phrase" class="sh-cat-btn px-3 py-1.5 rounded border border-hairline bg-surface text-muted hover:text-ink">Shadowing phrases (8)</button>
+            </div>
+            <span id="sh-prog" class="font-mono text-[11px] text-oxford font-semibold">0 / 32</span>
+          </div>
+          <div id="shadow-card" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4"></div>
+        </div>
+
+        <!-- ÉCRIT & VOCAL -->
+        <div id="conv-panel-chat" class="hidden bg-surface border border-hairline rounded-xl p-5 card-paper flex flex-col gap-3 min-h-[450px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline text-xs">
+            <select id="chat-mode" class="px-2.5 py-1.5 rounded border border-hairline bg-paper outline-none">
+              <option value="coach">Coach Grammaire &amp; C1</option><option value="interview">Entretien Partner</option><option value="email">Négociation &amp; Email</option><option value="debate">Débat Actualité</option>
+            </select>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-seed="Introduce yourself in 3 sentences as a French trainee lawyer applying to London." class="btn-chat-seed px-2 py-1 rounded border border-hairline bg-paper hover:border-oxford text-[10px]">Pitch</button>
+              <button type="button" data-seed="Can we draft a liability cap clause limiting damages to 15% of the purchase price?" class="btn-chat-seed px-2 py-1 rounded border border-hairline bg-paper hover:border-oxford text-[10px]">Cap M&amp;A</button>
+              <button type="button" id="btn-chat-clear" class="px-2 py-1 rounded border border-hairline text-muted hover:text-burgundy text-[10px]">Effacer</button>
+            </div>
+          </div>
+          <div id="chat-log" class="flex-1 overflow-y-auto space-y-3 max-h-[340px] text-xs"></div>
+          <div id="chat-mic-bar" class="hidden p-2.5 rounded border border-gold/40 bg-gold-pale/45 flex items-center justify-between text-xs">
+            <span class="font-mono text-[10px] text-gold font-semibold">Enregistrement audio en cours…</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-chat-mic-send" class="px-2.5 py-1 rounded bg-oxford text-white text-[11px]">Envoyer audio</button>
+              <button type="button" id="btn-chat-mic-cancel" class="px-2.5 py-1 rounded border border-hairline bg-surface text-[11px]">Annuler</button>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-hairline text-xs">
+            <button type="button" id="btn-chat-mic" title="Enregistrer un message vocal" class="px-3 py-2 rounded border border-hairline bg-paper hover:border-oxford"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg></button>
+            <input id="chat-input" type="text" placeholder="Écrivez en anglais ou en franglais..." class="flex-1 px-3 py-2 rounded border border-hairline bg-paper outline-none focus:border-oxford" />
+            <button type="button" id="btn-chat-send" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60">Envoyer</button>
+          </div>
+        </div>
+      </section>
+

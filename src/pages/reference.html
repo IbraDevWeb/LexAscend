@@ -1,0 +1,46 @@
+      <!-- 6. MÉMENTO & MODÈLES -->
+      <section id="view-reference" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Ouvrage de bureau · Référence rapide</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Mémento &amp; Modèles</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
+              <button type="button" data-reftab="gram" class="reftab-btn is-active px-2.5 py-1.5 rounded">Grammaire C1 (8)</button>
+              <button type="button" data-reftab="dict" class="reftab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Dictionnaire (50)</button>
+              <button type="button" data-reftab="fx" class="reftab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">FR → UK → US (18)</button>
+              <button type="button" data-reftab="tpl" class="reftab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Emails cabinet (6)</button>
+            </div>
+            <button type="button" id="btn-print-ref" class="no-print px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford text-xs font-medium">Imprimer PDF</button>
+          </div>
+        </div>
+        <div id="ref-panel-gram" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div id="ref-panel-dict" class="hidden space-y-3">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <select id="ldict-cat" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+              <option value="ALL">Toutes catégories</option><option value="M&A">M&amp;A</option><option value="Contrats">Contrats</option><option value="Contentieux">Contentieux</option><option value="Social">Social</option><option value="Finance">Finance</option><option value="IP/Tech">IP/Tech</option>
+            </select>
+            <input id="ldict-search" type="text" placeholder="Chercher EN ou FR (ex: indemnity)..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded border border-hairline bg-surface outline-none focus:border-oxford" />
+          </div>
+          <div id="ldict-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+        <div id="ref-panel-fx" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p class="text-muted">Réflexes de salle de marché : droit français comparé aux équivalents britanniques et américains.</p>
+            <input id="fx-search" type="text" placeholder="Filtrer (ex: référé, astreinte)..." class="px-3 py-1.5 rounded border border-hairline bg-surface w-56 outline-none focus:border-oxford" />
+          </div>
+          <div class="bg-surface border border-hairline rounded-xl overflow-hidden card-paper">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-hairline bg-paper/70 font-mono text-[10px] uppercase text-muted">
+                  <tr><th class="px-4 py-3">Droit français</th><th class="px-4 py-3">Équivalent UK</th><th class="px-4 py-3">Équivalent US</th><th class="px-4 py-3">Piège à éviter</th></tr>
+                </thead>
+                <tbody id="fx-body" class="divide-y divide-hairline"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div id="ref-panel-tpl" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+

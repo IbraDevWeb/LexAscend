@@ -1,0 +1,26 @@
+      <!-- 4. MINI-MOOCS US & UK -->
+      <section id="view-moocs" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Droit comparé &amp; culture anglo-saxonne · 10 cours</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Mini-MOOCs US &amp; UK</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" id="btn-mooc-style" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[11px]">Style : Photos</button>
+            <input id="mooc-gen-topic" type="text" placeholder="Créer un MOOC (ex: IP Law)..." class="px-3 py-1.5 rounded border border-hairline bg-surface w-44 outline-none focus:border-oxford" />
+            <button type="button" id="btn-mooc-gen" class="px-3 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60">+ Générer Gemini</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <select id="mooc-filter-jur" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+            <option value="ALL">Toutes juridictions</option><option value="US">US</option><option value="UK">UK</option><option value="Global">Global / Comparé</option>
+          </select>
+          <select id="mooc-filter-state" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+            <option value="ALL">Tous statuts</option><option value="todo">À faire</option><option value="done">Validés</option>
+          </select>
+          <input id="mooc-search" type="text" placeholder="Filtrer par thème..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded border border-hairline bg-surface outline-none focus:border-oxford" />
+        </div>
+        <div id="mooc-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="mooc-reader" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-5"></div>
+      </section>
+

@@ -1,0 +1,58 @@
+  <!-- MODALE PROFIL & SAUVEGARDE -->
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-surface border border-hairline rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 card-paper space-y-4 text-xs">
+      <div class="flex justify-between items-center pb-2 border-b border-hairline">
+        <h2 class="font-serif text-2xl font-medium">Profil &amp; Sauvegarde</h2>
+        <button type="button" id="btn-close-profile" class="px-2 py-1 text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Prénom / Nom</label><input id="prof-name" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
+        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Initiales</label><input id="prof-initials" type="text" maxlength="3" class="w-full px-3 py-2 rounded border border-hairline bg-paper uppercase font-mono outline-none" /></div>
+        <div class="space-y-1 sm:col-span-2"><label class="font-mono text-[9.5px] uppercase text-muted">Cabinet cible</label><select id="prof-firm" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"></select></div>
+        <div id="prof-firm-custom-wrap" class="hidden sm:col-span-2 space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Nom du cabinet personnalisé</label><input id="prof-firm-custom" type="text" placeholder="Ex: Bredin Prat, Mayer Brown..." class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
+        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Code binôme</label><input id="prof-cohort" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono uppercase outline-none" /></div>
+        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Objectif quotidien (XP)</label><input id="prof-goal" type="number" min="30" max="500" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono outline-none" /></div>
+        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Accent audio par défaut</label><select id="prof-accent" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"><option value="UK">UK (Britannique)</option><option value="US">US (Américain)</option><option value="MIX">Alternance UK / US</option></select></div>
+        <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 cursor-pointer"><input id="prof-sound" type="checkbox" checked class="accent-oxford" />Carillons de récompense</label></div>
+      </div>
+      <div class="p-3 rounded-lg border border-hairline bg-paper/55 space-y-1.5">
+        <label class="font-mono text-[9.5px] uppercase text-muted">Clé API Gemini personnelle (optionnelle · mode hors Canvas)</label>
+        <input id="prof-apikey" type="password" placeholder="AIza... (stockée uniquement dans ce navigateur)" class="w-full px-3 py-1.5 rounded border border-hairline bg-surface font-mono text-[11px] outline-none" />
+        <p class="text-[10px] text-muted">Jamais exportée dans le JSON ni envoyée au cloud.</p>
+      </div>
+      <details class="p-3 rounded-lg border border-hairline bg-paper/45 space-y-2">
+        <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Sync binôme hors Canvas (Firebase perso · optionnel)</summary>
+        <p class="text-[10px] text-muted pt-1">Collez ici l’objet JSON <code class="font-mono">firebaseConfig</code> de votre projet Firebase gratuit pour synchroniser vos classements en temps réel sur GitHub Pages. Stocké uniquement localement.</p>
+        <textarea id="prof-fbcfg" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-2.5 py-1.5 rounded border border-hairline bg-surface font-mono text-[10px] outline-none"></textarea>
+      </details>
+      <details class="p-3 rounded-lg border border-oxford/30 bg-oxford-pale/25 space-y-2">
+        <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Kit PWA &amp; Déploiement GitHub Pages</summary>
+        <p id="pwa-status" class="text-[10px] text-muted pt-1">Prêt pour export GitHub Pages.</p>
+        <button type="button" id="btn-pwa-install" class="hidden w-full py-2 rounded bg-oxford text-white font-medium text-xs hover:bg-oxford-hover transition">Installer LexAscend sur cet appareil</button>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" id="btn-dl-manifest" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">manifest.json</button>
+          <button type="button" id="btn-dl-sw" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">sw.js</button>
+          <button type="button" id="btn-dl-svg" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">icon.svg</button>
+          <button type="button" id="btn-dl-png192" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">icon-192.png</button>
+          <button type="button" id="btn-dl-png512" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">icon-512.png</button>
+        </div>
+        <p class="text-[10px] text-muted">Compilez le projet avec <code class="font-mono">npm run build</code>, puis publiez le contenu complet de <code class="font-mono">dist/</code> (HTML, JS, CSS et ressources PWA).</p>
+      </details>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" id="btn-save-profile" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Enregistrer</button>
+        <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Exporter JSON</button>
+        <label class="px-3.5 py-2 rounded border border-hairline hover:border-oxford cursor-pointer">Importer JSON<input id="inp-import-json" type="file" accept="application/json" class="hidden" /></label>
+      </div>
+      <div class="pt-3 border-t border-hairline space-y-2">
+        <button type="button" id="btn-reset-ask" class="px-3 py-1.5 rounded border border-burgundy/40 text-burgundy hover:bg-burgundy-pale/40">Réinitialiser ma progression (repartir à 0 XP)</button>
+        <div id="reset-confirm-box" class="hidden p-3 rounded border border-burgundy/40 bg-burgundy-pale/35 flex flex-wrap items-center justify-between gap-2">
+          <span>Remise à zéro complète (0 XP, A2, stats et sceaux) ?</span>
+          <div class="flex gap-2">
+            <button type="button" id="btn-reset-cancel" class="px-2.5 py-1 rounded border border-hairline bg-surface">Annuler</button>
+            <button type="button" id="btn-reset-confirm" class="px-2.5 py-1 rounded bg-burgundy text-white font-medium">Oui, repartir à 0 XP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+

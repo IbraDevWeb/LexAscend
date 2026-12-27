@@ -1,0 +1,23 @@
+// LexAscend — config/settings.js
+
+
+export const STORAGE_KEY = 'lexascend_state_v3';
+
+export const APIKEY_STORAGE = 'lexascend_user_gemini_key';
+
+export const FIREBASE_CFG_STORAGE = 'lexascend_firebase_cfg';
+
+export const GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
+
+export const GEMINI_TEXT_FALLBACK = 'gemini-3.6-flash';
+
+export const GEMINI_TTS_MODEL = 'gemini-3.8-flash-lite-tts';
+
+export const GEMINI_TTS_FALLBACK = 'gemini-3.8-flash-tts';
+
+export const VIEWS = {
+  dashboard:"VUE D'ENSEMBLE", rewards:'CARRIÈRE & RÉCOMPENSES', foundations:'SOCLE A2 → B1',
+  moocs:'MINI-MOOCS US & UK', culture:'CULTURE & HISTOIRE', reference:'MÉMENTO & MODÈLES',
+  exercises:'ENTRAÎNEMENT & ATELIERS', flashcards:'FICHES SM-2', dictation:'DICTÉES AUDIO',
+  conversation:'ORAL & GEMINI', errors:"CARNET D'ERREURS", leaderboard:'CLASSEMENT & DUO'
+};

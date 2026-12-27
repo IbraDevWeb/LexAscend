@@ -1,0 +1,39 @@
+      <!-- 5. CULTURE & HISTOIRE -->
+      <section id="view-culture" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Essais C1 · Frise historique · Commercial Awareness</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Culture &amp; Histoire</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex gap-1 bg-surface border border-hairline rounded-md p-1">
+              <button type="button" data-culttab="essays" class="culttab-btn is-active px-2.5 py-1 rounded">Essais &amp; Frise</button>
+              <button type="button" data-culttab="comm" class="culttab-btn px-2.5 py-1 rounded text-muted hover:text-ink">Commercial Awareness (6)</button>
+            </div>
+            <button type="button" id="btn-cult-style" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[11px]">Style : Photos</button>
+            <input id="art-gen-topic" type="text" placeholder="Nouvel essai (ex: Brexit)..." class="px-3 py-1.5 rounded border border-hairline bg-surface w-36 outline-none focus:border-oxford" />
+            <button type="button" id="btn-art-gen" class="px-3 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60">+ Essai Gemini</button>
+          </div>
+        </div>
+        <div id="cult-panel-essays" class="space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div id="art-list" class="lg:col-span-4 bg-surface border border-hairline rounded-lg p-3 space-y-1 max-h-[540px] overflow-y-auto"></div>
+            <article id="art-reader" class="lg:col-span-8 bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4"></article>
+          </div>
+          <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4">
+            <div class="flex justify-between items-center pb-2 border-b border-hairline">
+              <h2 class="font-serif text-2xl font-medium">Frise historique du droit anglo-saxon (14 repères)</h2>
+              <span id="tl-prog" class="font-mono text-[11px] text-oxford font-semibold">0/14 étudiés</span>
+            </div>
+            <div id="tl-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+        <div id="cult-panel-comm" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-surface border border-hairline rounded-lg p-3.5 text-xs">
+            <p class="text-muted">Briefings type presse économique (PE, Restructuring, Sanctions, ESG, AI Act, Antitrust) prêts pour l’entretien Partner.</p>
+            <span id="comm-prog" class="font-mono text-[11px] text-oxford font-semibold">0 / 6 étudiés</span>
+          </div>
+          <div id="comm-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+

@@ -1,0 +1,51 @@
+      <!-- 9. DICTÉES AUDIO -->
+      <section id="view-dictation" class="view-section hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Voix studio Gemini TTS · Correcteur LCS · Alt+R réécouter · Alt+P pause</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Dictées audio</h1>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <select id="dict-lvl-filter" class="px-2.5 py-1.5 rounded border border-hairline bg-surface outline-none">
+              <option value="ALL">Tous niveaux</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+            </select>
+            <input id="dict-gen-topic" type="text" placeholder="Thème dictée..." class="px-2.5 py-1.5 rounded border border-hairline bg-surface w-32 outline-none focus:border-oxford" />
+            <button type="button" id="btn-dict-gen" class="px-3 py-1.5 rounded bg-oxford text-white font-medium disabled:opacity-60">+ Gemini</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-3.5 space-y-2 max-h-[540px] overflow-y-auto card-paper">
+            <div class="flex justify-between font-mono text-[10px] text-muted pb-1 border-b border-hairline"><span>CATALOGUE</span><span id="dict-done-cnt">0/22</span></div>
+            <div id="dict-list" class="space-y-1"></div>
+          </div>
+          <div class="lg:col-span-8 bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-hairline">
+              <div><span id="dict-meta" class="font-mono text-[10px] uppercase text-oxford font-semibold">B1 · CONTRATS</span><h2 id="dict-title" class="font-serif text-2xl font-medium">Sélectionnez une dictée</h2></div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" id="btn-dict-prev" class="px-2.5 py-1 rounded border border-hairline hover:border-oxford">←</button>
+                <button type="button" id="btn-dict-next" class="px-2.5 py-1 rounded border border-hairline hover:border-oxford">→</button>
+              </div>
+            </div>
+            <div class="p-4 rounded-lg bg-paper/65 border border-hairline space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" id="btn-dict-play" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Écouter (1.0×)</button>
+                <button type="button" id="btn-dict-slow" class="px-3 py-2 rounded border border-hairline bg-surface hover:border-oxford">Lent (0.8×)</button>
+                <button type="button" id="btn-dict-fast" class="px-3 py-2 rounded border border-hairline bg-surface hover:border-oxford">Rapide (1.15×)</button>
+                <button type="button" id="btn-dict-pause" class="px-3 py-2 rounded border border-hairline bg-surface hover:border-oxford">Pause</button>
+                <button type="button" id="btn-dict-stop" class="px-3 py-2 rounded border border-hairline bg-surface hover:border-burgundy">Arrêter</button>
+                <label class="ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] text-muted cursor-pointer"><input id="dict-tol-toggle" type="checkbox" checked class="accent-oxford" />Tolérance UK/US</label>
+              </div>
+              <div id="dict-seek-bar" class="h-2 rounded-full bg-surface border border-hairline overflow-hidden cursor-pointer"><div id="dict-prog-fill" class="h-full bg-oxford transition-all duration-100" style="width:0%"></div></div>
+              <div class="flex justify-between font-mono text-[10px] text-muted"><span id="dict-status">Prêt à la lecture</span><span id="dict-time">0:00 / 0:00</span></div>
+            </div>
+            <textarea id="dict-input" rows="4" placeholder="Transcrivez exactement ce que vous entendez..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/35 font-serif text-base outline-none focus:border-oxford"></textarea>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" id="btn-dict-check" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Corriger (LCS)</button>
+              <button type="button" id="btn-dict-reveal" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Voir le corrigé</button>
+              <button type="button" id="btn-dict-clear" class="px-3 py-2 rounded border border-hairline text-muted hover:text-ink">Effacer</button>
+            </div>
+            <div id="dict-result" class="hidden space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
