@@ -1,4 +1,5 @@
 // LexAscend — app/navigation.js
+import { renderCoach, leaveCoach } from "../pages/coach.js";
 import { renderWatch } from '../pages/watch.js';
 import { VIEWS } from "../config/settings.js";
 import { renderChat, renderPartnerBox, renderShadowCard } from "../pages/conversation.js";
@@ -23,6 +24,7 @@ export function switchView(id, {history = true} = {}) {
     if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
     window.history.pushState(null, '', url);
   }
+  if (appState.currentView==='coach' && id!=='coach') leaveCoach();
   appState.currentView = id;
   $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
   $$('.nav-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
@@ -30,6 +32,7 @@ export function switchView(id, {history = true} = {}) {
   $$('[data-view]').forEach(b => { if (b.matches('.nav-btn,.mob-btn,.mob-drawer-btn')) { if (b.dataset.view===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); } });
   setText('hdr-view-label', VIEWS[id]);
   $('mob-drawer')?.classList.add('hidden');
+  if (id === 'coach') renderCoach();
   if (id === 'watch') renderWatch();
   if (id === 'rewards') renderRewards();
   if (id === 'foundations') renderFoundation();

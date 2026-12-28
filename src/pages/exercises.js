@@ -1,5 +1,6 @@
 // LexAscend — pages/exercises.js
 import { ADVANCED_REDLINES, BLUF_TASKS, EXERCISES, MATCH_SETS, REDLINES, UPGRADES } from "../data/exercises.js";
+import { trackPractice } from "../services/adaptive-tracking.js";
 import { speakText } from "../services/audio.js";
 import { addXP, logError, resolveError } from "../services/progression.js";
 import { getExercises, getRedlines } from "../state/content.js";
@@ -30,6 +31,7 @@ export function renderExercise() {
 }
 
 export function handleExAnswer(x, ok, btn) {
+  trackPractice("qcm:"+x.id,{type:"objective",score:ok?100:0});
   const already = !!appState.profile.exMastered[x.id];
   const fb = $('ex-fb'); if (fb) { fb.classList.remove('hidden'); fb.className = `p-3.5 rounded-lg border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `<strong>${ok?'Exact !':'À retenir :'}</strong> ${escHtml(x.exp)}`; }
   btn.classList.add(ok ? 'border-oxford' : 'border-burgundy', ok ? 'bg-oxford-pale/50' : 'bg-burgundy-pale/50');

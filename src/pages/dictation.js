@@ -20,7 +20,7 @@ export function loadDict(id, soft = false) {
   if (!soft && appState.dictAudio) { try { appState.dictAudio.pause(); } catch {} appState.dictAudio = null; }
   clearInterval(appState.dictProgressTimer); appState.dictActiveId = d.id;
   setText('dict-meta', `${d.lvl} · ${d.cat}`); setText('dict-title', d.title);
-  if (!soft) { setVal('dict-input', ''); $('dict-result')?.classList.add('hidden'); setText('dict-status', 'Prêt à la lecture'); setText('dict-time', '0:00 / 0:00'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '0%'; }
+  if (!soft) { appState.adaptiveDictListened=null; appState.adaptiveDictRevealed=null; setVal('dict-input', ''); $('dict-result')?.classList.add('hidden'); setText('dict-status', 'Prêt à la lecture'); setText('dict-time', '0:00 / 0:00'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '0%'; }
   $$('[data-did]').forEach(b => { const a = b.dataset.did === d.id; b.classList.toggle('border-oxford/45', a); b.classList.toggle('bg-oxford-pale/40', a); });
 }
 
@@ -31,7 +31,7 @@ export async function playDictation(speed = 1) {
     const url = await fetchTTSUrl(d.text, null);
     const a = new Audio(url); a.playbackRate = speed; appState.dictAudio = a; appState.dictLastText = d.text;
     a.onloadedmetadata = () => setText('dict-time', `0:00 / ${fmtTime(a.duration)}`);
-    a.onended = () => { clearInterval(appState.dictProgressTimer); setText('dict-status', 'Terminé'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '100%'; };
+    a.onended = () => { if(appState.dictActiveId===d.id) appState.adaptiveDictListened=d.id; clearInterval(appState.dictProgressTimer); setText('dict-status', 'Terminé'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '100%'; };
     await a.play(); setText('dict-status', `Lecture ${speed}×`);
     appState.dictProgressTimer = setInterval(() => { if (!appState.dictAudio) return; const d0 = appState.dictAudio.duration || 1; const pf = $('dict-prog-fill'); if (pf) pf.style.width = `${Math.min(100,(appState.dictAudio.currentTime/d0)*100)}%`; setText('dict-time', `${fmtTime(appState.dictAudio.currentTime)} / ${fmtTime(d0)}`); }, 120);
   } catch (e) { setText('dict-status', 'Audio indisponible'); toast(e.message, 'err'); }

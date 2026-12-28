@@ -1,10 +1,11 @@
 // LexAscend — pages/dashboard.js
+import { renderCoachSummary } from "./coach.js";
 import { switchView } from "../app/navigation.js";
 import { renderBadgeIcon } from "../components/badge.js";
 import { BADGES } from "../data/rewards.js";
 import { getTrainingTier, getGrade, getNextTrainingTier } from "../services/progression.js";
 import { assessHistory, SKILLS, skillStatus } from "../services/assessment.js";
-import { getDueFlashcards, refreshDueCounters } from "../services/spaced-repetition.js";
+import { refreshDueCounters } from "../services/spaced-repetition.js";
 import { saveState } from "../services/storage.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML, setText } from "../utils/dom.js";
@@ -74,14 +75,7 @@ export function syncUI() {
     dc.innerHTML = `<div class="space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Évaluation C1 · indépendante des XP</p><p class="font-serif text-xl">${escHtml(assessment.label)}</p></div><button id="dash-assessment-open" type="button" class="px-3 py-1.5 rounded bg-oxford text-white font-medium text-xs">Voir les sujets →</button></div><div class="grid grid-cols-2 md:grid-cols-4 gap-2">${SKILLS.map(([key,label])=>`<div class="p-2.5 rounded border border-hairline bg-paper/50"><p class="text-xs font-medium mb-2">${escHtml(label)}</p><div class="flex flex-wrap gap-1">${assessment.latest.map((r,i)=>{const st=skillStatus(r,key);return `<span class="px-1.5 py-0.5 rounded font-mono text-[9px] ${tone[st]}">${i?'B':'A'} · ${statuses[st]}</span>`;}).join('')}</div></div>`).join('')}</div><p class="text-[11px] text-muted">Indices formatifs, seuils locaux non étalonnés. Aucun niveau n’est déduit des XP, et une compétence manquante ne peut pas être compensée.</p>${p.diagnostic?'<p class="text-[11px] text-muted">Ancien diagnostic (6 questions) conservé dans le profil, sans effet sur cette évaluation.</p>':''}</div>`;
     on('dash-assessment-open','click',()=> $('btn-start-diag')?.click());
   }
-  // Smart reco
-  const dueCnt = getDueFlashcards().length, openErr = (p.errorLog || []).filter(e => !e.resolved).length;
-  const reco = openErr >= 3 ? { t:`${openErr} erreur(s) en attente dans votre carnet — consolidez-les maintenant.`, cta:'Session anti-erreurs', v:'errors' }
-    : dueCnt >= 5 ? { t:`${dueCnt} fiches SM-2 arrivent à échéance aujourd’hui.`, cta:'Réviser mes fiches', v:'flashcards' }
-    : Object.keys(p.blufBest || {}).length < 1 ? { t:'Essayez votre premier email client BLUF pour gagner en réflexes de cabinet.', cta:'Emails BLUF', v:'exercises' }
-    : { t:'Poursuivez avec un Mini-MOOC US/UK ou une session d’oral Gemini.', cta:'Ouvrir MOOCs', v:'moocs' };
-  setHTML('dash-reco', `<span><strong>Recommandation :</strong> ${escHtml(reco.t)}</span><button type="button" data-recov="${reco.v}" class="px-3 py-1 rounded bg-oxford text-white font-medium">${escHtml(reco.cta)} →</button>`);
-  $$('[data-recov]').forEach(b => on(b, 'click', () => switchView(b.dataset.recov)));
+  renderCoachSummary();
   // Quests
   const qs = [
     { k:'q_ex', lbl:'Réussir 3 exercices (QCM / Redline / Socle)', cur:p.daily?.ex||0, tgt:3, cr:15 },

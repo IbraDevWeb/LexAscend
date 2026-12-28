@@ -13,8 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-CV9VuKKX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CQCJ5i4G.css">
+  <script type="module" crossorigin src="./assets/index-BoeWzYZ3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-wNKX9eVY.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -32,6 +32,7 @@
       <div class="space-y-0.5">
         <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Parcours</p>
         <button type="button" data-view="dashboard" aria-current="page" class="nav-btn is-active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></svg><span class="truncate">Vue d’ensemble</span></button>
+        <button type="button" data-view="coach" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="8"/></svg><span class="truncate">Parcours personnalisé</span></button>
         <button type="button" data-view="rewards" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.9z"/></svg><span class="truncate">Carrière &amp; Sceaux</span></button>
         <button type="button" data-view="foundations" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 15l4-4 4 3 6-7"/></svg><span class="truncate">Socle A2 → B1</span></button>
       </div>
@@ -118,7 +119,7 @@
             <p id="dash-title-badge" class="hidden hero-meta"></p>
             <p>Construisez votre maîtrise de l’anglais juridique, une séance à la fois.</p>
             <div class="hero-actions">
-              <button type="button" id="btn-start-guided" class="editorial-primary">Ma séance du jour <span>(20 min)</span> →</button>
+              <button type="button" id="btn-start-guided" class="editorial-primary">Ma séance du jour <span id="dash-guided-duration">(20 min)</span> →</button>
               <button type="button" id="btn-start-diag" class="editorial-secondary">Évaluation C1</button>
             </div>
           </div>
@@ -269,6 +270,24 @@
         </div>
       </section>
 
+
+  <section id="view-coach" class="view-section hidden space-y-5">
+  <header class="coach-header card-paper">
+    <div><p class="section-eyebrow">PERSONAL LEARNING PLAN</p><h1 class="font-serif text-3xl sm:text-4xl font-medium">Votre parcours personnalisé</h1><p class="text-sm text-muted mt-2">Des exercices choisis selon vos réponses, vos révisions et votre temps disponible.</p></div>
+    <div id="coach-header-counts" class="coach-header-counts"></div>
+  </header>
+  <div id="coach-workspace"></div>
+  <section class="card-paper coach-panel space-y-3">
+    <div><h2 class="font-serif text-xl">Bilan d’entraînement</h2><p class="text-xs text-muted mt-1">Moyenne des derniers items distincts (12 maximum par compétence). Les notes IA, auto-évaluations et productions non notées sont distinguées.</p></div>
+    <div id="coach-skills" class="coach-skill-grid"></div>
+    <details class="text-xs text-muted"><summary class="cursor-pointer font-medium text-ink">Comment le parcours s’adapte-t-il ?</summary><p class="mt-2 leading-relaxed">Les erreurs reviennent dès le lendemain. Les tâches réussies sont espacées de 2 à 30 jours selon les résultats. Les cartes suivent le calendrier SM-2 existant. Au moins 3 exercices différents notés au niveau choisi permettent de proposer un palier voisin si la moyenne est ≥ 80 % ou ≤ 50 %. Les niveaux indiqués correspondent aux exercices disponibles, pas à une mesure du niveau réel. Le bilan C1 reste séparé.</p></details>
+  </section>
+  <section class="card-paper coach-panel space-y-3">
+    <h2 class="font-serif text-xl">Historique des séances</h2>
+    <div id="coach-history"></div>
+    <p class="text-xs text-muted">Les données du parcours et les résultats restent dans ce navigateur et dans votre export JSON. Les enregistrements oraux ne sont pas sauvegardés.</p>
+  </section>
+</section>
 
         <!-- 2. CARRIÈRE & RÉCOMPENSES -->
       <section id="view-rewards" class="view-section hidden space-y-5">
@@ -1034,6 +1053,7 @@
     <div class="w-full bg-surface rounded-t-2xl border-t border-hairline p-5 space-y-3">
       <div class="flex justify-between items-center"><p class="font-serif text-lg font-medium">Toutes les sections</p><button type="button" id="btn-mob-close" class="px-2 py-1 text-muted">✕</button></div>
       <div class="grid grid-cols-2 gap-2 text-xs">
+        <button type="button" data-view="coach" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium">Parcours personnalisé</button>
         <button type="button" data-view="rewards" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Carrière &amp; Sceaux</button>
         <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Socle A2 → B1</button>
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Culture &amp; Histoire</button>
@@ -1129,18 +1149,6 @@
         <button type="button" id="btn-close-search" class="font-mono text-[10px] text-muted border border-hairline px-1.5 py-0.5 rounded">Échap</button>
       </div>
       <div id="sr-results" class="max-h-72 overflow-y-auto space-y-1 text-xs"></div>
-    </div>
-  </div>
-
-
-    <!-- MODALE SÉANCE GUIDÉE -->
-  <div id="modal-guided" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-surface border border-hairline rounded-xl w-full max-w-xl p-6 card-paper space-y-4">
-      <div class="flex justify-between items-center pb-2 border-b border-hairline">
-        <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Parcours guidé · 5 étapes</p><h2 class="font-serif text-2xl font-medium">Ma séance du jour</h2></div>
-        <button type="button" id="btn-close-guided" class="px-2 py-1 text-muted hover:text-ink">✕</button>
-      </div>
-      <div id="guided-body" class="space-y-4 text-xs"></div>
     </div>
   </div>
 

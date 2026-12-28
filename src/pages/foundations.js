@@ -1,5 +1,6 @@
 // LexAscend — pages/foundations.js
 import { FOUNDATIONS } from "../data/foundations.js";
+import { trackPractice } from "../services/adaptive-tracking.js";
 import { addXP } from "../services/progression.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML, setText } from "../utils/dom.js";
@@ -20,6 +21,7 @@ export function renderFoundation() {
     <div id="fnd-fb" class="hidden p-3 rounded border text-xs"></div>`);
   $$('.btn-fnd-opt').forEach(b => on(b, 'click', () => {
     const ok = b.dataset.fok === '1', fb = $('fnd-fb');
+    trackPractice("foundation:"+item.id,{type:"objective",score:ok?100:0});
     if (fb) { fb.classList.remove('hidden'); fb.className = `p-3 rounded border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `${ok?'<strong>Exact !</strong> ':'<strong>Pas tout à fait.</strong> '}Modèle : <em>« ${escHtml(item.ex)} »</em>`; }
     if (ok) { if (!appState.profile.fndDone[item.id]) { appState.profile.fndDone[item.id] = true; appState.profile.daily.ex = (appState.profile.daily.ex || 0) + 1; addXP(10, 'grammar', { cr:3 }); } else addXP(2, 'grammar'); playChime('ok'); }
     else playChime('err');

@@ -1,8 +1,8 @@
-# LexAscend — expérience utilisateur & veille · v0.4
+# LexAscend — apprentissage adaptatif · v0.5
 
-Version 0.4 : nouvelle présentation éditoriale, parcours plus accessibles sur ordinateur et mobile, veille juridique et économique anglophone avec carnet de lecture. Construite à partir du [commit 3743618](https://github.com/IbraDevWeb/LexAscend/commit/37436180feeaccc42f24e7cc2b9857d64085c165) (évaluation C1 publiée). Aucun changement apporté au référentiel C1, à ses grilles, aux seuils ni au stockage principal.
+Version 0.5 : un parcours d’entraînement personnalisé s'ajoute à la v0.4 (architecture modulaire, évaluation C1 et veille anglophone). Développée à partir de la version publiée au commit `ae63837540013c3508b96c2c7bfa8cca94acf17d`. Cette livraison locale n'a pas été poussée sur GitHub.
 
-Voir [VEILLE.md](VEILLE.md) pour le fonctionnement, les sources et les limites, [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole C1 et [TESTS.md](TESTS.md) pour les vérifications.
+Voir [APPRENTISSAGE_ADAPTATIF.md](APPRENTISSAGE_ADAPTATIF.md) pour le moteur pédagogique, [VEILLE.md](VEILLE.md) pour la veille et ses sources, [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole C1 et [TESTS.md](TESTS.md) pour les vérifications.
 
 ## 1. Tester immédiatement sur Windows
 

@@ -20,15 +20,15 @@ export function checkDailyStreak() {
   appState.profile.heatmap[today] = (appState.profile.heatmap[today] || 0) + 1;
 }
 
-export function saveState(quiet = false) {
-  appState.profile.updatedAt = Date.now();
+export function saveState(quiet = false, {cloud = true} = {}) {
+  if (cloud) appState.profile.updatedAt = Date.now();
   const idx = appState.allProfiles.findIndex(x => x.uid === appState.profile.uid);
   if (idx >= 0) appState.allProfiles[idx] = appState.profile; else appState.allProfiles.unshift(appState.profile);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }));
     setHTML('sync-badge', `<span class="w-1.5 h-1.5 rounded-full bg-oxford inline-block"></span>${appState.cloudReady ? 'Cloud + Local' : 'Local'} · ${new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' })}`);
   } catch {}
-  if (appState.cloudReady && appState.db && appState.auth?.currentUser) syncToCloud();
+  if (cloud && appState.cloudReady && appState.db && appState.auth?.currentUser) syncToCloud();
   if (!quiet) syncUI();
 }
 

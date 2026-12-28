@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
 });
 
-test('13 écrans, compilation CSS et navigation sans erreur JS', async ({ page }) => {
+test('14 écrans, compilation CSS et navigation sans erreur JS', async ({ page }) => {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
@@ -19,7 +19,7 @@ test('13 écrans, compilation CSS et navigation sans erreur JS', async ({ page }
   await expect(page.locator('#dash-greet')).toContainText('Élève-Avocat');
   await expect(page.locator('aside')).toHaveCSS('display','flex');
   await expect(page.locator('aside')).toHaveCSS('width','240px');
-  const views = ['dashboard','rewards','foundations','moocs','culture','reference','watch','exercises','flashcards','dictation','conversation','errors','leaderboard'];
+  const views = ['dashboard','coach','rewards','foundations','moocs','culture','reference','watch','exercises','flashcards','dictation','conversation','errors','leaderboard'];
   for (const view of views) {
     await nav(page, view);
     await expect(page.locator('#view-' + view)).toBeVisible();

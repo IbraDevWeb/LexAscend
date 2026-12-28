@@ -14,7 +14,7 @@ export async function syncToCloud() {
     const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'lexascend';
     // Language evaluation is private to the local profile/export, not the public duo collection.
-    const { assessmentHistory, assessmentSeen, ...sharedProfile } = appState.profile;
+    const { assessmentHistory, assessmentSeen, adaptive, ...sharedProfile } = appState.profile;
     await setDoc(doc(appState.db, 'artifacts', appId, 'public', 'data', 'profiles', uid), JSON.parse(JSON.stringify(sharedProfile)));
   } catch {}
 }
@@ -43,7 +43,7 @@ export async function initCloud() {
       if (mine) {
         const rvLocal = appState.profile.resetVersion || 0, rvRem = mine.resetVersion || 0;
         if (rvRem > rvLocal || (rvRem === rvLocal && (mine.updatedAt || 0) > (appState.profile.updatedAt || 0))) {
-          appState.profile = { ...mine, assessmentHistory:appState.profile.assessmentHistory, assessmentSeen:appState.profile.assessmentSeen }; applyTheme(appState.profile.theme);
+          appState.profile = { ...mine, assessmentHistory:appState.profile.assessmentHistory, assessmentSeen:appState.profile.assessmentSeen, adaptive:rvRem>rvLocal?normalizeProfile({}).adaptive:appState.profile.adaptive }; applyTheme(appState.profile.theme);
         }
       }
       appState.allProfiles = [appState.profile, ...remote.filter(r => r.uid !== appState.userId)];

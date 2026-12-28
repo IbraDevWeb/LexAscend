@@ -1,6 +1,7 @@
 // LexAscend — pages/culture.js
 import { pickPlate, renderPlateHTML, wirePlates } from "../components/media-plates.js";
 import { COMMERCIAL_AWARENESS, TIMELINE } from "../data/culture.js";
+import { trackPractice } from "../services/adaptive-tracking.js";
 import { speakText } from "../services/audio.js";
 import { addXP } from "../services/progression.js";
 import { refreshDueCounters } from "../services/spaced-repetition.js";
@@ -44,6 +45,7 @@ export function renderArticle() {
   }));
   $$('.btn-aq', $('art-reader')).forEach(b => on(b, 'click', () => {
     const ok = b.dataset.aqok === '1', fb = $('art-qfb');
+    trackPractice("reading:"+a.id,{type:"objective",score:ok?100:0});
     if (fb) { fb.classList.remove('hidden'); fb.textContent = ok ? 'Exact ! Essai validé.' : 'Relisez le passage surligné.'; fb.className = `font-medium ${ok?'text-oxford':'text-burgundy'}`; }
     if (ok) { if (!appState.profile.artRead[a.id]) { appState.profile.artRead[a.id] = true; appState.profile.daily.study = (appState.profile.daily.study || 0) + 1; addXP(15, 'culture', { cr:5 }); } playChime('ok'); renderArticle(); } else playChime('err');
   }));

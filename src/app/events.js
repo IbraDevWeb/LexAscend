@@ -3,7 +3,6 @@ import { isScore, isFeedback, isTrainingRating } from "../services/training-rati
 import { switchView } from "./navigation.js";
 import { closeChrono, openChrono } from "../components/chrono.js";
 import { openDiagnostic, closeDiagnostic } from "../components/diagnostic.js";
-import { openGuidedSession } from "../components/guided.js";
 import { renderPlateInner } from "../components/media-plates.js";
 import { buildPodcastQueue, playPodcastItem, stopPodcast } from "../components/podcast.js";
 import { populateFirms } from "../components/profile.js";
@@ -32,6 +31,7 @@ import { downloadPwaAsset } from "../services/pwa.js";
 import { rateSM2 } from "../services/spaced-repetition.js";
 import { saveState } from "../services/storage.js";
 import { applyTheme } from "../services/theme.js";
+import { trackPractice } from "../services/adaptive-tracking.js";
 import { getDictations, getFlashcards } from "../state/content.js";
 import { createFreshProfile, normalizeProfile } from "../state/profile.js";
 import { appState } from "../state/store.js";
@@ -54,8 +54,7 @@ export function bindEvents() {
   on('btn-hdr-search', 'click', () => { $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); });
   on('btn-close-search', 'click', () => $('modal-search')?.classList.add('hidden'));
   on('sr-input', 'input', runGlobalSearch);
-  on('btn-start-guided', 'click', openGuidedSession);
-  on('btn-close-guided', 'click', () => $('modal-guided')?.classList.add('hidden'));
+  on('btn-start-guided', 'click', () => switchView('coach'));
   on('btn-start-diag', 'click', openDiagnostic);
   on('btn-close-diag', 'click', () => closeDiagnostic());
   // Timer
@@ -163,6 +162,7 @@ export function bindEvents() {
       apiErr ||= 'Réponse de correction non exploitable.';
       o = {score:null,feedback:'Aucune note attribuée. Comparez votre brouillon au modèle et utilisez la checklist pour vous entraîner.',upgrade:u.c1};
     }
+    if(valid) trackPractice("writing:"+u.id,{type:"ai",score:o.score});
     const rewardMsg = valid ? awardBestScore('upgBest', u.id, o.score, 18, 8, 'writing') : 'Aucun XP attribué';
     const r = $('upg-res'); if (r) {
       r.classList.remove('hidden');
@@ -239,6 +239,7 @@ export function bindEvents() {
   $$('.btn-fc-rate').forEach(b => on(b, 'click', () => {
     const list = getFcFiltered(), c = list[appState.fcIdx]; if (!c) return;
     const rate = b.dataset.rate, wasM = appState.profile.fcStatus[c.id] === 'master';
+    if(appState.fcFlipped) trackPractice("flash:"+c.id,{type:"self",rating:rate});
     rateSM2(c.id, rate); appState.profile.daily.fc = (appState.profile.daily.fc || 0) + 1;
     addXP(wasM ? 2 : (rate==='master'?6:3), 'vocab', { noBoost: wasM });
     playChime(rate==='again'?'err':'ok'); appState.fcIdx += 1; renderFlashcard();
@@ -253,12 +254,14 @@ export function bindEvents() {
   on('btn-dict-stop', 'click', () => { if (appState.dictAudio) { appState.dictAudio.pause(); appState.dictAudio.currentTime = 0; } clearInterval(appState.dictProgressTimer); setText('dict-status','Arrêté'); setText('btn-dict-pause','Pause'); const pf=$('dict-prog-fill'); if (pf) pf.style.width='0%'; });
   on('dict-seek-bar', 'click', e => { if (!appState.dictAudio || !appState.dictAudio.duration) return; const r = e.currentTarget.getBoundingClientRect(); appState.dictAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * appState.dictAudio.duration; });
   on('btn-dict-clear', 'click', () => { setVal('dict-input',''); $('dict-result')?.classList.add('hidden'); });
-  on('btn-dict-reveal', 'click', () => { const d = getDictations().find(x=>x.id===appState.dictActiveId), r = $('dict-result'); if (d && r) { r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><strong>Corrigé :</strong> <span class="font-serif text-sm">${escHtml(d.text)}</span></div>`; } });
+  on('btn-dict-reveal', 'click', () => { const d = getDictations().find(x=>x.id===appState.dictActiveId), r = $('dict-result'); if (d && r) { appState.adaptiveDictRevealed=d.id; r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><strong>Corrigé :</strong> <span class="font-serif text-sm">${escHtml(d.text)}</span></div>`; } });
   on('btn-dict-check', 'click', () => {
     const d = getDictations().find(x=>x.id===appState.dictActiveId), u = ($('dict-input')?.value||'').trim();
     if (!d || !u) return toast('Saisissez votre transcription.', 'info');
     const tol = !!$('dict-tol-toggle')?.checked;
     const res = diffLCS(d.text, u, tol);
+    if(appState.adaptiveDictListened===d.id && appState.adaptiveDictRevealed!==d.id) trackPractice('dictation:'+d.id,{type:'objective',score:Math.round(100*res.ok/Math.max(res.total,u.split(/\s+/).length))});
+    appState.adaptiveDictRevealed=d.id;
     const box = $('dict-result'); if (box) {
       box.classList.remove('hidden');
       box.innerHTML = `<div class="p-3.5 rounded-lg border ${res.pct>=70?'border-oxford/40 bg-oxford-pale/30':'border-burgundy/40 bg-burgundy-pale/30'} space-y-2"><div class="flex justify-between font-mono text-[11px] font-semibold"><span>Précision LCS : ${res.pct}% (${res.ok}/${res.total} mots)</span>${res.variantOk?`<span class="text-slatex">${res.variantOk} var. UK/US tolérée(s)</span>`:''}</div><p class="font-serif text-sm leading-relaxed">${res.tokens.map(tk=>tk.st==='ok'?`<span class="text-oxford">${escHtml(tk.t)}</span>`:tk.st==='miss'?`<span class="bg-gold-pale text-gold px-1 rounded underline decoration-dotted">${escHtml(tk.t)}</span>`:`<span class="bg-burgundy-pale text-burgundy line-through px-1 rounded">${escHtml(tk.t)}</span>`).join(' ')}</p></div>`;
@@ -374,7 +377,7 @@ export function bindEvents() {
         else if (fbRaw !== prevFb) toast('Config Firebase modifiée — rechargez la page.', 'info');
       } else localStorage.removeItem(FIREBASE_CFG_STORAGE);
     } catch (err) { return toast(`Config Firebase invalide : ${err.message}`, 'err'); }
-    saveState(); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
+    saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
   });
   on('btn-pwa-install', 'click', async () => {
     if (!appState.pwaDeferredPrompt) return;
@@ -399,7 +402,7 @@ export function bindEvents() {
       appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
       appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
       appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
-      applyTheme(appState.profile.theme); saveState(); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
+      applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
     } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
   });
   on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
@@ -407,13 +410,13 @@ export function bindEvents() {
   on('btn-reset-confirm', 'click', () => {
     const nextRv = (appState.profile.resetVersion || 0) + 1;
     appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
-    applyTheme('oxford'); saveState(); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+    applyTheme('oxford'); saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
     const inInput = /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); return; }
-    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } closeChrono(); ['modal-profile','modal-search','modal-guided','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
+    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } closeChrono(); ['modal-profile','modal-search','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playDictation(appState.dictSpeed); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
     if (inInput) return;

@@ -1,3 +1,26 @@
+# Vérifications de LexAscend 0.5 — apprentissage adaptatif (28 décembre 2026)
+
+Base : v0.4 publiée, commit `ae63837540013c3508b96c2c7bfa8cca94acf17d`. Aucun push n'a été effectué au cours de cette livraison.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation de production et fichiers GitHub Pages | Réussie ; 29 assets locaux précachés |
+| Tests unitaires anciens et nouveaux | 27/27 réussis |
+| Tests Playwright sur build final | 28/28 réussis (21 anciens scénarios + 7 nouveaux) |
+| Interface du parcours sur ordinateur et mobile | Contrôlée à 1366 × 920 et 390 × 844 ; pas de débordement horizontal constaté sur les vues testées |
+| Sauvegarde, reprise, activité passée et abandon | Vérifiés en navigateur et par tests unitaires |
+| Première erreur conservée, révisions et progression des paliers | Vérifiés par tests unitaires et navigateur |
+| Rédaction hors ligne, correction IA valide et invalide | Vérifiées (API simulée) |
+| Dictée : lecture requise et mots ajoutés pénalisés | Vérifiée avec une voix simulée |
+| Oral : refus du microphone | Vérifié ; aucune activité enregistrée. Capture et écoute réelles à tester sur l'appareil utilisateur |
+| Dispositif C1 et veille existants | Scénarios de régression réussis |
+
+Environnement : Node.js 24.24.0, Playwright et Chromium headless. Aucun appel réel à Gemini ou Firebase dans les tests. La présence d'un micro physique, la voix locale disponible, le traitement effectif par Gemini et la compatibilité avec tous les navigateurs n'ont pas été vérifiés. Le résultat pédagogique ne constitue pas une calibration CECRL.
+
+Les tests du moteur se trouvent dans `tests/adaptive.test.js`, les sept scénarios navigateur dans `tests/adaptive.spec.js`. Commandes : `npm ci`, `npm test`, `npm run prepare:pages`, `npx playwright install chromium`, `npm run test:e2e`.
+
+---
+
 # Vérifications de LexAscend 0.4 — expérience utilisateur et veille (27 décembre 2026)
 
 Base locale : version C1 publiée, commit `37436180feeaccc42f24e7cc2b9857d64085c165`. Pas d’écriture GitHub pour cette étape.
