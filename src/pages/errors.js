@@ -1,4 +1,5 @@
 // LexAscend — pages/errors.js
+import { renderObservedErrorSummary } from "./pedagogy.js";
 import { addCardQuick } from "./culture.js";
 import { resolveError } from "../services/progression.js";
 import { saveState } from "../services/storage.js";
@@ -6,6 +7,7 @@ import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML } from "../utils/dom.js";
 
 export function renderErrorLog() {
+  renderObservedErrorSummary();
   const fl = $('err-filter')?.value || 'OPEN';
   const rows = (appState.profile.errorLog || []).filter(e => fl==='ALL' ? true : fl==='OPEN' ? !e.resolved : e.type===fl);
   setHTML('err-list', rows.map(e => `<div class="p-3.5 rounded-lg border ${e.resolved?'border-hairline opacity-60 bg-paper/35':'border-burgundy/30 bg-surface'} space-y-1.5 card-paper">

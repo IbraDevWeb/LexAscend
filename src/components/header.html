@@ -1,7 +1,7 @@
-    <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
+    <header id="lex-global-header" class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="md:hidden w-7 h-7 rounded bg-oxford text-white flex items-center justify-center font-serif font-semibold text-sm shrink-0">L</span>
-        <p id="hdr-view-label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Vue d’ensemble</p>
+        <button type="button" data-view="dashboard" class="md:hidden lex-mobile-brand" aria-label="LexAscend, accueil"><span>Lex<span>Ascend</span></span></button>
+        <p id="hdr-view-label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Accueil</p>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button type="button" id="btn-hdr-search" title="Rechercher (Ctrl+K)" aria-label="Rechercher (Ctrl+K)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford text-xs text-muted hover:text-ink transition">
@@ -19,10 +19,10 @@
         </button>
         <span id="hdr-focus-pill" class="hidden font-mono text-[10px] px-2 py-1 rounded bg-gold-pale border border-gold/40 text-gold font-semibold">×1.5 · 15:00</span>
         <span id="hdr-timer-pill" class="hidden sm:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">25:00</span>
-        <span id="hdr-grade" class="hidden lg:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">Legal Intern</span>
-        <span id="hdr-credits" class="font-mono text-[10px] px-2 py-1 rounded bg-gold-pale text-gold font-semibold border border-gold/30">50 Cr</span>
-        <span id="hdr-cefr" class="font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold" title="C1 non évalué">C1 —</span>
-        <span id="hdr-streak" class="font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
+        <span id="hdr-grade" class="lex-legacy-header hidden lg:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">Legal Intern</span>
+        <span id="hdr-credits" class="lex-legacy-header font-mono text-[10px] px-2 py-1 rounded bg-gold-pale text-gold font-semibold border border-gold/30">50 Cr</span>
+        <span id="hdr-cefr" class="lex-legacy-header font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold" title="C1 non évalué">C1 —</span>
+        <span id="hdr-streak" class="lex-legacy-header font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
       </div>
     </header>
 

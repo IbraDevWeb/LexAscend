@@ -1,5 +1,6 @@
 // LexAscend — pages/exercises.js
 import { ADVANCED_REDLINES, BLUF_TASKS, EXERCISES, MATCH_SETS, REDLINES, UPGRADES } from "../data/exercises.js";
+import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
 import { trackPractice } from "../services/adaptive-tracking.js";
 import { speakText } from "../services/audio.js";
 import { addXP, logError, resolveError } from "../services/progression.js";
@@ -21,19 +22,20 @@ export function renderExercise() {
   if (appState.exIdx >= list.length) appState.exIdx = 0; if (appState.exIdx < 0) appState.exIdx = list.length - 1;
   const x = list[appState.exIdx], already = !!appState.profile.exMastered[x.id];
   setText('ex-counter', `${appState.exIdx+1} / ${list.length}`);
-  const opts = x.opts.map((o, i) => ({ o, ok: i === x.a })).sort((a, b) => (x.id + a.o).localeCompare(x.id + b.o));
+  const opts = x.opts.map((o, i) => ({ o, index:i, ok: i === x.a })).sort((a, b) => (x.id + a.o).localeCompare(x.id + b.o));
   setHTML('ex-card', `
     <div class="flex justify-between font-mono text-[10px] uppercase"><span class="text-oxford font-semibold">${escHtml(x.lvl)} · ${escHtml(x.cat)}</span><span class="${already?'text-oxford font-semibold':'text-muted'}">${already?'Mode révision (déjà maîtrisé ✓)':'Nouveau'}</span></div>
     <p class="font-serif text-xl sm:text-2xl leading-snug">${escHtml(x.q)}</p>
-    <div class="space-y-2 text-xs">${opts.map((op, i) => `<button type="button" data-qok="${op.ok?1:0}" class="btn-ex-opt w-full text-left p-3.5 rounded-lg border border-hairline bg-paper/45 hover:border-oxford font-medium transition"><span class="font-mono text-muted mr-2">${i+1}.</span>${escHtml(op.o)}</button>`).join('')}</div>
+    <div class="space-y-2 text-xs">${opts.map((op, i) => `<button type="button" data-qok="${op.ok?1:0}" data-qindex="${op.index}" class="btn-ex-opt w-full text-left p-3.5 rounded-lg border border-hairline bg-paper/45 hover:border-oxford font-medium transition"><span class="font-mono text-muted mr-2">${i+1}.</span>${escHtml(op.o)}</button>`).join('')}</div>
     <div id="ex-fb" class="hidden p-3.5 rounded-lg border text-xs"></div>`);
   $$('.btn-ex-opt').forEach(b => on(b, 'click', () => handleExAnswer(x, b.dataset.qok === '1', b)));
 }
 
 export function handleExAnswer(x, ok, btn) {
-  trackPractice("qcm:"+x.id,{type:"objective",score:ok?100:0});
+  const selected=Number(btn.dataset.qindex);
+  trackPractice("qcm:"+x.id,{type:"objective",score:ok?100:0,...(Number.isInteger(selected)?{selected}:{})});
   const already = !!appState.profile.exMastered[x.id];
-  const fb = $('ex-fb'); if (fb) { fb.classList.remove('hidden'); fb.className = `p-3.5 rounded-lg border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `<strong>${ok?'Exact !':'À retenir :'}</strong> ${escHtml(x.exp)}`; }
+  const fb = $('ex-fb'); if (fb) { fb.classList.remove('hidden'); fb.className = `p-3.5 rounded-lg border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `<strong>${ok?'Exact !':'À retenir :'}</strong> ${escHtml(x.exp)}${feedbackHTML("qcm:"+x.id,selected,{includeExplanation:false})}`; bindFeedback(fb); }
   btn.classList.add(ok ? 'border-oxford' : 'border-burgundy', ok ? 'bg-oxford-pale/50' : 'bg-burgundy-pale/50');
   if (!already) {
     appState.profile.attempted += 1; if (ok) appState.profile.correct += 1; appState.profile.weekly.qcm = (appState.profile.weekly.qcm || 0) + 1;

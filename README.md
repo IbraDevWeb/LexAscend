@@ -1,8 +1,10 @@
-# LexAscend — apprentissage adaptatif · v0.5
+# LexAscend — Édition · v0.8
 
-Version 0.5 : un parcours d’entraînement personnalisé s'ajoute à la v0.4 (architecture modulaire, évaluation C1 et veille anglophone). Développée à partir de la version publiée au commit `ae63837540013c3508b96c2c7bfa8cca94acf17d`. Cette livraison locale n'a pas été poussée sur GitHub.
+Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
-Voir [APPRENTISSAGE_ADAPTATIF.md](APPRENTISSAGE_ADAPTATIF.md) pour le moteur pédagogique, [VEILLE.md](VEILLE.md) pour la veille et ses sources, [EVALUATION_C1.md](EVALUATION_C1.md) pour le protocole C1 et [TESTS.md](TESTS.md) pour les vérifications.
+Voir [DIRECTION_ARTISTIQUE_EDITION.md](DIRECTION_ARTISTIQUE_EDITION.md) pour les choix et les références, [IDENTITE_ET_ONBOARDING.md](IDENTITE_ET_ONBOARDING.md) pour le fonctionnement hérité de l'onboarding et [TESTS.md](TESTS.md) pour les vérifications. Le design v0.7 décrit dans l'ancien document a été remplacé. Les fonctions pédagogiques restent décrites dans [EXCELLENCE_PEDAGOGIQUE.md](EXCELLENCE_PEDAGOGIQUE.md), [APPRENTISSAGE_ADAPTATIF.md](APPRENTISSAGE_ADAPTATIF.md), [VEILLE.md](VEILLE.md) et [EVALUATION_C1.md](EVALUATION_C1.md).
+
+Cette livraison locale n'a pas été poussée sur GitHub.
 
 ## 1. Tester immédiatement sur Windows
 
@@ -39,6 +41,14 @@ Les données locales sont liées à l'origine web : celles du site GitHub Pages 
 - La clé Gemini et la configuration Firebase ne sont pas incluses dans cet export. Renseigner une clé de test personnelle si nécessaire ; préférer un projet Firebase de test.
 
 Les appels Gemini, la synchronisation Firebase, les articles originaux de veille et les photos d'archives restent des fonctionnalités réseau. Les deux nouvelles illustrations et les métadonnées de veille sont intégrées localement. Le reste de l'application, les styles et les polices sont disponibles localement.
+
+### Essayer la nouvelle identité et l’accueil
+
+Sur un profil neuf, choisir un palier estimé (ou « Je ne sais pas »), la durée puis une priorité facultative ; le vrai parcours démarre immédiatement. Il est possible de passer cette configuration. Le retour sur l’accueil propose ensuite de reprendre la séance enregistrée. Les profils déjà actifs ne sont pas forcés à recommencer. L’espace **Carrière & récompenses** contient les anciennes statistiques et le minuteur dans « Statistiques et outils de carrière ».
+
+### Essayer les nouveautés pédagogiques
+
+Dans le menu, ouvrir **Bilan & progrès**. Les corrections des QCM, les lectures et les dictées alimentent automatiquement le bilan. Les mini-leçons et les révisions ciblées ne nécessitent aucune API. Dans l’atelier de rédaction, une comparaison sans note est disponible localement ; la correction notée nécessite une clé Gemini et une demande explicite.
 
 ## 2. Développer et modifier le projet
 
@@ -80,7 +90,7 @@ LexAscend/
 │   ├── main.js                # point d'entrée de l'application
 │   ├── app/                   # navigation et liaison des événements
 │   ├── components/            # sidebar, header, modales, podcast, etc.
-│   ├── pages/                 # 13 écrans HTML + logique par fonctionnalité
+│   ├── pages/                 # 15 écrans HTML + logique par fonctionnalité
 │   ├── config/                # constantes, préférences, modèles d'API
 │   ├── data/                  # corpus et contenus pédagogiques existants
 │   ├── services/              # Gemini, audio/TTS, Firebase, stockage, XP, SM-2, PWA, évaluation C1
@@ -109,6 +119,13 @@ LexAscend/
 | Ajouter une fiche | `src/data/flashcards.js` |
 | Ajouter ou corriger un cours | `src/data/moocs.js` |
 | Modifier l'apparence du tableau de bord | `src/pages/dashboard.html` |
+| Modifier la configuration de départ et les états de l’accueil | `src/services/onboarding.js`, `src/pages/home.js` |
+| Régénérer le signe, les PNG et l’icône du kit | `node scripts/generate-brand-icon.mjs` |
+| Modifier les notions, mini-leçons et exercices de transfert | `src/data/pedagogy.js` |
+| Modifier les indicateurs, lacunes et comparaisons | `src/services/learning-analytics.js` |
+| Modifier la grille de rédaction et la validation IA | `src/services/writing-lab.js` |
+| Modifier les séances et révisions ciblées | `src/services/adaptive-engine.js` |
+| Modifier l’interface de Bilan & progrès | `src/pages/pedagogy.html`, `src/pages/pedagogy.js` |
 | Modifier les sources de veille | `src/data/watch-sources.json` |
 | Collecte et publication de la veille | `scripts/update-watch.py`, `.github/workflows/watch.yml` |
 | Modifier les sujets C1 et leurs grilles | `src/data/assessment.js` |

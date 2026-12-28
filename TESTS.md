@@ -1,3 +1,69 @@
+# Vérifications de LexAscend 0.8 — édition (28 décembre 2026)
+
+Base : version locale 0.7. Aucun push pendant cette livraison.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation de production et fichiers GitHub Pages | Réussie ; 30 assets locaux précachés |
+| Tests unitaires | 45/45 réussis |
+| Scénarios de régression Playwright sur build final | 42/42 réussis |
+| Accueil, mot-symbole typographique, illustration et onboarding | Vérifiés |
+| Mouvement décoratif et préférence de mouvement réduit | Vérifiés |
+| Largeurs de 320, 390, 1024 et 1366 px | Aucun débordement horizontal du document ni erreur JavaScript observés lors des contrôles de l'accueil |
+
+Illustration architecturale de synthèse générée par IA, intégrée localement. Vérifications dans Chromium headless ; Gemini et Firebase simulés, sans clés API réelles. Le lanceur Windows et les autres navigateurs restent à vérifier sur l'appareil cible.
+
+Commandes : `npm ci`, `npm test`, `npm run prepare:pages`, `npx playwright install chromium`, `npm run test:e2e`.
+
+---
+
+# Vérifications de LexAscend 0.7 — identité, ergonomie et onboarding (28 décembre 2026)
+
+Base : version locale v0.6 (Excellence pédagogique et analytique). Aucun push pendant cette livraison.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation de production et fichiers GitHub Pages | Réussie ; 29 assets locaux précachés |
+| Tests unitaires anciens et nouveaux | 45/45 réussis (5 nouveaux) |
+| Tests Playwright sur build final | 42/42 réussis (35 scénarios précédents + 7 nouveaux) |
+| Premier accueil et absence de résultats fictifs | Vérifiés ; les widgets de carrière ont été déplacés |
+| Onboarding à deux étapes et entrée directe dans le moteur | Vérifiés avec palier explicite et bilan de départ |
+| Passage facultatif, retour et relance | Vérifiés après actualisation |
+| Profil ancien avec 0 XP mais observations | Configuration non imposée et résultats antérieurs préservés |
+| Statistiques déplacées, minuteur et accès au binôme | Vérifiés |
+| Logo local, affichage mobile et animations réduites | Vérifiés ; 320 et 390 px sans débordement horizontal constaté |
+| Tests de régression pédagogique, C1, veille, sauvegarde et PWA | Réussis |
+
+Environnement : Node.js 24.24.0, Playwright et Chromium headless. Contrôle visuel sur ordinateur 1366 × 920 et mobile 390 × 844, contrôle de largeur à 320 et 1024 px. Aucune clé API réelle utilisée : Gemini, Firebase et certains usages audio sont simulés. Le lanceur Windows, les moteurs de navigateur autres que Chromium, les services externes et la compatibilité avec tous les périphériques restent à essayer sur l'appareil cible.
+
+Tests nouveaux : `tests/onboarding.test.js`, `tests/design.spec.js`. Commandes de reproduction : `npm ci`, `npm test`, `npm run prepare:pages`, `npx playwright install chromium`, `npm run test:e2e`.
+
+---
+
+# Vérifications de LexAscend 0.6 — excellence pédagogique et analytique (28 décembre 2026)
+
+Base : v0.5 publiée, commit `59d4847491ddda5a99cb30b5192329edc7d5f112`. Aucune écriture GitHub pendant cette livraison.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation de production et fichiers GitHub Pages | Réussie ; 29 assets locaux précachés |
+| Tests unitaires anciens et nouveaux | 40/40 réussis (13 nouveaux tests) |
+| Tests Playwright sur build final | 35/35 réussis (28 scénarios précédents + 7 nouveaux) |
+| Contrôle visuel ordinateur et mobile | Contrôlé sur écrans 1366 × 920 et 390 × 844 ; test de non-débordement réussi |
+| Tableau de bord vide, périodes, export CSV | Vérifiés sans données fabriquées |
+| QCM, choix d’origine et révisions ciblées | Vérifiés ; la première observation de la journée prévaut |
+| Lecture, passage justificatif et correction détaillée | Vérifiés |
+| Statuts des lacunes, dates et consolidation | Vérifiés ; deux réussites ultérieures distinctes requises |
+| Atelier hors ligne | Réécriture réelle exigée, modèle sans note, texte non sauvegardé |
+| Atelier avec IA | Réponse valide et invalide simulées ; extrait absent refusé, comparaison des deux jets et métadonnées privées vérifiées |
+| Navigation mobile, anciennes fonctionnalités, PWA | Scénarios de régression réussis |
+
+Environnement : Node.js 24.24.0, Playwright et Chromium headless. Les tests visiteurs n'appellent pas réellement Gemini ni Firebase, et utilisent notamment des simulations de synthèse vocale. La qualité de l'évaluation par un vrai modèle Gemini, le microphone physique, l'impression sur les différents navigateurs et le lanceur Windows doivent être vérifiés sur l'appareil utilisateur. Les seuils de suivi sont des conventions d'entraînement et non une calibration psychométrique ou une certification CECRL.
+
+Tests supplémentaires : `tests/pedagogy.test.js`, `tests/pedagogy.spec.js`. Commandes de reproduction : `npm ci`, `npm test`, `npm run prepare:pages`, `npx playwright install chromium`, `npm run test:e2e`.
+
+---
+
 # Vérifications de LexAscend 0.5 — apprentissage adaptatif (28 décembre 2026)
 
 Base : v0.4 publiée, commit `ae63837540013c3508b96c2c7bfa8cca94acf17d`. Aucun push n'a été effectué au cours de cette livraison.

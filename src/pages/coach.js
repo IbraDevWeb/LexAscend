@@ -1,3 +1,6 @@
+import { renderHome } from "./home.js";
+import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
+import { TOPICS } from "../data/pedagogy.js";
 import { SKILLS,LEVELS,DURATIONS,taskFor,planSession,skillSummary,recommendedLevel,reviewCounts,isFinished,isComplete,currentStep,finishStep,skipStep,abandonSession,itemStatus,dayKey } from '../services/adaptive-engine.js';
 import { appState } from '../state/store.js';
 import { saveState } from '../services/storage.js';
@@ -28,13 +31,7 @@ export function leaveCoach(){
 function active(s,t){return appState.currentView==='coach'&&a().session?.id===s.id&&currentStep(a().session)?.key===t.key;}
 function resultText(r){return r.type==='objective'?`${r.score} % · résultat objectif`:r.type==='ai'?`${r.score}/100 · note formative IA`:r.type==='self'?({again:'À revoir',hard:'Difficile',master:'Mémorisé'}[r.rating]+' · auto-évaluation'):'Production effectuée · non notée';}
 function statusText(s){return isComplete(s)?'Terminée':s.abandoned?'Abandonnée':isFinished(s)?'Partielle':'En cours';}
-export function renderCoachSummary(){
-  const state=a(), p=appState.profile, counts=reviewCounts(state,p),s=state.session;
-  const text=s&&!isFinished(s)?`Votre séance est en cours : ${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} activités effectuées.`:counts.due?`${counts.due} révision(s) à échéance. Votre prochaine séance en tiendra compte.`:state.attempts.length?`Votre prochaine séance est adaptée à ${state.attempts.length} résultat(s) d’entraînement.`:'Commencez par un bilan de départ ou choisissez votre première séance.';
-  setHTML('dash-reco',`<span><strong>Votre parcours :</strong> ${h(text)}</span><button type="button" id="dash-coach-link" class="coach-primary">${s&&!isFinished(s)?'Reprendre':'Ouvrir mon parcours'} →</button>`);
-  on('dash-coach-link','click',()=> $('btn-start-guided')?.click());
-  setText('dash-guided-duration',`(${state.settings.minutes} min)`);
-}
+export function renderCoachSummary(){renderHome();}
 function renderStats(){
   const state=a(), counts=reviewCounts(state,appState.profile);
   setHTML('coach-header-counts',`<div><strong>${counts.due}</strong><span>Révisions dues</span></div><div><strong>${counts.errors}</strong><span>Items à renforcer</span></div><div><strong>${state.history.filter(isComplete).length}</strong><span>Séances terminées</span></div>`);
@@ -42,7 +39,7 @@ function renderStats(){
     const v=skillSummary(state,skill),lvl=recommendedLevel(state,skill);
     return `<div class="coach-skill"><p class="font-medium text-sm">${h(label)}</p><p class="coach-score">${v.score===null?'—':v.score+' %'}<span>${v.score===null?'Pas de note objective':v.scored+' item(s) noté(s)'}</span></p>${v.score===null?'':`<div class="coach-meter"><i style="width:${v.score}%"></i></div>`}<p class="text-xs text-muted">${v.count?v.count+' activité(s) observée(s)':'Aucune activité observée'}${v.self?' · '+v.self+' auto-évaluation(s)':''}${v.practiced?' · '+v.practiced+' sans note':''}${v.aiCount?' · IA : '+v.aiScore+'/100 ('+v.aiCount+')':''}</p>${['grammar','vocabulary','listening'].includes(skill)?`<p class="text-xs text-oxford">Exercices ciblés : ${h(lvl)}</p>`:''}</div>`;
   }).join(''));
-  setHTML('coach-history',state.history.length?state.history.slice(-8).reverse().map(s=>`<div class="coach-history-row"><span><strong>${s.day.split('-').reverse().join('/')}</strong> · ${s.mode==='diagnostic'?'Bilan de départ':'Séance du jour'}</span><span>${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} · ${statusText(s)}</span></div>`).join(''):'<p class="text-sm text-muted">Aucune séance enregistrée pour le moment.</p>');
+  setHTML('coach-history',state.history.length?state.history.slice(-8).reverse().map(s=>`<div class="coach-history-row"><span><strong>${s.day.split('-').reverse().join('/')}</strong> · ${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Séance ciblée · '+h(TOPICS[s.topic]?.title||'Révision'):'Séance du jour'}</span><span>${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} · ${statusText(s)}</span></div>`).join(''):'<p class="text-sm text-muted">Aucune séance enregistrée pour le moment.</p>');
 }
 function start(mode){review=null;const s=planSession(a(),appState.profile,dayKey(),mode);persist();renderCoach();if(!s)status('Aucun nouvel item disponible pour ces réglages. Changez de compétence ou revenez après la prochaine échéance.');}
 function renderSetup(){
@@ -57,7 +54,7 @@ function renderSetup(){
 function resultPanel(t,r,extra=''){
   const due=t.kind==='flash'?appState.profile.fcSM2[t.id]?.due:itemStatus(a(),t.key).due;
   const model=t.kind==='choice'||t.kind==='reading'?t.opts[t.a]:t.kind==='dictation'?t.text:t.kind==='writing'?t.c1:t.kind==='speaking'?t.hint:t.fr;
-  return `<div class="coach-feedback" role="status"><p class="font-medium text-oxford">${h(resultText(r))}</p><p class="text-xs text-muted mt-1">${t.kind==='dictation'?'Correspondance des mots, ordre et mots ajoutés pris en compte.':t.kind==='speaking'?'Le fichier est éphémère. La qualité de l’expression n’a pas été évaluée.':r.type==='practice'?'Comparez votre production au modèle ; aucune compétence n’est déclarée acquise.':''}</p><h3 class="font-medium text-sm mt-3">${t.kind==='speaking'?'Points à couvrir':t.kind==='writing'?'Exemple de reformulation':'Réponse de référence'}</h3><p class="font-serif text-base mt-1" lang="en">${h(model)}</p>${t.explanation?`<p class="text-xs mt-2">${h(t.explanation)}</p>`:''}${extra}${due?`<p class="text-xs text-muted mt-3">Prochaine révision : ${h(due.split('-').reverse().join('/'))}</p>`:''}</div>`;
+  return `<div class="coach-feedback" role="status"><p class="font-medium text-oxford">${h(resultText(r))}</p><p class="text-xs text-muted mt-1">${t.kind==='dictation'?'Correspondance des mots, ordre et mots ajoutés pris en compte.':t.kind==='speaking'?'Le fichier est éphémère. La qualité de l’expression n’a pas été évaluée.':r.type==='practice'?'Comparez votre production au modèle ; aucune compétence n’est déclarée acquise.':''}</p><h3 class="font-medium text-sm mt-3">${t.kind==='speaking'?'Points à couvrir':t.kind==='writing'?'Exemple de reformulation':'Réponse de référence'}</h3><p class="font-serif text-base mt-1" lang="en">${h(model)}</p>${t.explanation?`<p class="text-xs mt-2">${h(t.explanation)}</p>`:''}${feedbackHTML(t.key,r.selected,{includeAnswer:false,includeExplanation:false})}${extra}${due?`<p class="text-xs text-muted mt-3">Prochaine révision : ${h(due.split('-').reverse().join('/'))}</p>`:''}</div>`;
 }
 function complete(s,t,r,extra=''){
   if(!active(s,t)||!finishStep(a(),s.id,t.key,r))return;
@@ -77,7 +74,7 @@ function renderSession(s){
   const completed=s.steps.filter(x=>x.status==='done').length, handled=s.steps.filter(x=>x.status!=='pending').length;
   const duration=s.steps.reduce((n,x)=>n+taskFor(x.key).minutes,0);
   setHTML('coach-workspace',`<div class="coach-session-layout"><section class="coach-panel card-paper space-y-4" aria-label="Activité actuelle">
-    <div class="flex flex-wrap items-center justify-between gap-2"><p class="section-eyebrow">${s.mode==='diagnostic'?'Bilan de départ':'Séance personnalisée'} · ~${duration} min</p><span class="text-xs font-medium text-oxford">${completed}/${s.steps.length} effectuées</span></div><div class="coach-meter"><i style="width:${100*completed/s.steps.length}%"></i></div>
+    <div class="flex flex-wrap items-center justify-between gap-2"><p class="section-eyebrow">${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Révision · '+h(TOPICS[s.topic]?.title||'Notion'):'Séance personnalisée'} · ~${duration} min</p><span class="text-xs font-medium text-oxford">${completed}/${s.steps.length} effectuées</span></div><div class="coach-meter"><i style="width:${100*completed/s.steps.length}%"></i></div>
     <div id="coach-activity"><p class="text-xs font-medium text-oxford">${h(SKILLS[t.skill])} · ${h(t.label)}</p><h2 class="font-serif text-2xl mt-2">${h(kinds[t.kind])}</h2></div>
     <div id="coach-task"></div><p id="coach-message" class="text-xs text-muted" role="status" aria-live="polite"></p>
     <div id="coach-actions" class="flex flex-wrap gap-2"></div>
@@ -85,6 +82,7 @@ function renderSession(s){
   ${handled<s.steps.length?btn('coach-abandon','Abandonner la séance'):''}<div id="coach-confirm"></div></aside></div>`);
   if(reviewing){
     setHTML('coach-task',resultPanel(t,review.result,review.extra));
+    bindFeedback($('coach-task'));
     setHTML('coach-actions',btn('coach-next',isFinished(s)?'Voir le bilan →':'Activité suivante →',true));
     on('coach-next','click',()=>{review=null;renderCoach();});
   }else{
@@ -99,7 +97,7 @@ function renderTask(s,t){
     const body=t.kind==='reading'?`<h3 class="font-serif text-lg">${h(t.title)}</h3><p lang="en" class="coach-passage">${h(t.body.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1'))}</p>`:'';
     const opts=t.opts.map((o,i)=>({o,i})).sort((a,b)=>a.o.localeCompare(b.o));
     setHTML('coach-task',`${body}<p class="font-serif text-xl my-3" lang="en">${h(t.q)}</p><div class="coach-options">${opts.map(o=>`<button type="button" class="coach-option" data-coach-choice="${o.i}" lang="en">${h(o.o)}</button>`).join('')}</div>`);
-    $$('[data-coach-choice]').forEach(b=>on(b,'click',()=>complete(s,t,{type:'objective',score:Number(b.dataset.coachChoice)===t.a?100:0})));
+    $$('[data-coach-choice]').forEach(b=>on(b,'click',()=>complete(s,t,{type:'objective',score:Number(b.dataset.coachChoice)===t.a?100:0,selected:Number(b.dataset.coachChoice)})));
   }else if(t.kind==='flash'){
     setHTML('coach-task',`<p class="text-sm text-muted">Retrouvez la traduction à voix haute ou mentalement, puis comparez.</p><div class="coach-flash font-serif text-2xl" lang="en">${h(t.en)}</div>${btn('coach-reveal','Afficher la traduction',true)}<div id="coach-flash-back"></div>`);
     on('coach-reveal','click',()=>{ $('coach-reveal').disabled=true;setHTML('coach-flash-back',`<div class="coach-feedback"><p class="font-serif text-xl">${h(t.fr)}</p><p class="text-sm mt-2" lang="en">${h(t.ex)}</p></div><p class="text-xs mt-3">Comment avez-vous retrouvé le mot ? (auto-évaluation)</p><div class="flex flex-wrap gap-2 mt-2">${btn('coach-flash-again','À revoir')}${btn('coach-flash-hard','Difficile')}${btn('coach-flash-master','Mémorisé',true)}</div>`);for(const r of ['again','hard','master'])on('coach-flash-'+r,'click',()=>complete(s,t,{type:'self',rating:r}));});
@@ -122,7 +120,9 @@ function renderDictation(s,t){
       audio=new Audio(url);audio.onended=()=>end(true);audio.onerror=()=>end(false);await audio.play();
     }catch{end(false);}
   });
-  on('coach-check','click',()=>{const value=$('coach-answer').value.trim();if(!listened||!value)return status('Écoutez et saisissez une transcription avant de corriger.');const r=diffLCS(t.text,value,true);const score=Math.round(100*r.ok/Math.max(r.total,value.split(/\s+/).length));complete(s,t,{type:'objective',score});});
+  on('coach-check','click',()=>{const value=$('coach-answer').value.trim();if(!listened||!value)return status('Écoutez et saisissez une transcription avant de corriger.');const r=diffLCS(t.text,value,true);const score=Math.round(100*r.ok/Math.max(r.total,value.split(/\s+/).length));const omitted=r.tokens.filter(x=>x.st==='miss').length,added=r.tokens.filter(x=>x.st==='extra').length;
+    const annotated=r.tokens.map(x=>`<span class="ped-dict-token ped-dict-${x.st}" title="${x.st==='ok'?'Correct':x.st==='miss'?'Manquant':'Ajouté'}">${h(x.t)}</span>`).join(' ');
+    complete(s,t,{type:'objective',score},`<div class="ped-feedback"><div class="ped-error-meta"><div><span>Mots corrects</span><strong>${r.ok}</strong></div><div><span>Manquants</span><strong>${omitted}</strong></div><div><span>Ajoutés</span><strong>${added}</strong></div></div><p lang="en" class="ped-example">${annotated}</p><p class="text-xs text-muted">Vert : correct · souligné : manquant · barré : ajouté. La transcription n’est pas conservée.</p><button type="button" class="ped-link" data-ped-topic="listening">Méthode d’écoute →</button></div>`);});
 }
 function renderWriting(s,t){
   setHTML('coach-task',`<p class="text-sm">Reformulez cette phrase dans un anglais juridique professionnel, sans changer son sens.</p><blockquote lang="en" class="coach-passage font-serif text-xl my-3">${h(t.b1)}</blockquote><label class="coach-input-label">Votre reformulation<textarea id="coach-answer" rows="5" maxlength="2500" placeholder="Write your revised sentence…"></textarea></label><div class="flex flex-wrap gap-2">${btn('coach-write','Comparer au modèle',true)}${getApiKey()?btn('coach-write-ai','Évaluer avec Gemini'):''}</div><p class="text-xs text-muted mt-2">${getApiKey()?'La correction Gemini transmet votre texte à Google uniquement si vous la demandez.':'Sans clé API : entraînement avec modèle, sans note automatique.'} N’incluez pas de données confidentielles.</p>`);

@@ -1,4 +1,5 @@
 // LexAscend — main.js
+import { bindHome } from "./pages/home.js";
 import { bindEvents } from "./app/events.js";
 import { switchView } from "./app/navigation.js";
 import { VIEWS } from "./config/settings.js";
@@ -28,6 +29,7 @@ loadLocalState();
 applyTheme(appState.profile.theme);
 
 bindEvents();
+bindHome();
 
 renderFoundation();
 

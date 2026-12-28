@@ -45,7 +45,7 @@ test('Dictée : lecture requise et mots ajoutés pénalisés (voix simulée)',as
  await coach(page,'listening');await expect(page.locator('#coach-check')).toBeDisabled();await page.locator('#coach-listen').click();await expect(page.locator('#coach-check')).toBeEnabled();
  const p=(await saved(page)).profile;const t=taskFor(p.adaptive.session.steps[0].key);
  await page.locator('#coach-answer').fill(t.text+' extra extra extra extra');await page.locator('#coach-check').click();
- await expect(page.locator('.coach-feedback')).toContainText('résultat objectif');const r=(await saved(page)).profile.adaptive.attempts[0].result;expect(r.score).toBeLessThan(100);expect(r.score).toBeGreaterThan(0);
+ await expect(page.locator('.coach-feedback')).toContainText('résultat objectif');await expect(page.locator('.ped-dict-extra')).toHaveCount(4);const r=(await saved(page)).profile.adaptive.attempts[0].result;expect(r.score).toBeLessThan(100);expect(r.score).toBeGreaterThan(0);
 });
 test('Oral : refus microphone n’enregistre aucune production',async({page})=>{
  await page.addInitScript(()=>{Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>Promise.reject(new Error('Permission denied'))}});});

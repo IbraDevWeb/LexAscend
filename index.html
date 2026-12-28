@@ -3,37 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1B4332" />
+  <meta name="theme-color" content="#F6F5F0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LexAscend" />
   <meta name="description" content="Préparation annuelle A2/B1 vers C1 en anglais juridique et culture de cabinet anglo-saxon." />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-BoeWzYZ3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-wNKX9eVY.css">
+  <script type="module" crossorigin src="./assets/index-DjwWVnA3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DaKfbRGI.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
   <aside class="hidden md:flex flex-col w-60 shrink-0 bg-sidebar border-r border-hairline h-screen sticky top-0 select-none">
     <div class="p-4 border-b border-hairline flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-md bg-oxford text-white flex items-center justify-center shrink-0">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-9h14M5 12l2-5 2 5m6 0l2-5 2 5M8 21h8"/></svg>
-      </div>
-      <div class="min-w-0">
-        <p class="font-serif text-lg font-semibold leading-none tracking-tight">LexAscend</p>
-        <p class="font-mono text-[9px] tracking-widest text-muted uppercase mt-1">Legal English · C1</p>
-      </div>
+      <button type="button" data-view="dashboard" class="lex-brand" aria-label="LexAscend, accueil">
+        <span><strong>Lex<span>Ascend</span></strong><small>Anglais juridique</small></span>
+      </button>
     </div>
     <nav class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 text-[13px]">
       <div class="space-y-0.5">
         <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Parcours</p>
-        <button type="button" data-view="dashboard" aria-current="page" class="nav-btn is-active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></svg><span class="truncate">Vue d’ensemble</span></button>
-        <button type="button" data-view="coach" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="8"/></svg><span class="truncate">Parcours personnalisé</span></button>
-        <button type="button" data-view="rewards" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.9z"/></svg><span class="truncate">Carrière &amp; Sceaux</span></button>
+        <button type="button" data-view="dashboard" aria-current="page" class="nav-btn is-active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></svg><span class="truncate">Accueil</span></button>
+        <button type="button" data-view="coach" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="8"/></svg><span class="truncate">Mon parcours</span></button>
+        <button type="button" data-view="pedagogy" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 15l4-5 4 3 4-7"/><path d="M17 6h3v3"/></svg><span class="truncate">Bilan &amp; progrès</span></button>
         <button type="button" data-view="foundations" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 15l4-4 4 3 6-7"/></svg><span class="truncate">Socle A2 → B1</span></button>
       </div>
       <div class="space-y-0.5">
@@ -47,7 +43,7 @@
         <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Pratique</p>
         <button type="button" data-view="exercises" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span class="truncate">Entraînement</span></button>
         <button type="button" data-view="flashcards" class="nav-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition">
-          <span class="flex items-center gap-2.5 min-w-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span class="truncate">Fiches SM-2</span></span>
+          <span class="flex items-center gap-2.5 min-w-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span class="truncate">Fiches de vocabulaire</span></span>
           <span id="side-fc-due" class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-oxford-pale text-oxford font-semibold">0</span>
         </button>
         <button type="button" data-view="dictation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6m3-9a8.5 8.5 0 010 12"/></svg><span class="truncate">Dictées audio</span></button>
@@ -56,6 +52,10 @@
           <span class="flex items-center gap-2.5 min-w-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span class="truncate">Carnet d’erreurs</span></span>
           <span id="side-err-cnt" class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-burgundy-pale text-burgundy font-semibold">0</span>
         </button>
+      </div>
+      <div class="space-y-0.5 lex-nav-secondary">
+        <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Espace carrière</p>
+        <button type="button" data-view="rewards" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9-4.3-4.1 5.9-.9z"/></svg><span class="truncate">Carrière &amp; récompenses</span></button>
         <button type="button" data-view="leaderboard" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M6 4h12v4a6 6 0 01-12 0V4z"/></svg><span class="truncate">Classement &amp; Duo</span></button>
       </div>
     </nav>
@@ -78,10 +78,10 @@
   <!-- MAIN WRAPPER -->
   <div class="flex-1 flex flex-col min-w-0">
     <!-- HEADER -->
-      <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
+      <header id="lex-global-header" class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="md:hidden w-7 h-7 rounded bg-oxford text-white flex items-center justify-center font-serif font-semibold text-sm shrink-0">L</span>
-        <p id="hdr-view-label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Vue d’ensemble</p>
+        <button type="button" data-view="dashboard" class="md:hidden lex-mobile-brand" aria-label="LexAscend, accueil"><span>Lex<span>Ascend</span></span></button>
+        <p id="hdr-view-label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Accueil</p>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button type="button" id="btn-hdr-search" title="Rechercher (Ctrl+K)" aria-label="Rechercher (Ctrl+K)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford text-xs text-muted hover:text-ink transition">
@@ -99,177 +99,104 @@
         </button>
         <span id="hdr-focus-pill" class="hidden font-mono text-[10px] px-2 py-1 rounded bg-gold-pale border border-gold/40 text-gold font-semibold">×1.5 · 15:00</span>
         <span id="hdr-timer-pill" class="hidden sm:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">25:00</span>
-        <span id="hdr-grade" class="hidden lg:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">Legal Intern</span>
-        <span id="hdr-credits" class="font-mono text-[10px] px-2 py-1 rounded bg-gold-pale text-gold font-semibold border border-gold/30">50 Cr</span>
-        <span id="hdr-cefr" class="font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold" title="C1 non évalué">C1 —</span>
-        <span id="hdr-streak" class="font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
+        <span id="hdr-grade" class="lex-legacy-header hidden lg:inline font-mono text-[10px] px-2 py-1 rounded border border-hairline bg-surface text-muted">Legal Intern</span>
+        <span id="hdr-credits" class="lex-legacy-header font-mono text-[10px] px-2 py-1 rounded bg-gold-pale text-gold font-semibold border border-gold/30">50 Cr</span>
+        <span id="hdr-cefr" class="lex-legacy-header font-mono text-[10px] px-2 py-1 rounded bg-oxford-pale text-oxford font-semibold" title="C1 non évalué">C1 —</span>
+        <span id="hdr-streak" class="lex-legacy-header font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
       </div>
     </header>
 
     <!-- CONTENT -->
 
-    <main id="main-content" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10">
+    <main id="main-content" class="flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10">
 
-        <!-- 1. VUE D'ENSEMBLE -->
-      <section id="view-dashboard" class="view-section space-y-5">
-        <div class="editorial-hero dashboard-hero">
-          <div class="editorial-copy">
-            <p id="dash-kicker" class="editorial-kicker">LEGAL INTERN · CLIFFORD CHANCE</p>
-            <h1 id="dash-greet" class="editorial-title">Bonjour, Élève-Avocat.</h1>
-            <p id="dash-title-badge" class="hidden hero-meta"></p>
-            <p>Construisez votre maîtrise de l’anglais juridique, une séance à la fois.</p>
-            <div class="hero-actions">
-              <button type="button" id="btn-start-guided" class="editorial-primary">Ma séance du jour <span id="dash-guided-duration">(20 min)</span> →</button>
-              <button type="button" id="btn-start-diag" class="editorial-secondary">Évaluation C1</button>
+  <section id="view-dashboard" class="view-section lex-home">
+  <div class="lex-home-heading">
+    <h1 id="dash-greet">Bonjour, Élève-Avocat.</h1>
+  </div>
+
+  <section class="lex-hero" aria-labelledby="dash-hero-title">
+    <div class="lex-hero-copy">
+      <div class="lex-hero-label"><span id="dash-kicker">Votre parcours</span></div>
+      <h2 id="dash-hero-title">Tout commence par un premier pas.</h2>
+      <p id="dash-hero-intro">Choisissez votre point de départ. Le parcours s’adaptera à vos réponses.</p>
+      <div id="welcome-flow" class="lex-welcome">
+        <div class="lex-welcome-top"><span id="welcome-step-indicator">Étape 1 sur 2</span><span class="lex-step-track" aria-hidden="true"><i></i><i id="welcome-step-bar"></i></span></div>
+        <div id="welcome-step-one">
+          <fieldset>
+            <legend>Quel palier souhaitez-vous travailler ?</legend>
+            <div class="lex-level-options">
+              <label><input type="radio" name="welcome-level" value="A2"><span>A2 <small>Bases</small></span></label>
+              <label><input type="radio" name="welcome-level" value="B1"><span>B1 <small>Intermédiaire</small></span></label>
+              <label><input type="radio" name="welcome-level" value="B2"><span>B2 <small>Autonome</small></span></label>
+              <label><input type="radio" name="welcome-level" value="C1"><span>C1 <small>Avancé</small></span></label>
+              <label class="lex-unknown-option"><input type="radio" name="welcome-level" value="unknown" checked><span>Je ne sais pas <small>Bilan de départ</small></span></label>
             </div>
+          </fieldset>
+          <div class="lex-welcome-actions" id="welcome-actions-one">
+            <button type="button" id="welcome-next" class="lex-bright">Continuer <span aria-hidden="true">→</span></button>
+            
           </div>
-          <div class="editorial-image"><img src="./media/lexascend-study.webp" alt="" width="1200" height="800" fetchpriority="high"></div>
         </div>
-
-        <div id="dash-reco" class="dashboard-recommendation"></div>
-        <div id="dash-diag-card" class="hidden bg-surface border border-slatex/35 rounded-xl p-4 sm:p-5 card-paper"></div>
-        <div class="dashboard-shortcuts">
-          <button type="button" data-view="moocs" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5c4-1 6-1 9 2 3-3 5-3 9-2v14c-4-1-6-1-9 2-3-3-5-3-9-2zM12 7v14"/></svg></span><span><strong>Se former</strong><small>Mini-MOOCs US &amp; UK</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="exercises" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m16 3 5 5L8 21H3v-5zM13 6l5 5"/></svg></span><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="flashcards" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="conversation" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <div id="welcome-step-two" hidden>
+          <fieldset>
+            <legend>De combien de temps disposez-vous ?</legend>
+            <div class="lex-duration-options">
+              <label><input type="radio" name="welcome-duration" value="10" checked><span>10 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="20"><span>20 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="30"><span>30 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="45"><span>45 min</span></label>
+            </div>
+          </fieldset>
+          <label class="lex-focus-label" for="welcome-focus">Priorité pour les séances suivantes</label>
+          <select id="welcome-focus"><option value="balanced">Toutes les compétences</option><option value="grammar">Grammaire</option><option value="vocabulary">Vocabulaire</option><option value="reading">Compréhension écrite</option><option value="listening">Compréhension orale</option><option value="writing">Expression écrite</option><option value="speaking">Expression orale</option></select>
+          <p id="welcome-mode-note" class="lex-welcome-note"></p>
+          <div class="lex-welcome-actions" id="welcome-actions-two"><button type="button" id="welcome-begin" class="lex-bright">Commencer <span aria-hidden="true">→</span></button><button type="button" id="welcome-back" class="lex-hero-link">← Retour</button></div>
         </div>
+        <p id="welcome-message" class="lex-welcome-note" role="status" aria-live="polite"></p>
+      </div>
+      <div id="dash-session-actions" class="lex-session-actions">
+        <button type="button" id="btn-start-guided" class="lex-bright"><span id="dash-guided-label">Accéder au parcours</span> <span id="dash-guided-duration"></span><span aria-hidden="true">→</span></button>
+        <button type="button" id="welcome-reopen" class="lex-hero-link" hidden>Configurer mon parcours</button>
+      </div>
+      <p id="dash-reco" class="lex-reco" aria-live="polite"></p>
+    </div>
+    <figure class="lex-hero-art" aria-hidden="true">
+      <img class="lex-editorial-image" src="./media/lexascend-architecture.webp" alt="" width="1200" height="900" fetchpriority="high">
+      <div class="lex-image-motion" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </figure>
+  </section>
 
-        <div class="dashboard-brief card-paper">
+  <div class="lex-home-main">
+    <section class="lex-learning" aria-labelledby="dash-study-title">
+      <div class="lex-section-heading"><h2 id="dash-study-title" class="lex-section-title">Bibliothèque d’activités</h2></div>
+      <div class="dashboard-shortcuts">
+          <button type="button" data-view="moocs" class="shortcut-card"><span><strong>Se former</strong><small>Mini-MOOCs US &amp; UK</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="exercises" class="shortcut-card"><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="flashcards" class="shortcut-card"><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="conversation" class="shortcut-card"><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        </div>
+    </section>
+    <section class="lex-learning-summary" aria-labelledby="dash-learning-title">
+      <div class="lex-section-heading"><h2 id="dash-learning-title" class="lex-section-title">Mon apprentissage</h2></div>
+      <div id="dash-learning-evidence"></div>
+      <button type="button" data-view="pedagogy" class="lex-outline lex-full">Voir mon bilan pédagogique <span aria-hidden="true">→</span></button>
+      <div class="lex-assessment-entry"><div><strong>Évaluation C1</strong><small id="kpi-cefr">Non évalué</small><span id="kpi-cefr-sub" class="sr-only"></span></div><button type="button" id="btn-start-diag" class="lex-text-action" aria-label="Ouvrir l’évaluation C1">Ouvrir →</button></div>
+      <details class="lex-assessment-details" id="dash-assessment-details" hidden><summary>Détails de l’évaluation</summary><div id="dash-diag-card" class="hidden"></div></details>
+    </section>
+  </div>
+  <div class="dashboard-brief">
           <div class="dashboard-brief-heading">
-            <div><p class="section-eyebrow" id="dash-watch-date">Veille anglophone</p><h2 class="font-serif text-2xl sm:text-3xl" lang="en">Legal &amp; Economic Briefing</h2></div>
-            <button type="button" data-view="watch" class="watch-primary">Explorer la veille →</button>
+            <div><h2 class="lex-section-title">Veille anglophone</h2><p id="dash-watch-date" class="lex-section-caption">Dernières publications</p></div>
+            <button type="button" data-view="watch" class="watch-primary">Voir la veille →</button>
           </div>
           <div id="dash-watch-list" class="dash-brief-grid"></div>
         </div>
-
-        <div class="dashboard-progress bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4">
-          <h2 class="font-serif text-2xl">Votre progression</h2>
-          <div class="space-y-1.5 pt-2 border-t border-hairline">
-            <div class="flex justify-between items-baseline text-xs">
-              <span>Progression annuelle vers <strong class="text-oxford">Equity Partner</strong></span>
-              <span id="dash-xp-txt" class="font-mono text-[11px] text-muted">0 / 25 000 XP (0%)</span>
-            </div>
-            <div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden">
-              <div id="dash-xp-bar" class="h-full bg-oxford transition-all duration-500" style="width:0%"></div>
-            </div>
-            <div class="flex justify-between font-mono text-[9px] text-muted">
-              <span>0</span><span>2k</span><span>5k</span><span>9,5k</span><span>14,5k</span><span>19,5k</span><span class="text-oxford font-semibold">25k XP</span>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex justify-between font-mono text-[10px] text-muted">
-              <span>OBJECTIF DU JOUR</span>
-              <span id="dash-daily-txt">0 / 100 XP</span>
-            </div>
-            <div class="h-1.5 rounded-full bg-paper overflow-hidden"><div id="dash-daily-bar" class="h-full bg-gold transition-all duration-500" style="width:0%"></div></div>
-          </div>
-          <div class="p-3.5 rounded-lg bg-paper/70 border border-hairline space-y-2">
-            <div class="flex justify-between items-center font-mono text-[10px]">
-              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Objectifs d’entraînement</span>
-              <span class="text-muted">Activité et entraînement</span>
-            </div>
-            <div id="dash-cefr-reqs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">XP Total</p>
-            <p id="kpi-xp" class="font-mono text-2xl font-semibold mt-1">0</p>
-            <p id="kpi-grade-sub" class="text-[11px] text-muted mt-0.5 truncate">Legal Intern</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Bilan C1 indicatif</p>
-            <p id="kpi-cefr" class="font-mono text-lg font-semibold text-oxford mt-1">Non évalué</p>
-            <p id="kpi-cefr-sub" class="text-[11px] text-muted mt-0.5">Évaluation formative</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Précision moyenne</p>
-            <p id="kpi-acc" class="font-mono text-2xl font-semibold mt-1">—</p>
-            <p id="kpi-acc-sub" class="text-[11px] text-muted mt-0.5">0 question traitée</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <div class="flex justify-between items-center"><p class="font-mono text-[9.5px] uppercase text-muted">Série active</p><span id="kpi-shields" class="font-mono text-[9.5px] text-slatex">1 bouclier</span></div>
-            <p id="kpi-streak" class="font-mono text-2xl font-semibold mt-1">1 j</p>
-            <div id="kpi-week-dots" class="flex gap-1 mt-1.5"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Quêtes du jour</h2>
-              <span id="dash-fc-due-pill" class="font-mono text-[10px] text-oxford font-semibold">0 fiche due</span>
-            </div>
-            <div id="dash-quests" class="space-y-2 text-xs"></div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Minuteur de session</h2>
-              <span class="font-mono text-[10px] text-muted">+15 XP / session</span>
-            </div>
-            <p id="timer-display" class="font-mono text-4xl font-semibold text-center py-2 text-oxford">25:00</p>
-            <div class="flex justify-center gap-1.5 text-xs">
-              <button type="button" data-tmin="15" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">15m</button>
-              <button type="button" data-tmin="25" class="btn-tpreset px-2.5 py-1 rounded border border-oxford bg-oxford-pale/40 text-oxford font-medium">25m</button>
-              <button type="button" data-tmin="45" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">45m</button>
-            </div>
-            <div class="flex justify-center gap-2 pt-1 text-xs">
-              <button type="button" id="btn-timer-toggle" class="px-4 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Démarrer</button>
-              <button type="button" id="btn-timer-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">↺</button>
-            </div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Suivi binôme</h2>
-              <button type="button" id="btn-go-lb" class="font-mono text-[10px] text-oxford hover:underline">Classement →</button>
-            </div>
-            <div id="dash-partner" class="space-y-2.5 text-xs"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Répartition par compétence</h2>
-              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Quiz blanc →</button>
-            </div>
-            <div id="dash-skills" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Derniers sceaux</h2>
-              <button type="button" id="btn-go-rewards" class="font-mono text-[10px] text-oxford hover:underline">Voir les 24 →</button>
-            </div>
-            <div id="dash-badges-preview" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-
-        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline">
-            <div>
-              <p class="font-mono text-[9.5px] uppercase tracking-widest text-oxford font-semibold">Suivi analytique (6 semaines)</p>
-              <h2 class="font-serif text-xl font-medium">Courbes de progression &amp; temps réel</h2>
-            </div>
-            <div class="flex items-center gap-3 font-mono text-[10px] text-muted">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-oxford/70"></span>XP / sem.</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-gold"></span>Précision %</span>
-            </div>
-          </div>
-          <div id="dash-analytics-chart" class="w-full overflow-x-auto"></div>
-          <div id="dash-analytics-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
-        </div>
-
-        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
-          <div class="flex justify-between items-center pb-2 border-b border-hairline">
-            <h2 class="font-serif text-xl font-medium">Feuille de route annuelle (4 trimestres)</h2>
-            <span class="font-mono text-[10px] text-muted">A2/B1 → C1</span>
-          </div>
-          <div id="dash-roadmap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
-        </div>
-      </section>
-
+  <div class="lex-career-link">
+    <div><strong>Votre espace carrière</strong><p>XP, sceaux, défis, récompenses et binôme.</p></div>
+    <button type="button" data-view="rewards" class="lex-outline">Ouvrir la carrière →</button>
+  </div>
+</section>
 
   <section id="view-coach" class="view-section hidden space-y-5">
   <header class="coach-header card-paper">
@@ -287,6 +214,21 @@
     <div id="coach-history"></div>
     <p class="text-xs text-muted">Les données du parcours et les résultats restent dans ce navigateur et dans votre export JSON. Les enregistrements oraux ne sont pas sauvegardés.</p>
   </section>
+</section>
+
+  <section id="view-pedagogy" class="view-section hidden space-y-5">
+  <header class="ped-header card-paper">
+    <div><p class="section-eyebrow">LEARNING REVIEW</p><h1 class="font-serif text-3xl sm:text-4xl font-medium">Excellence pédagogique</h1><p class="text-sm text-muted mt-2">Comprendre vos résultats, cibler vos lacunes et améliorer votre anglais juridique.</p></div>
+    <div class="ped-header-actions"><label for="ped-period">Période d’analyse</label><select id="ped-period"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select></div>
+  </header>
+  <div class="ped-tabs no-print" role="tablist" aria-label="Outils pédagogiques">
+    <button type="button" id="ped-tab-report" role="tab" data-ped-tab="report">Bilan de progression</button>
+    <button type="button" id="ped-tab-errors" role="tab" data-ped-tab="errors">Lacunes &amp; révisions</button>
+    <button type="button" id="ped-tab-lessons" role="tab" data-ped-tab="lessons">Mini-leçons</button>
+    <button type="button" id="ped-tab-writing" role="tab" data-ped-tab="writing">Atelier rédaction</button>
+  </div>
+  <div id="ped-content" role="tabpanel"></div>
+  <p class="text-xs text-muted">Indicateurs d’entraînement locaux, indépendants des XP et de l’évaluation C1. Aucune note de niveau n’est déduite des résultats de cette page.</p>
 </section>
 
         <!-- 2. CARRIÈRE & RÉCOMPENSES -->
@@ -403,8 +345,132 @@
             </div>
           </div>
         </div>
-      </section>
+        <details id="career-advanced" class="lex-career-details card-paper">
+          <summary><span><strong>Statistiques et outils de carrière</strong><small>XP, quêtes, minuteur, binôme et historique d’activité</small></span><span class="lex-disclosure-mark" aria-hidden="true">+</span></summary>
+          <div class="space-y-4 lex-career-content">
+<div class="dashboard-progress bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4">
+          <div class="ped-title-row"><div><h2 class="font-serif text-2xl">Votre progression</h2><p class="text-xs text-muted mt-1">Progression de carrière et récompenses (XP)</p></div><button type="button" data-view="pedagogy" class="coach-primary">Bilan pédagogique →</button></div>
+          <div class="space-y-1.5 pt-2 border-t border-hairline">
+            <div class="flex justify-between items-baseline text-xs">
+              <span>Progression annuelle vers <strong class="text-oxford">Equity Partner</strong></span>
+              <span id="dash-xp-txt" class="font-mono text-[11px] text-muted">0 / 25 000 XP (0%)</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden">
+              <div id="dash-xp-bar" class="h-full bg-oxford transition-all duration-500" style="width:0%"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[9px] text-muted">
+              <span>0</span><span>2k</span><span>5k</span><span>9,5k</span><span>14,5k</span><span>19,5k</span><span class="text-oxford font-semibold">25k XP</span>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-mono text-[10px] text-muted">
+              <span>OBJECTIF DU JOUR</span>
+              <span id="dash-daily-txt">0 / 100 XP</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-paper overflow-hidden"><div id="dash-daily-bar" class="h-full bg-gold transition-all duration-500" style="width:0%"></div></div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-paper/70 border border-hairline space-y-2">
+            <div class="flex justify-between items-center font-mono text-[10px]">
+              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Objectifs d’entraînement</span>
+              <span class="text-muted">Activité et entraînement</span>
+            </div>
+            <div id="dash-cefr-reqs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+          </div>
+        </div>
 
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
+            <p class="font-mono text-[9.5px] uppercase text-muted">XP Total</p>
+            <p id="kpi-xp" class="font-mono text-2xl font-semibold mt-1">0</p>
+            <p id="kpi-grade-sub" class="text-[11px] text-muted mt-0.5 truncate">Legal Intern</p>
+          </div>
+          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
+            <p class="font-mono text-[9.5px] uppercase text-muted">Précision moyenne</p>
+            <p id="kpi-acc" class="font-mono text-2xl font-semibold mt-1">—</p>
+            <p id="kpi-acc-sub" class="text-[11px] text-muted mt-0.5">0 question traitée</p>
+          </div>
+          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
+            <div class="flex justify-between items-center"><p class="font-mono text-[9.5px] uppercase text-muted">Série active</p><span id="kpi-shields" class="font-mono text-[9.5px] text-slatex">1 bouclier</span></div>
+            <p id="kpi-streak" class="font-mono text-2xl font-semibold mt-1">1 j</p>
+            <div id="kpi-week-dots" class="flex gap-1 mt-1.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 class="font-serif text-xl font-medium">Quêtes du jour</h2>
+              <span id="dash-fc-due-pill" class="font-mono text-[10px] text-oxford font-semibold">0 fiche due</span>
+            </div>
+            <div id="dash-quests" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 class="font-serif text-xl font-medium">Minuteur de session</h2>
+              <span class="font-mono text-[10px] text-muted">+15 XP / session</span>
+            </div>
+            <p id="timer-display" class="font-mono text-4xl font-semibold text-center py-2 text-oxford">25:00</p>
+            <div class="flex justify-center gap-1.5 text-xs">
+              <button type="button" data-tmin="15" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">15m</button>
+              <button type="button" data-tmin="25" class="btn-tpreset px-2.5 py-1 rounded border border-oxford bg-oxford-pale/40 text-oxford font-medium">25m</button>
+              <button type="button" data-tmin="45" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">45m</button>
+            </div>
+            <div class="flex justify-center gap-2 pt-1 text-xs">
+              <button type="button" id="btn-timer-toggle" class="px-4 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Démarrer</button>
+              <button type="button" id="btn-timer-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">↺</button>
+            </div>
+          </div>
+          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 class="font-serif text-xl font-medium">Suivi binôme</h2>
+              <button type="button" id="btn-go-lb" class="font-mono text-[10px] text-oxford hover:underline">Classement →</button>
+            </div>
+            <div id="dash-partner" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 class="font-serif text-xl font-medium">Répartition par compétence</h2>
+              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Quiz blanc →</button>
+            </div>
+            <div id="dash-skills" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-hairline">
+              <h2 class="font-serif text-xl font-medium">Derniers sceaux</h2>
+              <button type="button" id="btn-go-rewards" class="font-mono text-[10px] text-oxford hover:underline">Voir les 24 →</button>
+            </div>
+            <div id="dash-badges-preview" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline">
+            <div>
+              <p class="font-mono text-[9.5px] uppercase tracking-widest text-oxford font-semibold">Suivi analytique (6 semaines)</p>
+              <h2 class="font-serif text-xl font-medium">Courbes de progression &amp; temps réel</h2>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-[10px] text-muted">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-oxford/70"></span>XP / sem.</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-gold"></span>Précision %</span>
+            </div>
+          </div>
+          <div id="dash-analytics-chart" class="w-full overflow-x-auto"></div>
+          <div id="dash-analytics-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
+          <div class="flex justify-between items-center pb-2 border-b border-hairline">
+            <h2 class="font-serif text-xl font-medium">Feuille de route annuelle (4 trimestres)</h2>
+            <span class="font-mono text-[10px] text-muted">A2/B1 → C1</span>
+          </div>
+          <div id="dash-roadmap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+        </div>
+          </div>
+        </details>
+      </section>
 
         <!-- 3. SOCLE A2 → B1 -->
       <section id="view-foundations" class="view-section hidden space-y-5">
@@ -679,6 +745,7 @@
           <div id="upg-prompt" class="p-4 rounded-lg border border-hairline bg-paper/55 font-serif text-lg"></div>
           <textarea id="upg-input" rows="3" placeholder="Reformulez cette phrase en anglais juridique C1 de cabinet..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-base outline-none focus:border-oxford"></textarea>
           <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-upg-lab" class="coach-secondary">Atelier : correction détaillée &amp; réécriture →</button>
             <button type="button" id="btn-upg-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (Gemini)</button>
             <button type="button" id="btn-upg-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle C1</button>
             <button type="button" id="btn-upg-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
@@ -704,6 +771,7 @@
             <textarea id="bluf-input" rows="6" placeholder="Dear [Name],&#10;&#10;In summary, ..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-sm sm:text-base outline-none focus:border-oxford"></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-bluf-lab" class="coach-secondary">Atelier : réviser mon email →</button>
             <button type="button" id="btn-bluf-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (4 critères BLUF)</button>
             <button type="button" id="btn-bluf-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle Cabinet C1</button>
             <button type="button" id="btn-bluf-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
@@ -965,6 +1033,7 @@
             <button type="button" id="btn-err-purge" class="px-3 py-1.5 rounded border border-hairline hover:border-burgundy text-muted">Purger résolues</button>
           </div>
         </div>
+        <div id="ped-observed-errors" class="ped-panel card-paper"></div>
         <div id="err-drill-box" class="hidden bg-surface border border-oxford/40 rounded-xl p-5 card-paper space-y-3"></div>
         <div id="err-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
       </section>
@@ -1040,8 +1109,8 @@
     <!-- NAVIGATION MOBILE -->
   <nav id="mob-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-surface/95 backdrop-blur border-t border-hairline grid grid-cols-6 text-[9.5px] font-medium">
     <button type="button" data-view="dashboard" aria-current="page" class="mob-btn is-active flex flex-col items-center justify-center gap-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></svg><span>Accueil</span></button>
+    <button type="button" data-view="coach" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 15l4-4 4 3 6-7M15 7h4v4"/></svg><span>Parcours</span></button>
     <button type="button" data-view="moocs" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.2V19m0-12.8C10.2 4.8 6.8 4.4 3 5.5v12.8c3.8-1 7.2-.6 9 .7m0-12.8c1.8-1.4 5.2-1.8 9-.7v12.8c-3.8-1-7.2-.6-9 .7"/></svg><span>MOOCs</span></button>
-    <button type="button" data-view="exercises" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span>Exos</span></button>
     <button type="button" data-view="flashcards" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><span>Fiches</span></button>
     <button type="button" data-view="watch" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 3h16v18H4zM7 7h10M7 11h4m-4 4h10m-10 3h10"/></svg><span>Veille</span></button>
     <button type="button" id="btn-mob-more" class="flex flex-col items-center justify-center gap-0.5 text-muted"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg><span>Plus</span></button>
@@ -1050,11 +1119,13 @@
 
     <!-- TIROIR MOBILE « PLUS » -->
   <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end">
-    <div class="w-full bg-surface rounded-t-2xl border-t border-hairline p-5 space-y-3">
+    <div class="lex-mobile-sheet w-full bg-surface rounded-t-2xl border-t border-hairline p-5 space-y-3">
       <div class="flex justify-between items-center"><p class="font-serif text-lg font-medium">Toutes les sections</p><button type="button" id="btn-mob-close" class="px-2 py-1 text-muted">✕</button></div>
       <div class="grid grid-cols-2 gap-2 text-xs">
         <button type="button" data-view="coach" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium">Parcours personnalisé</button>
+        <button type="button" data-view="pedagogy" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium">Bilan &amp; progrès</button>
         <button type="button" data-view="rewards" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Carrière &amp; Sceaux</button>
+        <button type="button" data-view="exercises" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Entraînement</button>
         <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Socle A2 → B1</button>
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Culture &amp; Histoire</button>
         <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Mémento &amp; Modèles</button>

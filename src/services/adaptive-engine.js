@@ -1,4 +1,5 @@
 // Local formative learning planner. Scores are practice evidence, never CEFR certification.
+import { TOPICS, TRANSFER_TASKS, topicForTask, READING_FEEDBACK } from '../data/pedagogy.js';
 import { A2_VOCABULARY, A2_DICTATIONS } from '../data/adaptive.js';
 import { EXERCISES, UPGRADES } from '../data/exercises.js';
 import { FOUNDATIONS } from '../data/foundations.js';
@@ -12,12 +13,13 @@ export const LEVELS = ['A2','B1','B2','C1'];
 export const DURATIONS = [10,20,30,45];
 export const DEFAULT_SETTINGS = { minutes:20, focus:'balanced', level:'B1' };
 export const TASKS = [
+  ...TRANSFER_TASKS,
   ...A2_VOCABULARY.map(x=>({...x,key:'adaptive-vocabulary:'+x.id,skill:'vocabulary',kind:'choice',level:'A2',label:'A2 · vocabulaire de base',minutes:2,explanation:x.exp})),
   ...A2_DICTATIONS.map(x=>({...x,key:'adaptive-dictation:'+x.id,skill:'listening',kind:'dictation',level:'A2',label:'A2 · dictée courte',minutes:3})),
   ...FOUNDATIONS.map(x=>({...x, key:'foundation:'+x.id, skill:'grammar', kind:'choice', level:'A2', label:'Socle A2–B1', minutes:2, explanation:x.ex+' — '+x.rule})),
   ...EXERCISES.map(x=>({...x, key:'qcm:'+x.id, skill:x.cat==='Grammaire avancée'?'grammar':'vocabulary', kind:'choice', level:x.lvl, label:x.lvl, minutes:2, explanation:x.exp})),
   ...FLASHCARDS.map(x=>({...x, key:'flash:'+x.id, skill:'vocabulary', kind:'flash', label:x.deck, minutes:1})),
-  ...ARTICLES.map(x=>({...x, key:'reading:'+x.id, skill:'reading', kind:'reading', label:'Lecture juridique', minutes:3})),
+  ...ARTICLES.map(x=>({...x, key:'reading:'+x.id, ...READING_FEEDBACK[x.id], skill:'reading', kind:'reading', label:'Lecture juridique', minutes:3})),
   ...DICTATIONS.map(x=>({...x, key:'dictation:'+x.id, skill:'listening', kind:'dictation', level:x.lvl, label:x.lvl, minutes:4})),
   ...UPGRADES.map(x=>({...x, key:'writing:'+x.id, skill:'writing', kind:'writing', label:'Reformulation professionnelle', minutes:5})),
   ...[
@@ -40,12 +42,15 @@ const dateValid = x=>typeof x==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && day
 function settingsOf(s={}) { s=s||{}; return { minutes:DURATIONS.includes(s.minutes)?s.minutes:20, focus:Object.hasOwn(SKILLS,s.focus)?s.focus:'balanced', level:LEVELS.includes(s.level)?s.level:'B1' }; }
 function validResult(t,r) {
   if(!t||!r)return false;
-  if(['choice','reading','dictation'].includes(t.kind)) return r.type==='objective' && Number.isInteger(r.score) && r.score>=0 && r.score<=100 && (t.kind==='dictation'||[0,100].includes(r.score));
+  if(['choice','reading','dictation'].includes(t.kind)) {
+    if(r.type!=='objective'||!Number.isInteger(r.score)||r.score<0||r.score>100||(t.kind!=='dictation'&&![0,100].includes(r.score)))return false;
+    return r.selected===undefined || (t.kind!=='dictation'&&Number.isInteger(r.selected)&&r.selected>=0&&r.selected<t.opts.length&&(r.selected===t.a?100:0)===r.score);
+  }
   if(t.kind==='flash') return r.type==='self' && ['again','hard','master'].includes(r.rating);
   if(t.kind==='writing') return r.type==='practice' || (r.type==='ai' && Number.isInteger(r.score)&&r.score>=0&&r.score<=100);
   return t.kind==='speaking' && r.type==='practice';
 }
-function cleanResult(r) { return r.type==='objective'||r.type==='ai'?{type:r.type,score:r.score}:r.type==='self'?{type:'self',rating:r.rating}:{type:'practice'}; }
+function cleanResult(r) { return r.type==='objective'||r.type==='ai'?{type:r.type,score:r.score,...(r.type==='objective'&&Number.isInteger(r.selected)?{selected:r.selected}:{})}:r.type==='self'?{type:'self',rating:r.rating}:{type:'practice'}; }
 function cleanSession(s) {
   if(!s||!dateValid(s.day)||!Array.isArray(s.steps)||!s.steps.length||s.steps.length>45||typeof s.id!=='string') return null;
   const keys=new Set();
@@ -55,7 +60,7 @@ function cleanSession(s) {
     return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
   });
   if(steps.some(x=>!x))return null;
-  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':'daily',settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned};
+  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?'remediation':'daily',...(s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?{topic:s.topic}:{}),settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned};
 }
 export function normalizeAdaptive(raw) {
   const next=freshAdaptive(); if(!raw||typeof raw!=='object')return next;
@@ -141,7 +146,7 @@ export function planSession(state,profile={},day=dayKey(),mode='daily') {
   const steps=[],used=new Set();
   function pick(skill) {
     const target=recommendedLevel(state,skill,settings.level);
-    const candidates=TASKS.filter(t=>t.skill===skill&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
+    const candidates=TASKS.filter(t=>(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
       const s=statusFor(state,t,profile,day), distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
       // Do not schedule items before the next review date, or repeat the same item on the same day.
       if(s.today||(!s.dueNow&&s.due&&s.due>day))return null;
@@ -161,6 +166,23 @@ export function planSession(state,profile={},day=dayKey(),mode='daily') {
   }
   if(!steps.length)return null;
   const session={id:day+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),day,mode:diagnostic?'diagnostic':'daily',settings,steps,abandoned:false};
+  state.session=session;return session;
+}
+// Targeted remediation uses new transfer exercises as well as due observed items.
+export function planRemediation(state,topic,profile={},day=dayKey()) {
+  if(!Object.hasOwn(TOPICS,topic)||!dateValid(day))return null;
+  if(state.session&&!isFinished(state.session))return state.session;
+  let remaining=10;const steps=[];
+  const candidates=TASKS.filter(t=>topicForTask(t)===topic).map(t=>{
+    const s=statusFor(state,t,profile,day);
+    if(s.today||s.due&&s.due>day)return null;
+    const target=recommendedLevel(state,t.skill);
+    const distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
+    return {t,s,rank:(s.weak?200:s.dueNow?120:t.key.startsWith('transfer:')&&!s.last?70:35)-distance*12};
+  }).filter(Boolean).sort((a,b)=>b.rank-a.rank||a.t.key.localeCompare(b.t.key));
+  for(const {t,s} of candidates){if(t.minutes>remaining)continue;steps.push({key:t.key,reason:s.weak?'error':s.dueNow?'due':s.last?'review':'new',status:'pending'});remaining-=t.minutes;if(remaining<=0)break;}
+  if(!steps.length)return null;
+  const session={id:day+'-topic-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),day,mode:'remediation',topic,settings:{...settingsOf(state.settings),focus:'balanced',minutes:10},steps,abandoned:false};
   state.session=session;return session;
 }
 function archive(state,s) { if(isFinished(s)&&!state.history.some(h=>h.id===s.id))state.history=[...state.history,structuredClone(s)].slice(-30); }

@@ -1,6 +1,7 @@
 // LexAscend — pages/culture.js
 import { pickPlate, renderPlateHTML, wirePlates } from "../components/media-plates.js";
 import { COMMERCIAL_AWARENESS, TIMELINE } from "../data/culture.js";
+import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
 import { trackPractice } from "../services/adaptive-tracking.js";
 import { speakText } from "../services/audio.js";
 import { addXP } from "../services/progression.js";
@@ -21,7 +22,7 @@ export function renderArticle() {
   const pl = pickPlate(`${a.tag} ${a.title}`);
   const glossTerms = [];
   const richBody = escHtml(a.body).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, en, fr) => { glossTerms.push([en, fr]); return `<button type="button" data-gen="${escHtml(en)}" data-gfr="${escHtml(fr)}" class="gloss-inline">${escHtml(en)}</button>`; });
-  const opts = (a.opts || []).map((o, i) => ({ o, ok: i === a.a })).sort((x, y) => x.o.localeCompare(y.o));
+  const opts = (a.opts || []).map((o, i) => ({ o, index:i, ok: i === a.a })).sort((x, y) => x.o.localeCompare(y.o));
   setHTML('art-reader', `
     <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-hairline">
       <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">${escHtml(a.tag)}</p><h2 class="font-serif text-2xl font-medium">${escHtml(a.title)}</h2></div>
@@ -31,7 +32,7 @@ export function renderArticle() {
     <p class="font-serif text-base sm:text-lg leading-relaxed">${richBody}</p>
     <div id="art-gloss-pop" class="hidden p-3 rounded border border-gold/40 bg-gold-pale/45 flex flex-wrap justify-between items-center gap-2 text-xs"></div>
     <div class="flex flex-wrap gap-1.5 text-xs">${glossTerms.map(([en, fr]) => `<button type="button" data-gen="${escHtml(en)}" data-gfr="${escHtml(fr)}" class="px-2 py-1 rounded border border-hairline bg-paper hover:border-oxford font-mono text-[10px]">${escHtml(en)}</button>`).join('')}</div>
-    <div class="pt-3 border-t border-hairline space-y-2 text-xs"><p class="font-serif text-base">${escHtml(a.q)}</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${opts.map(op => `<button type="button" data-aqok="${op.ok?1:0}" class="btn-aq p-2.5 rounded border border-hairline bg-paper/50 hover:border-oxford text-left">${escHtml(op.o)}</button>`).join('')}</div><p id="art-qfb" class="hidden font-medium"></p></div>`);
+    <div class="pt-3 border-t border-hairline space-y-2 text-xs"><p class="font-serif text-base">${escHtml(a.q)}</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${opts.map(op => `<button type="button" data-aqok="${op.ok?1:0}" data-aqindex="${op.index}" class="btn-aq p-2.5 rounded border border-hairline bg-paper/50 hover:border-oxford text-left">${escHtml(op.o)}</button>`).join('')}</div><div id="art-qfb" class="hidden"></div></div>`);
   wirePlates($('art-reader'));
   on('btn-art-prev', 'click', () => { appState.artIdx -= 1; renderArticle(); });
   on('btn-art-next', 'click', () => { appState.artIdx += 1; renderArticle(); });
@@ -45,9 +46,10 @@ export function renderArticle() {
   }));
   $$('.btn-aq', $('art-reader')).forEach(b => on(b, 'click', () => {
     const ok = b.dataset.aqok === '1', fb = $('art-qfb');
-    trackPractice("reading:"+a.id,{type:"objective",score:ok?100:0});
-    if (fb) { fb.classList.remove('hidden'); fb.textContent = ok ? 'Exact ! Essai validé.' : 'Relisez le passage surligné.'; fb.className = `font-medium ${ok?'text-oxford':'text-burgundy'}`; }
-    if (ok) { if (!appState.profile.artRead[a.id]) { appState.profile.artRead[a.id] = true; appState.profile.daily.study = (appState.profile.daily.study || 0) + 1; addXP(15, 'culture', { cr:5 }); } playChime('ok'); renderArticle(); } else playChime('err');
+    const selected=Number(b.dataset.aqindex);
+    trackPractice("reading:"+a.id,{type:"objective",score:ok?100:0,selected});
+    if (fb) { fb.classList.remove('hidden'); fb.innerHTML = `<strong class="${ok?'text-oxford':'text-burgundy'}">${ok?'Exact ! Essai validé.':'Relisez le passage.'}</strong>${feedbackHTML('reading:'+a.id,selected)}`; bindFeedback(fb); }
+    if (ok) { if (!appState.profile.artRead[a.id]) { appState.profile.artRead[a.id] = true; appState.profile.daily.study = (appState.profile.daily.study || 0) + 1; addXP(15, 'culture', { cr:5 }); } playChime('ok'); const marker=$('art-list')?.querySelector('[data-ai="'+appState.artIdx+'"] span:last-child'); if(marker)marker.textContent='✓'; } else playChime('err');
   }));
 }
 

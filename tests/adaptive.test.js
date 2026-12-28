@@ -6,7 +6,7 @@ const day='2026-12-28', tomorrow='2026-12-29';
 const objective=score=>({type:'objective',score});
 test('Corpus, première séance équilibrée et budget respecté',()=>{
  const s=freshAdaptive(),p=planSession(s,{},day);
- assert.equal(TASKS.length,212);
+ assert.equal(TASKS.length,236);
  assert.equal(new Set(TASKS.map(t=>t.key)).size,TASKS.length);
  assert.equal(new Set(p.steps.map(x=>taskFor(x.key).skill)).size,6);
  assert.ok(p.steps.reduce((n,x)=>n+taskFor(x.key).minutes,0)<=20);

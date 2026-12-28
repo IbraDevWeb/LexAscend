@@ -1,3 +1,4 @@
+import { shouldOnboard } from "../services/onboarding.js";
 import { isScore, isFeedback, isTrainingRating } from "../services/training-rating.js";
 // LexAscend — app/events.js
 import { switchView } from "./navigation.js";
@@ -31,6 +32,7 @@ import { downloadPwaAsset } from "../services/pwa.js";
 import { rateSM2 } from "../services/spaced-repetition.js";
 import { saveState } from "../services/storage.js";
 import { applyTheme } from "../services/theme.js";
+import { openWritingLab, leavePedagogy } from "../pages/pedagogy.js";
 import { trackPractice } from "../services/adaptive-tracking.js";
 import { getDictations, getFlashcards } from "../state/content.js";
 import { createFreshProfile, normalizeProfile } from "../state/profile.js";
@@ -54,17 +56,17 @@ export function bindEvents() {
   on('btn-hdr-search', 'click', () => { $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); });
   on('btn-close-search', 'click', () => $('modal-search')?.classList.add('hidden'));
   on('sr-input', 'input', runGlobalSearch);
-  on('btn-start-guided', 'click', () => switchView('coach'));
+  on('btn-start-guided', 'click', () => { if(shouldOnboard(appState.profile)){appState.profile.onboarding={status:'skipped'};saveState(true,{cloud:false});} switchView('coach'); });
   on('btn-start-diag', 'click', openDiagnostic);
   on('btn-close-diag', 'click', () => closeDiagnostic());
   // Timer
-  $$('.btn-tpreset').forEach(b => on(b, 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesTotal = appState.sesRemain = Number(b.dataset.tmin) * 60; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); }));
+  $$('.btn-tpreset').forEach(b => on(b, 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; $('hdr-timer-pill')?.classList.remove('lex-timer-active'); appState.sesTotal = appState.sesRemain = Number(b.dataset.tmin) * 60; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); }));
   on('btn-timer-toggle', 'click', () => {
-    if (appState.sesRunning) { clearInterval(appState.sesTimer); appState.sesRunning = false; setText('btn-timer-toggle','Reprendre'); return; }
-    appState.sesRunning = true; setText('btn-timer-toggle','Pause');
-    appState.sesTimer = setInterval(() => { appState.sesRemain -= 1; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); if (appState.sesRemain <= 0) { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesRemain = appState.sesTotal; addXP(15,'oral',{cr:8}); toast('Session terminée ! +15 XP', 'gold'); playChime('level'); setText('btn-timer-toggle','Démarrer'); } }, 1000);
+    if (appState.sesRunning) { clearInterval(appState.sesTimer); appState.sesRunning = false; $('hdr-timer-pill')?.classList.remove('lex-timer-active'); setText('btn-timer-toggle','Reprendre'); return; }
+    appState.sesRunning = true; $('hdr-timer-pill')?.classList.add('lex-timer-active'); setText('btn-timer-toggle','Pause');
+    appState.sesTimer = setInterval(() => { appState.sesRemain -= 1; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); if (appState.sesRemain <= 0) { clearInterval(appState.sesTimer); appState.sesRunning = false; $('hdr-timer-pill')?.classList.remove('lex-timer-active'); appState.sesRemain = appState.sesTotal; addXP(15,'oral',{cr:8}); toast('Session terminée ! +15 XP', 'gold'); playChime('level'); setText('btn-timer-toggle','Démarrer'); } }, 1000);
   });
-  on('btn-timer-reset', 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; appState.sesRemain = appState.sesTotal; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); });
+  on('btn-timer-reset', 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; $('hdr-timer-pill')?.classList.remove('lex-timer-active'); appState.sesRemain = appState.sesTotal; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); });
   // Podcast
   on('btn-hdr-podcast', 'click', () => {
     const bar = $('podcast-bar');
@@ -145,6 +147,8 @@ export function bindEvents() {
   on('rl-mode-long', 'click', () => { appState.rlMode='long'; appState.rlLongFound=new Set(); renderRedline(); });
   on('btn-rl-prev', 'click', () => { if (appState.rlMode==='long') { appState.rlLongIdx-=1; appState.rlLongFound=new Set(); } else appState.rlIdx-=1; renderRedline(); });
   on('btn-rl-next', 'click', () => { if (appState.rlMode==='long') { appState.rlLongIdx+=1; appState.rlLongFound=new Set(); } else appState.rlIdx+=1; renderRedline(); });
+  on('btn-upg-lab','click',()=>openWritingLab('upgrade:'+UPGRADES[appState.upgIdx].id));
+  on('btn-bluf-lab','click',()=>openWritingLab('bluf:'+BLUF_TASKS[appState.blufIdx].id));
   // Upgrade C1 (anti-farming + C1 checklist)
   on('upg-select', 'change', e => { appState.upgIdx = UPGRADES.findIndex(x=>x.id===e.target.value); if (appState.upgIdx<0) appState.upgIdx=0; setVal('upg-input',''); $('upg-res')?.classList.add('hidden'); renderUpgrade(); });
   on('btn-upg-model', 'click', () => { const u = UPGRADES[appState.upgIdx], d = ($('upg-input')?.value||'').trim(), r = $('upg-res'); if (r) { r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><p class="font-mono text-[10px] uppercase text-oxford font-semibold mb-1">Modèle Cabinet C1</p><p class="font-serif text-base">${escHtml(u.c1)}</p></div>${d?buildC1ChecklistHtml(d,u.keys):''}`; } });
@@ -377,7 +381,7 @@ export function bindEvents() {
         else if (fbRaw !== prevFb) toast('Config Firebase modifiée — rechargez la page.', 'info');
       } else localStorage.removeItem(FIREBASE_CFG_STORAGE);
     } catch (err) { return toast(`Config Firebase invalide : ${err.message}`, 'err'); }
-    saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
+    saveState(); if(appState.currentView==='coach'||appState.currentView==='pedagogy')switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
   });
   on('btn-pwa-install', 'click', async () => {
     if (!appState.pwaDeferredPrompt) return;
@@ -402,7 +406,7 @@ export function bindEvents() {
       appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
       appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
       appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
-      applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
+      applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
     } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
   });
   on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
@@ -410,7 +414,7 @@ export function bindEvents() {
   on('btn-reset-confirm', 'click', () => {
     const nextRv = (appState.profile.resetVersion || 0) + 1;
     appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
-    applyTheme('oxford'); saveState(); if(appState.currentView==='coach')switchView('coach',{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+    applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(appState.currentView==='coach')switchView('coach',{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {

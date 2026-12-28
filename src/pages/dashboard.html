@@ -1,160 +1,87 @@
-      <!-- 1. VUE D'ENSEMBLE -->
-      <section id="view-dashboard" class="view-section space-y-5">
-        <div class="editorial-hero dashboard-hero">
-          <div class="editorial-copy">
-            <p id="dash-kicker" class="editorial-kicker">LEGAL INTERN · CLIFFORD CHANCE</p>
-            <h1 id="dash-greet" class="editorial-title">Bonjour, Élève-Avocat.</h1>
-            <p id="dash-title-badge" class="hidden hero-meta"></p>
-            <p>Construisez votre maîtrise de l’anglais juridique, une séance à la fois.</p>
-            <div class="hero-actions">
-              <button type="button" id="btn-start-guided" class="editorial-primary">Ma séance du jour <span id="dash-guided-duration">(20 min)</span> →</button>
-              <button type="button" id="btn-start-diag" class="editorial-secondary">Évaluation C1</button>
+<section id="view-dashboard" class="view-section lex-home">
+  <div class="lex-home-heading">
+    <h1 id="dash-greet">Bonjour, Élève-Avocat.</h1>
+  </div>
+
+  <section class="lex-hero" aria-labelledby="dash-hero-title">
+    <div class="lex-hero-copy">
+      <div class="lex-hero-label"><span id="dash-kicker">Votre parcours</span></div>
+      <h2 id="dash-hero-title">Tout commence par un premier pas.</h2>
+      <p id="dash-hero-intro">Choisissez votre point de départ. Le parcours s’adaptera à vos réponses.</p>
+      <div id="welcome-flow" class="lex-welcome">
+        <div class="lex-welcome-top"><span id="welcome-step-indicator">Étape 1 sur 2</span><span class="lex-step-track" aria-hidden="true"><i></i><i id="welcome-step-bar"></i></span></div>
+        <div id="welcome-step-one">
+          <fieldset>
+            <legend>Quel palier souhaitez-vous travailler ?</legend>
+            <div class="lex-level-options">
+              <label><input type="radio" name="welcome-level" value="A2"><span>A2 <small>Bases</small></span></label>
+              <label><input type="radio" name="welcome-level" value="B1"><span>B1 <small>Intermédiaire</small></span></label>
+              <label><input type="radio" name="welcome-level" value="B2"><span>B2 <small>Autonome</small></span></label>
+              <label><input type="radio" name="welcome-level" value="C1"><span>C1 <small>Avancé</small></span></label>
+              <label class="lex-unknown-option"><input type="radio" name="welcome-level" value="unknown" checked><span>Je ne sais pas <small>Bilan de départ</small></span></label>
             </div>
+          </fieldset>
+          <div class="lex-welcome-actions" id="welcome-actions-one">
+            <button type="button" id="welcome-next" class="lex-bright">Continuer <span aria-hidden="true">→</span></button>
+            
           </div>
-          <div class="editorial-image"><img src="/media/lexascend-study.webp" alt="" width="1200" height="800" fetchpriority="high"></div>
         </div>
-
-        <div id="dash-reco" class="dashboard-recommendation"></div>
-        <div id="dash-diag-card" class="hidden bg-surface border border-slatex/35 rounded-xl p-4 sm:p-5 card-paper"></div>
-        <div class="dashboard-shortcuts">
-          <button type="button" data-view="moocs" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5c4-1 6-1 9 2 3-3 5-3 9-2v14c-4-1-6-1-9 2-3-3-5-3-9-2zM12 7v14"/></svg></span><span><strong>Se former</strong><small>Mini-MOOCs US &amp; UK</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="exercises" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m16 3 5 5L8 21H3v-5zM13 6l5 5"/></svg></span><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="flashcards" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="conversation" class="shortcut-card"><span class="shortcut-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <div id="welcome-step-two" hidden>
+          <fieldset>
+            <legend>De combien de temps disposez-vous ?</legend>
+            <div class="lex-duration-options">
+              <label><input type="radio" name="welcome-duration" value="10" checked><span>10 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="20"><span>20 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="30"><span>30 min</span></label>
+              <label><input type="radio" name="welcome-duration" value="45"><span>45 min</span></label>
+            </div>
+          </fieldset>
+          <label class="lex-focus-label" for="welcome-focus">Priorité pour les séances suivantes</label>
+          <select id="welcome-focus"><option value="balanced">Toutes les compétences</option><option value="grammar">Grammaire</option><option value="vocabulary">Vocabulaire</option><option value="reading">Compréhension écrite</option><option value="listening">Compréhension orale</option><option value="writing">Expression écrite</option><option value="speaking">Expression orale</option></select>
+          <p id="welcome-mode-note" class="lex-welcome-note"></p>
+          <div class="lex-welcome-actions" id="welcome-actions-two"><button type="button" id="welcome-begin" class="lex-bright">Commencer <span aria-hidden="true">→</span></button><button type="button" id="welcome-back" class="lex-hero-link">← Retour</button></div>
         </div>
+        <p id="welcome-message" class="lex-welcome-note" role="status" aria-live="polite"></p>
+      </div>
+      <div id="dash-session-actions" class="lex-session-actions">
+        <button type="button" id="btn-start-guided" class="lex-bright"><span id="dash-guided-label">Accéder au parcours</span> <span id="dash-guided-duration"></span><span aria-hidden="true">→</span></button>
+        <button type="button" id="welcome-reopen" class="lex-hero-link" hidden>Configurer mon parcours</button>
+      </div>
+      <p id="dash-reco" class="lex-reco" aria-live="polite"></p>
+    </div>
+    <figure class="lex-hero-art" aria-hidden="true">
+      <img class="lex-editorial-image" src="/media/lexascend-architecture.webp" alt="" width="1200" height="900" fetchpriority="high">
+      <div class="lex-image-motion" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </figure>
+  </section>
 
-        <div class="dashboard-brief card-paper">
+  <div class="lex-home-main">
+    <section class="lex-learning" aria-labelledby="dash-study-title">
+      <div class="lex-section-heading"><h2 id="dash-study-title" class="lex-section-title">Bibliothèque d’activités</h2></div>
+      <div class="dashboard-shortcuts">
+          <button type="button" data-view="moocs" class="shortcut-card"><span><strong>Se former</strong><small>Mini-MOOCs US &amp; UK</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="exercises" class="shortcut-card"><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="flashcards" class="shortcut-card"><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="conversation" class="shortcut-card"><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        </div>
+    </section>
+    <section class="lex-learning-summary" aria-labelledby="dash-learning-title">
+      <div class="lex-section-heading"><h2 id="dash-learning-title" class="lex-section-title">Mon apprentissage</h2></div>
+      <div id="dash-learning-evidence"></div>
+      <button type="button" data-view="pedagogy" class="lex-outline lex-full">Voir mon bilan pédagogique <span aria-hidden="true">→</span></button>
+      <div class="lex-assessment-entry"><div><strong>Évaluation C1</strong><small id="kpi-cefr">Non évalué</small><span id="kpi-cefr-sub" class="sr-only"></span></div><button type="button" id="btn-start-diag" class="lex-text-action" aria-label="Ouvrir l’évaluation C1">Ouvrir →</button></div>
+      <details class="lex-assessment-details" id="dash-assessment-details" hidden><summary>Détails de l’évaluation</summary><div id="dash-diag-card" class="hidden"></div></details>
+    </section>
+  </div>
+  <div class="dashboard-brief">
           <div class="dashboard-brief-heading">
-            <div><p class="section-eyebrow" id="dash-watch-date">Veille anglophone</p><h2 class="font-serif text-2xl sm:text-3xl" lang="en">Legal &amp; Economic Briefing</h2></div>
-            <button type="button" data-view="watch" class="watch-primary">Explorer la veille →</button>
+            <div><h2 class="lex-section-title">Veille anglophone</h2><p id="dash-watch-date" class="lex-section-caption">Dernières publications</p></div>
+            <button type="button" data-view="watch" class="watch-primary">Voir la veille →</button>
           </div>
           <div id="dash-watch-list" class="dash-brief-grid"></div>
         </div>
-
-        <div class="dashboard-progress bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4">
-          <h2 class="font-serif text-2xl">Votre progression</h2>
-          <div class="space-y-1.5 pt-2 border-t border-hairline">
-            <div class="flex justify-between items-baseline text-xs">
-              <span>Progression annuelle vers <strong class="text-oxford">Equity Partner</strong></span>
-              <span id="dash-xp-txt" class="font-mono text-[11px] text-muted">0 / 25 000 XP (0%)</span>
-            </div>
-            <div class="h-2.5 rounded-full bg-paper border border-hairline overflow-hidden">
-              <div id="dash-xp-bar" class="h-full bg-oxford transition-all duration-500" style="width:0%"></div>
-            </div>
-            <div class="flex justify-between font-mono text-[9px] text-muted">
-              <span>0</span><span>2k</span><span>5k</span><span>9,5k</span><span>14,5k</span><span>19,5k</span><span class="text-oxford font-semibold">25k XP</span>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex justify-between font-mono text-[10px] text-muted">
-              <span>OBJECTIF DU JOUR</span>
-              <span id="dash-daily-txt">0 / 100 XP</span>
-            </div>
-            <div class="h-1.5 rounded-full bg-paper overflow-hidden"><div id="dash-daily-bar" class="h-full bg-gold transition-all duration-500" style="width:0%"></div></div>
-          </div>
-          <div class="p-3.5 rounded-lg bg-paper/70 border border-hairline space-y-2">
-            <div class="flex justify-between items-center font-mono text-[10px]">
-              <span id="dash-cefr-req-title" class="uppercase text-oxford font-semibold">Objectifs d’entraînement</span>
-              <span class="text-muted">Activité et entraînement</span>
-            </div>
-            <div id="dash-cefr-reqs" class="flex flex-wrap gap-1.5 text-[11px]"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">XP Total</p>
-            <p id="kpi-xp" class="font-mono text-2xl font-semibold mt-1">0</p>
-            <p id="kpi-grade-sub" class="text-[11px] text-muted mt-0.5 truncate">Legal Intern</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Bilan C1 indicatif</p>
-            <p id="kpi-cefr" class="font-mono text-lg font-semibold text-oxford mt-1">Non évalué</p>
-            <p id="kpi-cefr-sub" class="text-[11px] text-muted mt-0.5">Évaluation formative</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <p class="font-mono text-[9.5px] uppercase text-muted">Précision moyenne</p>
-            <p id="kpi-acc" class="font-mono text-2xl font-semibold mt-1">—</p>
-            <p id="kpi-acc-sub" class="text-[11px] text-muted mt-0.5">0 question traitée</p>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-4 card-paper">
-            <div class="flex justify-between items-center"><p class="font-mono text-[9.5px] uppercase text-muted">Série active</p><span id="kpi-shields" class="font-mono text-[9.5px] text-slatex">1 bouclier</span></div>
-            <p id="kpi-streak" class="font-mono text-2xl font-semibold mt-1">1 j</p>
-            <div id="kpi-week-dots" class="flex gap-1 mt-1.5"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Quêtes du jour</h2>
-              <span id="dash-fc-due-pill" class="font-mono text-[10px] text-oxford font-semibold">0 fiche due</span>
-            </div>
-            <div id="dash-quests" class="space-y-2 text-xs"></div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Minuteur de session</h2>
-              <span class="font-mono text-[10px] text-muted">+15 XP / session</span>
-            </div>
-            <p id="timer-display" class="font-mono text-4xl font-semibold text-center py-2 text-oxford">25:00</p>
-            <div class="flex justify-center gap-1.5 text-xs">
-              <button type="button" data-tmin="15" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">15m</button>
-              <button type="button" data-tmin="25" class="btn-tpreset px-2.5 py-1 rounded border border-oxford bg-oxford-pale/40 text-oxford font-medium">25m</button>
-              <button type="button" data-tmin="45" class="btn-tpreset px-2.5 py-1 rounded border border-hairline hover:border-oxford">45m</button>
-            </div>
-            <div class="flex justify-center gap-2 pt-1 text-xs">
-              <button type="button" id="btn-timer-toggle" class="px-4 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Démarrer</button>
-              <button type="button" id="btn-timer-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">↺</button>
-            </div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Suivi binôme</h2>
-              <button type="button" id="btn-go-lb" class="font-mono text-[10px] text-oxford hover:underline">Classement →</button>
-            </div>
-            <div id="dash-partner" class="space-y-2.5 text-xs"></div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="lg:col-span-2 bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Répartition par compétence</h2>
-              <button type="button" id="btn-go-mock" class="font-mono text-[10px] text-oxford hover:underline">Quiz blanc →</button>
-            </div>
-            <div id="dash-skills" class="space-y-2.5 text-xs"></div>
-          </div>
-          <div class="bg-surface border border-hairline rounded-lg p-5 card-paper space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-hairline">
-              <h2 class="font-serif text-xl font-medium">Derniers sceaux</h2>
-              <button type="button" id="btn-go-rewards" class="font-mono text-[10px] text-oxford hover:underline">Voir les 24 →</button>
-            </div>
-            <div id="dash-badges-preview" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-
-        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-hairline">
-            <div>
-              <p class="font-mono text-[9.5px] uppercase tracking-widest text-oxford font-semibold">Suivi analytique (6 semaines)</p>
-              <h2 class="font-serif text-xl font-medium">Courbes de progression &amp; temps réel</h2>
-            </div>
-            <div class="flex items-center gap-3 font-mono text-[10px] text-muted">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-oxford/70"></span>XP / sem.</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 bg-gold"></span>Précision %</span>
-            </div>
-          </div>
-          <div id="dash-analytics-chart" class="w-full overflow-x-auto"></div>
-          <div id="dash-analytics-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
-        </div>
-
-        <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-3">
-          <div class="flex justify-between items-center pb-2 border-b border-hairline">
-            <h2 class="font-serif text-xl font-medium">Feuille de route annuelle (4 trimestres)</h2>
-            <span class="font-mono text-[10px] text-muted">A2/B1 → C1</span>
-          </div>
-          <div id="dash-roadmap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
-        </div>
-      </section>
-
+  <div class="lex-career-link">
+    <div><strong>Votre espace carrière</strong><p>XP, sceaux, défis, récompenses et binôme.</p></div>
+    <button type="button" data-view="rewards" class="lex-outline">Ouvrir la carrière →</button>
+  </div>
+</section>

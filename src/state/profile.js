@@ -1,4 +1,6 @@
+import { normalizeOnboarding } from "../services/onboarding.js";
 // LexAscend — state/profile.js
+import { freshPedagogy, normalizePedagogy } from "../services/writing-lab.js";
 import { freshAdaptive, normalizeAdaptive } from "../services/adaptive-engine.js";
 import { normalizeHistory } from "../services/assessment.js";
 import { BLUF_TASKS, UPGRADES } from "../data/exercises.js";
@@ -22,7 +24,7 @@ export const createFreshProfile = (uid = 'local-user', keep = null) => ({
   weekly: { week: isoWeekKey(), xp:0, qcm:0, dict:0, mooc:0, claimed:{} },
   weeklyHist: {}, studyMinutes: 0,
   badges: { first: true }, badgesClaimed: {}, cases: [],
-  mockHistory: [], errorLog: [], diagnostic: null, adaptive: freshAdaptive(), assessmentHistory: [], assessmentSeen: {},
+  mockHistory: [], errorLog: [], diagnostic: null, adaptive: freshAdaptive(), pedagogy:freshPedagogy(), assessmentHistory: [], assessmentSeen: {}, onboarding:{status:'pending'},
   shadowDone: {}, partnerHistory: [], duels: [],
   secretNight: false, updatedAt: Date.now(), resetVersion: keep?.resetVersion || 0
 });
@@ -33,6 +35,8 @@ export function normalizeProfile(raw) {
   if (!Array.isArray(p.ownedThemes) || !p.ownedThemes.includes('oxford')) p.ownedThemes = ['oxford', ...(Array.isArray(p.ownedThemes) ? p.ownedThemes : [])];
   ['ownedTitles','cases','mockHistory','errorLog','partnerHistory','duels'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; });
   p.adaptive = normalizeAdaptive(p.adaptive);
+  p.pedagogy = normalizePedagogy(p.pedagogy);
+  p.onboarding = normalizeOnboarding(raw?.onboarding,p);
   p.assessmentHistory = normalizeHistory(p.assessmentHistory);
   p.assessmentSeen = Object.fromEntries(["A","B"].map(id=>[id, Math.max(Number.isInteger(p.assessmentSeen?.[id]) && p.assessmentSeen[id]>=0 ? p.assessmentSeen[id] : 0, ...p.assessmentHistory.filter(r=>r.formId===id).map(r=>r.attempt))]));
   // Migrate legacy week keys (2026-W5 -> 2026-W05)
