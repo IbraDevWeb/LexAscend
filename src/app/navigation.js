@@ -1,3 +1,4 @@
+import { motionView } from "../components/motion.js";
 // LexAscend — app/navigation.js
 import { renderPedagogy, leavePedagogy } from "../pages/pedagogy.js";
 import { renderCoach, leaveCoach } from "../pages/coach.js";
@@ -20,6 +21,7 @@ import { $, $$, setText } from "../utils/dom.js";
 
 export function switchView(id, {history = true} = {}) {
   if (!VIEWS[id]) return;
+  const changed=id!==appState.currentView;
   if (history && id !== appState.currentView) {
     const url = new URL(location.href);
     if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
@@ -50,4 +52,5 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'leaderboard') { renderLeaderboard(); renderDuels(); renderNego(); }
   syncUI();
   window.scrollTo({ top:0, behavior:'instant' });
+  motionView(id,VIEWS[id],changed);
 }

@@ -21,14 +21,14 @@
         </div>
         <div class="max-w-xl mx-auto space-y-4">
           <div class="flex justify-between font-mono text-[11px] text-muted"><span id="fc-counter">1 / 64</span><span id="fc-meta">Nouvelle fiche</span></div>
-          <div id="fc-scene" class="fc-scene h-72 sm:h-80 cursor-pointer select-none">
+          <div id="fc-scene" tabindex="0" role="group" aria-label="Fiche de vocabulaire. Espace pour retourner." class="fc-scene h-72 sm:h-80 cursor-pointer select-none">
             <div id="fc-inner" class="fc-inner">
-              <div class="fc-face bg-surface border border-hairline rounded-xl p-6 card-paper flex flex-col justify-between">
+              <div class="fc-face fc-front bg-surface border border-hairline rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span id="fc-front-tag" class="font-mono text-[10px] uppercase text-oxford font-semibold">M&amp;A</span><button type="button" id="btn-fc-tts" class="p-1.5 rounded border border-hairline hover:border-oxford text-muted hover:text-oxford" title="Écouter"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6"/></svg></button></div>
                 <p id="fc-front-text" class="font-serif text-3xl text-center font-medium px-2"></p>
                 <p class="font-mono text-[9.5px] uppercase text-center text-muted tracking-wider">Cliquez ou Espace pour retourner</p>
               </div>
-              <div class="fc-face fc-back bg-surface border border-oxford/40 rounded-xl p-6 card-paper flex flex-col justify-between">
+              <div inert aria-hidden="true" class="fc-face fc-back bg-surface border border-oxford/40 rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Réponse &amp; usage</span><span id="fc-ef" class="font-mono text-[10px] text-muted">EF 2.50</span></div>
                 <div class="text-center space-y-2.5 px-2">
                   <p id="fc-back-text" class="font-serif text-2xl sm:text-3xl font-medium text-oxford"></p>

@@ -1,3 +1,4 @@
+import { recordLocalSave } from "./sync-status.js";
 // LexAscend — services/storage.js
 import { STORAGE_KEY } from "../config/settings.js";
 import { syncUI } from "../pages/dashboard.js";
@@ -26,8 +27,8 @@ export function saveState(quiet = false, {cloud = true} = {}) {
   if (idx >= 0) appState.allProfiles[idx] = appState.profile; else appState.allProfiles.unshift(appState.profile);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }));
-    setHTML('sync-badge', `<span class="w-1.5 h-1.5 rounded-full bg-oxford inline-block"></span>${appState.cloudReady ? 'Cloud + Local' : 'Local'} · ${new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' })}`);
-  } catch {}
+    recordLocalSave(true);
+  } catch {recordLocalSave(false);}
   if (cloud && appState.cloudReady && appState.db && appState.auth?.currentUser) syncToCloud();
   if (!quiet) syncUI();
 }
@@ -37,6 +38,7 @@ export function loadLocalState() {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (raw?.profile) {
       appState.profile = normalizeProfile(raw.profile);
+      recordLocalSave(true);
       appState.visualMode = raw.visualMode || 'photo';
       appState.customMoocs = Array.isArray(raw.customMoocs) ? raw.customMoocs : [];
       appState.customArticles = Array.isArray(raw.customArticles) ? raw.customArticles : [];

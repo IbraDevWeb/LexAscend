@@ -1,3 +1,15 @@
+# Vérifications v0.9 — Mouvement éditorial et solde Cr
+
+| Vérification | Résultat |
+|---|---|
+| Tests unitaires (dont 4 nouveaux) | 49/49 réussis |
+| Compilation de production et fichiers GitHub Pages | Réussie |
+| Scénarios navigateur | Non exécutés : Chromium indisponible, téléchargement Playwright refusé par le réseau de cet environnement |
+
+Les quatre nouveaux scénarios de `tests/motion.spec.js` couvrent le solde Cr et le coffre, le fil d’Ariane et les groupes latéraux, la lecture et les fiches recto/verso, la frise et la fin de séance, ainsi que l’affichage mobile en mode mouvement réduit. Pour les exécuter : `npx playwright install chromium`, `npm run build`, puis `npm run test:e2e`.
+
+---
+
 # Vérifications de LexAscend 0.8 — édition (28 décembre 2026)
 
 Base : version locale 0.7. Aucun push pendant cette livraison.

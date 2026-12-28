@@ -1,3 +1,4 @@
+import { renderCreditBalance } from "../components/motion.js";
 // LexAscend — pages/dashboard.js
 import { renderCoachSummary } from "./coach.js";
 import { switchView } from "../app/navigation.js";
@@ -45,7 +46,7 @@ export function syncUI() {
   const p = appState.profile, g = getGrade(p.xp), training = getTrainingTier(p), nextTraining = getNextTrainingTier(p), assessment = assessHistory(p.assessmentHistory);
   setText('side-name', p.name); setText('side-firm', p.name==='Élève-Avocat'&&p.firm==='Clifford Chance'?'Profil personnel':p.firm); setText('side-initials', p.initials);
   setText('hdr-accent-lbl', p.accent === 'MIX' ? 'UK/US' : (p.accent || 'UK'));
-  setText('hdr-grade', g.name); setText('hdr-credits', `${p.credits || 0} Cr`);
+  setText('hdr-grade', g.name); setText('hdr-credits', `${p.credits || 0} Cr`); renderCreditBalance(p.credits);
   setText('hdr-cefr', assessment.status==='convergent'?'C1 ?':'C1 —'); if($('hdr-cefr'))$('hdr-cefr').title=assessment.label; setText('hdr-streak', `${p.streak || 1} j`);
   setText('dash-greet', p.name==='Élève-Avocat'?'Bienvenue sur LexAscend.':`Bonjour, ${String(p.name||'').split(' ')[0]}.`);
   const tb = $('dash-title-badge'); if (tb) { if (p.title) { tb.classList.remove('hidden'); tb.textContent = `Titre honorifique : ${p.title}`; } else tb.classList.add('hidden'); }

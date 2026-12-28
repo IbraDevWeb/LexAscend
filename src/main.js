@@ -1,3 +1,4 @@
+import { initMotion, motionView } from "./components/motion.js";
 // LexAscend — main.js
 import { bindHome } from "./pages/home.js";
 import { bindEvents } from "./app/events.js";
@@ -30,6 +31,7 @@ applyTheme(appState.profile.theme);
 
 bindEvents();
 bindHome();
+initMotion();
 
 renderFoundation();
 
@@ -80,6 +82,7 @@ renderDuels();
 renderNego();
 
 syncUI();
+motionView("dashboard", VIEWS.dashboard);
 
 initWatch();
 

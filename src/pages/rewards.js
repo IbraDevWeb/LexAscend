@@ -1,3 +1,4 @@
+import { renderCreditBalance } from "../components/motion.js";
 // LexAscend — pages/rewards.js
 import { renderBadgeIcon } from "../components/badge.js";
 import { CAREER_GRADES, SHOP_THEMES, SHOP_TITLES } from "../data/progression.js";
@@ -11,6 +12,7 @@ import { playChime, toast } from "../utils/feedback.js";
 import { fmtTime, isoWeekKey, todayKey } from "../utils/format.js";
 
 export function renderRewards() {
+  renderCreditBalance(appState.profile.credits);
   const g = getGrade(appState.profile.xp), ng = getNextGrade(appState.profile.xp);
   setText('rwd-grade-title', `Votre Grade : ${g.name}`);
   setText('rwd-grade-next', ng ? `Prochaine promotion : ${ng.name} (${ng.xp.toLocaleString('fr-FR')} XP)` : 'Grade suprême atteint !');

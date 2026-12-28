@@ -1,11 +1,11 @@
   <!-- SIDEBAR DESKTOP -->
-  <aside class="hidden md:flex flex-col w-60 shrink-0 bg-sidebar border-r border-hairline h-screen sticky top-0 select-none">
+  <aside id="lex-sidebar" class="hidden md:flex flex-col w-60 shrink-0 bg-sidebar border-r border-hairline h-screen sticky top-0 select-none">
     <div class="p-4 border-b border-hairline flex items-center gap-2.5">
       <button type="button" data-view="dashboard" class="lex-brand" aria-label="LexAscend, accueil">
         <span><strong>Lex<span>Ascend</span></strong><small>Anglais juridique</small></span>
       </button>
     </div>
-    <nav class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 text-[13px]">
+    <nav id="lex-sidebar-nav" aria-label="Navigation principale" class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4 text-[13px]">
       <div class="space-y-0.5">
         <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Parcours</p>
         <button type="button" data-view="dashboard" aria-current="page" class="nav-btn is-active w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zm7-5h4v13h-4zm7-5h4v18h-4z"/></svg><span class="truncate">Accueil</span></button>
@@ -52,6 +52,6 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 100-6 3 3 0 000 6zm7.4-3a7.5 7.5 0 00-.1-1.3l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-2.2-1.3l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 00-2.2 1.3l-2.5-1-2 3.5 2.1 1.6a7.5 7.5 0 000 2.6L2.7 15l2 3.5 2.5-1a7.4 7.4 0 002.2 1.3l.4 2.6h4l.4-2.6a7.4 7.4 0 002.2-1.3l2.5 1 2-3.5-2.1-1.6c.1-.4.1-.9.1-1.3z"/></svg>
       </button>
     </div>
-    <div id="sync-badge" class="px-3 pb-2 font-mono text-[9px] text-muted flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-oxford inline-block"></span>Sauvegarde locale active</div>
+    <div id="sync-badge" data-lex-sync role="status" aria-live="polite" class="px-3 pb-2 font-mono text-[9px] text-muted flex items-center gap-1.5">Sauvegarde locale active</div>
   </aside>
 

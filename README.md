@@ -1,10 +1,10 @@
-# LexAscend — Édition · v0.8
+# LexAscend — Édition · v0.9
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
 Voir [DIRECTION_ARTISTIQUE_EDITION.md](DIRECTION_ARTISTIQUE_EDITION.md) pour les choix et les références, [IDENTITE_ET_ONBOARDING.md](IDENTITE_ET_ONBOARDING.md) pour le fonctionnement hérité de l'onboarding et [TESTS.md](TESTS.md) pour les vérifications. Le design v0.7 décrit dans l'ancien document a été remplacé. Les fonctions pédagogiques restent décrites dans [EXCELLENCE_PEDAGOGIQUE.md](EXCELLENCE_PEDAGOGIQUE.md), [APPRENTISSAGE_ADAPTATIF.md](APPRENTISSAGE_ADAPTATIF.md), [VEILLE.md](VEILLE.md) et [EVALUATION_C1.md](EVALUATION_C1.md).
 
-Cette livraison locale n'a pas été poussée sur GitHub.
+La v0.9 introduit le [système de mouvement éditorial](MOUVEMENT_EDITORIAL.md) et rétablit le solde de crédits dans Carrière & Récompenses. La v0.8 reste la base de la direction artistique.
 
 ## 1. Tester immédiatement sur Windows
 

@@ -1,3 +1,4 @@
+import { motionExport, setLoadingMotion } from "../components/motion.js";
 import { $, $$, escHtml, on, setHTML, setText } from '../utils/dom.js';
 import { WATCH_SOURCES, articleSource, filterArticles, mergeJournal, normalizeSnapshot, readJournal } from '../services/watch.js';
 
@@ -44,7 +45,7 @@ function renderStatus() {
   if (message) info += ' — ' + message;
   setText('watch-status', info);
   setText('watch-hero-count', snapshot ? `${snapshot.articles.length} publications · ${WATCH_SOURCES.length} sources` : busy ? 'Chargement…' : 'Aucune publication');
-  $('watch-refresh').disabled = busy;
+  $('watch-refresh').disabled = busy;setLoadingMotion($('watch-refresh'),busy);
 }
 
 function renderSources() {
@@ -161,7 +162,7 @@ export function initWatch() {
       lines.push('## '+e.article.title.replace(/\n/g,' '), e.article.url, dateFormat.format(new Date(e.article.published)), e.saved?'Favori':'', e.read?'Lu':'À lire', '', e.notes, '');
     }
     const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
-    const a=document.createElement('a');a.href=url;a.download='LexAscend_reading_notebook.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    const a=document.createElement('a');a.href=url;a.download='LexAscend_reading_notebook.md';a.click();motionExport($('watch-export'));setTimeout(()=>URL.revokeObjectURL(url),2000);
   });
   on('watch-more','click',()=>{limit+=12;renderList();});
   on('watch-list','click',e=>{

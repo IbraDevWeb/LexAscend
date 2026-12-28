@@ -1,3 +1,4 @@
+import { motionExport } from "../components/motion.js";
 import { shouldOnboard } from "../services/onboarding.js";
 import { isScore, isFeedback, isTrainingRating } from "../services/training-rating.js";
 // LexAscend — app/events.js
@@ -18,7 +19,7 @@ import { addCardQuick, renderArticle, renderCommercial, renderTimeline } from ".
 import { loadDict, playDictation, renderDictationList } from "../pages/dictation.js";
 import { renderErrorLog } from "../pages/errors.js";
 import { awardBestScore, renderBluf, renderExercise, renderMatch, renderRedline, renderUpgrade } from "../pages/exercises.js";
-import { getFcFiltered, renderFlashcard } from "../pages/flashcards.js";
+import { getFcFiltered, renderFlashcard, flipFlashcard } from "../pages/flashcards.js";
 import { renderFoundation } from "../pages/foundations.js";
 import { renderLeaderboard, startDuel } from "../pages/leaderboard.js";
 import { renderMoocs } from "../pages/moocs.js";
@@ -238,7 +239,7 @@ export function bindEvents() {
     if (!en || !fr) return toast('Remplissez EN et FR.', 'info');
     addCardQuick(d, en, fr, 'Fiche personnelle'); setVal('fc-new-en',''); setVal('fc-new-fr',''); renderFlashcard();
   });
-  on('fc-scene', 'click', e => { if (e.target.closest('#btn-fc-tts')) return; appState.fcFlipped = !appState.fcFlipped; $('fc-inner')?.classList.toggle('is-flipped', appState.fcFlipped); });
+  on('fc-scene', 'click', e => { if (e.target.closest('#btn-fc-tts')) return; flipFlashcard(); });
   on('btn-fc-tts', 'click', e => { e.stopPropagation(); const c = getFcFiltered()[appState.fcIdx]; if (c) speakText(c.en); });
   $$('.btn-fc-rate').forEach(b => on(b, 'click', () => {
     const list = getFcFiltered(), c = list[appState.fcIdx]; if (!c) return;
@@ -396,7 +397,7 @@ export function bindEvents() {
   on('btn-dl-png512', 'click', () => downloadPwaAsset('icon-512.png'));
   on('btn-export-json', 'click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }, null, 2)], { type:'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lexascend-${todayKey()}.json`; a.click(); toast('Sauvegarde JSON exportée.', 'ok');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lexascend-${todayKey()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); motionExport($('btn-export-json')); toast('Téléchargement JSON lancé.', 'ok');
   });
   on('inp-import-json', 'change', async e => {
     const f = e.target.files?.[0]; if (!f) return;
@@ -425,7 +426,7 @@ export function bindEvents() {
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
     if (inInput) return;
     if (appState.currentView === 'flashcards') {
-      if (e.code === 'Space') { e.preventDefault(); appState.fcFlipped = !appState.fcFlipped; $('fc-inner')?.classList.toggle('is-flipped', appState.fcFlipped); }
+      if ((e.code === 'Space'||(e.key==='Enter'&&e.target.id==='fc-scene')) && !e.target.closest?.('button')) { e.preventDefault(); flipFlashcard(); }
       if (e.key === '1') $$('.btn-fc-rate')[0]?.click(); if (e.key === '2') $$('.btn-fc-rate')[1]?.click(); if (e.key === '3') $$('.btn-fc-rate')[2]?.click();
       if (e.key === 'ArrowRight') { appState.fcIdx++; renderFlashcard(); } if (e.key === 'ArrowLeft') { appState.fcIdx--; renderFlashcard(); }
     } else if (appState.currentView === 'exercises' && !$('ex-panel-qcm')?.classList.contains('hidden')) {

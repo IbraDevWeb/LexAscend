@@ -1,3 +1,4 @@
+import { motionExport, motionTabs, setLoadingMotion } from "../components/motion.js";
 import { appState } from '../state/store.js';
 import { switchView } from '../app/navigation.js';
 import { saveState } from '../services/storage.js';
@@ -28,7 +29,7 @@ export function leavePedagogy(){cancelWriting();lab=null;setHTML("ped-content","
 function currentReport(){return report();}
 function downloadCsv(r){
  const blob=new Blob([reportCSV(r,writingSummary(appState.profile.pedagogy,r.start,r.today))],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='lexascend-bilan-'+r.today+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const a=document.createElement('a');a.href=url;a.download='lexascend-bilan-'+r.today+'.csv';a.click();motionExport($('ped-export'));setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function reportCard(label,value,note){return `<div class="ped-stat"><p>${h(label)}</p><strong>${h(String(value))}</strong><span>${h(note)}</span></div>`;}
 function scoreCell(x){return `<strong class="${tone(x.score)}">${pct(x.score)}</strong><small>${x.objectiveCount} item(s) objectif(s)</small>`;}
@@ -92,6 +93,7 @@ function renderWriting(){
  ${lab.second?rubricHtml(lab.second,lab.first):lab.done?'<p class="ped-rule text-sm">Révision effectuée sans note. Reprenez la grille pour identifier votre prochaine amélioration.</p>':''}
  <p id="ped-writing-message" role="status" aria-live="polite" class="text-sm ${busy?'text-muted':'text-burgundy'}">${h(lab.message)}</p>
  <p class="text-xs text-muted">La correction Gemini est facultative et envoie votre texte et la consigne à Google à votre demande. Ne saisissez pas de données confidentielles. Seuls les scores par critère et la date sont conservés dans le profil local ; pas le brouillon, ni ses extraits. Les notes ne constituent pas une évaluation C1.</p></section>`);
+ setLoadingMotion($(firstDone?'ped-evaluate-revision':'ped-evaluate-first'),busy);
  on('ped-writing-case','change',e=>{if((lab.draft||lab.first)&&!window.confirm('Changer de consigne ? Le brouillon temporaire sera perdu.')){$('ped-writing-case').value=lab.key;return;}cancelWriting();lab=freshLab(e.target.value);renderWriting();});
  on('ped-writing-new','click',()=>{if((lab.draft||lab.first)&&!window.confirm('Commencer un nouveau brouillon ? Le texte temporaire sera perdu.'))return;cancelWriting();lab=freshLab(lab.key);renderWriting();});
  on('ped-draft','input',e=>{lab.draft=e.target.value;});on('ped-revision','input',e=>{lab.revision=e.target.value;});
@@ -131,6 +133,7 @@ export function renderPedagogy(){
  $('ped-content').setAttribute('aria-labelledby','ped-tab-'+tab);
  $('ped-period').onchange=e=>{if(PERIODS.includes(+e.target.value))days=+e.target.value;renderPedagogy();};
  if(tab==='report')renderReport();else if(tab==='errors')renderErrors();else if(tab==='lessons')renderLessons();else renderWriting();
+ motionTabs();
 }
 export function renderObservedErrorSummary(){
  const el=$('ped-observed-errors');if(!el)return;const errors=observedErrors(appState.profile.adaptive);

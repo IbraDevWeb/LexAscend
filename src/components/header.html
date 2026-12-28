@@ -1,7 +1,10 @@
     <header id="lex-global-header" class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <button type="button" data-view="dashboard" class="md:hidden lex-mobile-brand" aria-label="LexAscend, accueil"><span>Lex<span>Ascend</span></span></button>
-        <p id="hdr-view-label" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Accueil</p>
+        <nav id="lex-breadcrumb" aria-label="Fil d’Ariane" class="lex-breadcrumb">
+          <button type="button" id="lex-breadcrumb-home" data-view="dashboard" hidden>Accueil</button><span id="lex-breadcrumb-separator" aria-hidden="true" hidden>/</span>
+          <p id="hdr-view-label" aria-current="page" class="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-muted truncate">Accueil</p><span id="lex-breadcrumb-tab" hidden></span>
+        </nav><button type="button" data-lex-reading class="lex-reading-toggle lex-reading-desktop" aria-pressed="false" hidden>Mode lecture</button>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button type="button" id="btn-hdr-search" title="Rechercher (Ctrl+K)" aria-label="Rechercher (Ctrl+K)" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford text-xs text-muted hover:text-ink transition">

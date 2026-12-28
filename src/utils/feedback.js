@@ -1,3 +1,4 @@
+import { setLoadingMotion, motionAllowed } from "../components/motion.js";
 // LexAscend — utils/feedback.js
 import { appState } from "../state/store.js";
 import { $ } from "./dom.js";
@@ -9,6 +10,7 @@ export const copyText = async (txt) => {
 
 export const setBtnLoading = (id, busy, label) => {
   const b = $(id); if (!b) return;
+  setLoadingMotion(b,busy);
   if (busy) { if (!b.dataset.orig) b.dataset.orig = b.textContent; b.disabled = true; b.textContent = label || 'Chargement…'; }
   else { b.disabled = false; if (b.dataset.orig) b.textContent = b.dataset.orig; }
 };
@@ -23,7 +25,8 @@ export const toast = (msg, type = 'info') => {
 };
 
 export const spawnGoldParticles = (n = 8) => {
-  for (let i = 0; i < n; i++) {
+  if(!motionAllowed())return;
+  for (let i = 0; i < Math.min(n,6); i++) {
     const p = document.createElement('span'); p.className = 'gold-particle';
     p.style.left = `${40 + Math.random() * 20}vw`; p.style.top = `${52 + Math.random() * 12}vh`;
     p.style.animationDelay = `${Math.random() * 200}ms`; document.body.appendChild(p);

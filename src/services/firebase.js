@@ -1,3 +1,5 @@
+import { setCloudSyncStatus } from "./sync-status.js";
+let syncVersion=0;
 // LexAscend — services/firebase.js
 import { FIREBASE_CFG_STORAGE } from "../config/settings.js";
 import { syncUI } from "../pages/dashboard.js";
@@ -6,8 +8,10 @@ import { normalizeProfile } from "../state/profile.js";
 import { appState } from "../state/store.js";
 
 export async function syncToCloud() {
+  if (!appState.db || !appState.auth?.currentUser) return;
+  const version=++syncVersion;
+  setCloudSyncStatus('pending');
   try {
-    if (!appState.db || !appState.auth?.currentUser) return;
     const uid = appState.auth.currentUser.uid;
     appState.userId = uid;
     appState.profile.uid = uid;
@@ -16,7 +20,8 @@ export async function syncToCloud() {
     // Language evaluation is private to the local profile/export, not the public duo collection.
     const { assessmentHistory, assessmentSeen, adaptive, pedagogy, onboarding, ...sharedProfile } = appState.profile;
     await setDoc(doc(appState.db, 'artifacts', appId, 'public', 'data', 'profiles', uid), JSON.parse(JSON.stringify(sharedProfile)));
-  } catch {}
+    if(version===syncVersion)setCloudSyncStatus('synced');
+  } catch {if(version===syncVersion)setCloudSyncStatus('error');}
 }
 
 export const getCustomFirebaseCfg = () => { try { return (localStorage.getItem(FIREBASE_CFG_STORAGE) || '').trim(); } catch { return ''; } };
@@ -25,8 +30,9 @@ export async function initCloud() {
   try {
     const rawCfg = (typeof __firebase_config !== 'undefined' && __firebase_config) ? __firebase_config : getCustomFirebaseCfg();
     if (!rawCfg) return;
+    setCloudSyncStatus('pending');
     const cfg = typeof rawCfg === 'string' ? JSON.parse(rawCfg) : rawCfg;
-    if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+    if (!cfg || !cfg.apiKey || !cfg.projectId){setCloudSyncStatus('error');return;}
     const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
     const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
     const { getFirestore, collection, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
@@ -48,7 +54,7 @@ export async function initCloud() {
       }
       appState.allProfiles = [appState.profile, ...remote.filter(r => r.uid !== appState.userId)];
       syncUI();
-    }, () => { appState.cloudReady = false; });
+    }, () => { appState.cloudReady = false; ++syncVersion;setCloudSyncStatus('error'); });
     syncToCloud();
-  } catch { appState.cloudReady = false; }
+  } catch { appState.cloudReady = false;setCloudSyncStatus('error'); }
 }

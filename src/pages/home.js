@@ -1,3 +1,4 @@
+import { motionOnboarding } from "../components/motion.js";
 import { appState } from '../state/store.js';
 import { $, $$, setText, setHTML, on } from '../utils/dom.js';
 import { switchView } from '../app/navigation.js';
@@ -43,8 +44,8 @@ function begin() {
   switchView('coach');
 }
 export function bindHome() {
-  on('welcome-next','click',()=>{if(!selected('welcome-level'))return;step=2;renderStep();$('welcome-step-two').querySelector('input:checked')?.focus();});
-  on('welcome-back','click',()=>{step=1;renderStep();$('welcome-step-one').querySelector('input:checked')?.focus();});
+  on('welcome-next','click',()=>{if(!selected('welcome-level'))return;step=2;renderStep();motionOnboarding(step);$('welcome-step-two').querySelector('input:checked')?.focus();});
+  on('welcome-back','click',()=>{step=1;renderStep();motionOnboarding(step);$('welcome-step-one').querySelector('input:checked')?.focus();});
   on('welcome-begin','click',begin);
   on('welcome-reopen','click',()=>{if(hasLearningActivity(appState.profile)){switchView('coach');return;}persistChoice('pending');resetFlow();renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
 }

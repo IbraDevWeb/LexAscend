@@ -1,3 +1,4 @@
+import { animatePaper } from "../components/motion.js";
 // LexAscend — pages/flashcards.js
 import { getSM2, previewSM2, refreshDueCounters } from "../services/spaced-repetition.js";
 import { getFlashcards } from "../state/content.js";
@@ -17,12 +18,27 @@ export function getFcFiltered() {
   return list;
 }
 
+function setFace(flipped,animate=false){
+  appState.fcFlipped=flipped;
+  const inner=$('fc-inner');
+  inner?.classList.toggle('is-flipped',flipped);
+  for(const [selector,hidden] of [['.fc-front',flipped],['.fc-back',!flipped]]){
+    const face=inner?.querySelector(selector);if(face){face.inert=hidden;face.setAttribute('aria-hidden',String(hidden));}
+  }
+  if(animate)animatePaper(inner);else inner?.classList.remove('lex-paper-turn');
+}
+export function flipFlashcard(){
+  if(!getFcFiltered().length)return;
+  if($('fc-inner')?.contains(document.activeElement))$('fc-scene')?.focus();
+  setFace(!appState.fcFlipped,true);
+}
 export function renderFlashcard() {
   const list = getFcFiltered();
+  setFace(false);
+  $('fc-scene')?.setAttribute('aria-disabled',String(!list.length));
   if (!list.length) { setText('fc-counter', '0 / 0'); setText('fc-front-text', 'Aucune fiche due ! Bravo.'); setText('fc-back-text', ''); setText('fc-back-ex', ''); return; }
   if (appState.fcIdx >= list.length) appState.fcIdx = 0; if (appState.fcIdx < 0) appState.fcIdx = list.length - 1;
   const c = list[appState.fcIdx], s = getSM2(c.id);
-  appState.fcFlipped = false; $('fc-inner')?.classList.remove('is-flipped');
   setText('fc-counter', `${appState.fcIdx+1} / ${list.length}`);
   setText('fc-meta', s.reps ? `Intervalle : ${s.interval} j · Éch. ${s.due}` : 'Nouvelle fiche');
   setText('fc-ef', `EF ${(s.ease||2.5).toFixed(2)}`);

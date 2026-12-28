@@ -1,3 +1,4 @@
+import { motionValidation } from "../components/motion.js";
 // LexAscend — pages/foundations.js
 import { FOUNDATIONS } from "../data/foundations.js";
 import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
@@ -24,7 +25,7 @@ export function renderFoundation() {
     const ok = b.dataset.fok === '1', fb = $('fnd-fb');
     const selected=Number(b.dataset.findex);
     trackPractice("foundation:"+item.id,{type:"objective",score:ok?100:0,selected});
-    if (fb) { fb.classList.remove('hidden'); fb.className = `p-3 rounded border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `${ok?'<strong>Exact !</strong> ':'<strong>Pas tout à fait.</strong> '}Modèle : <em>« ${escHtml(item.ex)} »</em>${feedbackHTML("foundation:"+item.id,selected,{includeExplanation:false})}`; bindFeedback(fb); }
+    if (fb) { fb.classList.remove('hidden'); fb.className = `p-3 rounded border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `${ok?'<strong>Exact !</strong> ':'<strong>Pas tout à fait.</strong> '}Modèle : <em>« ${escHtml(item.ex)} »</em>${feedbackHTML("foundation:"+item.id,selected,{includeExplanation:false})}`; bindFeedback(fb); motionValidation(fb,ok); }
     if (ok) { if (!appState.profile.fndDone[item.id]) { appState.profile.fndDone[item.id] = true; appState.profile.daily.ex = (appState.profile.daily.ex || 0) + 1; addXP(10, 'grammar', { cr:3 }); } else addXP(2, 'grammar'); playChime('ok'); }
     else playChime('err');
   }));

@@ -1,3 +1,4 @@
+import { motionValidation } from "../components/motion.js";
 // LexAscend — pages/exercises.js
 import { ADVANCED_REDLINES, BLUF_TASKS, EXERCISES, MATCH_SETS, REDLINES, UPGRADES } from "../data/exercises.js";
 import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
@@ -35,7 +36,7 @@ export function handleExAnswer(x, ok, btn) {
   const selected=Number(btn.dataset.qindex);
   trackPractice("qcm:"+x.id,{type:"objective",score:ok?100:0,...(Number.isInteger(selected)?{selected}:{})});
   const already = !!appState.profile.exMastered[x.id];
-  const fb = $('ex-fb'); if (fb) { fb.classList.remove('hidden'); fb.className = `p-3.5 rounded-lg border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `<strong>${ok?'Exact !':'À retenir :'}</strong> ${escHtml(x.exp)}${feedbackHTML("qcm:"+x.id,selected,{includeExplanation:false})}`; bindFeedback(fb); }
+  const fb = $('ex-fb'); if (fb) { fb.classList.remove('hidden'); fb.className = `p-3.5 rounded-lg border text-xs ${ok?'border-oxford/40 bg-oxford-pale/40':'border-burgundy/40 bg-burgundy-pale/40'}`; fb.innerHTML = `<strong>${ok?'Exact !':'À retenir :'}</strong> ${escHtml(x.exp)}${feedbackHTML("qcm:"+x.id,selected,{includeExplanation:false})}`; bindFeedback(fb); motionValidation(fb,ok); }
   btn.classList.add(ok ? 'border-oxford' : 'border-burgundy', ok ? 'bg-oxford-pale/50' : 'bg-burgundy-pale/50');
   if (!already) {
     appState.profile.attempted += 1; if (ok) appState.profile.correct += 1; appState.profile.weekly.qcm = (appState.profile.weekly.qcm || 0) + 1;
