@@ -32,5 +32,12 @@ export default defineConfig({
   plugins: [htmlPartials()],
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1', port: 4173 },
-  build: { target: 'es2022', sourcemap: false },
+  build: {
+    target: 'es2022', sourcemap: false,
+    rollupOptions: { output: {
+      manualChunks(id) {
+        if (id.includes('/src/data/academy') || id.includes('\\src\\data\\academy')) return 'academy-corpus';
+      }
+    } }
+  },
 });

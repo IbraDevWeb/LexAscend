@@ -171,7 +171,7 @@ export function motionView(id,label,changed=true){
 }
 function engraving(e){
   if(!motionAllowed())return;
-  const plate=e.target.closest('.lex-hero-art,.editorial-image');if(!plate)return;
+  const plate=e.target.closest('.lex-hero-art,.editorial-image,.academy-card-image');if(!plate)return;
   let canvas=plate.querySelector('.lex-engrave');
   if(!canvas){canvas=document.createElement('canvas');canvas.className='lex-engrave';canvas.setAttribute('aria-hidden','true');plate.append(canvas);
     plate.addEventListener('pointerleave',()=>canvas.style.opacity='0');}
@@ -204,7 +204,7 @@ export function initMotion(){
     const now=performance.now();if(now-stamp<70||Math.hypot(e.clientX-x,e.clientY-y)<15||!e.target.closest('#main-content'))return;
     x=e.clientX;y=e.clientY;stamp=now;pixel(x+5,y+5,-6,9,{size:2,duration:350});
   },{passive:true});
-  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.target.closest('.lex-hero-art,.editorial-image')){engraving(e);setTimeout(()=>{for(const c of $$('.lex-engrave'))c.style.opacity='0';},600);}}, {passive:true});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&e.target.closest('.lex-hero-art,.editorial-image,.academy-card-image')){engraving(e);setTimeout(()=>{for(const c of $$('.lex-engrave'))c.style.opacity='0';},600);}}, {passive:true});
   document.addEventListener('click',e=>{
     const readingButton=e.target.closest('[data-lex-reading]');
     if(readingButton){reading=!reading;updateReading();}

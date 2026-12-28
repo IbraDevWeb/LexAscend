@@ -54,10 +54,15 @@ test('MOOC, examen blanc et dictée corrigée', async ({ page }) => {
   await page.goto('/');
   await nav(page,'moocs');
   await expect(page.locator('#mooc-grid')).toContainText('Common Law Foundations');
-  await page.getByRole('button',{name:'Ouvrir le cours →'}).first().click();
+  await page.locator('#mooc-grid button[data-academy-open="us-labor"]').first().click();
   await expect(page.locator('#mooc-reader')).toBeVisible();
-  await page.locator('.btn-l-done').first().click();
-  await page.locator('.btn-mq-opt[data-mqok="1"]').click();
+  for(let i=0;i<3;i++){
+    for(let j=0;j<2;j++)await page.locator(`#mooc-reader [data-quiz="${j}"][data-option="0"]`).click();
+    await page.locator('#mooc-reader [data-next]').click();
+  }
+  await page.locator('#mooc-reader [data-move="0"][data-dir="1"]').click();
+  await page.locator('#mooc-reader [data-move="1"][data-dir="1"]').click();
+  await page.locator('#mooc-reader [data-check-order]').click();
   expect(Object.keys((await saved(page)).profile.moocDone)).toHaveLength(1);
   await nav(page,'exercises');
   await page.locator('[data-extab="mock"]').click();
@@ -180,7 +185,7 @@ test('Firebase : initialisation et synchronisation simulées', async ({ page }) 
   const fixtures={
     'firebase-app.js': 'export const initializeApp = cfg => ({cfg});',
     'firebase-auth.js': 'export const getAuth = () => ({currentUser:null}); export const signInAnonymously = async auth => {auth.currentUser={uid:"local-mock-user"};}; export const signInWithCustomToken = signInAnonymously;',
-    'firebase-firestore.js': 'export const getFirestore = () => ({}); export const collection = (_db,...parts) => parts.join("/"); export const onSnapshot = (_ref, cb) => cb({forEach: fn=>fn({data:()=>({uid:"mock-partner",name:"Binôme de test",xp:42,firm:"Test"})})}); export const doc = (_db,...parts) => parts.join("/"); export const setDoc = async (ref, profile) => {window.__lexTestCloud={ref,name:profile.name,privateFields:["adaptive","pedagogy","assessmentHistory","assessmentSeen","onboarding"].filter(k=>Object.hasOwn(profile,k))};};',
+    'firebase-firestore.js': 'export const getFirestore = () => ({}); export const collection = (_db,...parts) => parts.join("/"); export const onSnapshot = (_ref, cb) => cb({forEach: fn=>fn({data:()=>({uid:"mock-partner",name:"Binôme de test",xp:42,firm:"Test"})})}); export const doc = (_db,...parts) => parts.join("/"); export const setDoc = async (ref, profile) => {window.__lexTestCloud={ref,name:profile.name,privateFields:["adaptive","pedagogy","assessmentHistory","assessmentSeen","onboarding","academy"].filter(k=>Object.hasOwn(profile,k))};};',
   };
   await page.route('https://www.gstatic.com/firebasejs/11.6.1/**', async route => {
     const name=route.request().url().split('/').pop();

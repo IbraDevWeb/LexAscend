@@ -1,3 +1,6 @@
+import { ACADEMY_MOOCS, matchesCourse } from "../data/academy.js";
+import { courseProgress } from "../services/academy-progress.js";
+import { academyCardHTML, bindAcademyCards, renderAcademyReader } from "../components/academy-reader.js";
 // LexAscend — pages/moocs.js
 import { pickPlate, renderPlateHTML, wirePlates } from "../components/media-plates.js";
 import { speakText } from "../services/audio.js";
@@ -8,35 +11,36 @@ import { $, $$, escHtml, on, setHTML, setText } from "../utils/dom.js";
 import { copyText, playChime, toast } from "../utils/feedback.js";
 
 export function renderMoocs() {
-  const jur = $('mooc-filter-jur')?.value || 'ALL', st = $('mooc-filter-state')?.value || 'ALL', q = ($('mooc-search')?.value || '').toLowerCase();
-  setText('btn-mooc-style', `Style : ${appState.visualMode === 'photo' ? 'Photos' : 'Gravures'}`);
-  const list = getMoocs().filter(m => (jur==='ALL'||m.jur===jur) && (st==='ALL'||(st==='done'?!!appState.profile.moocDone[m.id]:!appState.profile.moocDone[m.id])) && (!q||`${m.title} ${m.desc} ${m.tag}`.toLowerCase().includes(q)));
-  setHTML('mooc-grid', list.map(m => {
-    const pl = pickPlate(`${m.id} ${m.title} ${m.tag}`);
-    const lDone = (m.lessons || []).filter((_, i) => appState.profile.moocLessons[`${m.id}:${i}`]).length;
-    return `<div class="bg-surface border ${appState.profile.moocDone[m.id]?'border-oxford/45':'border-hairline'} rounded-xl overflow-hidden card-paper flex flex-col">
-      ${renderPlateHTML(pl, 'h-32 rounded-none border-0 border-b border-hairline')}
-      <div class="p-4 flex-1 flex flex-col justify-between gap-2 text-xs">
-        <div><div class="flex justify-between font-mono text-[9.5px] text-muted uppercase"><span>${escHtml(m.jur)} · ${escHtml(m.tag)}</span><span class="${appState.profile.moocDone[m.id]?'text-oxford font-semibold':''}">${lDone}/${(m.lessons||[]).length} leçons</span></div><h3 class="font-serif text-lg font-medium mt-1">${escHtml(m.title)}</h3><p class="text-muted mt-1">${escHtml(m.desc)}</p></div>
-        <button type="button" data-mid="${m.id}" class="btn-open-mooc mt-2 pt-2 border-t border-hairline flex justify-between items-center text-oxford font-medium hover:underline"><span>${appState.profile.moocDone[m.id]?'Revoir le cours':'Ouvrir le cours'}</span><span>→</span></button>
-      </div>
-    </div>`;
-  }).join('') || '<p class="text-xs text-muted col-span-full py-6">Aucun Mini-MOOC ne correspond.</p>');
-  wirePlates($('mooc-grid'));
-  $$('.btn-open-mooc').forEach(b => on(b, 'click', () => { appState.moocOpenId = b.dataset.mid; renderMoocReader(); $('mooc-reader')?.scrollIntoView({ behavior:'smooth' }); }));
-  renderMoocReader();
+ const grid=$('mooc-grid'),reader=$('mooc-reader'),catalog=$('mooc-catalog');
+ if(!grid||!reader||!catalog)return;
+ const opened=ACADEMY_MOOCS.find(c=>c.id===appState.moocOpenId);
+ const custom=appState.customMoocs.find(c=>c.id===appState.moocOpenId);
+ setText('btn-mooc-style', `Style : ${appState.visualMode === 'photo' ? 'Photos' : 'Gravures'}`);
+ catalog.classList.toggle('hidden',!!(opened||custom));
+ if(opened){renderAcademyReader(reader,opened,{onClose:()=>{appState.moocOpenId=null;renderMoocs();window.scrollTo({top:0,behavior:'instant'});}});return;}
+ if(custom){reader.classList.remove('academy-reader');renderMoocReader();return;}
+ appState.moocOpenId=null;reader.classList.add('hidden');reader.innerHTML='';
+ const jur=$('mooc-filter-jur')?.value||'ALL',st=$('mooc-filter-state')?.value||'ALL',q=$('mooc-search')?.value||'';
+ const old=getMoocs();
+ const fits=(id,done)=>(jur==='ALL'||old.find(m=>m.id===id)?.jur===jur)&&(st==='ALL'||(st==='done'?done:!done));
+ const courses=ACADEMY_MOOCS.filter(c=>fits(c.id,courseProgress(appState.profile.academy,c).complete)&&matchesCourse(c,q));
+ grid.innerHTML=courses.map(academyCardHTML).join('')||'<p class="academy-empty">Aucun cours ne correspond à ces filtres.</p>';
+ bindAcademyCards(grid,id=>{appState.moocOpenId=id;renderMoocs();window.scrollTo({top:0,behavior:'instant'});});
+ const personal=$('mooc-custom-list');
+ personal.innerHTML=appState.customMoocs.filter(m=>fits(m.id,!!appState.profile.moocDone[m.id])&&`${m.title} ${m.desc}`.toLowerCase().includes(q.toLowerCase())).map(m=>`<button class="academy-button" type="button" data-custom-mooc="${escHtml(m.id)}">${escHtml(m.title)} →</button>`).join('')||'<p class="academy-quiet">Aucun mini-cours personnel.</p>';
+ personal.querySelectorAll('[data-custom-mooc]').forEach(b=>b.onclick=()=>{appState.moocOpenId=b.dataset.customMooc;renderMoocs();});
 }
 
 export function renderMoocReader() {
   const box = $('mooc-reader'); if (!box) return;
-  const m = getMoocs().find(x => x.id === appState.moocOpenId);
+  const m = appState.customMoocs.find(x => x.id === appState.moocOpenId);
   if (!m) { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   const pl = pickPlate(`${m.id} ${m.title} ${m.tag}`);
   const qOpts = (m.quiz?.opts || []).map((o, i) => ({ o, ok: i === m.quiz.a })).sort((a, b) => a.o.localeCompare(b.o));
   box.innerHTML = `
     <div class="flex flex-wrap justify-between items-start gap-3 pb-3 border-b border-hairline">
-      <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">${escHtml(m.jur)} · ${escHtml(m.tag)}</p><h2 class="font-serif text-2xl sm:text-3xl font-medium">${escHtml(m.title)}</h2></div>
+      <div><p class="font-mono text-[10px] uppercase text-oxford font-semibold">${escHtml(m.jur)} · ${escHtml(m.tag)} · Généré, non vérifié</p><h2 class="font-serif text-2xl sm:text-3xl font-medium">${escHtml(m.title)}</h2></div>
       <div class="flex gap-2 text-xs">
         <button type="button" id="btn-mooc-copy" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">Copier synthèse</button>
         <button type="button" id="btn-mooc-close" class="px-3 py-1.5 rounded border border-hairline hover:border-burgundy text-muted">Fermer</button>
@@ -53,7 +57,7 @@ export function renderMoocReader() {
     }).join('')}</div>
     ${m.quiz ? `<div class="p-4 rounded-lg border border-hairline bg-paper/55 space-y-2.5 text-xs"><p class="font-mono text-[10px] uppercase text-oxford font-semibold">Quiz de validation du Mini-MOOC</p><p class="font-serif text-base">${escHtml(m.quiz.q)}</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${qOpts.map(op => `<button type="button" data-mqok="${op.ok?1:0}" class="btn-mq-opt p-2.5 rounded border border-hairline bg-surface hover:border-oxford text-left">${escHtml(op.o)}</button>`).join('')}</div><p id="mq-fb" class="hidden font-medium"></p></div>` : ''}`;
   wirePlates(box);
-  on('btn-mooc-close', 'click', () => { appState.moocOpenId = null; box.classList.add('hidden'); });
+  on('btn-mooc-close', 'click', () => { appState.moocOpenId = null; renderMoocs(); });
   on('btn-mooc-copy', 'click', () => copyText(`${m.title}\n${m.comp}\n\n` + (m.lessons || []).map(l => `${l.t}: ${l.body}`).join('\n\n')));
   $$('.btn-l-tts', box).forEach(b => on(b, 'click', () => speakText(b.dataset.ltts)));
   $$('.btn-l-done', box).forEach(b => on(b, 'click', () => {

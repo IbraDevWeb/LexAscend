@@ -15,7 +15,7 @@ import { BLUF_TASKS, MATCH_SETS, UPGRADES } from "../data/exercises.js";
 import { FOUNDATIONS } from "../data/foundations.js";
 import { LANDMARK_CASES } from "../data/rewards.js";
 import { appendLiveMsg, blobToB64, renderChat, renderShadowCard, sendChatMessage, sendLiveTurn, startLiveSession, stopLiveSession, toggleLiveRec } from "../pages/conversation.js";
-import { addCardQuick, renderArticle, renderCommercial, renderTimeline } from "../pages/culture.js";
+import { addCardQuick, renderArticle, renderCommercial, renderTimeline, setCultureTab } from "../pages/culture.js";
 import { loadDict, playDictation, renderDictationList } from "../pages/dictation.js";
 import { renderErrorLog } from "../pages/errors.js";
 import { awardBestScore, renderBluf, renderExercise, renderMatch, renderRedline, renderUpgrade } from "../pages/exercises.js";
@@ -35,7 +35,7 @@ import { saveState } from "../services/storage.js";
 import { applyTheme } from "../services/theme.js";
 import { openWritingLab, leavePedagogy } from "../pages/pedagogy.js";
 import { trackPractice } from "../services/adaptive-tracking.js";
-import { getDictations, getFlashcards } from "../state/content.js";
+import { getDictations, getFlashcards, getArticles } from "../state/content.js";
 import { createFreshProfile, normalizeProfile } from "../state/profile.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML, setText, setVal } from "../utils/dom.js";
@@ -111,17 +111,24 @@ export function bindEvents() {
     try {
       const raw = await callGemini({ parts:[{ text:`Crée un Mini-MOOC de droit anglo-saxon sur : "${topic}"` }], system:'Réponds STRICT JSON: {"title":"...","jur":"US|UK|Global","tag":"...","desc":"FR court","comp":"Comparaison FR/Common Law","lessons":[{"t":"1. ...","body":"EN 2-3 phrases"},{"t":"2. ...","body":"EN"},{"t":"3. ...","body":"EN"}],"quiz":{"q":"EN question","opts":["a","b","c"],"a":0}}', json:true });
       const o = safeParseJSON(raw); if (!o?.lessons?.length) throw new Error('Format invalide.');
-      appState.customMoocs.unshift({ id:`cm-${Date.now()}`, ...o }); setVal('mooc-gen-topic',''); saveState(); renderMoocs(); toast('Mini-MOOC généré (3 leçons) !', 'gold');
+      const id=`cm-${Date.now()}`; appState.customMoocs.unshift({ ...o, id }); appState.moocOpenId=id; setVal('mooc-gen-topic',''); saveState(); renderMoocs(); toast('Mini-MOOC généré (3 leçons) !', 'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-mooc-gen', false); }
   });
-  $$('.culttab-btn').forEach(b => on(b, 'click', () => { appState.cultTab = b.dataset.culttab; $$('.culttab-btn').forEach(x=>{const a=x.dataset.culttab===appState.cultTab; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); $('cult-panel-essays')?.classList.toggle('hidden',appState.cultTab!=='essays'); $('cult-panel-comm')?.classList.toggle('hidden',appState.cultTab!=='comm'); }));
+  $$('.culttab-btn').forEach(b => on(b, 'click', () => setCultureTab(b.dataset.culttab)));
+  $$('.culttab-btn').forEach(b=>on(b,'keydown',ev=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+    const tabs=$$('.culttab-btn'),i=tabs.indexOf(b);
+    const j=ev.key==='Home'?0:ev.key==='End'?tabs.length-1:(i+(ev.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+    ev.preventDefault();setCultureTab(tabs[j].dataset.culttab);tabs[j].focus();
+  }));
+  on('culture-filter-region','change',renderArticle); on('culture-search','input',renderArticle);
   on('btn-art-gen', 'click', async () => {
     const topic = ($('art-gen-topic')?.value || '').trim(); if (!topic) return toast('Indiquez un sujet.', 'info');
     setBtnLoading('btn-art-gen', true, 'Génération…');
     try {
       const raw = await callGemini({ parts:[{ text:`Essai C1 court sur : "${topic}"` }], system:'Réponds STRICT JSON: {"tag":"...","title":"EN","body":"EN avec 2 termes [[term|FR]]","q":"EN question","opts":["ok","b","c"],"a":0}', json:true });
       const o = safeParseJSON(raw); if (!o?.body) throw new Error('Format invalide.');
-      appState.customArticles.unshift({ id:`ca-${Date.now()}`, ...o }); appState.artIdx = 0; setVal('art-gen-topic',''); saveState(); renderArticle(); toast('Essai C1 généré !', 'gold');
+      const id=`ca-${Date.now()}`; appState.customArticles.unshift({ ...o,id }); appState.artIdx=getArticles().findIndex(a=>a.id===id); appState.cultureOpenId=null; setVal('art-gen-topic',''); saveState(); setCultureTab('essays'); $('cult-legacy').open=true; toast('Fiche personnelle générée !', 'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-art-gen', false); }
   });
   // Lightbox
@@ -407,7 +414,7 @@ export function bindEvents() {
       appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
       appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
       appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
-      applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(appState.currentView==='coach')switchView('coach',{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
+      appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
     } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
   });
   on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
@@ -415,7 +422,7 @@ export function bindEvents() {
   on('btn-reset-confirm', 'click', () => {
     const nextRv = (appState.profile.resetVersion || 0) + 1;
     appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
-    applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(appState.currentView==='coach')switchView('coach',{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+    appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {

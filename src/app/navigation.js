@@ -5,7 +5,7 @@ import { renderCoach, leaveCoach } from "../pages/coach.js";
 import { renderWatch } from '../pages/watch.js';
 import { VIEWS } from "../config/settings.js";
 import { renderChat, renderPartnerBox, renderShadowCard } from "../pages/conversation.js";
-import { renderArticle, renderCommercial, renderTimeline } from "../pages/culture.js";
+import { setCultureTab } from "../pages/culture.js";
 import { syncUI } from "../pages/dashboard.js";
 import { renderDictationList } from "../pages/dictation.js";
 import { renderErrorLog } from "../pages/errors.js";
@@ -42,7 +42,7 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'rewards') renderRewards();
   if (id === 'foundations') renderFoundation();
   if (id === 'moocs') renderMoocs();
-  if (id === 'culture') { renderArticle(); renderTimeline(); renderCommercial(); }
+  if (id === 'culture') setCultureTab(appState.cultTab);
   if (id === 'reference') { renderGrammar(); renderLegalDict(); renderMarketTable(); renderTemplates(); }
   if (id === 'exercises') { renderExercise(); renderRedline(); renderUpgrade(); renderBluf(); renderMatch(); renderMockBox(); }
   if (id === 'flashcards') renderFlashcard();

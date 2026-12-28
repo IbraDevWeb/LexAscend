@@ -1,10 +1,12 @@
-# LexAscend — Édition · v0.9
+# LexAscend — Édition · v0.10
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
 Voir [DIRECTION_ARTISTIQUE_EDITION.md](DIRECTION_ARTISTIQUE_EDITION.md) pour les choix et les références, [IDENTITE_ET_ONBOARDING.md](IDENTITE_ET_ONBOARDING.md) pour le fonctionnement hérité de l'onboarding et [TESTS.md](TESTS.md) pour les vérifications. Le design v0.7 décrit dans l'ancien document a été remplacé. Les fonctions pédagogiques restent décrites dans [EXCELLENCE_PEDAGOGIQUE.md](EXCELLENCE_PEDAGOGIQUE.md), [APPRENTISSAGE_ADAPTATIF.md](APPRENTISSAGE_ADAPTATIF.md), [VEILLE.md](VEILLE.md) et [EVALUATION_C1.md](EVALUATION_C1.md).
 
 La v0.9 introduit le [système de mouvement éditorial](MOUVEMENT_EDITORIAL.md) et rétablit le solde de crédits dans Carrière & Récompenses. La v0.8 reste la base de la direction artistique.
+
+La v0.10 transforme [Culture & Histoire et les MOOCs en académie éditoriale](ACADEMIE_CULTURE_MOOCS.md) : 33 cours, 93 chapitres, dossiers de civilisations, enquêtes documentaires, illustrations locales, activités et reprise privée de lecture. Les cours éditoriaux ne nécessitent aucune API. Les acquis et récompenses antérieurs sont préservés.
 
 ## 1. Tester immédiatement sur Windows
 
@@ -40,7 +42,7 @@ Les données locales sont liées à l'origine web : celles du site GitHub Pages 
 - Sur la version locale : **Profil & Sauvegarde → Importer JSON**.
 - La clé Gemini et la configuration Firebase ne sont pas incluses dans cet export. Renseigner une clé de test personnelle si nécessaire ; préférer un projet Firebase de test.
 
-Les appels Gemini, la synchronisation Firebase, les articles originaux de veille et les photos d'archives restent des fonctionnalités réseau. Les deux nouvelles illustrations et les métadonnées de veille sont intégrées localement. Le reste de l'application, les styles et les polices sont disponibles localement.
+Les appels Gemini, la synchronisation Firebase, les articles originaux de veille et les photos d'archives restent des fonctionnalités réseau. Les illustrations de l'académie et les métadonnées de veille sont intégrées localement. Le reste de l'application, les styles et les polices sont disponibles localement.
 
 ### Essayer la nouvelle identité et l’accueil
 

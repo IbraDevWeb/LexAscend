@@ -1,3 +1,19 @@
+# Vérifications v0.10 — Académie, Culture & Histoire / MOOCs
+
+| Contrôle | Résultat |
+|---|---|
+| Tests unitaires anciens et nouveaux | 55/55 réussis (6 nouveaux) |
+| Compilation Vite et préparation GitHub Pages | Réussies ; corpus séparé du bundle principal |
+| HTML compilé : identifiants dupliqués | Aucun détecté dans le HTML statique |
+| Ressources locales précachées | 58, dont 27 illustrations de l'académie |
+| Test navigateur | Tentative Playwright bloquée avant ouverture : exécutable Chromium absent de cet environnement. Vérification interactive et responsive à effectuer sur l'appareil cible. |
+
+Les nouveaux tests unitaires valident la structure du corpus, les références HTTPS, les médias, les progressions dérivées des vraies réponses, les ordres valides, la migration et l'idempotence des récompenses. Trois nouveaux scénarios navigateur ont été ajoutés ; ils ne sont pas présentés comme exécutés. Pour les lancer sur un poste équipé : `npm ci`, `npx playwright install chromium`, `npm run build`, `npm run test:e2e -- --grep "Les dossiers du monde|Une erreur|Frise et Commercial"`.
+
+Livraison locale de test, sans publication GitHub pour cette étape.
+
+---
+
 # Vérifications v0.9 — Mouvement éditorial et solde Cr
 
 | Vérification | Résultat |

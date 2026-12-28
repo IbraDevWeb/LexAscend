@@ -1,0 +1,67 @@
+import {test,expect} from '@playwright/test';
+const saved=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('lexascend_state_v3'))?.profile);
+test.beforeEach(async({page})=>{await page.route('https://**/*',route=>route.abort());});
+test('Les dossiers du monde contiennent des images locales, une enquête, des sources et une reprise',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/?view=culture');
+ await expect(page.locator('#culture-grid .academy-card')).toHaveCount(17);
+ await page.locator('#culture-search').fill('Égypte');
+ await page.locator('#culture-grid [data-academy-open="world-egypt"]').first().click();
+ await expect(page.locator('#culture-reader .academy-plate')).toBeVisible();
+ await expect.poll(()=>page.locator('#culture-reader .academy-plate').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+ await expect(page.locator('#culture-reader figcaption')).toContainText('pas un document d’archive');
+ await page.locator('#culture-reader [data-academy-chapter="1"]').click();
+ await expect(page.locator('#culture-reader .academy-enquiry')).toContainText('Ramsès');
+ await expect(page.locator('#culture-reader .academy-document-link')).toHaveAttribute('href',/britishmuseum\.org/);
+ await page.locator('#culture-reader [data-term]').first().click();
+ await expect(page.locator('#culture-reader [data-term-pop]')).toBeVisible();
+ await page.locator('#culture-reader [data-term-add]').click();
+ await page.locator('#culture-reader .academy-notes>summary').click();
+ await page.locator('#culture-reader [data-academy-notes]').fill('Repère : 1822.');
+ await page.reload();await page.locator('#culture-grid [data-academy-open="world-egypt"]').first().click();
+ await expect(page.locator('#culture-reader h3')).toContainText('Rediscovery and decipherment');
+ await page.locator('#culture-reader .academy-notes>summary').click();
+ await expect(page.locator('#culture-reader [data-academy-notes]')).toHaveValue('Repère : 1822.');
+ expect(errors).toEqual([]);
+});
+test('Une erreur n’attribue pas une validation ; cours et repères acquis seulement après réponses justes',async({page})=>{
+ await page.goto('/?view=moocs');await page.locator('#mooc-grid [data-academy-open="us-labor"]').first().click();
+ await page.locator('#mooc-reader [data-quiz="0"][data-option="1"]').click();
+ await expect(page.locator('#mooc-reader [data-question="0"] .academy-feedback')).toContainText('réessayez');
+ expect((await saved(page)).xp).toBe(0);
+ for(let i=0;i<3;i++){
+  for(let j=0;j<2;j++)await page.locator(`#mooc-reader [data-quiz="${j}"][data-option="0"]`).click();
+  await page.locator('#mooc-reader [data-next]').click();
+ }
+ expect((await saved(page)).moocDone['us-labor']).toBeUndefined();
+ await page.locator('#mooc-reader [data-check-order]').click();
+ await expect(page.locator('#mooc-reader [data-order-area] .academy-feedback')).toContainText('Pas encore');
+ await page.locator('#mooc-reader [data-move="0"][data-dir="1"]').click();
+ await page.locator('#mooc-reader [data-move="1"][data-dir="1"]').click();
+ await page.locator('#mooc-reader [data-check-order]').click();
+ await expect(page.locator('#mooc-reader [data-academy-completion]')).toContainText('Cours approfondi terminé');
+ const p=await saved(page);expect(p.moocDone['us-labor']).toBe(true);
+ expect(p.xp).toBe(65);expect(p.credits).toBe(77);expect(p.assessmentHistory).toHaveLength(0);
+ await page.locator('#mooc-reader [data-academy-draft]').fill('My answer.');
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#mooc-reader [data-academy-export]').click()]);
+ expect(download.suggestedFilename()).toBe('LexAscend-us-labor.md');
+ await page.reload();await page.locator('#mooc-grid [data-academy-open="us-labor"]').first().click();
+ await expect(page.locator('#mooc-reader [data-academy-draft]')).toHaveValue('My answer.');
+ expect((await saved(page)).credits).toBe(77);
+});
+test('Frise et Commercial Awareness : navigation et affichage mobile à mouvement réduit',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?view=culture');
+ await page.locator('[data-culttab="timeline"]').click();
+ await expect(page.locator('#tl-grid .academy-timeline-entry')).toHaveCount(14);
+ await expect(page.locator('#timeline-1897')).toContainText('1896');
+ await page.locator('#timeline-1215 summary').click();
+ await page.locator('#timeline-1215 [data-timeline-open]').click();
+ await expect(page.locator('#culture-reader h2')).toContainText('Magna Carta');
+ await page.locator('[data-culttab="comm"]').click();
+ await expect(page.locator('#comm-grid .academy-card')).toHaveCount(6);
+ await page.locator('#comm-grid [data-academy-open="ca1"]').first().click();
+ await page.locator('#comm-reader [data-academy-chapter="1"]').click();
+ await expect(page.locator('#comm-reader .academy-practice')).toContainText('£30m');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+});

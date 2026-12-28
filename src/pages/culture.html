@@ -1,39 +1,45 @@
-      <!-- 5. CULTURE & HISTOIRE -->
-      <section id="view-culture" class="view-section hidden space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Essais C1 · Frise historique · Commercial Awareness</p>
-            <h1 class="font-serif text-3xl font-medium tracking-tight">Culture &amp; Histoire</h1>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <div class="flex gap-1 bg-surface border border-hairline rounded-md p-1">
-              <button type="button" data-culttab="essays" class="culttab-btn is-active px-2.5 py-1 rounded">Essais &amp; Frise</button>
-              <button type="button" data-culttab="comm" class="culttab-btn px-2.5 py-1 rounded text-muted hover:text-ink">Commercial Awareness (6)</button>
-            </div>
-            <button type="button" id="btn-cult-style" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[11px]">Style : Photos</button>
-            <input id="art-gen-topic" type="text" placeholder="Nouvel essai (ex: Brexit)..." class="px-3 py-1.5 rounded border border-hairline bg-surface w-36 outline-none focus:border-oxford" />
-            <button type="button" id="btn-art-gen" class="px-3 py-1.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60">+ Essai Gemini</button>
-          </div>
+<section id="view-culture" class="view-section hidden space-y-5">
+  <header class="academy-page-heading">
+    <h1 class="font-serif text-3xl font-medium tracking-tight">Culture &amp; Histoire</h1>
+    <p>Des civilisations anciennes aux institutions contemporaines : explorer l’histoire à travers des objets, des idées, des récits et des sources.</p>
+  </header>
+  <div class="academy-tabs" role="tablist" aria-label="Explorer la culture">
+    <button type="button" role="tab" aria-selected="true" aria-controls="cult-panel-essays" id="cult-tab-essays" data-culttab="essays" class="culttab-btn is-active">Civilisations &amp; histoires</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-timeline" id="cult-tab-timeline" data-culttab="timeline" class="culttab-btn">Frise du droit</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-comm" id="cult-tab-comm" data-culttab="comm" class="culttab-btn">Commercial Awareness</button>
+  </div>
+  <div id="cult-panel-essays" role="tabpanel" aria-labelledby="cult-tab-essays" class="space-y-5">
+    <div id="culture-catalog" class="space-y-5">
+      <div class="academy-filter">
+        <label>Explorer<select id="culture-filter-region"><option value="ALL">Toutes les cultures</option><option value="world">Civilisations du monde</option><option value="law">Histoires anglo-américaines</option><option value="Afrique">Afrique</option><option value="Asie">Asie</option><option value="Proche-Orient">Proche-Orient</option><option value="Caraïbes">Caraïbes</option><option value="Europe">Europe</option><option value="Amérique">Amériques</option><option value="Océan Indien">Océan Indien</option></select></label>
+        <label class="academy-filter-search">Rechercher<input id="culture-search" type="search" placeholder="Timbuktu, Magna Carta, Japon…" /></label>
+      </div>
+      <div id="culture-grid" class="academy-index"></div>
+      <details id="cult-legacy" class="academy-author-tools">
+        <summary>Fiches d’origine et lectures personnalisées</summary>
+        <p class="academy-quiet">Les anciennes validations sont conservées. Les fiches personnalisées générées par Gemini ne sont pas vérifiées.</p>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" id="btn-cult-style" class="academy-button">Style : Photos</button>
+          <input id="art-gen-topic" type="text" placeholder="Un sujet de lecture…" class="px-3 py-1.5 rounded border border-hairline bg-surface min-w-0" />
+          <button type="button" id="btn-art-gen" class="academy-primary">Générer une fiche</button>
         </div>
-        <div id="cult-panel-essays" class="space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            <div id="art-list" class="lg:col-span-4 bg-surface border border-hairline rounded-lg p-3 space-y-1 max-h-[540px] overflow-y-auto"></div>
-            <article id="art-reader" class="lg:col-span-8 bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4"></article>
-          </div>
-          <div class="bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4">
-            <div class="flex justify-between items-center pb-2 border-b border-hairline">
-              <h2 class="font-serif text-2xl font-medium">Frise historique du droit anglo-saxon (14 repères)</h2>
-              <span id="tl-prog" class="font-mono text-[11px] text-oxford font-semibold">0/14 étudiés</span>
-            </div>
-            <div id="tl-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="art-list" class="lg:col-span-4 bg-surface border border-hairline rounded-lg p-3 space-y-1 max-h-[540px] overflow-y-auto"></div>
+          <article id="art-reader" class="lg:col-span-8 bg-surface border border-hairline rounded-xl p-5 sm:p-6 card-paper space-y-4"></article>
         </div>
-        <div id="cult-panel-comm" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-surface border border-hairline rounded-lg p-3.5 text-xs">
-            <p class="text-muted">Briefings type presse économique (PE, Restructuring, Sanctions, ESG, AI Act, Antitrust) prêts pour l’entretien Partner.</p>
-            <span id="comm-prog" class="font-mono text-[11px] text-oxford font-semibold">0 / 6 étudiés</span>
-          </div>
-          <div id="comm-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-        </div>
-      </section>
-
+      </details>
+    </div>
+    <div id="culture-reader" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 space-y-5"></div>
+  </div>
+  <div id="cult-panel-timeline" role="tabpanel" aria-labelledby="cult-tab-timeline" class="hidden space-y-4">
+    <div class="academy-section-heading"><h2>Les transformations du droit anglo-saxon</h2><p id="tl-prog"></p></div>
+    <div id="tl-grid" class="academy-timeline"></div>
+  </div>
+  <div id="cult-panel-comm" role="tabpanel" aria-labelledby="cult-tab-comm" class="hidden space-y-4">
+    <div id="comm-catalog" class="space-y-4">
+      <div class="academy-section-heading"><div><h2>Comprendre les enjeux d’affaires</h2><p>Six études de cas pour relier économie, réglementation et pratique du cabinet.</p></div><span id="comm-prog" class="academy-meta"></span></div>
+      <div id="comm-grid" class="academy-index"></div>
+    </div>
+    <div id="comm-reader" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 space-y-5"></div>
+  </div>
+</section>

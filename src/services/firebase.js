@@ -18,7 +18,7 @@ export async function syncToCloud() {
     const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'lexascend';
     // Language evaluation is private to the local profile/export, not the public duo collection.
-    const { assessmentHistory, assessmentSeen, adaptive, pedagogy, onboarding, ...sharedProfile } = appState.profile;
+    const { assessmentHistory, assessmentSeen, adaptive, pedagogy, onboarding, academy, ...sharedProfile } = appState.profile;
     await setDoc(doc(appState.db, 'artifacts', appId, 'public', 'data', 'profiles', uid), JSON.parse(JSON.stringify(sharedProfile)));
     if(version===syncVersion)setCloudSyncStatus('synced');
   } catch {if(version===syncVersion)setCloudSyncStatus('error');}
@@ -49,7 +49,7 @@ export async function initCloud() {
       if (mine) {
         const rvLocal = appState.profile.resetVersion || 0, rvRem = mine.resetVersion || 0;
         if (rvRem > rvLocal || (rvRem === rvLocal && (mine.updatedAt || 0) > (appState.profile.updatedAt || 0))) {
-          appState.profile = { ...mine, assessmentHistory:appState.profile.assessmentHistory, assessmentSeen:appState.profile.assessmentSeen, adaptive:rvRem>rvLocal?normalizeProfile({}).adaptive:appState.profile.adaptive, pedagogy:rvRem>rvLocal?normalizeProfile({}).pedagogy:appState.profile.pedagogy, onboarding:rvRem>rvLocal?normalizeProfile({}).onboarding:appState.profile.onboarding }; applyTheme(appState.profile.theme);
+          appState.profile = { ...mine, academy:rvRem>rvLocal?normalizeProfile({}).academy:appState.profile.academy, assessmentHistory:appState.profile.assessmentHistory, assessmentSeen:appState.profile.assessmentSeen, adaptive:rvRem>rvLocal?normalizeProfile({}).adaptive:appState.profile.adaptive, pedagogy:rvRem>rvLocal?normalizeProfile({}).pedagogy:appState.profile.pedagogy, onboarding:rvRem>rvLocal?normalizeProfile({}).onboarding:appState.profile.onboarding }; applyTheme(appState.profile.theme);
         }
       }
       appState.allProfiles = [appState.profile, ...remote.filter(r => r.uid !== appState.userId)];

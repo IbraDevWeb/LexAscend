@@ -1,10 +1,11 @@
+import { ACADEMY_MOOCS, ACADEMY_CULTURE, ACADEMY_COMMERCIAL, matchesCourse, searchKey } from "../data/academy.js";
 // LexAscend — components/search.js
 import { VIEWS } from "../config/settings.js";
 import { searchWatch, showWatchSearch } from "../pages/watch.js";
 import { switchView } from "../app/navigation.js";
 import { TIMELINE } from "../data/culture.js";
 import { LANDMARK_CASES } from "../data/rewards.js";
-import { getArticles, getDictations, getFlashcards, getMoocs } from "../state/content.js";
+import { getArticles, getDictations, getFlashcards } from "../state/content.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML } from "../utils/dom.js";
 
@@ -15,9 +16,12 @@ export function runGlobalSearch() {
     Object.entries(VIEWS).filter(([,label])=>label.toLowerCase().includes(q)).forEach(([view,label])=>hits.push({tag:'Section',t:label,go:()=>switchView(view)}));
     searchWatch(q).forEach(a=>hits.push({tag:'Veille',t:a.title,go:()=>{switchView('watch');showWatchSearch(a.title);}}));
   }
-  getMoocs().forEach(m => { if (!q || `${m.title} ${m.desc}`.toLowerCase().includes(q)) hits.push({ tag:'MOOC', t:m.title, go:()=>{ appState.moocOpenId=m.id; switchView('moocs'); } }); });
-  getArticles().forEach((a, i) => { if (!q || `${a.title} ${a.tag}`.toLowerCase().includes(q)) hits.push({ tag:'Essai', t:a.title, go:()=>{ appState.artIdx=i; switchView('culture'); } }); });
-  TIMELINE.forEach(t => { if (q && `${t.y} ${t.t} ${t.d}`.toLowerCase().includes(q)) hits.push({ tag:'Histoire', t:`${t.y} · ${t.t}`, go:()=>switchView('culture') }); });
+  ACADEMY_MOOCS.forEach(c=>{if(!q||matchesCourse(c,q))hits.push({tag:'MOOC',t:c.title,go:()=>{appState.moocOpenId=c.id;switchView('moocs');}});});
+  ACADEMY_CULTURE.forEach(c=>{if(!q||matchesCourse(c,q))hits.push({tag:'Culture',t:c.title,go:()=>{appState.cultureOpenId=c.id;appState.cultTab='essays';switchView('culture');}});});
+  ACADEMY_COMMERCIAL.forEach(c=>{if(q&&matchesCourse(c,q))hits.push({tag:'Économie',t:c.title,go:()=>{appState.commercialOpenId=c.id;appState.cultTab='comm';switchView('culture');}});});
+  appState.customMoocs.forEach(m=>{if(q&&searchKey(m.title+' '+m.desc).includes(searchKey(q)))hits.push({tag:'Personnel',t:m.title,go:()=>{appState.moocOpenId=m.id;switchView('moocs');}});});
+  getArticles().forEach((a,i)=>{if(q&&!a.id.startsWith('art')&&searchKey(a.title+' '+a.tag).includes(searchKey(q)))hits.push({tag:'Personnel',t:a.title,go:()=>{appState.artIdx=i;appState.cultureOpenId=null;appState.cultTab='essays';switchView('culture');$('cult-legacy').open=true;}});});
+  TIMELINE.forEach(t=>{if(q&&searchKey(t.y+' '+t.t+' '+t.d).includes(searchKey(q)))hits.push({tag:'Histoire',t:t.y+' · '+t.t,go:()=>{appState.cultTab='timeline';switchView('culture');$('timeline-'+t.y)?.scrollIntoView({block:'center'});}});});
   getDictations().forEach(d => { if (q && `${d.title} ${d.cat}`.toLowerCase().includes(q)) hits.push({ tag:'Dictée', t:d.title, go:()=>{ appState.dictActiveId=d.id; switchView('dictation'); } }); });
   getFlashcards().forEach(c => { if (q && `${c.en} ${c.fr}`.toLowerCase().includes(q)) hits.push({ tag:'Fiche', t:`${c.en} — ${c.fr}`, go:()=>{ appState.fcDeck=c.deck; appState.fcIdx=0; switchView('flashcards'); } }); });
   LANDMARK_CASES.forEach(c => { if (q && `${c.title} ${c.rule}`.toLowerCase().includes(q)) hits.push({ tag:'Arrêt', t:`${c.title} (${c.year})`, go:()=>switchView('rewards') }); });

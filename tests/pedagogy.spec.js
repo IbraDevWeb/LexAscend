@@ -29,7 +29,7 @@ test('Correction QCM enrichie, choix conservé, lacune et séance ciblée sans �
  const s=(await saved(page)).profile.adaptive.session;expect(s.mode).toBe('remediation');expect(s.steps.some(x=>x.key.startsWith('transfer:'))).toBeTruthy();expect(s.steps.every(x=>topicForTask(taskFor(x.key))===s.topic)).toBeTruthy();expect(s.steps.some(x=>x.key===a.key)).toBeFalsy();
 });
 test('Lecture : une réponse réelle affiche un passage justificatif et reste visible après succès',async({page})=>{
- await page.goto('/?view=culture');await page.locator('.btn-aq[data-aqok="1"]').first().click();
+ await page.goto('/?view=culture');await page.locator('#cult-legacy > summary').click();await page.locator('.btn-aq[data-aqok="1"]').first().click();
  await expect(page.locator('#art-qfb')).toContainText('Exact !');await expect(page.locator('#art-qfb')).toContainText('Passage justificatif');
  await expect(page.locator('#art-qfb')).toContainText('Judges sought linguistic precision');
  expect((await saved(page)).profile.adaptive.attempts[0].result.score).toBe(100);
