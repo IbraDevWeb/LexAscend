@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T15:05:11Z",
+  "checkedAt": "2026-12-28T16:35:37Z",
   "sources": {
     "boe": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T15:05:11Z"
+      "lastSuccess": "2026-12-28T16:35:37Z"
     },
     "ecb": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T15:05:11Z"
+      "lastSuccess": "2026-12-28T16:35:37Z"
     },
     "fed": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T15:05:11Z"
+      "lastSuccess": "2026-12-28T16:35:37Z"
     },
     "ftc": {
-      "status": "ok",
+      "status": "error",
       "lastSuccess": "2026-12-27T15:05:11Z"
     },
     "judiciary": {
       "status": "ok",
-      "lastSuccess": "2026-12-27T15:05:11Z"
+      "lastSuccess": "2026-12-28T16:35:37Z"
     }
   },
   "articles": [
