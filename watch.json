@@ -1,26 +1,71 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-28T16:35:37Z",
+  "checkedAt": "2026-12-29T00:57:19Z",
   "sources": {
+    "bea": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "bls-jobs": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "bls-prices": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
     "boe": {
       "status": "ok",
-      "lastSuccess": "2026-12-28T16:35:37Z"
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "cma": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "doj-antitrust": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
     },
     "ecb": {
       "status": "ok",
-      "lastSuccess": "2026-12-28T16:35:37Z"
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
     },
     "fed": {
       "status": "ok",
-      "lastSuccess": "2026-12-28T16:35:37Z"
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
     },
     "ftc": {
-      "status": "error",
-      "lastSuccess": "2026-12-27T15:05:11Z"
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
     },
     "judiciary": {
       "status": "ok",
-      "lastSuccess": "2026-12-28T16:35:37Z"
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 10
+    },
+    "legislation": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "sec": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 12
+    },
+    "wto": {
+      "status": "ok",
+      "lastSuccess": "2026-12-29T00:57:19Z",
+      "feedCount": 10
     }
   },
   "articles": [
@@ -28,241 +73,1217 @@
       "source": "ecb",
       "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
       "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
-      "published": "2026-12-24T07:00:00Z"
+      "published": "2026-12-24T07:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "Kerry Brown -v- Justice Secretary",
       "url": "https://www.judiciary.uk/judgments/kerry-brown-v-justice-secretary/",
-      "published": "2026-12-23T16:37:21Z"
+      "published": "2026-12-23T16:37:21Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "R -v- Mark Tyrrell",
       "url": "https://www.judiciary.uk/judgments/r-v-mark-tyrrell/",
-      "published": "2026-12-23T14:08:19Z"
+      "published": "2026-12-23T14:08:19Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
       "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
-      "published": "2026-12-23T14:00:00Z"
+      "published": "2026-12-23T14:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Personal Income and Outlays, November 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "published": "2026-12-23T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
+      "published": "2026-12-23T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "In the matter of: Thames Water Utilities Holdings Ltd",
       "url": "https://www.judiciary.uk/judgments/in-the-matter-of-thames-water-utilities-holdings-ltd/",
-      "published": "2026-12-23T10:42:54Z"
+      "published": "2026-12-23T10:42:54Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "Witness IIA126 -v- Chair of the independent inquiry relating to Afghanistan",
       "url": "https://www.judiciary.uk/judgments/witness-iia126-v-chair-of-the-independent-inquiry-relating-to-afghanistan-2/",
-      "published": "2026-12-22T12:20:56Z"
+      "published": "2026-12-22T12:20:56Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department Files Statement of Interest Explaining that Seed Patents Do Not Shield Anticompetitive Conduct from Antitrust Scrutiny",
+      "url": "https://www.justice.gov/opa/pr/justice-department-files-statement-interest-explaining-seed-patents-do-not-shield",
+      "published": "2026-12-22T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "Federal Trade Commission Approves Order Preserving Competition in Market for Wound Care Products",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/federal-trade-commission-approves-order-preserving-competition-market-wound-care-products",
-      "published": "2026-12-22T12:00:00Z"
+      "published": "2026-12-22T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Bank of England statement: Persia International Bank Plc",
       "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
-      "published": "2026-12-22T09:10:00Z"
+      "published": "2026-12-22T09:10:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Republic of Korea gives CHF 61,500 to WTO Global Trust Fund and Chairs Programme",
+      "url": "https://www.wto.org/english/news_e/news26_e/tech_22dec26_591_e.htm",
+      "published": "2026-12-22T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Services domestic regulation disciplines enter into force for the Philippines",
+      "url": "https://www.wto.org/english/news_e/news26_e/jssdr_22dec26_592_e.htm",
+      "published": "2026-12-22T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Correction slip",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/23/pdfs/ukpgacs_20260023_en_001.pdf",
+      "published": "2026-12-22T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+      "published": "2026-12-21T16:52:41Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "Justice Secretary -v- Ratcliffe",
       "url": "https://www.judiciary.uk/judgments/justice-secretary-v-ratcliffe/",
-      "published": "2026-12-21T16:03:53Z"
+      "published": "2026-12-21T16:03:53Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "R -v- Liam O’Hagan and Sean O’Hagan",
       "url": "https://www.judiciary.uk/judgments/r-v-liam-ohagan-and-sean-ohagan/",
-      "published": "2026-12-21T15:48:08Z"
+      "published": "2026-12-21T15:48:08Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "Reiter -v- Bauer-Reiter",
       "url": "https://www.judiciary.uk/judgments/reiter-v-bauer-reiter/",
-      "published": "2026-12-21T15:41:02Z"
+      "published": "2026-12-21T15:41:02Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Minutes of the Money Market Committee meeting – December 2026",
       "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
-      "published": "2026-12-21T12:38:39Z"
+      "published": "2026-12-21T12:38:39Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "judiciary",
       "title": "Save Wimbledon Park Limited -v- Mayor of London",
       "url": "https://www.judiciary.uk/judgments/save-wimbledon-park-limited-v-mayor-of-london/",
-      "published": "2026-12-21T12:25:04Z"
+      "published": "2026-12-21T12:25:04Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC Order Puts Private Equity Roll-up to Sleep by Requiring U.S. Anesthesia Partners to Unwind Acquisition Spree in Texas",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-order-puts-private-equity-roll-sleep-requiring-us-anesthesia-partners-unwind-acquisition-spree",
-      "published": "2026-12-21T12:00:00Z"
+      "published": "2026-12-21T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "McIntyre-Brown and others -v- Millington-Cotes and another",
+      "url": "https://www.judiciary.uk/judgments/mcintyre-brown-v-millington-cotes/",
+      "published": "2026-12-21T11:45:22Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
-      "published": "2026-12-21T11:00:00Z"
+      "published": "2026-12-21T11:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
-      "published": "2026-12-21T11:00:00Z"
+      "published": "2026-12-21T11:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "WTO and OECD issue updated reference bilateral dataset on trade in services",
+      "url": "https://www.wto.org/english/news_e/news26_e/serv_21dec26_590_e.htm",
+      "published": "2026-12-21T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "Philip R. Lane: The December 2026 monetary policy decision",
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
-      "published": "2026-12-21T00:00:00Z"
+      "published": "2026-12-21T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+      "published": "2026-12-18T21:12:39Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "judiciary",
+      "title": "R -v- A and B",
+      "url": "https://www.judiciary.uk/judgments/r-v-a-and-b/",
+      "published": "2026-12-18T16:01:51Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
       "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "published": "2026-12-18T14:00:00Z"
+      "published": "2026-12-18T14:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+      "published": "2026-12-18T13:50:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
+      "published": "2026-12-18T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
       "url": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
-      "published": "2026-12-18T10:00:00Z"
+      "published": "2026-12-18T10:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA provisionally finds 13 businesses involved in illegal construction cartel",
+      "url": "https://www.gov.uk/government/news/cma-provisionally-finds-13-businesses-involved-in-illegal-construction-cartel",
+      "published": "2026-12-18T09:30:11Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "ECB wage tracker at 2.7% in 2027",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-      "published": "2026-12-18T09:00:00Z"
+      "published": "2026-12-18T09:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "France gives EUR 2.1 million to build trade capacity in developing economies, LDCs",
+      "url": "https://www.wto.org/english/news_e/news26_e/stdf_18dec26_589_e.htm",
+      "published": "2026-12-18T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
       "url": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
-      "published": "2026-12-17T15:00:00Z"
+      "published": "2026-12-17T15:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-      "published": "2026-12-17T14:00:00Z"
+      "published": "2026-12-17T14:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ecb",
       "title": "Monetary policy decisions",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-      "published": "2026-12-17T13:15:00Z"
+      "published": "2026-12-17T13:15:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "Healthcare Ireland to sell all Hutchinson Homes sites to resolve competition concerns",
+      "url": "https://www.gov.uk/government/news/healthcare-ireland-to-sell-all-hutchinson-homes-sites-to-resolve-competition-concerns",
+      "published": "2026-12-17T12:00:02Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department and Federal Trade Commission Issue Joint Statement on the HSR Reportability of Reverse Acquihires",
+      "url": "https://www.justice.gov/opa/pr/justice-department-and-federal-trade-commission-issue-joint-statement-hsr-reportability",
+      "published": "2026-12-17T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC, DOJ Issue Antitrust Policy Statement on ‘Reverse Acquihires’",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-doj-issue-antitrust-policy-statement-reverse-acquihires",
-      "published": "2026-12-17T12:00:00Z"
+      "published": "2026-12-17T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Monetary Policy Committee dates for 2028",
       "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
-      "published": "2026-12-17T12:00:00Z"
+      "published": "2026-12-17T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
       "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-      "published": "2026-12-17T12:00:00Z"
+      "published": "2026-12-17T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "boe",
       "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
       "url": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
-      "published": "2026-12-17T12:00:00Z"
+      "published": "2026-12-17T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Panel to review additional duties imposed by the United States on products from Brazil",
+      "url": "https://www.wto.org/english/news_e/news26_e/dsb_17dec26_587_e.htm",
+      "published": "2026-12-17T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "published": "2026-12-16T14:30:24Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "boe",
+      "title": "Index-linked Treasury Stock",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026",
+      "published": "2026-12-16T14:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "Statements on the Closing of the FTC’s Investigation of Sysco’s Proposed Acquisition of Restaurant Depot",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/statements-closing-ftcs-investigation-syscos-proposed-acquisition-restaurant-depot",
-      "published": "2026-12-16T12:00:00Z"
+      "published": "2026-12-16T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Armed Forces Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/31/2026-12-14/data.htm",
+      "published": "2026-12-16T11:39:09Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Church Appointments (Repeal of Discriminatory Provision) Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/30/enacted/data.htm",
+      "published": "2026-12-16T11:28:38Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Sporting Events Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/29/2026-12-14/data.htm",
+      "published": "2026-12-16T11:28:33Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "boe",
+      "title": "Announcement of the publication of the Governor's interview transcript",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
+      "published": "2026-12-16T10:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Trade Policy Review: United States of America",
+      "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_usa_16dec26_e.htm",
+      "published": "2026-12-16T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Chair takes stock of 2026 work on fisheries subsidies and looks ahead to 2027",
+      "url": "https://www.wto.org/english/news_e/news26_e/fish_16dec26_588_e.htm",
+      "published": "2026-12-16T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+      "published": "2026-12-15T18:00:14Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA orders Meta to allow rival AI agents access to WhatsApp",
+      "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+      "published": "2026-12-14T18:11:24Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
+      "published": "2026-12-14T16:45:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ecb",
+      "title": "ECB selects design for new euro banknotes",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "published": "2026-12-14T16:40:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ecb",
+      "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "published": "2026-12-14T15:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "nexfibre / Substantial merger blocked over broadband price rise concerns",
+      "url": "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+      "published": "2026-12-14T07:00:38Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
+      "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
+      "published": "2026-12-14T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+      "published": "2026-12-11T19:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+      "published": "2026-12-11T17:39:07Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+      "published": "2026-12-11T16:18:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+      "published": "2026-12-11T15:20:46Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "boe",
+      "title": "New rules ensure safeguards for insurers’ use of funded reinsurance",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance",
+      "published": "2026-12-11T10:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "Postcode lottery at the pump costing some drivers hundreds a year",
+      "url": "https://www.gov.uk/government/news/postcode-lottery-at-the-pump-costing-some-drivers-hundreds-a-year",
+      "published": "2026-12-11T07:01:00Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Barometer signals resilient goods trade through the end of 2026",
+      "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
+      "published": "2026-12-11T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "wto",
+      "title": "Members address WTO reform, ongoing negotiations at year-end General Council",
+      "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
+      "published": "2026-12-11T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+      "published": "2026-12-10T14:57:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+      "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+      "published": "2026-12-10T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "published": "2026-12-10T13:00:44Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Frank Elderson: Interview with Milano Finanza",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+      "published": "2026-12-10T07:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-      "published": "2026-12-09T19:00:00Z"
+      "published": "2026-12-09T19:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "published": "2026-12-09T19:00:00Z"
+      "published": "2026-12-09T19:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ecb",
+      "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "published": "2026-12-09T17:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp",
+      "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "published": "2026-12-09T15:13:07Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "boe",
+      "title": "First meeting of the Systemic Resilience Council",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council",
+      "published": "2026-12-09T15:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC Order Will Help Preserve Competition in Markets for Retina Specialists",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-order-will-help-preserve-competition-markets-retina-specialists",
-      "published": "2026-12-09T12:00:00Z"
+      "published": "2026-12-09T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "sec",
+      "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "published": "2026-12-08T14:06:33Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "U.S. International Trade in Goods and Services, October 2026",
+      "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+      "published": "2026-12-08T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+      "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "published": "2026-12-04T12:57:35Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA response to Lord President of the Court of Session’s Draft Regulatory Statement",
+      "url": "https://www.gov.uk/government/publications/cma-response-to-lord-president-of-the-court-of-sessions-draft-regulatory-statement",
+      "published": "2026-12-04T12:02:36Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Contractor Pleads Guilty to Conspiracy Involving Wire Fraud, Money Laundering, Bribery, and Bid Rigging Related to Information Technology Contracts for the U.S. Air Force",
+      "url": "https://www.justice.gov/opa/pr/contractor-pleads-guilty-conspiracy-involving-wire-fraud-money-laundering-bribery-and-bid",
+      "published": "2026-12-04T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC, States Move to Block Cintas’s Acquisition of Rival UniFirst",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-move-block-cintass-acquisition-rival-unifirst",
-      "published": "2026-12-03T12:00:00Z"
+      "published": "2026-12-03T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "GDP by County and Personal Income by County, 2025",
+      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+      "published": "2026-12-02T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC Releases Annual Report on Ethanol Market Concentration",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-releases-annual-report-ethanol-market-concentration",
-      "published": "2026-12-02T12:00:00Z"
+      "published": "2026-12-02T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department Obtains Remedies to Restore Competition in Critical Construction Products",
+      "url": "https://www.justice.gov/opa/pr/justice-department-obtains-remedies-restore-competition-critical-construction-products",
+      "published": "2026-12-01T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA correspondence in relation to private provision in the dentistry market",
+      "url": "https://www.gov.uk/government/publications/cma-correspondence-in-relation-to-private-provision-in-the-dentistry-market",
+      "published": "2026-11-26T07:00:26Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA study reveals catalogue of concerns in private dentistry market",
+      "url": "https://www.gov.uk/government/news/cma-study-reveals-catalogue-of-concerns-in-private-dentistry-market",
+      "published": "2026-11-26T07:00:20Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "Major fragrance suppliers fined £85 million by the CMA for illegal collusion",
+      "url": "https://www.gov.uk/government/news/major-fragrance-suppliers-fined-85-million-by-the-cma-for-illegal-collusion",
+      "published": "2026-11-25T14:00:13Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Personal Income and Outlays, October 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "published": "2026-11-25T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Grants In Part and Denies In Part Northrop Grumman Petition to Set Aside Order",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/11/ftc-grants-part-denies-part-northrop-grumman-petition-set-aside-order",
+      "published": "2026-11-25T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "ftc",
       "title": "FTC Finalizes Order Resolving Antitrust Concerns Stemming from Beretta, Ruger Stock Purchase Deal",
       "url": "https://www.ftc.gov/news-events/news/press-releases/2026/11/ftc-finalizes-order-resolving-antitrust-concerns-stemming-beretta-ruger-stock-purchase-deal",
-      "published": "2026-11-25T12:00:00Z"
+      "published": "2026-11-25T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "CMA considers remedies to resolve coatings merger concerns",
+      "url": "https://www.gov.uk/government/news/cma-considers-remedies-to-resolve-coatings-merger-concerns",
+      "published": "2026-11-25T07:31:35Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "cma",
+      "title": "McCormick offers remedies to resolve competition concerns in Unilever Foods deal",
+      "url": "https://www.gov.uk/government/news/mccormick-offers-remedies-to-resolve-competition-concerns-in-unilever-foods-deal",
+      "published": "2026-11-25T07:02:33Z",
+      "dateKind": "updated",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
-      "published": "2026-11-24T19:00:00Z"
+      "published": "2026-11-24T19:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Activities of U.S. Multinational Enterprises, 2024",
+      "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
+      "published": "2026-11-20T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department’s Statement on the Closing of Its Investigation of NextEra’s Acquisition of Dominion",
+      "url": "https://www.justice.gov/opa/pr/justice-departments-statement-closing-its-investigation-nexteras-acquisition-dominion",
+      "published": "2026-11-19T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
-      "published": "2026-11-18T19:00:00Z"
+      "published": "2026-11-18T19:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Outdoor Recreation Economic Statistics, U.S. and States, 2025",
+      "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
+      "published": "2026-11-18T15:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Sues to Block Veterinary Supplies Distributor Covetrus’s $3.5 Billion Acquisition of Rival MWI",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/11/ftc-sues-block-veterinary-supplies-distributor-covetruss-35-billion-acquisition-rival-mwi",
+      "published": "2026-11-13T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
-      "published": "2026-11-12T17:45:00Z"
+      "published": "2026-11-12T17:45:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items increases 0.4% in October; shelter rises",
+      "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "published": "2026-11-10T12:55:47Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment rises by 165,000 in October; unemployment rate changes little at 4.1%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+      "published": "2026-11-06T12:50:31Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Statement of the Department of Justice Antitrust Division on the Closing of Its Investigation of the Merger of FOX and Roku",
+      "url": "https://www.justice.gov/opa/pr/statement-department-justice-antitrust-division-closing-its-investigation-merger-fox-and",
+      "published": "2026-11-06T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Correction slip",
+      "url": "https://www.legislation.gov.uk/ukpga/2025/8/pdfs/ukpgacs_20250008_en_002.pdf",
+      "published": "2026-11-06T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Sovereign Grant Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/28/2026-11-02/data.htm",
+      "published": "2026-11-02T17:48:17Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department’s Statement on Its Investigation of Vistra’s Acquisition of Cogentrix",
+      "url": "https://www.justice.gov/opa/pr/justice-departments-statement-its-investigation-vistras-acquisition-cogentrix",
+      "published": "2026-10-30T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Personal Income and Outlays, September 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
+      "published": "2026-10-29T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Justice Department Provides Update on Collaboration with State Attorneys General on Review of Local Mergers",
+      "url": "https://www.justice.gov/opa/pr/justice-department-provides-update-collaboration-state-attorneys-general-review-local",
+      "published": "2026-10-29T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Antitrust Division Announces Successful Referrals in Two Local Asphalt Merger Investigations to State Attorneys General",
+      "url": "https://www.justice.gov/opa/pr/antitrust-division-announces-successful-referrals-two-local-asphalt-merger-investigations",
+      "published": "2026-10-29T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-      "published": "2026-10-28T18:00:00Z"
+      "published": "2026-10-28T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Former Army Official Pleads Guilty to Conspiracy, Bribery, and Major Fraud Related to Hawaii Defense Contracts",
+      "url": "https://www.justice.gov/opa/pr/former-army-official-pleads-guilty-conspiracy-bribery-and-major-fraud-related-hawaii-defense",
+      "published": "2026-10-28T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Contractor Pleads Guilty to Paying Kickbacks Related to U.S. Postal Service Facilities Repair Contracts",
+      "url": "https://www.justice.gov/opa/pr/contractor-pleads-guilty-paying-kickbacks-related-us-postal-service-facilities-repair",
+      "published": "2026-10-27T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Bureau of Competition Statement on Termination of PlayPower’s Acquisition of Rival Playground Manufacturer Burke",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-bureau-competition-statement-termination-playpowers-acquisition-rival-playground-manufacturer",
+      "published": "2026-10-27T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Correction slip",
+      "url": "https://www.legislation.gov.uk/ukpga/2025/36/pdfs/ukpgacs_20250036_en_001.pdf",
+      "published": "2026-10-21T00:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "ftc",
+      "title": "FTC Sues to Block PlayPower’s Acquisition of Rival Playground Manufacturer Burke",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-sues-block-playpowers-acquisition-rival-playground-manufacturer-burke",
+      "published": "2026-10-19T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "doj-antitrust",
+      "title": "Deputy Assistant Attorney General Stephanie A. Greco Delivers Remarks at the 2026 Antitrust Tech Summit",
+      "url": "https://www.justice.gov/opa/speech/deputy-assistant-attorney-general-stephanie-greco-delivers-remarks-2026-antitrust-tech",
+      "published": "2026-10-15T12:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items increases 0.6% in September; gasoline rises",
+      "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+      "published": "2026-10-14T11:50:31Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
-      "published": "2026-10-13T18:00:00Z"
+      "published": "2026-10-13T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     },
     {
       "source": "fed",
       "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
-      "published": "2026-10-07T18:00:00Z"
+      "published": "2026-10-07T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Both payroll employment (+29,000) and unemployment rate (4.2%) change little in September",
+      "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+      "published": "2026-10-02T11:51:08Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+      "published": "2026-09-16T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "fed",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "published": "2026-09-16T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items increases 0.4% in August; gasoline rises",
+      "url": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+      "published": "2026-09-11T11:50:40Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment increases by 162,000 in August; unemployment rate unchanged at 4.1%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_09042026.htm",
+      "published": "2026-09-04T11:51:08Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Personal Income and Outlays, July 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
+      "published": "2026-08-26T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Board's discount rate meetings on July 20 and July 29, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
+      "published": "2026-08-25T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "fed",
+      "title": "Minutes of the Federal Open Market Committee, July 28–29, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+      "published": "2026-08-19T18:00:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items increases 0.1% in July; shelter rises",
+      "url": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "published": "2026-08-12T11:51:16Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Both payroll employment (-23,000) and unemployment rate (4.1%) change little in July",
+      "url": "https://www.bls.gov/news.release/archives/empsit_08072026.htm",
+      "published": "2026-08-07T11:50:34Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bea",
+      "title": "Personal Income and Outlays, June 2026",
+      "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026",
+      "published": "2026-07-30T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Supply and Appropriation (Main Estimates) Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/25/2026-07-15/data.htm",
+      "published": "2026-07-16T09:55:56Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Taxation (Energy and Vehicles) Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/26/2026-07-15/data.htm",
+      "published": "2026-07-15T14:58:03Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Steel Industry (Nationalisation) Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/27/2026-07-15/data.htm",
+      "published": "2026-07-15T14:52:42Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items falls 0.4% in June; gasoline down",
+      "url": "https://www.bls.gov/news.release/archives/cpi_07142026.htm",
+      "published": "2026-07-14T11:50:27Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Both payroll employment (+57,000) and unemployment rate (4.2%) change little in June",
+      "url": "https://www.bls.gov/news.release/archives/empsit_07022026.htm",
+      "published": "2026-07-02T11:50:52Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.5% in May; gasoline and shelter up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_06102026.htm",
+      "published": "2026-06-10T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment increases by 172,000 in May; unemployment rate unchanged at 4.3%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_06052026.htm",
+      "published": "2026-06-05T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.6% in April; shelter and gasoline up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_05122026.htm",
+      "published": "2026-05-12T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Crime and Policing Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/20/2026-12-09/data.htm",
+      "published": "2026-05-08T16:16:10Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment edges up by 115,000 in April; unemployment rate unchanged at 4.3%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_05082026.htm",
+      "published": "2026-05-08T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "legislation",
+      "title": "Victims and Courts Act 2026",
+      "url": "https://www.legislation.gov.uk/ukpga/2026/19/2026-08-13/data.htm",
+      "published": "2026-05-08T10:28:13Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.9% in March; gasoline up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_04102026.htm",
+      "published": "2026-04-10T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment increases by 178,000 in March; unemployment rate changes little at 4.3%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_04032026.htm",
+      "published": "2026-04-03T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.3% in February; shelter up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_03112026.htm",
+      "published": "2026-03-11T12:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment edges down 92,000 in February; unemployment rate changes little at 4.4%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_03062026.htm",
+      "published": "2026-03-06T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.2% in January; shelter up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_02132026.htm",
+      "published": "2026-02-13T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Payroll employment rises by 130,000 in January; unemployment rate changes little at 4.3%",
+      "url": "https://www.bls.gov/news.release/archives/empsit_02112026.htm",
+      "published": "2026-02-11T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-prices",
+      "title": "CPI for all items rises 0.3% in December; shelter and food up",
+      "url": "https://www.bls.gov/news.release/archives/cpi_01132026.htm",
+      "published": "2026-01-13T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
+    },
+    {
+      "source": "bls-jobs",
+      "title": "Both payroll employment (+50,000) and unemployment rate (4.4%) change little in December",
+      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+      "published": "2026-01-09T13:30:00Z",
+      "dateKind": "published",
+      "lastSeen": "2026-12-29T00:57:19Z"
     }
   ]
 }

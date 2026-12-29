@@ -1,3 +1,18 @@
+# Vérifications v0.12 — Veille anglophone
+
+| Contrôle | Résultat |
+|---|---|
+| Tests unitaires JavaScript | 66/66 réussis |
+| Tests du collecteur Python | 7/7 réussis, avec données de test hors réseau |
+| Collecte réelle du 29 décembre 2026 à 01 h 57 (Paris) | 13/13 flux, 152 publications |
+| Compilation Vite et préparation GitHub Pages | Réussies |
+| Vérification HTTP de la distribution | Les 71 ressources précachées répondent en HTTP 200 ; aucun identifiant dupliqué dans le HTML statique ; les trois snapshots sont identiques |
+| Playwright | 5 scénarios tentés mais Chromium absent de l’environnement ; installation de Chrome for Testing refusée (HTTP 403). Aucun rendu interactif n'est présenté comme vérifié. |
+
+Les tests couvrent les nouvelles rubriques, la compatibilité du carnet, les filtres cumulables, l'origine des liens, les dates, les archives et erreurs de collecte, le glossaire et la sélection équilibrée des deux domaines. Le workflow planifie deux collectes quotidiennes, sous réserve de GitHub Actions. Sur un poste équipé : `npm ci`, `npx playwright install chromium`, `npm run build`, `npm run test:e2e -- tests/watch.spec.js`.
+
+---
+
 # Vérifications v0.11 — Anglais général A2–C1
 
 | Contrôle | Résultat |

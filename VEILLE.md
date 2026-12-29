@@ -1,48 +1,60 @@
-# LexAscend 0.4 — veille juridique et économique anglophone
+# LexAscend 0.12 — Veille juridique et économique anglophone
 
-## Objectif
-Apprendre l’anglais professionnel en lisant de véritables documents institutionnels. Les titres de publications sont reproduits tels que fournis par les flux RSS/Atom, avec un lien vers la source. LexAscend ne prétend pas avoir analysé les textes complets et n’en reproduit pas le contenu. Aucun résumé fictif et aucune notation C1 automatique de la lecture.
+## Édition du 29 décembre 2026
 
-La veille initiale a été collectée le **27 décembre 2026 à 16 h 05 (Europe/Paris)** : 40 publications, 8 par source, 5 flux sur 5 collectés. Les dates affichées sont celles fournies par les flux (date de publication ou, faute de date de publication, de mise à jour). Les documents ne sont pas forcément nouveaux chacun chaque jour.
+La collecte réelle a été exécutée le **29 décembre 2026 à 01 h 57 min 19 s (Europe/Paris)** : **152 publications, 13 flux sur 13 collectés**. Les dates de publication ou de mise à jour des documents restent celles du flux ; une collecte réussie ne signifie pas que chaque publication est nouvelle.
 
-## Sources
-Les liens RSS/Atom ont été identifiés sur les sites institutionnels et la collecte a été exécutée réellement le 27 décembre 2026.
+La veille n'est pas un média en temps réel ni un service d'analyse juridique ou de conseil financier. Les titres sont repris des flux officiels, avec lien direct ; aucune analyse du texte intégral ou résumé n'est inventé.
 
-| Source institutionnelle | Périmètre | Page officielle des flux |
+## Sources et rubriques
+
+| Flux officiel | Rubrique · zone | Page de référence |
 |---|---|---|
-| Courts and Tribunals Judiciary | Juridique – UK – jurisprudence | https://www.judiciary.uk/rss-feeds/ |
-| Federal Trade Commission | Juridique – US – droit de la concurrence | https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds |
-| Federal Reserve | Économie – US – politique monétaire | https://www.federalreserve.gov/feeds/feeds.htm |
-| Bank of England | Économie – UK – actualités | https://www.bankofengland.co.uk/rss |
-| European Central Bank | Économie – UE – communications | https://www.ecb.europa.eu/home/html/rss.en.html |
+| Courts and Tribunals Judiciary | Jurisprudence · UK | https://www.judiciary.uk/rss-feeds/ |
+| The National Archives — Legislation | Législation · UK | https://www.legislation.gov.uk/new/ukpga |
+| Competition and Markets Authority | Concurrence · UK | https://www.gov.uk/search/news-and-communications?organisations%5B%5D=competition-and-markets-authority |
+| Federal Trade Commission | Concurrence · US | https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds |
+| Department of Justice — Antitrust | Concurrence · US | https://www.justice.gov/atr/news-feeds |
+| Securities and Exchange Commission | Régulation financière · US | https://www.sec.gov/about/rss-feeds |
+| Federal Reserve | Banques centrales · US | https://www.federalreserve.gov/feeds/feeds.htm |
+| Bank of England | Banques centrales · UK | https://www.bankofengland.co.uk/rss |
+| European Central Bank | Banques centrales · UE | https://www.ecb.europa.eu/home/html/rss.en.html |
+| Bureau of Economic Analysis | Indicateurs macroéconomiques · US | https://www.bea.gov/news |
+| Bureau of Labor Statistics — Consumer prices | Indicateurs macroéconomiques · US | https://www.bls.gov/feed/ |
+| Bureau of Labor Statistics — Employment | Indicateurs macroéconomiques · US | https://www.bls.gov/feed/ |
+| World Trade Organization — WTO news | Commerce international · Monde | https://www.wto.org/english/res_e/webcas_e/rss_e.htm |
 
-Les URLs exactes des flux sont dans `src/data/watch-sources.json`. Les thèmes et zones sont des catégories pédagogiques par source et non une classification de chaque article. Cette sélection n’est pas exhaustive : pas de presse payante, d’informations commerciales en temps réel ni de recommandations professionnelles.
+Les 13 flux HTTPS sont paramétrés dans `src/data/watch-sources.json` et leurs entrées ont été récupérées le 29 décembre 2026. La taxonomie comporte sept rubriques éditoriales d'après le périmètre des sources ; elle n'est pas une classification juridique de chaque publication.
 
 ## Expérience de lecture
-- Accès Veille anglophone depuis le menu, la barre mobile et l'accueil ; aperçu équilibré juridique/économie.
-- Filtres combinés par catégorie, zone, état de lecture et mots-clés.
-- Favoris et statut de lecture, notes personnelles et modèle de fiche de lecture C1 en anglais.
-- Carnet local indépendant du profil, des XP, de l’évaluation C1 et de Firebase. Les favoris, articles lus et notes sont conservés dans le navigateur même si l’article disparaît du flux courant. Export Markdown disponible pour les consulter ailleurs, sans import automatique.
-- Tout lien vers une publication s'ouvre dans un autre onglet et reste sur un domaine officiel autorisé par le code. Les titres sont échappés avant affichage. Les données invalides sont rejetées.
-- Les deux illustrations originales ont été générées pour le projet, compressées au format WebP et sont hébergées localement. Elles représentent des scènes illustratives, pas des photographies documentaires d'un cabinet réel.
 
-## Tester maintenant
-Aucune clé API n'est nécessaire pour lire la veille. Le ZIP contient le dernier snapshot et une version compilée. Lancer `Lancer-LexAscend.bat`, cliquer sur Veille, puis ouvrir un article ou une fiche de lecture. Le bouton Recharger sur localhost recharge le snapshot local et ne prétend pas effectuer de collecte distante.
+- Nouvelle mise en page de type journal : dernière publication disponible par domaine, fil groupé par date et illustration de couverture originale LexAscend conservée. Le choix de l'édition favorise les titres les plus récents des flux collectés ; il ne s'agit pas d'une hiérarchisation subjective de leur importance.
+- Filtres cumulables : domaine, zone, rubrique, source, période (7, 30 ou 90 jours), présence dans le flux courant, état de lecture et ordre chronologique. Les périodes se calculent à partir des dates du flux, non de l'heure de collecte. Recherche en anglais ou par les équivalents français du glossaire.
+- Des termes du titre sont reconnus dans un glossaire original de vocabulaire professionnel. Les définitions expliquent le lexique, pas les faits du document. La fiche de lecture C1 propose trois questions spécifiques à la rubrique, en plus de la synthèse, du vocabulaire et d'une question de recherche.
+- Le carnet de lecture, les favoris, le statut lu et les notes existantes sont conservés sans changement de clé locale. Ils restent privés dans le navigateur, exportables en Markdown et indépendants du diagnostic C1, des XP et de Firebase.
+- Les articles sont datés selon le champ effectivement fourni (publié, mis à jour ou daté). Les sources affichent leur dernière collecte réussie et distinguent copie conservée ou non disponible. Une entrée absente du dernier flux peut rester archivée, et le carnet conserve les articles déjà enregistrés même au-delà de cette rétention.
 
-Pour renouveler effectivement la veille localement, avec Python 3 et Internet, double-cliquer sur `Actualiser-Veille.bat` sous Windows ou exécuter :
+## Collecte et publication
+
+Aucune clé API n'est nécessaire. Avec Python 3 et Internet :
+
 ```bash
 python scripts/update-watch.py
 ```
-Le script ne nécessite aucune bibliothèque tierce. Il consulte les cinq flux en parallèle, extrait uniquement titre, lien et date, limite à huit articles par source, et met à jour `public/watch.json`, `watch.json` et, s'il existe, `dist/watch.json`. Si une source échoue, ses anciennes entrées sont conservées et son état indique une erreur. Si toutes échouent, le script sort avec un statut non nul. Il n'y a pas de génération artificielle de publications.
 
-## Publication GitHub
-Le workflow `.github/workflows/watch.yml` est préparé, mais **non installé ni testé sur GitHub** à ce stade.
-Après validation du ZIP, le workflow sur la branche principale `main` et les permissions Actions d'écriture doivent être vérifiés puis lancés manuellement une première fois.
-La planification est du lundi au vendredi à 06:17 UTC ; GitHub peut retarder ou désactiver les déclenchements. Une exécution manuelle est prévue. Le workflow ne commite que les deux snapshots JSON, sans clé API et sans écrire dans le profil. Le site GitHub Pages récupère le fichier public actualisé de la branche main via raw.githubusercontent.com, avec repli sur la copie locale et sur la dernière copie enregistrée. Ceci évite de dépendre d'un nouveau déploiement Pages pour chaque collecte. L'interface affiche la date et l'état de collecte, pas l'heure du clic comme fraîcheur des données.
+Le script consulte les 13 flux en parallèle (6 connexions simultanées), extrait titre, lien et date, conserve jusqu'à 12 entrées courantes et 20 documents au total par flux. Il déduplique les URL, privilégie les liens HTML, distingue les dates de publication et de mise à jour, vérifie les domaines HTTPS et refuse DTD/entités et XML trop volumineux. Seuls les liens HTTP historiques de Legislation.gov.uk sont explicitement convertis vers HTTPS. Les redirections hors domaine de collecte autorisé sont bloquées. En cas d'échec partiel, les documents de la source restent disponibles et son état est signalé ; un échec total retourne un code non nul. Les snapshots sont remplacés atomiquement.
 
-Documentation GitHub consultée le 27 décembre 2026 :
-- https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
-- https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
-- https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+Les fichiers `public/watch.json`, `watch.json` et, s'il existe, `dist/watch.json` sont mis à jour. Le bouton local recharge la copie existante. Sur GitHub Pages, la page demande également la version du dépôt, compare les dates de collecte et retient la plus récente ; en cas de panne, la dernière copie reste accessible lorsque disponible. Le service worker précache une copie publique.
 
-La programmation n'est pas une garantie de disponibilité continue. Vérifier également l'exécution du workflow après la publication. Le fichier inclus fonctionne hors ligne avec le service worker ; les textes sur les sites institutionnels nécessitent Internet. Ne pas utiliser cette veille comme conseil juridique ou financier.
+Le workflow `.github/workflows/watch.yml` prévoit désormais **deux collectes par jour** (06:17 et 15:17 UTC, tous les jours) et un déclenchement manuel. Les déclenchements sont soumis à la disponibilité et aux permissions de GitHub Actions. Le workflow commite uniquement les snapshots ; il n'a pas besoin de clé API.
+
+## Vérification
+
+```bash
+npm test
+python -m unittest discover -s tests -p test_watch_collector.py
+npm run build
+npm run test:e2e -- tests/watch.spec.js
+```
+
+Les résultats effectifs de cette version figurent dans `TESTS.md`. Les sources et dates ne doivent pas être interprétées comme une garantie d'exhaustivité.

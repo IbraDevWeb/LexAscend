@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.11
+# LexAscend — Édition · v0.12
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
@@ -10,6 +10,8 @@ La v0.10 transforme [Culture & Histoire et les MOOCs en académie éditoriale](A
 
 La v0.11 ajoute [Anglais général A2–C1](ANGLAIS_GENERAL.md) : 40 chapitres illustrés, 200 exercices à saisie libre, tableaux de conjugaison et 40 rédactions guidées. La progression privée fonctionne sans API.
 
+La v0.12 transforme la [veille anglophone](VEILLE.md) en fil éditorial : 13 flux officiels, 7 rubriques, archives limitées, recherche bilingue et fiches C1 contextualisées. La collecte réelle du 29 décembre 2026 compte 152 publications.
+
 ## 1. Tester immédiatement sur Windows
 
 1. Depuis un clone Git, exécuter `npm ci` puis `npm run build` pour générer `dist/`. Si tu utilises le ZIP de test qui contient déjà `dist/`, extraire **tout** le ZIP dans un dossier.
@@ -18,7 +20,7 @@ La v0.11 ajoute [Anglais général A2–C1](ANGLAIS_GENERAL.md) : 40 chapitres i
 4. Pour arrêter, fermer la fenêtre du serveur ou utiliser Ctrl+C.
 
 Le lanceur nécessite **Node.js (20.19+ conseillé, 22+ recommandé) ou Python 3** déjà installé.
-La veille fonctionne immédiatement avec la collecte RSS incluse dans le ZIP (sans clé API). Dans la section Veille, le bouton Recharger recharge la copie locale. Pour collecter les flux à nouveau : double-cliquer sur `Actualiser-Veille.bat` (Python 3 requis) ou exécuter `python scripts/update-watch.py` depuis la racine du projet. Après publication, la tâche GitHub Actions planifiée peut renouveler le fichier du dépôt.
+La veille fonctionne immédiatement avec la copie RSS incluse dans le projet (sans clé API). Dans la section Veille, le bouton Recharger recharge la copie locale. Pour collecter les flux à nouveau : double-cliquer sur `Actualiser-Veille.bat` (Python 3 requis) ou exécuter `python scripts/update-watch.py` depuis la racine du projet. Après publication, la tâche GitHub Actions planifiée peut renouveler le fichier du dépôt.
 
 Le dossier `dist/` est fourni dans le ZIP de test et généré localement depuis un clone Git. Pour essayer l'évaluation, ouvrir le tableau de bord puis Évaluation C1. Une clé Gemini locale est nécessaire pour les productions ; une voix anglaise locale permet l'écoute sans clé.
 

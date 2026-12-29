@@ -1,7 +1,149 @@
 [
-  {"id":"judiciary","name":"Courts and Tribunals Judiciary","category":"legal","region":"UK","host":"www.judiciary.uk","feed":"https://www.judiciary.uk/judgments/feed/","site":"https://www.judiciary.uk/rss-feeds/","topic":"Case law"},
-  {"id":"ftc","name":"Federal Trade Commission","category":"legal","region":"US","host":"www.ftc.gov","feed":"https://www.ftc.gov/feeds/press-release-competition.xml","site":"https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds","topic":"Competition law"},
-  {"id":"fed","name":"Federal Reserve","category":"economy","region":"US","host":"www.federalreserve.gov","feed":"https://www.federalreserve.gov/feeds/press_monetary.xml","site":"https://www.federalreserve.gov/feeds/feeds.htm","topic":"Monetary policy"},
-  {"id":"boe","name":"Bank of England","category":"economy","region":"UK","host":"www.bankofengland.co.uk","feed":"https://www.bankofengland.co.uk/rss/news","site":"https://www.bankofengland.co.uk/rss","topic":"UK economy"},
-  {"id":"ecb","name":"European Central Bank","category":"economy","region":"EU","host":"www.ecb.europa.eu","feed":"https://www.ecb.europa.eu/rss/press.html","site":"https://www.ecb.europa.eu/home/html/rss.en.html","topic":"European economy"}
+  {
+    "id": "judiciary",
+    "name": "Courts and Tribunals Judiciary",
+    "category": "legal",
+    "region": "UK",
+    "host": "www.judiciary.uk",
+    "feed": "https://www.judiciary.uk/judgments/feed/",
+    "site": "https://www.judiciary.uk/rss-feeds/",
+    "topic": "Case law",
+    "desk": "cases"
+  },
+  {
+    "id": "ftc",
+    "name": "Federal Trade Commission",
+    "category": "legal",
+    "region": "US",
+    "host": "www.ftc.gov",
+    "feed": "https://www.ftc.gov/feeds/press-release-competition.xml",
+    "site": "https://www.ftc.gov/news-events/stay-connected/ftc-rss-feeds",
+    "topic": "Competition law",
+    "desk": "competition"
+  },
+  {
+    "id": "fed",
+    "name": "Federal Reserve",
+    "category": "economy",
+    "region": "US",
+    "host": "www.federalreserve.gov",
+    "feed": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+    "site": "https://www.federalreserve.gov/feeds/feeds.htm",
+    "topic": "Monetary policy",
+    "desk": "monetary"
+  },
+  {
+    "id": "boe",
+    "name": "Bank of England",
+    "category": "economy",
+    "region": "UK",
+    "host": "www.bankofengland.co.uk",
+    "feed": "https://www.bankofengland.co.uk/rss/news",
+    "site": "https://www.bankofengland.co.uk/rss",
+    "topic": "UK economy",
+    "desk": "monetary"
+  },
+  {
+    "id": "ecb",
+    "name": "European Central Bank",
+    "category": "economy",
+    "region": "EU",
+    "host": "www.ecb.europa.eu",
+    "feed": "https://www.ecb.europa.eu/rss/press.html",
+    "site": "https://www.ecb.europa.eu/home/html/rss.en.html",
+    "topic": "European economy",
+    "desk": "monetary"
+  },
+  {
+    "id": "legislation",
+    "name": "The National Archives · Legislation",
+    "category": "legal",
+    "region": "UK",
+    "host": "www.legislation.gov.uk",
+    "feed": "https://www.legislation.gov.uk/new/ukpga/data.feed",
+    "site": "https://www.legislation.gov.uk/new/ukpga",
+    "topic": "Acts of Parliament",
+    "desk": "legislation",
+    "upgradeHttp": true
+  },
+  {
+    "id": "cma",
+    "name": "Competition and Markets Authority",
+    "category": "legal",
+    "region": "UK",
+    "host": "www.gov.uk",
+    "feed": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=competition-and-markets-authority",
+    "site": "https://www.gov.uk/search/news-and-communications?organisations%5B%5D=competition-and-markets-authority",
+    "topic": "Competition & consumer protection",
+    "desk": "competition"
+  },
+  {
+    "id": "doj-antitrust",
+    "name": "US Department of Justice · Antitrust",
+    "category": "legal",
+    "region": "US",
+    "host": "www.justice.gov",
+    "feed": "https://www.justice.gov/news/rss?field_component=376&require_all=0&search_api_language=en&show_public_archived=0&type%5B0%5D=image_gallery&type%5B1%5D=press_release&type%5B2%5D=speech&type%5B3%5D=youtube_video",
+    "site": "https://www.justice.gov/atr/news-feeds",
+    "topic": "Antitrust enforcement",
+    "desk": "competition"
+  },
+  {
+    "id": "sec",
+    "name": "Securities and Exchange Commission",
+    "category": "legal",
+    "region": "US",
+    "host": "www.sec.gov",
+    "feed": "https://www.sec.gov/news/pressreleases.rss",
+    "site": "https://www.sec.gov/about/rss-feeds",
+    "topic": "Securities regulation",
+    "desk": "markets"
+  },
+  {
+    "id": "bea",
+    "name": "Bureau of Economic Analysis",
+    "category": "economy",
+    "region": "US",
+    "host": "www.bea.gov",
+    "feed": "https://apps.bea.gov/rss/rss.xml",
+    "feedHosts": [
+      "apps.bea.gov"
+    ],
+    "site": "https://www.bea.gov/news",
+    "topic": "GDP, national accounts & income",
+    "desk": "indicators"
+  },
+  {
+    "id": "bls-prices",
+    "name": "Bureau of Labor Statistics · Prices",
+    "category": "economy",
+    "region": "US",
+    "host": "www.bls.gov",
+    "feed": "https://www.bls.gov/feed/cpi.rss",
+    "site": "https://www.bls.gov/feed/",
+    "topic": "Consumer prices",
+    "desk": "indicators"
+  },
+  {
+    "id": "bls-jobs",
+    "name": "Bureau of Labor Statistics · Employment",
+    "category": "economy",
+    "region": "US",
+    "host": "www.bls.gov",
+    "feed": "https://www.bls.gov/feed/empsit.rss",
+    "site": "https://www.bls.gov/feed/",
+    "topic": "Employment & labour market",
+    "desk": "indicators"
+  },
+  {
+    "id": "wto",
+    "name": "World Trade Organization",
+    "category": "economy",
+    "region": "WORLD",
+    "host": "www.wto.org",
+    "feed": "https://www.wto.org/library/rss/latest_news_e.xml",
+    "site": "https://www.wto.org/english/res_e/webcas_e/rss_e.htm",
+    "topic": "WTO news · international trade",
+    "desk": "trade"
+  }
 ]

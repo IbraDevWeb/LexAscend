@@ -980,3 +980,59 @@ button:focus-visible,#fc-scene:focus-visible{outline:2px solid var(--accent);out
 @media(prefers-reduced-motion:reduce){.english-levels button,.english-lesson-link{transition:none}}
 .english-table-wrap{overflow-x:auto;margin:18px 0 15px;max-width:100%;border:1px solid var(--hairline);background:var(--surface)}
 .english-reference-table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.55}.english-reference-table caption{text-align:left;font:500 1.15rem/1.2 var(--lex-serif);padding:12px}.english-reference-table th,.english-reference-table td{padding:9px 10px;text-align:left;border-top:1px solid var(--hairline);vertical-align:top}.english-reference-table thead th{color:var(--accent);font-weight:600}.english-reference-table tbody th{font-weight:500;min-width:85px}.english-audio-alt{font-size:12px;color:var(--muted);margin:0 0 12px}.english-audio-alt summary{cursor:pointer}.english-audio-alt p{color:var(--ink);margin-top:5px}
+
+/* V0.12 — Newsroom editorial: typographic masthead, dated dispatches,
+   compact lead items, and a restrained reading rail. */
+#view-watch .watch-masthead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;border-bottom:1px solid var(--hairline);padding:4px 0 24px}
+.watch-masthead-copy h1{font:500 clamp(2.9rem,5.4vw,5.1rem)/.95 var(--lex-serif);letter-spacing:-.04em;margin:0 0 14px}
+.watch-masthead-copy>p{max-width:60ch;color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 19px}
+.watch-masthead-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.watch-masthead-actions .hero-meta{color:var(--muted);font:500 11px/1.5 'IBM Plex Mono',monospace}
+.watch-masthead-image{margin:0;position:relative;overflow:hidden}.watch-masthead-image img{display:block;width:100%;height:auto;max-height:255px;object-fit:cover;aspect-ratio:1.8}
+#view-watch .watch-status{border-radius:0;background:transparent;border:0;border-left:3px solid var(--accent);padding:7px 12px;color:var(--muted);font-size:12px}
+.watch-section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.watch-section-title h2{font:500 1.65rem/1.1 var(--lex-serif)}.watch-section-title>p{color:var(--muted);font:400 10px/1.5 'IBM Plex Mono',monospace}
+.watch-edition{margin:21px 0 0}.watch-leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:12px}
+.watch-lead{padding:16px 0 15px;border-top:3px solid var(--accent);border-bottom:1px solid var(--hairline);display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.watch-lead-economy{border-top-color:var(--slatex)}
+.watch-lead-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%;font:400 10px/1.4 'IBM Plex Mono',monospace;color:var(--muted)}
+.watch-lead-meta>span{font-weight:600;color:var(--accent);text-transform:uppercase}
+.watch-lead h3{font:500 clamp(1.45rem,2.4vw,2.2rem)/1.07 var(--lex-serif);letter-spacing:-.015em;overflow-wrap:anywhere}
+.watch-lead h3 span{color:var(--accent);font-family:Inter,sans-serif;font-size:.55em;vertical-align:middle}
+.watch-lead h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.watch-lead p{font-size:11px;color:var(--muted);line-height:1.5}.watch-lead button{margin-top:auto;padding-top:5px;text-align:left}
+.watch-newsroom{grid-template-columns:minmax(0,1fr) minmax(224px,268px);gap:22px}
+#view-watch .watch-toolbar{padding:16px 0;background:transparent;border:0;border-bottom:1px solid var(--hairline);gap:12px}
+#view-watch .watch-filters{background:transparent;padding:0;align-self:stretch;border:0;border-bottom:1px solid var(--hairline);border-radius:0;gap:12px}
+#view-watch .watch-filter{border-radius:0;padding:8px 7px;background:transparent;box-shadow:none;border-bottom:2px solid transparent}
+#view-watch .watch-filter[aria-pressed=true]{border-bottom-color:var(--accent);background:transparent}
+.watch-main-filters{display:grid;grid-template-columns:minmax(130px,1.5fr) minmax(105px,1fr) minmax(115px,1fr);gap:9px}
+.watch-advanced{border-bottom:1px solid var(--hairline);padding:0 0 10px}
+.watch-advanced summary{font-size:12px;color:var(--accent);cursor:pointer;font-weight:600}
+.watch-advanced-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.watch-filter-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.watch-sort select{padding:3px 7px;min-height:31px;font-size:12px}
+#view-watch .watch-main-filters input,#view-watch .watch-main-filters select,#view-watch .watch-advanced-grid select,#view-watch .watch-sort select{border-radius:2px;background:var(--surface)}
+#view-watch .watch-list{gap:0;scroll-margin-top:90px}
+.watch-day-heading{font:500 11px/1.5 'IBM Plex Mono',monospace;color:var(--accent);padding:17px 0 7px;border-bottom:1px solid var(--hairline)}
+#view-watch .watch-article{background:transparent;box-shadow:none;padding:17px 0;border:0;border-bottom:1px solid var(--hairline)}
+#view-watch .watch-article-top{gap:7px;margin-bottom:8px}
+#view-watch .watch-tag{border-radius:1px;padding:4px 6px}
+#view-watch .watch-article h3{font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.1}
+#view-watch .watch-article .watch-card-actions{border-top:0;padding-top:7px;margin-top:6px;gap:8px}
+#view-watch :is(.watch-action,.watch-secondary){border-radius:2px;box-shadow:none}
+.watch-archive{font-size:10px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.watch-terms{display:block;text-align:left;margin-top:9px;color:var(--accent);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.watch-terms:hover b{text-decoration:underline}.watch-terms>span:first-child{color:var(--muted)}
+.watch-reading-panel{display:grid;gap:13px}.watch-reading-panel p{font-size:12px}
+.watch-rubric-button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 0;border-bottom:1px solid var(--hairline);font-size:12px;text-align:left}
+.watch-rubric-button>span:last-child{font:400 11px/1.4 'IBM Plex Mono',monospace;color:var(--muted);white-space:nowrap}
+.watch-rubric-button[aria-pressed=true],.watch-rubric-button:hover{color:var(--accent);font-weight:600}
+.watch-source-panel summary{cursor:pointer;list-style-position:inside}.watch-source-panel summary>span{vertical-align:middle}.watch-source-panel summary>span:last-child{display:block;margin-top:5px;line-height:1.5}
+.watch-source-row{align-items:flex-start;gap:5px}.watch-source-row .source-state{font-size:10px;line-height:1.3;max-width:76px;text-align:right}.watch-source-row button{margin-top:5px;font-size:11px}
+.watch-vocab{border-top:1px solid var(--hairline);padding:13px 0 5px}
+.watch-vocab h3{font:500 1.3rem/1.2 var(--lex-serif);margin-bottom:6px}.watch-vocab dl>div{padding:8px 0;border-bottom:1px solid var(--hairline)}
+.watch-vocab dt{font-size:13px;font-weight:600;color:var(--accent)}.watch-vocab dt span{color:var(--muted);font-weight:400}.watch-vocab dd{font-size:12px;line-height:1.55;margin-top:3px;color:var(--ink)}
+@media(max-width:1180px){.watch-newsroom{grid-template-columns:minmax(0,1fr)}.watch-newsroom .watch-side{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-source-panel{grid-column:1/-1}}
+@media(max-width:640px){#view-watch .watch-masthead{grid-template-columns:1fr;gap:15px;padding-bottom:15px}.watch-masthead-copy h1{font-size:2.9rem}.watch-masthead-image img{max-height:140px;aspect-ratio:2.5}.watch-leads{grid-template-columns:1fr;gap:12px}.watch-lead h3{font-size:1.65rem}.watch-main-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-main-filters>label:first-child{grid-column:1/-1}.watch-newsroom .watch-side{grid-template-columns:1fr}.watch-source-panel{grid-column:auto}.watch-main-filters input,.watch-main-filters select,.watch-advanced-grid select{font-size:16px}.watch-lead button,.watch-link[data-watch-reset],.watch-terms{min-height:40px}}
+@media(max-width:360px){.watch-main-filters,.watch-advanced-grid{grid-template-columns:1fr}.watch-main-filters>label:first-child{grid-column:auto}.watch-masthead-copy h1{font-size:2.5rem}}

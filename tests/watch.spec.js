@@ -1,5 +1,9 @@
 import {test, expect} from '@playwright/test';
-const watch = page => page.locator('body > aside [data-view="watch"]').click();
+import {readFileSync} from 'node:fs';
+const snapshot=JSON.parse(readFileSync(new URL('../public/watch.json',import.meta.url)));
+const jurCount=snapshot.articles.filter(a=>a.source==='judiciary').length;
+const healthy=Object.values(snapshot.sources).filter(s=>s.status==='ok').length;
+const watch = page => page.locator('aside .nav-btn[data-view="watch"]').click();
 test.beforeEach(async({page})=>{await page.route('https://**/*',r=>r.abort());});
 test('Veille : publications authentiques, filtres, pagination et recherche',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -7,19 +11,21 @@ test('Veille : publications authentiques, filtres, pagination et recherche',asyn
   await expect(page.locator('#dash-watch-list a')).toHaveCount(2);
   await watch(page);
   await expect(page.locator('#watch-list article')).toHaveCount(12);
-  await expect(page.locator('#watch-status')).toContainText('5/5 sources');
+  await expect(page.locator('#watch-status')).toContainText(healthy+'/13 flux');
   await page.locator('#watch-more').click();
   await expect(page.locator('#watch-list article')).toHaveCount(24);
   await page.locator('[data-watch-category="legal"]').click();
+  await page.locator('#watch-advanced summary').click();
   await page.locator('#watch-region').selectOption('UK');
-  await expect(page.locator('#watch-list article')).toHaveCount(8);
-  await expect(page.locator('#watch-list .watch-tag')).toHaveText(Array(8).fill('LEGAL'));
+  await page.locator('#watch-source').selectOption('judiciary');
+  await expect(page.locator('#watch-list article')).toHaveCount(Math.min(12,jurCount));
+  await expect(page.locator('#watch-list .watch-tag')).toHaveText(Array(Math.min(12,jurCount)).fill('LEGAL'));
   const title=(await page.locator('#watch-list h3 a').first().innerText()).replace(' ↗','');
   await page.locator('#watch-query').fill(title.slice(0,18));
   await expect(page.locator('#watch-list article').first()).toContainText(title.slice(0,18));
   await page.locator('#watch-query').fill('zzzzz_utterly_unknown');
   await expect(page.locator('#watch-list')).toContainText('Aucune publication trouvée');
-  await page.locator('[data-watch-reset]').click();
+  await page.locator('#watch-list [data-watch-reset]').click();
   await expect(page.locator('#watch-list article')).toHaveCount(12);
   expect(errors).toEqual([]);
 });
@@ -27,7 +33,7 @@ test('Veille : fiche C1, favoris et statut de lecture persistants, sans XP',asyn
   await page.goto('/?view=watch');
   const item=page.locator('#watch-list article').first();
   await item.locator('[data-watch-action="saved"]').click();
-  await item.locator('[data-watch-action="notes"]').click();
+  await item.locator('.watch-action[data-watch-action="notes"]').click();
   await expect(page.locator('#watch-notebook')).toBeVisible();
   await page.locator('#watch-notes').fill('The key issue is the scope of the decision.');
   await page.locator('#watch-note-save').click();
@@ -37,9 +43,10 @@ test('Veille : fiche C1, favoris et statut de lecture persistants, sans XP',asyn
   await expect(page.locator('#watch-saved-count')).toHaveText('1');
   await expect(page.locator('#watch-read-count')).toHaveText('1');
   await page.reload();
+  await page.locator('#watch-advanced summary').click();
   await page.locator('#watch-reading').selectOption('saved');
   await expect(page.locator('#watch-list article')).toHaveCount(1);
-  await page.locator('[data-watch-action="notes"]').click();
+  await page.locator('#watch-list .watch-action[data-watch-action="notes"]').click();
   await expect(page.locator('#watch-notes')).toHaveValue('The key issue is the scope of the decision.');
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
   const download=page.waitForEvent('download');await page.locator('#watch-export').click();
@@ -71,4 +78,22 @@ test('Veille : copie locale accessible hors connexion et état honnête',async({
   await page.reload();
   await expect(page.locator('#watch-list article')).toHaveCount(12);
   await expect(page.locator('#watch-status')).toContainText('Copie hors connexion');
+});
+
+test('Veille : édition, rubriques, recherche bilingue et fiche contextualisée',async({page})=>{
+  await page.goto('/?view=watch');
+  await expect(page.locator('#watch-leads article')).toHaveCount(2);
+  await page.locator('#watch-desk').selectOption('indicators');
+  await expect(page.locator('#watch-list article').first()).toContainText('Indicateurs macroéconomiques');
+  await page.locator('#watch-advanced summary').click();
+  await page.locator('#watch-source').selectOption('bls-prices');
+  await expect(page.locator('#watch-list article').first()).toContainText('Bureau of Labor Statistics');
+  await page.locator('#watch-query').fill('indice des prix');
+  await expect(page.locator('#watch-list article').first()).toBeVisible();
+  await page.locator('#watch-list .watch-action[data-watch-action="notes"]').first().click();
+  await expect(page.locator('#watch-vocab')).toContainText('consumer price index');
+  await expect(page.locator('#watch-note-questions')).toContainText('reference period');
+  await page.getByRole('button',{name:'Fermer la fiche'}).click();
+  await page.locator('#watch-source-panel summary').click();
+  await expect(page.locator('#watch-sources .source-row')).toHaveCount(13);
 });
