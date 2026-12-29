@@ -1,0 +1,727 @@
+{
+  "accent": {
+    "bank": "studio-01.mp3",
+    "start": 0,
+    "duration": 12.245
+  },
+  "sound:p": {
+    "bank": "studio-01.mp3",
+    "start": 12.245,
+    "duration": 1.185
+  },
+  "sound:b": {
+    "bank": "studio-01.mp3",
+    "start": 13.43,
+    "duration": 1.14
+  },
+  "sound:t": {
+    "bank": "studio-01.mp3",
+    "start": 14.57,
+    "duration": 1.235
+  },
+  "sound:d": {
+    "bank": "studio-01.mp3",
+    "start": 15.805,
+    "duration": 1.2
+  },
+  "sound:k": {
+    "bank": "studio-01.mp3",
+    "start": 17.005,
+    "duration": 1.155
+  },
+  "sound:g": {
+    "bank": "studio-01.mp3",
+    "start": 18.16,
+    "duration": 1.16
+  },
+  "sound:f": {
+    "bank": "studio-01.mp3",
+    "start": 19.32,
+    "duration": 1.22
+  },
+  "sound:v": {
+    "bank": "studio-01.mp3",
+    "start": 20.54,
+    "duration": 1.155
+  },
+  "sound:th": {
+    "bank": "studio-01.mp3",
+    "start": 21.695,
+    "duration": 1.165
+  },
+  "sound:dh": {
+    "bank": "studio-01.mp3",
+    "start": 22.86,
+    "duration": 1.15
+  },
+  "sound:s": {
+    "bank": "studio-01.mp3",
+    "start": 24.01,
+    "duration": 1.08
+  },
+  "sound:z": {
+    "bank": "studio-01.mp3",
+    "start": 25.09,
+    "duration": 1.06
+  },
+  "sound:sh": {
+    "bank": "studio-01.mp3",
+    "start": 26.15,
+    "duration": 1.105
+  },
+  "sound:zh": {
+    "bank": "studio-01.mp3",
+    "start": 27.255,
+    "duration": 1.175
+  },
+  "sound:h": {
+    "bank": "studio-01.mp3",
+    "start": 28.43,
+    "duration": 1.015
+  },
+  "sound:ch": {
+    "bank": "studio-01.mp3",
+    "start": 29.445,
+    "duration": 1.31
+  },
+  "sound:j": {
+    "bank": "studio-01.mp3",
+    "start": 30.755,
+    "duration": 1.37
+  },
+  "sound:m": {
+    "bank": "studio-01.mp3",
+    "start": 32.125,
+    "duration": 1.115
+  },
+  "sound:n": {
+    "bank": "studio-01.mp3",
+    "start": 33.24,
+    "duration": 1.145
+  },
+  "sound:ng": {
+    "bank": "studio-01.mp3",
+    "start": 34.385,
+    "duration": 1.22
+  },
+  "sound:l": {
+    "bank": "studio-01.mp3",
+    "start": 35.605,
+    "duration": 1.18
+  },
+  "sound:r": {
+    "bank": "studio-01.mp3",
+    "start": 36.785,
+    "duration": 1.21
+  },
+  "sound:w": {
+    "bank": "studio-01.mp3",
+    "start": 37.995,
+    "duration": 1.11
+  },
+  "sound:y": {
+    "bank": "studio-01.mp3",
+    "start": 39.105,
+    "duration": 1.19
+  },
+  "sound:i-long": {
+    "bank": "studio-01.mp3",
+    "start": 40.295,
+    "duration": 1.09
+  },
+  "sound:i-short": {
+    "bank": "studio-01.mp3",
+    "start": 41.385,
+    "duration": 1.105
+  },
+  "sound:e": {
+    "bank": "studio-01.mp3",
+    "start": 42.49,
+    "duration": 1.14
+  },
+  "sound:ae": {
+    "bank": "studio-01.mp3",
+    "start": 43.63,
+    "duration": 1.03
+  },
+  "sound:uh": {
+    "bank": "studio-01.mp3",
+    "start": 44.66,
+    "duration": 1.16
+  },
+  "sound:a-long": {
+    "bank": "studio-01.mp3",
+    "start": 45.82,
+    "duration": 1.21
+  },
+  "sound:o-short": {
+    "bank": "studio-01.mp3",
+    "start": 47.03,
+    "duration": 1.015
+  },
+  "sound:o-long": {
+    "bank": "studio-01.mp3",
+    "start": 48.045,
+    "duration": 1.39
+  },
+  "sound:u-short": {
+    "bank": "studio-01.mp3",
+    "start": 49.435,
+    "duration": 1.145
+  },
+  "sound:u-long": {
+    "bank": "studio-01.mp3",
+    "start": 50.58,
+    "duration": 1.115
+  },
+  "sound:er": {
+    "bank": "studio-01.mp3",
+    "start": 51.695,
+    "duration": 1.04
+  },
+  "sound:schwa": {
+    "bank": "studio-01.mp3",
+    "start": 52.735,
+    "duration": 1.3
+  },
+  "sound:ay": {
+    "bank": "studio-01.mp3",
+    "start": 54.035,
+    "duration": 1.2
+  },
+  "sound:eye": {
+    "bank": "studio-01.mp3",
+    "start": 55.235,
+    "duration": 1.335
+  },
+  "sound:oy": {
+    "bank": "studio-01.mp3",
+    "start": 56.57,
+    "duration": 1.41
+  },
+  "sound:ow": {
+    "bank": "studio-01.mp3",
+    "start": 57.98,
+    "duration": 1.255
+  },
+  "sound:oh": {
+    "bank": "studio-01.mp3",
+    "start": 59.235,
+    "duration": 1.16
+  },
+  "sound:ear": {
+    "bank": "studio-01.mp3",
+    "start": 60.395,
+    "duration": 1.25
+  },
+  "sound:air": {
+    "bank": "studio-01.mp3",
+    "start": 61.645,
+    "duration": 1.225
+  },
+  "sound:ure": {
+    "bank": "studio-01.mp3",
+    "start": 62.87,
+    "duration": 1.25
+  },
+  "lesson:ipa": {
+    "bank": "studio-01.mp3",
+    "start": 64.12,
+    "duration": 1.3
+  },
+  "lesson:vowel-contrast": {
+    "bank": "studio-01.mp3",
+    "start": 65.42,
+    "duration": 2.555
+  },
+  "lesson:consonants": {
+    "bank": "studio-01.mp3",
+    "start": 67.975,
+    "duration": 2.315
+  },
+  "lesson:word-stress": {
+    "bank": "studio-01.mp3",
+    "start": 70.29,
+    "duration": 3.775
+  },
+  "lesson:endings": {
+    "bank": "studio-01.mp3",
+    "start": 74.065,
+    "duration": 3.105
+  },
+  "lesson:schwa": {
+    "bank": "studio-01.mp3",
+    "start": 77.17,
+    "duration": 2.905
+  },
+  "lesson:linking": {
+    "bank": "studio-01.mp3",
+    "start": 80.075,
+    "duration": 2.325
+  },
+  "lesson:phrase-stress": {
+    "bank": "studio-01.mp3",
+    "start": 82.4,
+    "duration": 3.285
+  },
+  "lesson:intonation": {
+    "bank": "studio-01.mp3",
+    "start": 85.685,
+    "duration": 2.71
+  },
+  "lesson:accents": {
+    "bank": "studio-01.mp3",
+    "start": 88.395,
+    "duration": 2.345
+  },
+  "lesson:argumentation": {
+    "bank": "studio-01.mp3",
+    "start": 90.74,
+    "duration": 3.98
+  },
+  "lesson:repair": {
+    "bank": "studio-01.mp3",
+    "start": 94.72,
+    "duration": 4.29
+  },
+  "oral:pair:ship:0": {
+    "bank": "studio-01.mp3",
+    "start": 99.01,
+    "duration": 1.105
+  },
+  "oral:pair:sheep:0": {
+    "bank": "studio-01.mp3",
+    "start": 100.115,
+    "duration": 1.09
+  },
+  "oral:pair:full:0": {
+    "bank": "studio-01.mp3",
+    "start": 101.205,
+    "duration": 1.275
+  },
+  "oral:pair:fool:0": {
+    "bank": "studio-01.mp3",
+    "start": 102.48,
+    "duration": 1.295
+  },
+  "oral:pair:bet:0": {
+    "bank": "studio-01.mp3",
+    "start": 103.775,
+    "duration": 0.985
+  },
+  "oral:pair:bat:0": {
+    "bank": "studio-01.mp3",
+    "start": 104.76,
+    "duration": 1
+  },
+  "oral:pair:thin:0": {
+    "bank": "studio-01.mp3",
+    "start": 105.76,
+    "duration": 1.18
+  },
+  "oral:pair:sin:0": {
+    "bank": "studio-02.mp3",
+    "start": 0,
+    "duration": 1.185
+  },
+  "oral:pair:vine:0": {
+    "bank": "studio-02.mp3",
+    "start": 1.185,
+    "duration": 1.155
+  },
+  "oral:pair:fine:0": {
+    "bank": "studio-02.mp3",
+    "start": 2.34,
+    "duration": 1.22
+  },
+  "oral:pair:rice:0": {
+    "bank": "studio-02.mp3",
+    "start": 3.56,
+    "duration": 1.28
+  },
+  "oral:pair:lice:0": {
+    "bank": "studio-02.mp3",
+    "start": 4.84,
+    "duration": 1.34
+  },
+  "oral:pair:cheap:0": {
+    "bank": "studio-02.mp3",
+    "start": 6.18,
+    "duration": 1.25
+  },
+  "oral:pair:sheep2:0": {
+    "bank": "studio-02.mp3",
+    "start": 7.43,
+    "duration": 1.09
+  },
+  "oral:pair:badge:0": {
+    "bank": "studio-02.mp3",
+    "start": 8.52,
+    "duration": 1.355
+  },
+  "oral:pair:batch:0": {
+    "bank": "studio-02.mp3",
+    "start": 9.875,
+    "duration": 1.215
+  },
+  "oral:listen:station:0": {
+    "bank": "studio-02.mp3",
+    "start": 11.09,
+    "duration": 10.755
+  },
+  "oral:listen:appointment:0": {
+    "bank": "studio-02.mp3",
+    "start": 21.845,
+    "duration": 12.545
+  },
+  "oral:listen:meeting:0": {
+    "bank": "studio-02.mp3",
+    "start": 34.39,
+    "duration": 13.915
+  },
+  "oral:listen:museum:0": {
+    "bank": "studio-02.mp3",
+    "start": 48.305,
+    "duration": 14.965
+  },
+  "oral:listen:client:0": {
+    "bank": "studio-02.mp3",
+    "start": 63.27,
+    "duration": 17.685
+  },
+  "oral:listen:research:0": {
+    "bank": "studio-02.mp3",
+    "start": 80.955,
+    "duration": 18.985
+  },
+  "oral:listen:board:0": {
+    "bank": "studio-03.mp3",
+    "start": 0,
+    "duration": 23.515
+  },
+  "oral:listen:policy:0": {
+    "bank": "studio-03.mp3",
+    "start": 23.515,
+    "duration": 23.745
+  },
+  "oral:podcast:p-library:0": {
+    "bank": "studio-03.mp3",
+    "start": 47.26,
+    "duration": 11.445
+  },
+  "oral:podcast:p-library:1": {
+    "bank": "studio-03.mp3",
+    "start": 58.705,
+    "duration": 9.89
+  },
+  "oral:podcast:p-library:2": {
+    "bank": "studio-03.mp3",
+    "start": 68.595,
+    "duration": 8.655
+  },
+  "oral:podcast:p-market:0": {
+    "bank": "studio-03.mp3",
+    "start": 77.25,
+    "duration": 10.57
+  },
+  "oral:podcast:p-market:1": {
+    "bank": "studio-03.mp3",
+    "start": 87.82,
+    "duration": 8.28
+  },
+  "oral:podcast:p-market:2": {
+    "bank": "studio-03.mp3",
+    "start": 96.1,
+    "duration": 8.615
+  },
+  "oral:podcast:p-repair:0": {
+    "bank": "studio-04.mp3",
+    "start": 0,
+    "duration": 14.35
+  },
+  "oral:podcast:p-repair:1": {
+    "bank": "studio-04.mp3",
+    "start": 14.35,
+    "duration": 13.095
+  },
+  "oral:podcast:p-repair:2": {
+    "bank": "studio-04.mp3",
+    "start": 27.445,
+    "duration": 9.085
+  },
+  "oral:podcast:p-museum:0": {
+    "bank": "studio-04.mp3",
+    "start": 36.53,
+    "duration": 12.905
+  },
+  "oral:podcast:p-museum:1": {
+    "bank": "studio-04.mp3",
+    "start": 49.435,
+    "duration": 10.655
+  },
+  "oral:podcast:p-museum:2": {
+    "bank": "studio-04.mp3",
+    "start": 60.09,
+    "duration": 9.625
+  },
+  "oral:podcast:p-negotiation:0": {
+    "bank": "studio-04.mp3",
+    "start": 69.715,
+    "duration": 17.31
+  },
+  "oral:podcast:p-negotiation:1": {
+    "bank": "studio-04.mp3",
+    "start": 87.025,
+    "duration": 13.38
+  },
+  "oral:podcast:p-negotiation:2": {
+    "bank": "studio-05.mp3",
+    "start": 0,
+    "duration": 11.755
+  },
+  "oral:podcast:p-data:0": {
+    "bank": "studio-05.mp3",
+    "start": 11.755,
+    "duration": 15.01
+  },
+  "oral:podcast:p-data:1": {
+    "bank": "studio-05.mp3",
+    "start": 26.765,
+    "duration": 12.42
+  },
+  "oral:podcast:p-data:2": {
+    "bank": "studio-05.mp3",
+    "start": 39.185,
+    "duration": 11.12
+  },
+  "oral:podcast:p-precedent:0": {
+    "bank": "studio-05.mp3",
+    "start": 50.305,
+    "duration": 16.25
+  },
+  "oral:podcast:p-precedent:1": {
+    "bank": "studio-05.mp3",
+    "start": 66.555,
+    "duration": 16.38
+  },
+  "oral:podcast:p-precedent:2": {
+    "bank": "studio-05.mp3",
+    "start": 82.935,
+    "duration": 14.09
+  },
+  "oral:podcast:p-argument:0": {
+    "bank": "studio-06.mp3",
+    "start": 0,
+    "duration": 17.12
+  },
+  "oral:podcast:p-argument:1": {
+    "bank": "studio-06.mp3",
+    "start": 17.12,
+    "duration": 13.64
+  },
+  "oral:podcast:p-argument:2": {
+    "bank": "studio-06.mp3",
+    "start": 30.76,
+    "duration": 14.77
+  },
+  "oral:shadow:greeting": {
+    "bank": "studio-06.mp3",
+    "start": 45.53,
+    "duration": 2.61
+  },
+  "oral:shadow:directions": {
+    "bank": "studio-06.mp3",
+    "start": 48.14,
+    "duration": 2.63
+  },
+  "oral:shadow:plans": {
+    "bank": "studio-06.mp3",
+    "start": 50.77,
+    "duration": 3.13
+  },
+  "oral:shadow:habit": {
+    "bank": "studio-06.mp3",
+    "start": 53.9,
+    "duration": 3.425
+  },
+  "oral:shadow:schedule": {
+    "bank": "studio-06.mp3",
+    "start": 57.325,
+    "duration": 3.6
+  },
+  "oral:shadow:ending": {
+    "bank": "studio-06.mp3",
+    "start": 60.925,
+    "duration": 3.905
+  },
+  "oral:shadow:request": {
+    "bank": "studio-06.mp3",
+    "start": 64.83,
+    "duration": 3.56
+  },
+  "oral:shadow:contrast": {
+    "bank": "studio-06.mp3",
+    "start": 68.39,
+    "duration": 3.98
+  },
+  "oral:shadow:caution": {
+    "bank": "studio-06.mp3",
+    "start": 72.37,
+    "duration": 4.93
+  },
+  "oral:shadow:notice": {
+    "bank": "studio-06.mp3",
+    "start": 77.3,
+    "duration": 4.35
+  },
+  "oral:shadow:comparison": {
+    "bank": "studio-06.mp3",
+    "start": 81.65,
+    "duration": 5.365
+  },
+  "oral:shadow:source": {
+    "bank": "studio-06.mp3",
+    "start": 87.015,
+    "duration": 5.105
+  },
+  "oral:shadow:qualification": {
+    "bank": "studio-06.mp3",
+    "start": 92.12,
+    "duration": 6.445
+  },
+  "oral:shadow:negotiation": {
+    "bank": "studio-06.mp3",
+    "start": 98.565,
+    "duration": 6.215
+  },
+  "oral:shadow:advocacy": {
+    "bank": "studio-07.mp3",
+    "start": 0,
+    "duration": 6.32
+  },
+  "oral:shadow:reformulate": {
+    "bank": "studio-07.mp3",
+    "start": 6.32,
+    "duration": 6.3
+  },
+  "oral:dialogue:cafe:0": {
+    "bank": "studio-07.mp3",
+    "start": 12.62,
+    "duration": 3.28
+  },
+  "oral:dialogue:cafe:1": {
+    "bank": "studio-07.mp3",
+    "start": 15.9,
+    "duration": 2.82
+  },
+  "oral:dialogue:cafe:2": {
+    "bank": "studio-07.mp3",
+    "start": 18.72,
+    "duration": 3.015
+  },
+  "oral:dialogue:travel:0": {
+    "bank": "studio-07.mp3",
+    "start": 21.735,
+    "duration": 3.245
+  },
+  "oral:dialogue:travel:1": {
+    "bank": "studio-07.mp3",
+    "start": 24.98,
+    "duration": 2.79
+  },
+  "oral:dialogue:travel:2": {
+    "bank": "studio-07.mp3",
+    "start": 27.77,
+    "duration": 3.48
+  },
+  "oral:dialogue:colleague:0": {
+    "bank": "studio-07.mp3",
+    "start": 31.25,
+    "duration": 3.9
+  },
+  "oral:dialogue:colleague:1": {
+    "bank": "studio-07.mp3",
+    "start": 35.15,
+    "duration": 2.355
+  },
+  "oral:dialogue:colleague:2": {
+    "bank": "studio-07.mp3",
+    "start": 37.505,
+    "duration": 2.455
+  },
+  "oral:dialogue:city:0": {
+    "bank": "studio-07.mp3",
+    "start": 39.96,
+    "duration": 3.35
+  },
+  "oral:dialogue:city:1": {
+    "bank": "studio-07.mp3",
+    "start": 43.31,
+    "duration": 3.575
+  },
+  "oral:dialogue:city:2": {
+    "bank": "studio-07.mp3",
+    "start": 46.885,
+    "duration": 2.95
+  },
+  "oral:dialogue:client-call:0": {
+    "bank": "studio-07.mp3",
+    "start": 49.835,
+    "duration": 3.78
+  },
+  "oral:dialogue:client-call:1": {
+    "bank": "studio-07.mp3",
+    "start": 53.615,
+    "duration": 3.365
+  },
+  "oral:dialogue:client-call:2": {
+    "bank": "studio-07.mp3",
+    "start": 56.98,
+    "duration": 2.97
+  },
+  "oral:dialogue:negotiation:0": {
+    "bank": "studio-07.mp3",
+    "start": 59.95,
+    "duration": 3.03
+  },
+  "oral:dialogue:negotiation:1": {
+    "bank": "studio-07.mp3",
+    "start": 62.98,
+    "duration": 4.375
+  },
+  "oral:dialogue:negotiation:2": {
+    "bank": "studio-07.mp3",
+    "start": 67.355,
+    "duration": 3.9
+  },
+  "oral:dialogue:interview:0": {
+    "bank": "studio-07.mp3",
+    "start": 71.255,
+    "duration": 4.795
+  },
+  "oral:dialogue:interview:1": {
+    "bank": "studio-07.mp3",
+    "start": 76.05,
+    "duration": 3.465
+  },
+  "oral:dialogue:interview:2": {
+    "bank": "studio-07.mp3",
+    "start": 79.515,
+    "duration": 4.015
+  },
+  "oral:dialogue:policy-debate:0": {
+    "bank": "studio-07.mp3",
+    "start": 83.53,
+    "duration": 4.37
+  },
+  "oral:dialogue:policy-debate:1": {
+    "bank": "studio-07.mp3",
+    "start": 87.9,
+    "duration": 4.155
+  },
+  "oral:dialogue:policy-debate:2": {
+    "bank": "studio-07.mp3",
+    "start": 92.055,
+    "duration": 3.16
+  }
+}

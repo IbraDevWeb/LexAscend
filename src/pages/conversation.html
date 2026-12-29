@@ -2,19 +2,21 @@
       <section id="view-conversation" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">100% REST · Zéro WebSocket · Voix studio Gemini TTS</p>
-            <h1 class="font-serif text-3xl font-medium tracking-tight">Oral &amp; Gemini</h1>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Immersion &amp; expression</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Laboratoire oral</h1>
           </div>
           <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
-            <button type="button" data-ctab="live" class="ctab-btn is-active px-2.5 py-1.5 rounded">Oral direct</button>
+            <button type="button" data-ctab="lab" class="ctab-btn is-active px-2.5 py-1.5 rounded" aria-pressed="true">Laboratoire</button>
+            <button type="button" data-ctab="live" class="ctab-btn text-muted px-2.5 py-1.5 rounded">Oral direct</button>
             <button type="button" data-ctab="partner" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Entretien Partner</button>
-            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation</button>
+            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation classique</button>
             <button type="button" data-ctab="chat" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Écrit &amp; Vocal</button>
           </div>
         </div>
 
+        <div id="conv-panel-lab"><div id="oral-lab-root"></div></div>
         <!-- LIVE -->
-        <div id="conv-panel-live" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="conv-panel-live" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4 text-xs">
             <div class="space-y-1.5">
               <label class="font-mono text-[9.5px] uppercase text-muted">Scénario d’entretien</label>

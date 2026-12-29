@@ -5,7 +5,8 @@ import { renderPedagogy, leavePedagogy } from "../pages/pedagogy.js";
 import { renderCoach, leaveCoach } from "../pages/coach.js";
 import { renderWatch } from '../pages/watch.js';
 import { VIEWS } from "../config/settings.js";
-import { renderChat, renderPartnerBox, renderShadowCard } from "../pages/conversation.js";
+import { enterOralLab, leaveOralLab } from "../pages/oral-lab.js";
+import { renderChat, renderPartnerBox, renderShadowCard, stopLiveSession } from "../pages/conversation.js";
 import { setCultureTab } from "../pages/culture.js";
 import { syncUI } from "../pages/dashboard.js";
 import { renderDictationList } from "../pages/dictation.js";
@@ -31,6 +32,7 @@ export function switchView(id, {history = true} = {}) {
   if (appState.currentView==='english' && id!=='english') leaveEnglish();
   if (appState.currentView==='coach' && id!=='coach') leaveCoach();
   if (appState.currentView==='pedagogy' && id!=='pedagogy') leavePedagogy();
+  if (appState.currentView==='conversation' && id!=='conversation') { leaveOralLab(); if(appState.liveActive)stopLiveSession(); }
   appState.currentView = id;
   $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
   $$('.nav-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
@@ -50,7 +52,7 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'exercises') { renderExercise(); renderRedline(); renderUpgrade(); renderBluf(); renderMatch(); renderMockBox(); }
   if (id === 'flashcards') renderFlashcard();
   if (id === 'dictation') renderDictationList();
-  if (id === 'conversation') { renderChat(); renderPartnerBox(); renderShadowCard(); }
+  if (id === 'conversation') { renderChat(); renderPartnerBox(); renderShadowCard(); enterOralLab(); }
   if (id === 'errors') renderErrorLog();
   if (id === 'leaderboard') { renderLeaderboard(); renderDuels(); renderNego(); }
   syncUI();

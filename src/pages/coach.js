@@ -1,3 +1,4 @@
+import { mountOralExercise } from '../components/oral-exercise.js';
 import { findEnglishLesson, englishCover } from '../data/english.js';
 import { courseById } from '../data/academy.js';
 import { recordEnglishAnswer, entryFor } from '../services/english-progress.js';
@@ -24,13 +25,15 @@ import { safeParseJSON } from '../utils/format.js';
 import { diffLCS } from '../utils/text-analysis.js';
 
 const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvel exercice',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Prise de repères',practice:'Entraînement'};
-const kinds={choice:'QCM',flash:'Fiche de vocabulaire',reading:'Lecture',dictation:'Dictée',writing:'Rédaction',speaking:'Oral',english:'Exercice rédigé','english-writing':'Rédaction libre',academy:'Lecture & connaissances',watch:'Synthèse d’actualité'};
+const kinds={choice:'QCM',flash:'Fiche de vocabulaire',reading:'Lecture',dictation:'Dictée',writing:'Rédaction',speaking:'Oral',english:'Exercice rédigé','english-writing':'Rédaction libre',academy:'Lecture & connaissances',watch:'Synthèse d’actualité','oral-pair':'Discrimination auditive','oral-listen':'Compréhension orale','oral-podcast':'Podcast interactif','oral-shadow':'Shadowing','oral-dialogue':'Dialogue oral'};
 const a=()=>appState.profile.adaptive;
 const btn=(id,label,primary=false,attrs='')=>`<button type="button" id="${id}" class="${primary?'coach-primary':'coach-secondary'}" ${attrs}>${label}</button>`;
+let oralDispose=null;
 let pendingClosure=null, review=null, epoch=0, recorder=null, stream=null, audio=null, clipURL=null, timer=null, speechActive=false, abortAI=null;
 function persist() {saveState(true,{cloud:false});refreshDueCounters();}
 function status(message){setText('coach-message',message);}
 export function leaveCoach(){
+  oralDispose?.();oralDispose=null;
   epoch++;if(timer)clearTimeout(timer);timer=null;
   if(speechActive){window.speechSynthesis?.cancel();speechActive=false;}
   if(audio){audio.pause();audio=null;}
@@ -64,6 +67,7 @@ function renderSetup(){
   on('coach-start','click',()=>start('daily'));on('coach-diagnostic','click',()=>start('diagnostic'));
 }
 function resultPanel(t,r,extra=''){
+  if(t.domain==='oral'){const due=itemStatus(a(),t.key).due;return `<div class="coach-feedback" role="status"><p class="font-medium text-oxford">${h(r.type==='objective'?resultText(r):'Entraînement effectué · non noté')}</p>${extra}${due?`<p class="text-xs text-muted mt-3">Prochaine révision : ${h(due.split('-').reverse().join('/'))}</p>`:''}<button class="curriculum-link" id="coach-open-original" type="button">Ouvrir le laboratoire →</button></div>`;}
   if(t.domain){const due=itemStatus(a(),t.key).due;return `<div class="coach-feedback" role="status"><p class="font-medium text-oxford">${h(resultText(r))}</p>${t.kind==='english'?`<p class="mt-2 text-sm">Réponse de référence : <strong lang="en">${h(t.answer)}</strong></p><p class="text-sm mt-2">${h(t.explanation)}</p>`:t.kind==='english-writing'?`<p class="mt-2 text-sm">Exemple de rédaction (une réponse possible) :</p><p lang="en" class="mt-2">${h(t.answer)}</p><ul class="curriculum-watch-prompts">${t.check.map(c=>`<li>${h(c)}</li>`).join('')}</ul><p class="text-xs text-muted">Brouillon sauvegardé dans Anglais général ; aucune note attribuée.</p>`:t.kind==='academy'?`<p class="mt-2 text-sm"><strong lang="en">${h(t.opts[0])}</strong> — ${h(t.explanation)}</p><p class="text-xs text-muted mt-2">Ce résultat mesure les connaissances du chapitre, pas un niveau CECRL.</p>`:'<p class="text-sm mt-2">Synthèse enregistrée dans le carnet de veille. La qualité linguistique et les faits ne sont pas évalués automatiquement.</p>'}${due?`<p class="text-xs text-muted mt-3">Prochaine révision : ${h(due.split('-').reverse().join('/'))}</p>`:''}<button class="curriculum-link" id="coach-open-original" type="button">Ouvrir la ressource originale →</button></div>`;}
   const due=t.kind==='flash'?appState.profile.fcSM2[t.id]?.due:itemStatus(a(),t.key).due;
   const model=t.kind==='choice'||t.kind==='reading'?t.opts[t.a]:t.kind==='dictation'?t.text:t.kind==='writing'?t.c1:t.kind==='speaking'?t.hint:t.fr;
@@ -96,7 +100,7 @@ function renderSession(s){
   if(reviewing){
     setHTML('coach-task',resultPanel(t,review.result,review.extra));
     bindFeedback($('coach-task'));
-    if(t.domain)on('coach-open-original','click',()=>openCurriculum(t.lessonId||t.courseId||'watch',t.domain,t.chapter));
+    if(t.domain)on('coach-open-original','click',()=>openCurriculum(t.domain==='oral'?t.key:t.lessonId||t.courseId||'watch',t.domain,t.chapter));
     motionValidation($('coach-task').querySelector('.coach-feedback'),['objective','knowledge'].includes(review.result.type)&&review.result.score===100,review.fresh);review.fresh=false;
     setHTML('coach-actions',btn('coach-next',isFinished(s)?'Voir le bilan →':'Activité suivante →',true));
     on('coach-next','click',()=>{review=null;renderCoach();});
@@ -108,6 +112,7 @@ function renderSession(s){
   on('coach-abandon','click',()=>{setHTML('coach-confirm',`<p class="text-xs">Les activités effectuées seront conservées, les autres resteront non réalisées.</p>${btn('coach-confirm-abandon','Confirmer l’abandon')}`);on('coach-confirm-abandon','click',()=>{if(abandonSession(a())){review=null;persist();renderCoach();}});});
 }
 function renderTask(s,t){
+  if(t.domain==='oral'){oralDispose=mountOralExercise($('coach-task'),t,{coach:true,onComplete:(r,extra)=>complete(s,t,r,extra)});return;}
   if(t.kind==='english')return renderEnglishTask(s,t);
   if(t.kind==='english-writing')return renderEnglishWritingTask(s,t);
   if(t.kind==='academy')return renderAcademyTask(s,t);

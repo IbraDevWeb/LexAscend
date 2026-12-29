@@ -7,6 +7,8 @@ import { FLASHCARDS } from '../data/flashcards.js';
 import { DICTATIONS } from '../data/dictations.js';
 import { ARTICLES } from '../data/culture.js';
 import { CURRICULUM_TASKS, domainFor, programPlan, recommendLessons, validArticleId, curriculumPriority } from './unified-curriculum.js';
+import { ORAL_TASKS } from "../data/oral-lab.js";
+import { validOralResult } from "./oral-learning.js";
 import { assessHistory, skillStatus } from './assessment.js';
 
 export const SKILLS = { grammar:'Grammaire', vocabulary:'Vocabulaire', reading:'Compréhension écrite', listening:'Compréhension orale', writing:'Expression écrite', speaking:'Expression orale' };
@@ -31,7 +33,8 @@ export const TASKS = [
     ['s5','Present two options for resolving a commercial dispute.','Compare the options and make a recommendation.'],
     ['s6','Ask opposing counsel for an extension of a contractual deadline.','Give a reason, propose a date and seek written confirmation.']
   ].map(([id,q,hint])=>({id,key:'speaking:'+id,skill:'speaking',kind:'speaking',label:'Brief oral',minutes:3,q,hint})),
-  ...CURRICULUM_TASKS
+  ...CURRICULUM_TASKS,
+  ...ORAL_TASKS
 ];
 const byKey = new Map(TASKS.map(x=>[x.key,x]));
 export const taskFor = key => byKey.get(key);
@@ -44,6 +47,7 @@ const dateValid = x=>typeof x==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && day
 function settingsOf(s={}) { s=s||{}; const level=LEVELS.includes(s.level)?s.level:'B1',goal=LEVELS.includes(s.goal)?s.goal:'C1';return { minutes:DURATIONS.includes(s.minutes)?s.minutes:20, focus:Object.hasOwn(SKILLS,s.focus)?s.focus:'balanced', level, goal:LEVELS[Math.max(LEVELS.indexOf(level),LEVELS.indexOf(goal))] }; }
 function validResult(t,r) {
   if(!t||!r)return false;
+  if(t.domain==="oral")return validOralResult(t,r);
   if(['choice','reading','dictation'].includes(t.kind)) {
     if(r.type!=='objective'||!Number.isInteger(r.score)||r.score<0||r.score>100||(t.kind!=='dictation'&&![0,100].includes(r.score)))return false;
     return r.selected===undefined || (t.kind!=='dictation'&&Number.isInteger(r.selected)&&r.selected>=0&&r.selected<t.opts.length&&(r.selected===t.a?100:0)===r.score);
@@ -106,7 +110,7 @@ export function skillSummary(state,skill) {
 export function recommendedLevel(state,skill,base=state.settings.level) {
   const atLevel=level=>{
     const byItem=new Map();
-    state.attempts.forEach(a=>{const t=taskFor(a.key);if(t?.skill===skill&&t.level===level&&a.result.type==='objective')byItem.set(a.key,a);});
+    state.attempts.forEach(a=>{const t=taskFor(a.key);if(t?.skill===skill&&t.level===level&&t.kind!=='oral-pair'&&a.result.type==='objective')byItem.set(a.key,a);});
     const sample=[...byItem.values()].sort((a,b)=>a.day.localeCompare(b.day)).slice(-5);
     return sample.length<3?null:sample.reduce((n,a)=>n+a.result.score,0)/sample.length;
   };
@@ -159,10 +163,10 @@ export function planSession(state,profile={},day=dayKey(),mode='daily',options={
   function saw(t){return !!statuses.get(t.key).last;}
   function pick(skill,domain=null) {
     const target=balanced?targetFor(skill):recommendedLevel(state,skill,settings.level);
-    const candidates=TASKS.filter(t=>(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||['english','english-writing'].includes(t.kind)&&saw(t))&&(!balanced||domain||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
+    const candidates=TASKS.filter(t=>(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
       const s=statuses.get(t.key), distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
       // Do not schedule items before the next review date, or repeat the same item on the same day.
-      if(s.today||(!s.dueNow&&s.due&&s.due>day)||['english','english-writing'].includes(t.kind)&&!s.last&&t.level!==target)return null;
+      if(s.today||(!s.dueNow&&s.due&&s.due>day)||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&!s.last&&t.level!==target)return null;
       const reason=diagnostic?'diagnostic':s.weak?'error':s.dueNow?'due':!s.last?'new':'review';
       const score=(s.weak?180:s.dueNow?115:35)-distance*25+(t.level===target?15:0)+(t.kind==='flash'?0:5)+(t.lessonId&&nextLessons.has(t.lessonId)?10:0)+curriculumPriority(profile,t);
       return {t,reason,score};
@@ -185,7 +189,7 @@ export function planSession(state,profile={},day=dayKey(),mode='daily',options={
     if(!short)pick('writing','watch');
     if(settings.minutes>=30){for(const domain of academyDomains)if(!steps.some(x=>domainFor(taskFor(x.key))===domain)&&pick('reading',domain))break;pick('writing','english');}
   }
-  for(const skill of order)if(!steps.some(x=>taskFor(x.key).skill===skill))pick(skill);
+  for(const skill of order)if(!steps.some(x=>taskFor(x.key).skill===skill)){if(!(balanced&&['listening','speaking'].includes(skill)&&pick(skill,'oral')))pick(skill);}
   if(!diagnostic)while(remaining>0 && order.some(k=>TASKS.some(t=>t.skill===k&&t.minutes<=remaining&&!used.has(t.key)))) {
     let found=false; for(const skill of order)if(pick(skill))found=true;
     if(!found)break;

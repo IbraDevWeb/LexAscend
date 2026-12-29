@@ -1,3 +1,20 @@
+# Vérifications v0.14 — Laboratoire oral
+
+Base : commit `c99b1e5026fb66f1221a32847e78b25d90145919`.
+
+| Vérification | Résultat |
+|---|---|
+| `npm test` | 79/79 réussis (6 nouveaux tests du laboratoire) |
+| Collecteur RSS/Atom Python | 7/7 réussis |
+| `npm run prepare:pages` | Réussi ; 79 ressources locales précachées |
+| Serveur HTTP du build | 79/79 ressources servies, octets vérifiés ; identifiants HTML uniques et trois copies de veille identiques |
+| Banques audio | 7/7 décodées par FFmpeg ; index des 145 extraits dans les limites des banques, aucun extrait silencieux |
+| Playwright : `tests/oral.spec.js` | Deux scénarios ajoutés ; exécution bloquée avant ouverture, le binaire Chromium manque (`/usr/lib/chromium/chromium`) |
+
+Le build émet un avertissement non bloquant sur la taille du module JavaScript principal. Le rendu navigateur, le microphone sur un appareil réel et la qualité subjective des voix synthétiques n’ont pas pu être vérifiés de bout en bout dans cet environnement. Les tests unitaires couvrent le catalogue, les médias, les voix disponibles, la correction, la transcription assistée, les preuves, les bilans et les budgets du coach. Sur un poste équipé : `npm ci`, `npx playwright install chromium`, `npm run build`, `npm run test:e2e -- tests/oral.spec.js`.
+
+---
+
 # Vérifications v0.13 — Parcours unifié
 
 Base : commit `2812eb7ab58a10bc4628c9555a8d49152355b7c5`.

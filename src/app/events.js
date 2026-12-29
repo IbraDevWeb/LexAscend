@@ -1,3 +1,4 @@
+import { selectConversationTab } from '../pages/oral-lab.js';
 import { motionExport } from "../components/motion.js";
 import { shouldOnboard } from "../services/onboarding.js";
 import { isScore, isFeedback, isTrainingRating } from "../services/training-rating.js";
@@ -300,7 +301,7 @@ export function bindEvents() {
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-dict-gen', false); }
   });
   // Conversation tabs
-  $$('.ctab-btn').forEach(b => on(b, 'click', () => { const t = b.dataset.ctab; $$('.ctab-btn').forEach(x=>{const a=x.dataset.ctab===t; x.classList.toggle('is-active',a); x.classList.toggle('text-muted',!a);}); ['live','partner','shadow','chat'].forEach(k=>$(`conv-panel-${k}`)?.classList.toggle('hidden',k!==t)); }));
+  $$('.ctab-btn').forEach(b => on(b, 'click', () => selectConversationTab(b.dataset.ctab)));
   on('btn-live-start', 'click', startLiveSession); on('btn-live-stop', 'click', stopLiveSession); on('btn-live-talk', 'click', toggleLiveRec);
   on('btn-live-text-send', 'click', () => { const v = ($('live-text-input')?.value||'').trim(); if (!v || !appState.liveActive) return toast('Démarrez d’abord la session.', 'info'); setVal('live-text-input',''); sendLiveTurn(v, appState.liveSessionId, false); });
   on('live-text-input', 'keydown', e => { if (e.key === 'Enter') $('btn-live-text-send')?.click(); });

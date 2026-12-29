@@ -13,10 +13,10 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-DUyO1D4V.js"></script>
+  <script type="module" crossorigin src="./assets/index-X_B_dOn5.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-kLqF4Us1.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Djuk-zTz.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cju7vKPa.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -50,7 +50,7 @@
           <span id="side-fc-due" class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-oxford-pale text-oxford font-semibold">0</span>
         </button>
         <button type="button" data-view="dictation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6m3-9a8.5 8.5 0 010 12"/></svg><span class="truncate">Dictées audio</span></button>
-        <button type="button" data-view="conversation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg><span class="truncate">Oral &amp; Gemini</span></button>
+        <button type="button" data-view="conversation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg><span class="truncate">Laboratoire oral</span></button>
         <button type="button" data-view="errors" class="nav-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition">
           <span class="flex items-center gap-2.5 min-w-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span class="truncate">Carnet d’erreurs</span></span>
           <span id="side-err-cnt" class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-burgundy-pale text-burgundy font-semibold">0</span>
@@ -947,19 +947,21 @@
       <section id="view-conversation" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">100% REST · Zéro WebSocket · Voix studio Gemini TTS</p>
-            <h1 class="font-serif text-3xl font-medium tracking-tight">Oral &amp; Gemini</h1>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Immersion &amp; expression</p>
+            <h1 class="font-serif text-3xl font-medium tracking-tight">Laboratoire oral</h1>
           </div>
           <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
-            <button type="button" data-ctab="live" class="ctab-btn is-active px-2.5 py-1.5 rounded">Oral direct</button>
+            <button type="button" data-ctab="lab" class="ctab-btn is-active px-2.5 py-1.5 rounded" aria-pressed="true">Laboratoire</button>
+            <button type="button" data-ctab="live" class="ctab-btn text-muted px-2.5 py-1.5 rounded">Oral direct</button>
             <button type="button" data-ctab="partner" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Entretien Partner</button>
-            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation</button>
+            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation classique</button>
             <button type="button" data-ctab="chat" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Écrit &amp; Vocal</button>
           </div>
         </div>
 
+        <div id="conv-panel-lab"><div id="oral-lab-root"></div></div>
         <!-- LIVE -->
-        <div id="conv-panel-live" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div id="conv-panel-live" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-4 bg-surface border border-hairline rounded-xl p-5 card-paper space-y-4 text-xs">
             <div class="space-y-1.5">
               <label class="font-mono text-[9.5px] uppercase text-muted">Scénario d’entretien</label>
@@ -1168,7 +1170,7 @@
         <button type="button" data-view="english" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Anglais général · A2–C1</button>
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Culture &amp; Histoire</button>
         <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Mémento &amp; Modèles</button>
-        <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Oral &amp; Gemini</button>
+        <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Laboratoire oral</button>
         <button type="button" data-view="dictation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Dictées audio</button>
         <button type="button" data-view="errors" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Carnet d’erreurs</button>
         <button type="button" data-view="leaderboard" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Classement &amp; Duo</button>
