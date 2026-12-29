@@ -13,9 +13,10 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-DmGD9Gb3.js"></script>
+  <script type="module" crossorigin src="./assets/index-csw4F_x9.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-DvVQi97w.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DH_T0lNx.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-FpPVJbww.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -32,6 +33,7 @@
         <button type="button" data-view="coach" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/><circle cx="12" cy="12" r="8"/></svg><span class="truncate">Mon parcours</span></button>
         <button type="button" data-view="pedagogy" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M8 15l4-5 4 3 4-7"/><path d="M17 6h3v3"/></svg><span class="truncate">Bilan &amp; progrès</span></button>
         <button type="button" data-view="foundations" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 15l4-4 4 3 6-7"/></svg><span class="truncate">Socle A2 → B1</span></button>
+        <button type="button" data-view="english" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zm4 4h8m-8 4h8m-8 4h5"/></svg><span class="truncate">Anglais général · A2–C1</span></button>
       </div>
       <div class="space-y-0.5">
         <p class="px-2.5 pb-1 font-mono text-[9px] uppercase tracking-widest text-muted">Savoir &amp; Culture</p>
@@ -502,6 +504,10 @@
         </div>
       </section>
 
+
+  <section id="view-english" class="view-section hidden space-y-5">
+  <div id="english-root"></div>
+</section>
 
   <section id="view-moocs" class="view-section hidden space-y-5">
   <header class="academy-page-heading">
@@ -1138,6 +1144,7 @@
         <button type="button" data-view="rewards" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Carrière &amp; récompenses</button>
         <button type="button" data-view="exercises" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Entraînement</button>
         <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Socle A2 → B1</button>
+        <button type="button" data-view="english" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Anglais général · A2–C1</button>
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Culture &amp; Histoire</button>
         <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Mémento &amp; Modèles</button>
         <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Oral &amp; Gemini</button>

@@ -47,6 +47,7 @@ appState.fndCat = 'ALL';
 
 appState.fndIdx = 0;
 
+appState.englishOpenId = null;
 appState.moocOpenId = null;
 appState.cultureOpenId = null;
 appState.commercialOpenId = null;

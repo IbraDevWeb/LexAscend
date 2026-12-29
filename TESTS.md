@@ -1,3 +1,17 @@
+# Vérifications v0.11 — Anglais général A2–C1
+
+| Contrôle | Résultat |
+|---|---|
+| Tests unitaires anciens et nouveaux | 61/61 réussis, dont 6 nouveaux |
+| Compilation Vite et préparation GitHub Pages | Réussies ; corpus et tableaux séparés |
+| HTML compilé : identifiants dupliqués | Aucun détecté |
+| Ressources précachées | 71 fichiers locaux, tous servis en HTTP 200 sur le serveur de test |
+| Playwright | Trois scénarios ajoutés ; exécution bloquée avant ouverture, le binaire Chromium est absent (le lanceur /usr/bin/chromium existe mais /usr/lib/chromium/chromium manque). |
+
+Les tests unitaires couvrent la structure des 40 chapitres, les 200 réponses de référence, les 16 tableaux, les 12 médias, la normalisation orthographique, les corrections successives, la progression, la recherche et la migration. Pour une vérification navigateur complète : `npm ci`, `npx playwright install chromium`, `npm run build`, puis `npm run test:e2e -- tests/english.spec.js`.
+
+---
+
 # Vérifications v0.10 — Académie, Culture & Histoire / MOOCs
 
 | Contrôle | Résultat |

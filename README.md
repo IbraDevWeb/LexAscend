@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.10
+# LexAscend — Édition · v0.11
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
@@ -7,6 +7,8 @@ Voir [DIRECTION_ARTISTIQUE_EDITION.md](DIRECTION_ARTISTIQUE_EDITION.md) pour les
 La v0.9 introduit le [système de mouvement éditorial](MOUVEMENT_EDITORIAL.md) et rétablit le solde de crédits dans Carrière & Récompenses. La v0.8 reste la base de la direction artistique.
 
 La v0.10 transforme [Culture & Histoire et les MOOCs en académie éditoriale](ACADEMIE_CULTURE_MOOCS.md) : 33 cours, 93 chapitres, dossiers de civilisations, enquêtes documentaires, illustrations locales, activités et reprise privée de lecture. Les cours éditoriaux ne nécessitent aucune API. Les acquis et récompenses antérieurs sont préservés.
+
+La v0.11 ajoute [Anglais général A2–C1](ANGLAIS_GENERAL.md) : 40 chapitres illustrés, 200 exercices à saisie libre, tableaux de conjugaison et 40 rédactions guidées. La progression privée fonctionne sans API.
 
 ## 1. Tester immédiatement sur Windows
 

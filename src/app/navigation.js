@@ -1,3 +1,4 @@
+import { renderEnglish, leaveEnglish } from "../pages/english.js";
 import { motionView } from "../components/motion.js";
 // LexAscend — app/navigation.js
 import { renderPedagogy, leavePedagogy } from "../pages/pedagogy.js";
@@ -27,6 +28,7 @@ export function switchView(id, {history = true} = {}) {
     if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
     window.history.pushState(null, '', url);
   }
+  if (appState.currentView==='english' && id!=='english') leaveEnglish();
   if (appState.currentView==='coach' && id!=='coach') leaveCoach();
   if (appState.currentView==='pedagogy' && id!=='pedagogy') leavePedagogy();
   appState.currentView = id;
@@ -40,6 +42,7 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'coach') renderCoach();
   if (id === 'watch') renderWatch();
   if (id === 'rewards') renderRewards();
+  if (id === 'english') renderEnglish();
   if (id === 'foundations') renderFoundation();
   if (id === 'moocs') renderMoocs();
   if (id === 'culture') setCultureTab(appState.cultTab);

@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
 });
 
-test('15 écrans, compilation CSS et navigation sans erreur JS', async ({ page }) => {
+test('16 écrans, compilation CSS et navigation sans erreur JS', async ({ page }) => {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
@@ -19,7 +19,7 @@ test('15 écrans, compilation CSS et navigation sans erreur JS', async ({ page }
   await expect(page.locator('#dash-greet')).toContainText('Bienvenue sur LexAscend');
   await expect(page.locator('aside')).toHaveCSS('display','flex');
   await expect(page.locator('aside')).toHaveCSS('width','240px');
-  const views = ['dashboard','coach','pedagogy','rewards','foundations','moocs','culture','reference','watch','exercises','flashcards','dictation','conversation','errors','leaderboard'];
+  const views = ['dashboard','coach','pedagogy','rewards','foundations','english','moocs','culture','reference','watch','exercises','flashcards','dictation','conversation','errors','leaderboard'];
   for (const view of views) {
     await nav(page, view);
     await expect(page.locator('#view-' + view)).toBeVisible();
@@ -185,7 +185,7 @@ test('Firebase : initialisation et synchronisation simulées', async ({ page }) 
   const fixtures={
     'firebase-app.js': 'export const initializeApp = cfg => ({cfg});',
     'firebase-auth.js': 'export const getAuth = () => ({currentUser:null}); export const signInAnonymously = async auth => {auth.currentUser={uid:"local-mock-user"};}; export const signInWithCustomToken = signInAnonymously;',
-    'firebase-firestore.js': 'export const getFirestore = () => ({}); export const collection = (_db,...parts) => parts.join("/"); export const onSnapshot = (_ref, cb) => cb({forEach: fn=>fn({data:()=>({uid:"mock-partner",name:"Binôme de test",xp:42,firm:"Test"})})}); export const doc = (_db,...parts) => parts.join("/"); export const setDoc = async (ref, profile) => {window.__lexTestCloud={ref,name:profile.name,privateFields:["adaptive","pedagogy","assessmentHistory","assessmentSeen","onboarding","academy"].filter(k=>Object.hasOwn(profile,k))};};',
+    'firebase-firestore.js': 'export const getFirestore = () => ({}); export const collection = (_db,...parts) => parts.join("/"); export const onSnapshot = (_ref, cb) => cb({forEach: fn=>fn({data:()=>({uid:"mock-partner",name:"Binôme de test",xp:42,firm:"Test"})})}); export const doc = (_db,...parts) => parts.join("/"); export const setDoc = async (ref, profile) => {window.__lexTestCloud={ref,name:profile.name,privateFields:["adaptive","pedagogy","assessmentHistory","assessmentSeen","onboarding","academy","english"].filter(k=>Object.hasOwn(profile,k))};};',
   };
   await page.route('https://www.gstatic.com/firebasejs/11.6.1/**', async route => {
     const name=route.request().url().split('/').pop();

@@ -1,7 +1,7 @@
 // LexAscend — one restrained motion vocabulary. Effects never change learning state.
 import { $, $$, setText } from '../utils/dom.js';
 
-const readingViews = new Set(['watch','culture','moocs','reference']);
+const readingViews = new Set(['watch','culture','moocs','reference','english']);
 const tabSelector = '.rwd-tab-btn,.culttab-btn,.reftab-btn,.extab-btn,.ctab-btn,.lb-tab-btn,.ped-tabs button,[data-watch-category]';
 let activeView='dashboard', reading=false, marker, tabMarkers=new Map(), initialized=false, lastCrumb='';
 export const motionAllowed = () => typeof window!=='undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;

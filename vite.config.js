@@ -37,6 +37,7 @@ export default defineConfig({
     rollupOptions: { output: {
       manualChunks(id) {
         if (id.includes('/src/data/academy') || id.includes('\\src\\data\\academy')) return 'academy-corpus';
+        if (id.includes('/src/data/english') || id.includes('\\src\\data\\english')) return 'english-corpus';
       }
     } }
   },
