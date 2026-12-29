@@ -17,8 +17,8 @@ test('Migration : profil déjà actif, même sans XP, jamais forcé à refaire l
   assert.equal(shouldOnboard(normalizeProfile({adaptive:{attempts:[{key:'qcm:q1',day:dayKey(),result:{type:'objective',score:0}}]}})),false);
 });
 test('Choix du palier et du temps validés ; incertitude déclenche un bilan, pas une certification',()=>{
-  assert.deepEqual(onboardingSelection('B2',30,'writing'),{settings:{level:'B2',minutes:30,focus:'writing'},mode:'daily'});
-  assert.deepEqual(onboardingSelection('unknown',10,'listening'),{settings:{level:'B1',minutes:10,focus:'listening'},mode:'diagnostic'});
+  assert.deepEqual(onboardingSelection('B2',30,'writing'),{settings:{level:'B2',minutes:30,focus:'writing',goal:'C1'},mode:'daily'});
+  assert.deepEqual(onboardingSelection('unknown',10,'listening'),{settings:{level:'B1',minutes:10,focus:'listening',goal:'C1'},mode:'diagnostic'});
   for(const args of [['C2',10,'balanced'],['B1',0,'balanced'],['A2',20,'__proto__'],['unknown',60,'writing']])assert.equal(onboardingSelection(...args),null);
 });
 test('Lancer une séance depuis la configuration utilise le vrai moteur et ne fabrique pas une réponse',()=>{

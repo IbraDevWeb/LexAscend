@@ -1,3 +1,19 @@
+# Vérifications v0.13 — Parcours unifié
+
+Base : commit `2812eb7ab58a10bc4628c9555a8d49152355b7c5`.
+
+| Vérification | Résultat |
+|---|---|
+| `npm test` | 73/73 réussis, dont 7 nouveaux tests du parcours unifié |
+| Collecteur RSS/Atom Python | 7/7 réussis |
+| `npm run prepare:pages` | Réussi (build et préparation des fichiers GitHub Pages) |
+| Serveur HTTP du build : cache, interface, copies de veille | 71/71 ressources HTTP 200 ; copies identiques |
+| Playwright : `tests/unified.spec.js` | 2 scénarios ajoutés, bloqués au démarrage : exécutable `/usr/lib/chromium/chromium` absent |
+
+Le build émet un avertissement non bloquant sur la taille du module JavaScript principal. Le rendu navigateur et l’interaction de bout en bout ne sont pas vérifiés dans cet environnement. Les nouveaux tests couvrent les identifiants, prérequis, budgets/rotation, reprises, révisions et preuves, la séparation des scores et les périodes de bilan.
+
+---
+
 # Vérifications v0.12 — Veille anglophone
 
 | Contrôle | Résultat |

@@ -1,3 +1,5 @@
+import {trackPractice} from '../services/adaptive-tracking.js';
+import {academyKey} from '../services/unified-curriculum.js';
 import { ACADEMY_SOURCES, duration } from '../data/academy.js';
 import { answerQuestion, chapterPassed, checkSequence, claimAcademyRewards, courseProgress, editCourse, legacyRead, optionOrder, readCourse } from '../services/academy-progress.js';
 import { appState } from '../state/store.js';
@@ -33,7 +35,7 @@ export function academyCardHTML(c){
 export function bindAcademyCards(root,onOpen){
  root?.querySelectorAll('[data-academy-open]').forEach(b=>b.onclick=()=>onOpen(b.dataset.academyOpen));
 }
-function persist(c){
+export function persistAcademy(c){
  const rewards=claimAcademyRewards(appState.profile,c);
  if(rewards.length)rewards.forEach(r=>addXP(r.xp,r.skill,{cr:r.cr}));
  else saveState(true,{cloud:false});
@@ -89,7 +91,7 @@ export function renderAcademyReader(root,c,{onClose}={}){
   bind('[data-quiz]',b=>{
    const j=Number(b.dataset.quiz),k=Number(b.dataset.option);
    if(!answerQuestion(state(),c,index,j,k))return;
-   persist(c);updateNav();playChime(k===0?'ok':'err');
+   trackPractice(academyKey(c.id,index,j),{type:'knowledge',score:k===0?100:0,selected:k});persistAcademy(c);updateNav();playChime(k===0?'ok':'err');
    const field=b.closest('[data-question]');field.outerHTML=renderQuiz(l,j);
    const next=main.querySelector('[data-question="'+j+'"]');
    wireQuiz(l,next);const fb=next.querySelector('.academy-feedback');
@@ -128,7 +130,7 @@ export function renderAcademyReader(root,c,{onClose}={}){
    area.querySelector('[data-move="'+j+'"][data-dir="'+b.dataset.dir+'"]')?.focus({preventScroll:true});
   },area);
   bind('[data-check-order]',()=>{
-   const ok=checkSequence(state(),c,order);checked=true;persist(c);playChime(ok?'ok':'err');updateNav();drawOrder();updateCompletion();motionValidation(area.querySelector('.academy-feedback'),ok);
+   const ok=checkSequence(state(),c,order);checked=true;persistAcademy(c);playChime(ok?'ok':'err');updateNav();drawOrder();updateCompletion();motionValidation(area.querySelector('.academy-feedback'),ok);
   },area);
  }
  function updateCompletion(){

@@ -1,3 +1,5 @@
+import {trackPractice} from '../services/adaptive-tracking.js';
+import {adequateBrief,watchKey} from '../services/unified-curriculum.js';
 import {motionExport,setLoadingMotion} from '../components/motion.js';
 import {$,$$,escHtml as h,on,setHTML,setText} from '../utils/dom.js';
 import {WATCH_DESKS,headlineVocabulary} from '../data/watch-learning.js';
@@ -29,6 +31,21 @@ function updateJournal(a,patch){
  const prior=journal[a.id];journal[a.id]={...entryFor(a),article:a,...patch};
  try{localStorage.setItem('lexascend_watch_journal_v1',JSON.stringify(journal));return true;}
  catch{if(prior)journal[a.id]=prior;else delete journal[a.id];message='Sauvegarde locale indisponible : la modification n’a pas été enregistrée.';renderStatus();return false;}
+}
+// Candidates are actual collected publications; keep existing journal entries.
+export function coachWatchCandidates(desk){
+ return (snapshot?.articles||[]).filter(a=>!desk||articleSource(a).desk===desk);
+}
+export function coachWatchContext(a){
+ const source=articleSource(a);
+ return {label:source.name||source.id,date:dateLabel(a)+' '+fmtDate(a.published),membership:membershipLabels[statusOf(a)]||'Collecte actuelle'};
+}
+export async function refreshCoachWatch(){await refresh();return coachWatchCandidates();}
+export function saveCoachWatchBrief(a,value){
+ if(!adequateBrief(value)||!coachWatchCandidates().some(x=>x.id===a.id))return false;
+ const prefix=entryFor(a).notes,notes=(prefix?prefix+'\n\n':'')+'[Parcours · '+new Date().toLocaleDateString('fr-FR')+']\n'+value.trim();
+ if(notes.length>6000)return false;
+ return updateJournal(a,{notes,saved:true,read:true});
 }
 function renderStatus(){
  let info=busy?'Actualisation en cours…':snapshot?`${origin} · dernière collecte : ${fmtTime(snapshot.checkedAt)} (Paris) · ${feedsLabel()}`:'Aucune copie de la veille disponible. Réessayez lorsque vous êtes connecté.';
@@ -106,7 +123,9 @@ async function getSnapshot(url){
  if(input.length>500000)throw new Error('Oversize feed snapshot');
  return {data:normalizeSnapshot(JSON.parse(input)),offline:r.headers.get('X-LexAscend-Offline')==='1'};
 }
-async function refresh(){
+let refreshing=null;
+function refresh(){if(!refreshing)refreshing=refreshImpl().finally(()=>{refreshing=null;});return refreshing;}
+async function refreshImpl(){
  if(busy)return;busy=true;message='';renderStatus();
  // Fetch the two copies in parallel on GitHub Pages; choose the latest
  // actual collection, never the time at which the button was clicked.
@@ -166,7 +185,7 @@ export function initWatch(){
    $$('[data-watch-action]').find(x=>x.dataset.id===a.id&&x.dataset.watchAction===action&&!x.classList.contains('watch-terms'))?.focus({preventScroll:true});
   }
  });
- on('watch-note-save','click',()=>{if(selected&&updateJournal(selected,{notes:$('watch-notes').value.slice(0,6000)})){setText('watch-note-status','Notes enregistrées dans ce navigateur.');renderList();}else setText('watch-note-status','Impossible de sauvegarder les notes.');});
+ on('watch-note-save','click',()=>{const value=$('watch-notes').value.slice(0,6000),changed=selected&&entryFor(selected).notes!==value;if(selected&&updateJournal(selected,{notes:value})){if(changed&&adequateBrief(value))trackPractice(watchKey(articleSource(selected).desk),{type:'practice',articleId:selected.id});setText('watch-note-status','Notes enregistrées dans ce navigateur.');renderList();}else setText('watch-note-status','Impossible de sauvegarder les notes.');});
  on('watch-note-read','click',()=>{if(selected&&updateJournal(selected,{read:true})){setText('watch-note-read','✓ Déjà lu');renderList();}});
  // Warn only if a draft would be lost on dismissing the modal.
  on('watch-notebook','cancel',e=>{if(selected&&$('watch-notes').value!==entryFor(selected).notes&&!confirm('Fermer la fiche sans enregistrer le brouillon ?'))e.preventDefault();});

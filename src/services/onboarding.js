@@ -17,7 +17,7 @@ export function shouldOnboard(p) {
 export function onboardingSelection(level,minutes,focus) {
   if(level!=='unknown'&&!LEVELS.includes(level))return null;
   if(!DURATIONS.includes(minutes)||!(focus==='balanced'||Object.hasOwn(SKILLS,focus)))return null;
-  return {settings:{minutes,level:level==='unknown'?DEFAULT_SETTINGS.level:level,focus},mode:level==='unknown'?'diagnostic':'daily'};
+  return {settings:{minutes,level:level==='unknown'?DEFAULT_SETTINGS.level:level,focus,goal:DEFAULT_SETTINGS.goal},mode:level==='unknown'?'diagnostic':'daily'};
 }
 export function activeSession(p) {
   const s=p.adaptive?.session;

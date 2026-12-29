@@ -1,3 +1,5 @@
+import {coachWatchCandidates} from './watch.js';
+import {articleSource} from '../services/watch.js';
 import { motionOnboarding } from "../components/motion.js";
 import { appState } from '../state/store.js';
 import { $, $$, setText, setHTML, on } from '../utils/dom.js';
@@ -38,7 +40,7 @@ function begin() {
   if(!choice){setText('welcome-message','Choisissez un palier et une durée.');return;}
   if(activeSession(p)){persistChoice('completed');switchView('coach');return;}
   p.adaptive.settings={...choice.settings};
-  const session=planSession(p.adaptive,p,dayKey(),choice.mode);
+  const session=planSession(p.adaptive,p,dayKey(),choice.mode,{watchDesks:[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))]});
   if(!session){setText('welcome-message','Aucun nouvel exercice disponible pour ces réglages. Choisissez un autre palier ou ouvrez le parcours.');return;}
   persistChoice('completed');
   switchView('coach');

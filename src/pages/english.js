@@ -1,3 +1,5 @@
+import {trackPractice} from '../services/adaptive-tracking.js';
+import {englishKey,englishWritingKey,adequateWriting} from '../services/unified-curriculum.js';
 import {appState} from '../state/store.js';
 import {saveState} from '../services/storage.js';
 import {$,escHtml as h} from '../utils/dom.js';
@@ -50,7 +52,7 @@ function renderReader(l){
  <article class="english-main"><section id="english-rule"><h2>Le cours</h2>${l.rules.map((r,i)=>`<section class="english-rule"><h3><span>${i+1}.</span> ${h(r.heading)}</h3><p>${h(r.explanation)}</p><div class="english-example"><p lang="en">${h(r.example)}</p><small>${h(r.translation)}</small>${btn('Écouter',`data-english-audio="rule-${i}"`)}</div></section>`).join('')}</section>
  <section id="english-construction" class="english-construction"><h2>À retenir</h2><div class="english-pattern">${l.visual.map((v,i)=>`<div><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><strong lang="en">${h(v)}</strong></div>`).join('')}</div>${table(l)}<p class="english-trap"><strong>Piège fréquent.</strong> ${h(l.trap)}</p></section>
  <section id="english-practice"><h2>Exercices écrits</h2><p class="english-help">Saisis ta réponse, vérifie-la puis corrige-la. Pour une dictée, lance l’audio avant de répondre. Les exercices de ponctuation et de dictée vérifient également majuscules et signes.</p>${l.items.map((q,i)=>`<form class="english-exercise" data-english-exercise="${q.id}"><label for="english-answer-${q.id}"><span class="academy-meta">${i+1}. ${h(TYPES[q.type])}</span><strong>${h(q.prompt)}</strong></label>${q.type==='dictation'?btn('Écouter la dictée',`data-english-audio="${q.id}"`)+`<details class="english-audio-alt"><summary>Si l’audio ne fonctionne pas : travailler la phrase en copie</summary><p lang="en">${h(q.answers[0])}</p></details>`:''}<div class="english-response"><input type="text" id="english-answer-${q.id}" name="answer" placeholder="Écris ta réponse en anglais" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" required lang="en" value="${h(e?.answers[q.id]?.value??'')}" aria-describedby="english-feedback-${q.id}"><button type="submit" class="academy-primary">Vérifier</button></div><div id="english-feedback-${q.id}" aria-live="polite">${feedback(l,q)}</div></form>`).join('')}</section>
- <section id="english-writing" class="english-writing"><h2>Rédaction libre</h2><p>${h(l.writing.prompt)}</p><label for="english-draft">Ton texte <small> · sauvegarde locale</small></label><textarea id="english-draft" rows="6" maxlength="4000" lang="en" placeholder="Write your own answer…">${h(e?.draft??'')}</textarea><details><summary>Voir un modèle et les critères de relecture</summary><p class="english-model" lang="en">${h(l.writing.model)}</p><ul>${l.writing.check.map(c=>`<li>${h(c)}</li>`).join('')}</ul><p class="english-help">Autoévaluation : ce texte libre n’est pas noté automatiquement.</p></details></section>
+ <section id="english-writing" class="english-writing"><h2>Rédaction libre</h2><p>${h(l.writing.prompt)}</p><label for="english-draft">Ton texte <small> · sauvegarde locale</small></label><textarea id="english-draft" rows="6" maxlength="4000" lang="en" placeholder="Write your own answer…">${h(e?.draft??'')}</textarea><details><summary>Voir un modèle et les critères de relecture</summary><p class="english-model" lang="en">${h(l.writing.model)}</p><ul>${l.writing.check.map(c=>`<li>${h(c)}</li>`).join('')}</ul><p class="english-help">Autoévaluation : ce texte libre n’est pas noté automatiquement.</p></details><button class="academy-primary" type="button" data-english-writing-done>Enregistrer cet entraînement</button><p class="english-help" id="english-writing-status" role="status"></p></section>
  ${refs(l.kind)}
  <nav class="english-page-turn" aria-label="Chapitres voisins">${prev?btn('← '+h(prev.title),`data-english-open="${prev.id}"`):btn('← Sommaire','data-english-back')}${next?btn(h(next.title)+' →',`data-english-open="${next.id}"`):btn('Retour au niveau '+l.level,'data-english-back','academy-primary')}</nav></article></div>`;
  score(l);
@@ -75,6 +77,7 @@ export function renderEnglish(){
   if(b.hasAttribute('data-english-back')){move(null);return;}
   if(b.dataset.englishOpen){move(b.dataset.englishOpen);return;}
   if(b.dataset.englishLevel){state().lastLevel=b.dataset.englishLevel;filter='';reviewOnly=false;persist();renderEnglish();return;}
+  if(b.hasAttribute('data-english-writing-done')&&l){const v=$('english-draft').value;if(!adequateWriting(v)){$('english-writing-status').textContent='Rédige au moins 12 mots, dont 6 distincts.';return;}entryFor(state(),l.id).draft=v.slice(0,4000);persist();const added=trackPractice(englishWritingKey(l.id),{type:'practice'});$('english-writing-status').textContent=added?'Entraînement enregistré dans ton parcours, sans note.':'Brouillon sauvegardé ; une activité est déjà observée aujourd’hui.';return;}
   if(b.dataset.englishAudio&&l){const id=b.dataset.englishAudio;const t=id.startsWith('rule-')?l.rules[Number(id.slice(5))]?.example:l.items.find(q=>q.id===id)?.answers[0];if(t)speak(t,b);}
  };
  root.oninput=e=>{
@@ -85,7 +88,7 @@ export function renderEnglish(){
  root.onsubmit=e=>{
   const form=e.target.closest('[data-english-exercise]');if(!l||!form)return;e.preventDefault();
   const q=l.items.find(q=>q.id===form.dataset.englishExercise);if(!q)return;
-  const result=recordEnglishAnswer(state(),l.id,q.id,form.elements.answer.value);if(!result)return;persist();
+  const result=recordEnglishAnswer(state(),l.id,q.id,form.elements.answer.value);if(!result)return;if(q.type!=='dictation')trackPractice(englishKey(l.id,q.id),{type:'objective',score:result.correct?100:0});persist();
   $('english-feedback-'+q.id).innerHTML=feedback(l,q);score(l);
  };
 }

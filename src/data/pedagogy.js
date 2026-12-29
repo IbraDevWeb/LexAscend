@@ -23,7 +23,7 @@ const mapping=new Map();
 for(const [topic,ids] of Object.entries(groups))for(const id of ids)mapping.set('foundation:fnd'+id,topic);
 for(const [topic,ids] of Object.entries(qGroups))for(const id of ids)mapping.set('qcm:q'+id,topic);
 export function topicForTask(t){
- if(!t)return null;
+ if(!t||t.domain)return null;
  if(t.topic&&Object.hasOwn(TOPICS,t.topic))return t.topic;
  if(mapping.has(t.key))return mapping.get(t.key);
  if(t.kind==='reading')return 'reading';

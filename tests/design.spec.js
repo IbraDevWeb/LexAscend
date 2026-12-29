@@ -30,7 +30,7 @@ test('Deux clics de validation : palier A2, 10 minutes, grammaire et séance ré
   await expect(page.locator('#view-coach')).toBeVisible();
   await expect(page.locator('#coach-task')).toBeVisible();
   const p=await saved(page);
-  expect(p.onboarding.status).toBe('completed');expect(p.adaptive.settings).toEqual({minutes:10,focus:'grammar',level:'A2'});
+  expect(p.onboarding.status).toBe('completed');expect(p.adaptive.settings).toEqual({minutes:10,focus:'grammar',level:'A2',goal:'C1'});
   expect(p.adaptive.session.mode).toBe('daily');expect(p.adaptive.attempts).toHaveLength(0);expect(p.xp).toBe(0);
   await nav(page,'dashboard');
   await expect(page.locator('#welcome-flow')).toBeHidden();

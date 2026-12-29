@@ -43,7 +43,7 @@ export function learningReport(profile={},days=30,today=dayKey()){
       activeErrors:related.filter(x=>x.status==='open').length,recurring:related.filter(x=>x.status==='open'&&x.recurring).length,
       review:related.filter(x=>x.status==='review').length,consolidated:related.filter(x=>x.status==='consolidated').length};
   });
-  const skills=groups(SKILLS,t=>t.skill),topics=groups(TOPICS,topicForTask);
+  const skills=groups(SKILLS,t=>t.kind==='academy'?null:t.skill),topics=groups(TOPICS,topicForTask);
   const periodCount=Math.ceil(days/7);
   const weeks=Array.from({length:periodCount},(_,i)=>{
     const end=shift(today,-(periodCount-1-i)*7),begin=shift(end,-6)<start?start:shift(end,-6);
