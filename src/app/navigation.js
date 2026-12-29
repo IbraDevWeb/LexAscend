@@ -1,3 +1,4 @@
+import {renderSimulations,leaveSimulations} from "../pages/simulations.js";
 import { renderEnglish, leaveEnglish } from "../pages/english.js";
 import { motionView } from "../components/motion.js";
 // LexAscend — app/navigation.js
@@ -33,6 +34,7 @@ export function switchView(id, {history = true} = {}) {
   if (appState.currentView==='coach' && id!=='coach') leaveCoach();
   if (appState.currentView==='pedagogy' && id!=='pedagogy') leavePedagogy();
   if (appState.currentView==='conversation' && id!=='conversation') { leaveOralLab(); if(appState.liveActive)stopLiveSession(); }
+  if (appState.currentView==='simulations' && id!=='simulations') leaveSimulations();
   appState.currentView = id;
   $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
   $$('.nav-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
@@ -45,6 +47,7 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'watch') renderWatch();
   if (id === 'rewards') renderRewards();
   if (id === 'english') renderEnglish();
+  if (id === 'simulations') renderSimulations();
   if (id === 'foundations') renderFoundation();
   if (id === 'moocs') renderMoocs();
   if (id === 'culture') setCultureTab(appState.cultTab);

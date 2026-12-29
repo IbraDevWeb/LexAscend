@@ -1,3 +1,19 @@
+# Vérifications v0.15 — Simulations professionnelles immersives
+
+Base : commit `51ae86e41d1793d0162b7ca898313b11602a6c63` (inclut le dernier rafraîchissement de la veille).
+
+| Vérification | Résultat |
+|---|---|
+| `npm test` | 86/86 réussis, dont 7 nouveaux tests de simulations |
+| Collecteur RSS/Atom Python | 7/7 réussis |
+| `npm run prepare:pages` | Réussi ; corpus simulations séparé, 80 ressources locales précachées |
+| Serveur HTTP du build | 80/80 ressources servies, octets vérifiés ; identifiants HTML uniques et trois copies de la veille identiques |
+| Playwright : `tests/simulation.spec.js` | Deux scénarios ajoutés ; exécution bloquée avant ouverture, binaire Chromium absent (`/usr/lib/chromium/chromium`) |
+
+Le build émet un avertissement non bloquant sur la taille du module JavaScript principal. Le rendu et les interactions sur un navigateur réel, notamment le microphone, n'ont pas pu être vérifiés de bout en bout dans cet environnement. Les nouveaux tests couvrent les 6 dossiers, 24 pièces, 18 décisions et 54 branches, les préconditions de validation, les effets scénarisés, les brouillons, la clôture, la reprise, l'historique, la migration et l'intégration sans score dans le parcours.
+
+---
+
 # Vérifications v0.14 — Laboratoire oral
 
 Base : commit `c99b1e5026fb66f1221a32847e78b25d90145919`.

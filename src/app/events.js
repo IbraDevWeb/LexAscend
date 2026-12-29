@@ -415,7 +415,7 @@ export function bindEvents() {
       appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
       appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
       appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
-      appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
+      appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english','simulations'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
     } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
   });
   on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
@@ -423,7 +423,7 @@ export function bindEvents() {
   on('btn-reset-confirm', 'click', () => {
     const nextRv = (appState.profile.resetVersion || 0) + 1;
     appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
-    appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+    appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english','simulations'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {

@@ -10,7 +10,7 @@ const obj=score=>({type:'objective',score});
 const add=(s,key,score,date=day)=>assert.ok(recordAttempt(s,key,obj(score),date));
 test('15 notions, 24 nouveaux transferts, corrigés uniques et catalogue classé',()=>{
  assert.equal(Object.keys(TOPICS).length,15);assert.equal(TRANSFER_TASKS.length,24);
- assert.equal(TASKS.length,735);assert.equal(new Set(TASKS.map(x=>x.key)).size,TASKS.length);
+ assert.equal(TASKS.length,741);assert.equal(new Set(TASKS.map(x=>x.key)).size,TASKS.length);
  for(const t of TASKS.filter(t=>!t.domain))assert.ok(TOPICS[topicForTask(t)]);
  for(const t of TASKS.filter(t=>t.domain))assert.equal(topicForTask(t),null);
  for(const t of TRANSFER_TASKS){assert.equal(t.opts.length,3);assert.equal(new Set(t.opts).size,3);assert.ok(t.opts[t.a]&&t.explanation&&TOPICS[t.topic]);}
@@ -25,7 +25,7 @@ test('Le choix incorrect est conservé sans accepter un score contradictoire ni 
  assert.equal(feedbackDetails(t.key,0).chosen,t.opts[0]);assert.equal(feedbackDetails(t.key,0).correct,t.opts[t.a]);
 });
 test('Bilan vide : distinction de l’inconnu, du zéro, et données exclues hors période',()=>{
- const s=freshAdaptive();let r=learningReport({adaptive:s},7,day);assert.equal(r.total.score,null);assert.equal(r.comparison.delta,null);assert.equal(r.total.available,735);
+ const s=freshAdaptive();let r=learningReport({adaptive:s},7,day);assert.equal(r.total.score,null);assert.equal(r.comparison.delta,null);assert.equal(r.total.available,741);
  add(s,'qcm:q1',0);add(s,'qcm:q2',100,pday);add(s,'qcm:q3',100,'2026-12-29');
  r=learningReport({adaptive:s},7,day);assert.equal(r.total.score,0);assert.equal(r.total.objectiveCount,1);assert.equal(r.activeDays,1);assert.equal(r.weeks[0].n,1);
 });

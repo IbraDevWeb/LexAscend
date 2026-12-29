@@ -6,7 +6,7 @@ import { WATCH_DESKS } from '../data/watch-learning.js';
 import { lessonProgress, isEnglishCorrect } from './english-progress.js';
 import { courseProgress, readCourse, chapterPassed } from './academy-progress.js';
 
-export const DOMAIN_LABELS={english:'Anglais général',mooc:'Droit & MOOC',culture:'Histoire & culture',commercial:'Droit des affaires',watch:'Veille anglophone',oral:'Laboratoire oral',practice:'Pratique linguistique'};
+export const DOMAIN_LABELS={english:'Anglais général',mooc:'Droit & MOOC',culture:'Histoire & culture',commercial:'Droit des affaires',watch:'Veille anglophone',oral:'Laboratoire oral',simulation:'Dossiers immersifs',practice:'Pratique linguistique'};
 export const englishKey=(id,q)=>'english:'+id+':'+q;
 export const englishWritingKey=id=>'english:'+id+':writing';
 export const academyKey=(id,i,j)=>'academy:'+id+':'+i+':'+j;

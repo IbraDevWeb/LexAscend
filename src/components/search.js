@@ -1,3 +1,5 @@
+import { SIMULATION_CASES } from "../data/simulations.js";
+import { focusSimulation } from "../pages/simulations.js";
 import { ENGLISH_LESSONS, matchesEnglish } from "../data/english.js";
 import { ACADEMY_MOOCS, ACADEMY_CULTURE, ACADEMY_COMMERCIAL, matchesCourse, searchKey } from "../data/academy.js";
 // LexAscend — components/search.js
@@ -17,6 +19,7 @@ export function runGlobalSearch() {
     Object.entries(VIEWS).filter(([,label])=>label.toLowerCase().includes(q)).forEach(([view,label])=>hits.push({tag:'Section',t:label,go:()=>switchView(view)}));
     searchWatch(q).forEach(a=>hits.push({tag:'Veille',t:a.title,go:()=>{switchView('watch');showWatchSearch(a.title);}}));
   }
+  SIMULATION_CASES.forEach(c=>{if(q&&searchKey(c.title+" "+c.category+" "+c.context).includes(searchKey(q)))hits.push({tag:"Dossier "+c.level,t:c.title,go:()=>{focusSimulation(c.id);switchView("simulations");}});});
   ENGLISH_LESSONS.forEach(l=>{if(q&&matchesEnglish(l,q))hits.push({tag:"Anglais "+l.level,t:l.title,go:()=>{appState.englishOpenId=l.id;switchView("english");}});});
   ACADEMY_MOOCS.forEach(c=>{if(!q||matchesCourse(c,q))hits.push({tag:'MOOC',t:c.title,go:()=>{appState.moocOpenId=c.id;switchView('moocs');}});});
   ACADEMY_CULTURE.forEach(c=>{if(!q||matchesCourse(c,q))hits.push({tag:'Culture',t:c.title,go:()=>{appState.cultureOpenId=c.id;appState.cultTab='essays';switchView('culture');}});});

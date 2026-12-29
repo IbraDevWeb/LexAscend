@@ -1,3 +1,4 @@
+import { SIM_TASKS } from "../data/simulations.js";
 // Local formative learning planner. Scores are practice evidence, never CEFR certification.
 import { TOPICS, TRANSFER_TASKS, topicForTask, READING_FEEDBACK } from '../data/pedagogy.js';
 import { A2_VOCABULARY, A2_DICTATIONS } from '../data/adaptive.js';
@@ -34,7 +35,8 @@ export const TASKS = [
     ['s6','Ask opposing counsel for an extension of a contractual deadline.','Give a reason, propose a date and seek written confirmation.']
   ].map(([id,q,hint])=>({id,key:'speaking:'+id,skill:'speaking',kind:'speaking',label:'Brief oral',minutes:3,q,hint})),
   ...CURRICULUM_TASKS,
-  ...ORAL_TASKS
+  ...ORAL_TASKS,
+  ...SIM_TASKS
 ];
 const byKey = new Map(TASKS.map(x=>[x.key,x]));
 export const taskFor = key => byKey.get(key);
@@ -48,6 +50,7 @@ function settingsOf(s={}) { s=s||{}; const level=LEVELS.includes(s.level)?s.leve
 function validResult(t,r) {
   if(!t||!r)return false;
   if(t.domain==="oral")return validOralResult(t,r);
+  if(t.domain==="simulation")return r.type==="practice";
   if(['choice','reading','dictation'].includes(t.kind)) {
     if(r.type!=='objective'||!Number.isInteger(r.score)||r.score<0||r.score>100||(t.kind!=='dictation'&&![0,100].includes(r.score)))return false;
     return r.selected===undefined || (t.kind!=='dictation'&&Number.isInteger(r.selected)&&r.selected>=0&&r.selected<t.opts.length&&(r.selected===t.a?100:0)===r.score);
@@ -65,7 +68,7 @@ function cleanSession(s) {
   if(!s||!dateValid(s.day)||!Array.isArray(s.steps)||!s.steps.length||s.steps.length>45||typeof s.id!=='string') return null;
   const keys=new Set();
   const steps=s.steps.map(x=>{
-    const t=taskFor(x?.key); if(!t||keys.has(x.key))return null; keys.add(x.key);
+    const t=taskFor(x?.key); if(!t||t.domain==='simulation'||keys.has(x.key))return null; keys.add(x.key);
     const status=x.status==='done'&&validResult(t,x.result)?'done':x.status==='skipped'?'skipped':'pending';
     return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
   });
@@ -91,7 +94,7 @@ export function itemStatus(state,key) {
   const list=state.attempts.filter(a=>a.key===key), last=list.at(-1), t=taskFor(key);
   if(!last)return {attempts:0,last:null,due:null,weak:false};
   const r=last.result;
-  if(r.type==='practice')return {attempts:list.length,last,due:plusDays(last.day,3),weak:false};
+  if(r.type==='practice')return {attempts:list.length,last,due:t?.domain==='simulation'?null:plusDays(last.day,3),weak:false};
   if(r.type==='self') return {attempts:list.length,last,due:plusDays(last.day,r.rating==='again'?1:r.rating==='hard'?2:6),weak:r.rating==='again'};
   const weak=r.score<70;
   let streak=0; for(let i=list.length-1;i>=0;i--) { if(list[i].result.score>=90)streak++;else break; }
@@ -163,7 +166,7 @@ export function planSession(state,profile={},day=dayKey(),mode='daily',options={
   function saw(t){return !!statuses.get(t.key).last;}
   function pick(skill,domain=null) {
     const target=balanced?targetFor(skill):recommendedLevel(state,skill,settings.level);
-    const candidates=TASKS.filter(t=>(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
+    const candidates=TASKS.filter(t=>t.domain!=="simulation"&&(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
       const s=statuses.get(t.key), distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
       // Do not schedule items before the next review date, or repeat the same item on the same day.
       if(s.today||(!s.dueNow&&s.due&&s.due>day)||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&!s.last&&t.level!==target)return null;

@@ -13,10 +13,11 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-X_B_dOn5.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dl-N9Kf6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-kLqF4Us1.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Cju7vKPa.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-D_-Z62jQ.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -51,6 +52,7 @@
         </button>
         <button type="button" data-view="dictation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6m3-9a8.5 8.5 0 010 12"/></svg><span class="truncate">Dictées audio</span></button>
         <button type="button" data-view="conversation" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg><span class="truncate">Laboratoire oral</span></button>
+        <button type="button" data-view="simulations" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v13H3zm5 0V4h8v3M3 13h18m-11 0v2h4v-2"/></svg><span class="truncate">Dossiers immersifs</span></button>
         <button type="button" data-view="errors" class="nav-btn w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition">
           <span class="flex items-center gap-2.5 min-w-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><span class="truncate">Carnet d’erreurs</span></span>
           <span id="side-err-cnt" class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-burgundy-pale text-burgundy font-semibold">0</span>
@@ -1057,6 +1059,10 @@
       </section>
 
 
+  <section id="view-simulations" class="view-section hidden space-y-5">
+  <div id="simulation-root"></div>
+</section>
+
         <!-- 11. CARNET D'ERREURS -->
       <section id="view-errors" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
@@ -1171,6 +1177,7 @@
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Culture &amp; Histoire</button>
         <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Mémento &amp; Modèles</button>
         <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Laboratoire oral</button>
+        <button type="button" data-view="simulations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Dossiers immersifs</button>
         <button type="button" data-view="dictation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Dictées audio</button>
         <button type="button" data-view="errors" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Carnet d’erreurs</button>
         <button type="button" data-view="leaderboard" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left">Classement &amp; Duo</button>

@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.14
+# LexAscend — Édition · v0.15
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
@@ -15,6 +15,8 @@ La v0.12 transforme la [veille anglophone](VEILLE.md) en fil éditorial : 13 flu
 La v0.13 unifie le [parcours pédagogique](PARCOURS_UNIFIE.md) : itinéraire de 12 semaines, 663 activités connectées, carte des 40 notions d’anglais avec prérequis, lectures d’académie et synthèses de veille, historique commun et bilans sur 7/30 jours. Les résultats d’entraînement ne constituent pas une certification CECRL.
 
 La v0.14 ajoute le [Laboratoire oral](LABORATOIRE_ORAL.md) : phonétique A2–C1, 44 phonèmes de référence, 72 activités connectées, 145 extraits synthétiques intégrés, enregistrement local et atlas de cinq accents avec archives authentiques externes. Le catalogue du parcours atteint 735 activités.
+
+La v0.15 ajoute les [dossiers professionnels immersifs](SIMULATIONS_PROFESSIONNELLES.md) : 6 affaires fictives, 24 pièces, 18 décisions à conséquences scénarisées et 6 productions professionnelles guidées. Les activités clôturées alimentent le parcours commun (741 activités) sans score automatique ni envoi des brouillons au cloud.
 
 ## 1. Tester immédiatement sur Windows
 
