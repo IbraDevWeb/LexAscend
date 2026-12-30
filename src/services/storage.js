@@ -25,12 +25,14 @@ export function saveState(quiet = false, {cloud = true} = {}) {
   if (cloud) appState.profile.updatedAt = Date.now();
   const idx = appState.allProfiles.findIndex(x => x.uid === appState.profile.uid);
   if (idx >= 0) appState.allProfiles[idx] = appState.profile; else appState.allProfiles.unshift(appState.profile);
+  let persisted=false;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }));
-    recordLocalSave(true);
+    recordLocalSave(true);persisted=true;
   } catch {recordLocalSave(false);}
   if (cloud && appState.cloudReady && appState.db && appState.auth?.currentUser) syncToCloud();
   if (!quiet) syncUI();
+  return persisted;
 }
 
 export function loadLocalState() {

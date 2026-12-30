@@ -1419,3 +1419,147 @@ button:focus-visible,#fc-scene:focus-visible{outline:2px solid var(--accent);out
 :is(button,a):is([data-lab-tab="phonetics"],[data-lab-tab="shadow"],[data-lab-tab="podcasts"])::before{content:"";display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:5px;background:var(--px-image) center/contain no-repeat;image-rendering:pixelated}
 :is(.coach-primary,.academy-primary,.oral-primary,.sim-primary,.watch-primary,.editorial-primary):not(.lex-exported)::before{background-color:var(--paper);outline:2px solid var(--paper);outline-offset:0}
 @media(max-width:480px){.px-section-vignette{width:66px}}
+
+/* Document library — illustrated editorial reading room. */
+#view-library{min-width:0}
+.doc-masthead{display:grid;grid-template-columns:1.04fr .96fr;align-items:stretch;border-top:2px solid var(--ink);border-bottom:1px solid var(--hairline);background:var(--surface);min-width:0}
+.doc-masthead-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,3.8vw,48px)}
+.doc-masthead h1{font:500 clamp(3rem,5.4vw,5.1rem)/.94 var(--lex-serif);letter-spacing:-.05em;margin:12px 0 15px}
+.doc-masthead h1::after{content:'';display:inline-block;width:7px;height:7px;margin-left:6px;background:var(--gold);vertical-align:.12em}
+.doc-masthead h1 span{display:none}
+.doc-masthead h1::before{display:none!important}
+.doc-masthead-copy>p:not(.section-eyebrow){color:var(--muted);max-width:45ch;line-height:1.65;font-size:14px}
+.doc-masthead-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.doc-masthead-meta{display:flex;gap:13px;flex-wrap:wrap;margin-top:20px;font:400 11px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
+.doc-masthead-meta span+span{border-left:1px solid var(--hairline);padding-left:12px}
+.doc-masthead figure{margin:0;position:relative;min-height:265px;overflow:hidden;background:var(--paper)}
+.doc-masthead figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:55% 48%;filter:saturate(.84)}
+.doc-masthead figcaption,.doc-reader-header figcaption{position:absolute;bottom:0;left:0;padding:6px 10px;background:var(--surface);color:var(--muted);font:10px/1.3 'IBM Plex Mono',monospace}
+.doc-button,.doc-primary,.doc-text-action,.doc-icon-button,.doc-danger{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--hairline);padding:7px 10px;background:var(--surface);color:var(--ink);font:500 12px/1.35 Inter,sans-serif;gap:3px;text-align:left;overflow-wrap:anywhere;min-width:0}
+.doc-primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.doc-primary[data-pixel]::before{background-color:var(--paper)!important;outline:1px solid var(--paper)}
+.doc-primary:hover{filter:brightness(.92)}
+.doc-button:hover,.doc-icon-button:hover{border-color:var(--accent);color:var(--accent)}
+.doc-button[aria-pressed=true],.doc-icon-button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-pale);color:var(--accent)}
+.doc-text-action{background:none;border:0;justify-content:flex-start;padding:4px 0}
+.doc-text-action:hover{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+.doc-button:disabled,.doc-primary:disabled{opacity:.5;cursor:not-allowed}
+.doc-icon-button{padding:7px 9px;font-size:11px}
+.doc-danger{border-color:var(--burgundy);color:var(--burgundy);margin-top:8px}
+.doc-catalogue{margin-top:28px}
+.doc-catalogue-head,.doc-practice-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--hairline);padding-bottom:10px}
+.doc-catalogue-head h2,.doc-practice-heading h2{font:500 30px/1.2 var(--lex-serif);letter-spacing:-.025em}
+#doc-results,#doc-objective{font:400 11px/1.4 'IBM Plex Mono',monospace;color:var(--muted)}
+.doc-categories{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+.doc-categories button{border:1px solid var(--hairline);min-height:36px;padding:7px 9px;font-size:12px;line-height:1.3;background:var(--surface);color:var(--muted)}
+.doc-categories button[aria-pressed=true]{background:var(--accent-pale);border-color:var(--accent);color:var(--accent);font-weight:600}
+.doc-categories button:hover{border-color:var(--accent)}
+.doc-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:13px;margin:17px 0 20px}
+#view-library :is(label,.doc-label){display:block;font:500 11px/1.45 Inter,sans-serif;color:var(--muted);min-width:0}
+#view-library :is(input:not([type=radio],[type=checkbox]),select,textarea){display:block;width:100%;min-width:0;border:1px solid var(--hairline);border-radius:1px;background:var(--surface);color:var(--ink);font:400 13px/1.5 Inter,sans-serif;padding:9px 10px;margin-top:5px}
+#view-library :is(input,textarea,select):focus{outline:2px solid var(--accent);outline-offset:1px}
+#view-library textarea{resize:vertical;min-height:64px}
+.doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.doc-card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--hairline);border-top:2px solid var(--accent);transition:border-color .15s}
+.doc-card:hover{border-color:var(--accent)}
+.doc-card-image{position:relative;overflow:hidden;width:100%;aspect-ratio:2.05;display:block;background:var(--paper)}
+.doc-card-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform 300ms ease}
+.doc-card-image:hover img{transform:scale(1.025)}
+.doc-image-type{position:absolute;bottom:6px;left:7px;display:block}
+.doc-image-type .px-vignette{width:86px;background-color:var(--paper)}
+.doc-card-body{display:flex;flex:1;flex-direction:column;padding:13px 14px 12px;min-width:0}
+.doc-card-meta{display:flex;align-items:center;gap:5px;color:var(--muted);font:400 10px/1.35 'IBM Plex Mono',monospace}
+.doc-card-meta .px-icon{width:16px;height:16px;flex-basis:16px}
+.doc-card-year{margin-left:auto;color:var(--accent);white-space:nowrap}
+.doc-card h2{font:500 clamp(1.2rem,1.8vw,1.65rem)/1.13 var(--lex-serif);margin:9px 0 8px;letter-spacing:-.018em;overflow-wrap:anywhere}
+.doc-card-context{font:400 12px/1.55 Inter,sans-serif;color:var(--muted);margin:0 0 14px}
+.doc-card-status{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:auto;padding:6px 0;color:var(--muted);font:400 10px/1.3 'IBM Plex Mono',monospace;flex-wrap:wrap}
+.doc-status-ok{color:var(--accent);font-weight:600}
+.doc-card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--hairline);padding-top:8px}
+.doc-empty{grid-column:1/-1;border:1px solid var(--hairline);padding:24px}
+.doc-empty p{margin-bottom:10px}
+.doc-import-panel{border:1px solid var(--hairline);margin-top:25px;padding:15px 18px;background:var(--surface);scroll-margin-top:80px}
+.doc-import-panel summary{cursor:pointer;font:500 21px/1.2 var(--lex-serif)}
+.doc-import-panel>p,.doc-catalogue-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
+.doc-import-panel form{display:grid;gap:12px;margin-top:16px}
+.doc-import-row{display:grid;grid-template-columns:2fr 1fr;gap:13px}
+.doc-import-panel form .doc-primary{justify-self:start}
+#doc-import-error{color:var(--burgundy);font-size:12px}
+.doc-reader-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 15px}
+.doc-reader-toolbar>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.doc-reader-header{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(16px,3vw,34px);padding:18px 0 22px;border-top:2px solid var(--ink);border-bottom:1px solid var(--hairline);align-items:center}
+.doc-reader-meta{display:flex;align-items:center;gap:6px;font:400 11px/1.3 'IBM Plex Mono',monospace;color:var(--muted);margin-bottom:14px}
+.doc-reader-meta .px-icon{width:18px;height:18px;flex-basis:18px}
+.doc-reader-header h1{font:500 clamp(2.2rem,4vw,4.2rem)/1.03 var(--lex-serif);letter-spacing:-.04em;margin:0 0 12px;overflow-wrap:anywhere}
+.doc-reader-header h1::before{display:none!important}
+.doc-reader-header>div>p:not(.doc-reader-meta){font-size:13px;line-height:1.6;color:var(--muted)}
+.doc-reader-header figure{height:100%;min-height:180px;max-height:255px;position:relative;overflow:hidden;background:var(--surface);margin:0}
+.doc-reader-header figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.doc-source{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-left:2px solid var(--gold);padding-left:13px;margin-top:16px}
+.doc-source strong{font:600 12px/1.5 Inter,sans-serif}
+.doc-source span{font:400 10px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
+.doc-source .doc-button{margin-top:5px}
+.doc-reading-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,255px);gap:clamp(15px,3vw,32px);align-items:start;margin-top:22px}
+.doc-reading-main,.doc-aside{min-width:0}
+.doc-aside{display:grid;gap:14px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-right:2px}
+.doc-reading-key{display:flex;gap:9px 15px;flex-wrap:wrap;font:400 11px/1.5 Inter,sans-serif;color:var(--muted);margin-bottom:14px}
+.doc-reading-key span{display:flex;gap:5px;align-items:center}.doc-reading-key .px-icon{width:16px;height:16px;flex-basis:16px}
+.doc-passage{border:1px solid var(--hairline);border-left:2px solid transparent;background:var(--surface);padding:17px 20px;margin-bottom:12px;min-width:0}
+.doc-passage.is-highlighted{border-left-color:var(--gold);background:var(--gold-pale)}
+.doc-passage-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font:400 10px/1.4 'IBM Plex Mono',monospace}
+.doc-passage-mark{font:500 11px/1.4 Inter,sans-serif;min-height:29px;color:var(--accent)}
+.doc-passage>p,.doc-passage>blockquote{font:400 20px/1.66 var(--lex-serif);color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.doc-passage>blockquote{font-size:clamp(23px,3.1vw,36px);line-height:1.35;margin:5px 0 15px;border:0;padding:0}
+.doc-term{display:inline;color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-style:dotted;text-underline-offset:4px;border:0;background:none;font:inherit;line-height:inherit;padding:0;cursor:pointer}
+.doc-term:hover,.doc-term:focus-visible{background:var(--accent-pale);color:var(--accent)}
+.doc-annotation{margin-top:12px;padding-top:8px;border-top:1px solid var(--hairline)}
+.doc-annotation summary{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);cursor:pointer}
+.doc-annotation summary .px-icon{width:16px;height:16px;flex-basis:16px}
+.doc-annotation summary::after{content:'+';margin-left:auto;font:500 16px/1 monospace}
+.doc-annotation[open] summary::after{content:'−'}
+.doc-notebook,.doc-glossary{background:var(--surface);border:1px solid var(--hairline);padding:14px}
+.doc-notebook h2,.doc-glossary h2,.doc-related h2{font:500 23px/1.16 var(--lex-serif);margin:0 0 12px}
+.doc-notebook h2::before,.doc-glossary h2::before{width:18px!important;height:18px!important;margin-right:5px!important}
+#doc-progress-state{font-size:11px;line-height:1.5;color:var(--accent);margin-bottom:13px}
+.doc-small{font:400 11px/1.5 Inter,sans-serif;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+.doc-glossary ul{list-style:none;padding:0;margin:0}
+.doc-glossary li+li{border-top:1px solid var(--hairline)}
+.doc-glossary li button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 0;font-size:12px;overflow-wrap:anywhere}
+.doc-glossary li button:hover strong{text-decoration:underline;text-underline-offset:3px}
+.doc-glossary li strong{font-weight:600;color:var(--accent)}
+.doc-glossary li span{color:var(--muted);font-size:11px}
+.doc-practice{border-top:2px solid var(--ink);margin-top:30px}
+.doc-practice-heading{padding:10px 0}
+.doc-task{background:var(--surface);border:1px solid var(--hairline);padding:17px 20px;margin:13px 0;min-width:0}
+.doc-task h3,.doc-practice>h2{font:500 25px/1.2 var(--lex-serif);margin:0 0 13px}
+.doc-task fieldset{margin:0;padding:0;border:0;min-width:0}
+.doc-task legend,.doc-task>p:not(.doc-feedback){font:400 15px/1.55 Inter,sans-serif;margin-bottom:10px}
+#view-library .doc-option{display:flex;align-items:start;gap:9px;padding:9px 0;color:var(--ink);font:400 13px/1.45 Inter,sans-serif;cursor:pointer}
+.doc-option input{accent-color:var(--accent);margin-top:3px;flex-shrink:0}
+.doc-task .doc-button{margin-top:10px}
+.doc-feedback{font-size:12px;line-height:1.55;color:var(--muted);min-height:1em;margin-top:8px}
+.doc-writing-criteria{margin:10px 0 13px;padding-left:17px;list-style:square;color:var(--muted);font-size:12px;line-height:1.5}
+.doc-writing-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#doc-word-count{font:400 11px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
+#doc-model{margin-top:14px;border:1px solid var(--hairline);background:var(--paper);padding:13px}
+#doc-model[hidden]{display:none}
+#doc-model h4{font:600 12px/1.5 Inter,sans-serif;margin-bottom:6px}
+#doc-model>p[lang=en]{font:400 18px/1.6 var(--lex-serif)}
+.doc-related{padding:18px 0;border-top:1px solid var(--hairline)}
+.doc-related>div,.doc-course-links>div{display:flex;gap:7px;flex-wrap:wrap}
+.doc-course-links{margin:14px 0;padding:12px 15px;background:var(--surface);border-left:2px solid var(--gold);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.doc-course-links h3{font:500 20px/1.2 var(--lex-serif);margin:0 0 6px}
+.doc-course-links .doc-text-action{border-bottom:1px solid var(--hairline);padding-right:7px}
+.doc-dialog{position:fixed;inset:0;margin:auto;max-width:min(440px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:auto;padding:20px;background:var(--surface);color:var(--ink);border:1px solid var(--hairline);border-top:3px solid var(--gold)}
+.doc-dialog::backdrop{background:rgb(10 20 17/.52)}
+.doc-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font:400 10px/1.5 'IBM Plex Mono',monospace}
+.doc-dialog h2{font:500 38px/1.1 var(--lex-serif);overflow-wrap:anywhere;margin:14px 0 6px}
+.doc-term-fr{font:600 15px/1.4 Inter,sans-serif;color:var(--accent);margin-bottom:14px}
+.doc-dialog h3{font:600 11px/1.5 Inter,sans-serif;margin:12px 0 5px;color:var(--muted)}
+.doc-dialog p[lang=en]{font:400 15px/1.6 Inter,sans-serif;overflow-wrap:anywhere}
+.doc-dialog .doc-primary{margin-top:16px}
+@media(max-width:1000px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.doc-reading-layout{grid-template-columns:minmax(0,1fr)}.doc-aside{position:static;max-height:none;overflow:visible}.doc-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-masthead{grid-template-columns:1fr 1fr}.doc-masthead-copy{padding:23px}.doc-masthead h1{font-size:3rem}}
+@media(max-width:540px){.doc-masthead,.doc-reader-header{grid-template-columns:minmax(0,1fr)}.doc-masthead figure{min-height:155px;max-height:175px}.doc-masthead-copy{padding:20px 16px}.doc-masthead h1{font-size:3.2rem}.doc-grid{grid-template-columns:minmax(0,1fr);gap:13px}.doc-card-image{aspect-ratio:2.4}.doc-card h2{font-size:1.6rem}.doc-reader-header figure{min-height:125px;max-height:145px}.doc-reading-layout{margin-top:15px}.doc-passage,.doc-task{padding:13px}.doc-passage>p{font-size:19px}.doc-passage>blockquote{font-size:24px}.doc-filters{gap:9px}.doc-import-row{grid-template-columns:1fr}.doc-categories button,.doc-button,.doc-primary,.doc-icon-button{min-height:40px}.doc-reader-toolbar>div{width:100%;gap:5px}.doc-reading-key{font-size:10px}.doc-aside{padding-right:0}}
+@media(prefers-reduced-motion:reduce){.doc-card,.doc-card-image img{transition:none!important}.doc-card-image:hover img{transform:none}}
+#library-notification:not([hidden]){padding:10px;border:1px solid var(--burgundy);color:var(--burgundy);font-size:12px;margin-bottom:12px}

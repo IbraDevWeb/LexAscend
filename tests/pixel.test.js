@@ -16,7 +16,7 @@ test('Original pixel art fits the integer grid and uses only the local palette',
 });
 test('Every section and desktop navigation entry has its designated glyph',()=>{
  const sidebar=source('src/components/sidebar.html');
- assert.equal(Object.keys(VIEW_GLYPHS).length,17);
+ assert.equal(Object.keys(VIEW_GLYPHS).length,18);
  for(const [v,g] of Object.entries(VIEW_GLYPHS)){
   assert(GLYPHS[g],v);
   const buttons=[...sidebar.matchAll(new RegExp('<button[^>]*data-view="'+v+'"[^>]*>[\\s\\S]*?<\\/button>','g'))];

@@ -1,3 +1,6 @@
+import {allDocuments} from "../services/document-library.js";
+import {matchesDocument} from "../data/document-library.js";
+import {focusDocument} from "../pages/library.js";
 import { SIMULATION_CASES } from "../data/simulations.js";
 import { focusSimulation } from "../pages/simulations.js";
 import { ENGLISH_LESSONS, matchesEnglish } from "../data/english.js";
@@ -19,6 +22,7 @@ export function runGlobalSearch() {
     Object.entries(VIEWS).filter(([,label])=>label.toLowerCase().includes(q)).forEach(([view,label])=>hits.push({tag:'Section',t:label,go:()=>switchView(view)}));
     searchWatch(q).forEach(a=>hits.push({tag:'Veille',t:a.title,go:()=>{switchView('watch');showWatchSearch(a.title);}}));
   }
+  allDocuments(appState.profile.documentLibrary).forEach(d=>{if(q&&matchesDocument(d,q))hits.push({tag:"Document "+d.level,t:d.title,go:()=>{focusDocument(d.id);switchView("library");}});});
   SIMULATION_CASES.forEach(c=>{if(q&&searchKey(c.title+" "+c.category+" "+c.context).includes(searchKey(q)))hits.push({tag:"Dossier "+c.level,t:c.title,go:()=>{focusSimulation(c.id);switchView("simulations");}});});
   ENGLISH_LESSONS.forEach(l=>{if(q&&matchesEnglish(l,q))hits.push({tag:"Anglais "+l.level,t:l.title,go:()=>{appState.englishOpenId=l.id;switchView("english");}});});
   ACADEMY_MOOCS.forEach(c=>{if(!q||matchesCourse(c,q))hits.push({tag:'MOOC',t:c.title,go:()=>{appState.moocOpenId=c.id;switchView('moocs');}});});

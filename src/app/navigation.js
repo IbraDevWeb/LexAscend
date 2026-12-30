@@ -1,3 +1,4 @@
+import {renderLibrary,leaveLibrary} from "../pages/library.js";
 import {renderSimulations,leaveSimulations} from "../pages/simulations.js";
 import { renderEnglish, leaveEnglish } from "../pages/english.js";
 import { motionView } from "../components/motion.js";
@@ -28,8 +29,10 @@ export function switchView(id, {history = true} = {}) {
   if (history && id !== appState.currentView) {
     const url = new URL(location.href);
     if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
+    url.searchParams.delete('doc');
     window.history.pushState(null, '', url);
   }
+  if (appState.currentView==='library' && id!=='library') leaveLibrary();
   if (appState.currentView==='english' && id!=='english') leaveEnglish();
   if (appState.currentView==='coach' && id!=='coach') leaveCoach();
   if (appState.currentView==='pedagogy' && id!=='pedagogy') leavePedagogy();
@@ -45,6 +48,7 @@ export function switchView(id, {history = true} = {}) {
   if (id === 'pedagogy') renderPedagogy();
   if (id === 'coach') renderCoach();
   if (id === 'watch') renderWatch();
+  if (id === 'library') renderLibrary();
   if (id === 'rewards') renderRewards();
   if (id === 'english') renderEnglish();
   if (id === 'simulations') renderSimulations();

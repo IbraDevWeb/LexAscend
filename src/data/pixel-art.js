@@ -77,7 +77,7 @@ export const SCENES = Object.fromEntries(Object.entries({
   dossier:'l,0,45,112,7 s,17,7,55,36 d,16,4,23,5 g,16,9,57,33 w,26,13,27,24 b,30,17,18,2 s,30,23,18,1 g,30,29,14,1 i,62,17,30,25 d,65,21,24,18 g,65,21,24,6 i,71,14,12,7 l,74,16,6,5 g,76,27,4,4',
 }).map(([k,v])=>[k,art(v)]));
 export const VIEW_GLYPHS = {
-  dashboard:'home',coach:'path',pedagogy:'progress',foundations:'steps',english:'english',moocs:'book',culture:'court',watch:'news',reference:'reference',exercises:'pencil',flashcards:'cards',dictation:'headphones',conversation:'mic',simulations:'briefcase',errors:'errors',rewards:'medal',leaderboard:'trophy'
+  dashboard:'home',coach:'path',pedagogy:'progress',foundations:'steps',english:'english',moocs:'book',culture:'court',watch:'news',library:'folder',reference:'reference',exercises:'pencil',flashcards:'cards',dictation:'headphones',conversation:'mic',simulations:'briefcase',errors:'errors',rewards:'medal',leaderboard:'trophy'
 };
 export function pixelSVG(name,mode='day',scene=false){
   const marks=(scene?SCENES:GLYPHS)[name], palette=PALETTES[mode];

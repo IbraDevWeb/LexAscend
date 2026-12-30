@@ -36,6 +36,7 @@ export default defineConfig({
     target: 'es2022', sourcemap: false,
     rollupOptions: { output: {
       manualChunks(id) {
+        if (id.includes('/src/data/document-library.js') || id.includes('\\src\\data\\document-library.js')) return 'document-corpus';
         if (id.includes('/src/data/academy') || id.includes('\\src\\data\\academy')) return 'academy-corpus';
         if (id.includes('/src/data/english') || id.includes('\\src\\data\\english')) return 'english-corpus';
         if (id.includes('/src/data/simulations') || id.includes('\\src\\data\\simulations')) return 'simulation-corpus';

@@ -1,3 +1,4 @@
+import {relatedDocumentsHTML} from "../pages/library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {academyKey} from '../services/unified-curriculum.js';
 import { ACADEMY_SOURCES, duration } from '../data/academy.js';
@@ -65,6 +66,7 @@ export function renderAcademyReader(root,c,{onClose}={}){
  <button type="button" class="academy-button" data-academy-export>Exporter le cours ↓</button></div>
  <header class="academy-hero"><div class="academy-hero-copy"><p class="academy-meta">${e(c.region)} · ${e(c.period)}</p><h2 lang="en">${e(c.title)}</h2><p>${e(c.intro)}</p><p class="academy-meta">${c.chapters.length} chapitres · Environ ${duration(c)} min · Lecture en anglais</p></div>
  <figure class="academy-figure"><img class="academy-plate" src="${imagePath(c)}" alt="${e(imageAlt(c))}" decoding="async"><figcaption>Illustration éditoriale générée · pas un document d’archive</figcaption></figure></header>
+ ${relatedDocumentsHTML(c.id.startsWith("ca")?"culture":c.id.startsWith("art")||c.id.startsWith("world-")?"culture":"moocs",c.id)}
  <div class="academy-layout"><aside class="academy-aside"><nav aria-label="Sommaire du cours" data-academy-nav></nav><div class="academy-progress" data-academy-progress aria-live="polite"></div></aside>
  <div class="academy-main" data-academy-main></div></div>
  <details class="academy-notes"><summary>Mon carnet de lecture</summary><label>Notes personnelles <span class="academy-meta">Privées, sur cet appareil</span><textarea rows="5" maxlength="4000" data-academy-notes placeholder="Une anecdote, une question, un mot à retenir…">${e(p.notes)}</textarea></label><p class="academy-meta" data-note-status aria-live="polite">Enregistrement local automatique.</p></details>`;

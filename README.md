@@ -186,3 +186,7 @@ Les tests Gemini utilisent des réponses simulées ; le service externe réel, s
 ### Identité pixel (v0.16)
 
 Les 17 rubriques partagent un vocabulaire original de pictogrammes et de six micro-gravures éditoriales (112 × 52 pixels). Les illustrations et les médias pédagogiques existants sont conservés. Les pictogrammes s'adaptent au thème nuit, aux états interactifs (favoris, lecture) et à la préférence de réduction des animations. Voir [IDENTITE_PIXEL.md](IDENTITE_PIXEL.md) pour le système graphique et sa maintenance.
+
+### Bibliothèque documentaire (chantier 4 — v0.17)
+
+Nouvelle salle de lecture de droit, histoire, économie, recherche, littérature et contrats. Les documents authentiques sont référencés avec leur extrait, leur texte intégral à la source et leurs exercices originaux. Lecteur bilingue, annotations, fiches de vocabulaire, import personnel et export des notes fonctionnent sans API. Voir [BIBLIOTHEQUE_DOCUMENTAIRE.md](BIBLIOTHEQUE_DOCUMENTAIRE.md) pour les sources et les modalités de sauvegarde.

@@ -13,11 +13,12 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-DlV7NlOD.js"></script>
+  <script type="module" crossorigin src="./assets/index-g4_eQRyL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-kLqF4Us1.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-G2GUGiQi.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-C_Elz1v0.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -41,6 +42,7 @@
         <button type="button" data-view="moocs" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span class="truncate">MOOCs · Droit comparé</span></button>
         <button type="button" data-view="watch" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><span class="px-icon" data-pixel="news" aria-hidden="true"></span><span class="truncate">Veille anglophone</span></button>
         <button type="button" data-view="culture" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><span class="px-icon" data-pixel="court" aria-hidden="true"></span><span class="truncate">Culture &amp; Histoire</span></button>
+        <button type="button" data-view="library" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span><span class="truncate">Bibliothèque documentaire</span></button>
         <button type="button" data-view="reference" class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-left text-muted hover:text-ink hover:bg-paper/60 transition"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span><span class="truncate">Mémento &amp; Modèles</span></button>
       </div>
       <div class="space-y-0.5">
@@ -181,6 +183,7 @@
       <div class="lex-section-heading"><h2 id="dash-study-title" data-pixel="book" class="lex-section-title">Bibliothèque d’activités</h2><span class="px-vignette px-section-vignette" data-pixel-scene="study" aria-hidden="true"></span></div>
       <div class="dashboard-shortcuts">
           <button type="button" data-view="moocs" class="shortcut-card"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span><strong>Se former</strong><small>MOOCs · Droit comparé</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+          <button type="button" data-view="library" class="shortcut-card"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span><span><strong>Lire les sources</strong><small>Bibliothèque documentaire</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
           <button type="button" data-view="exercises" class="shortcut-card"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
           <button type="button" data-view="flashcards" class="shortcut-card"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
           <button type="button" data-view="conversation" class="shortcut-card"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
@@ -636,7 +639,7 @@
     <div class="watch-masthead-copy">
       <h1 lang="en">Legal &amp; Economic<br>Briefing.</h1>
       <p>Les publications originales des institutions anglophones, pour lire l’actualité et enrichir votre anglais professionnel.</p>
-      <div class="watch-masthead-actions"><button type="button" id="watch-refresh" class="watch-primary" data-pixel="refresh">↻ Actualiser la veille</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
+      <div class="watch-masthead-actions"><button type="button" id="watch-refresh" class="watch-primary" data-pixel="refresh">↻ Actualiser la veille</button><button type="button" data-view="library" class="watch-secondary" data-pixel="folder">Bibliothèque documentaire</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
     </div>
     <figure class="watch-masthead-image"><img src="./media/lexascend-briefing.webp" alt="Illustration éditoriale d’un journal et d’un café dans un espace de lecture." width="1200" height="800" loading="eager"></figure>
   </header>
@@ -714,6 +717,12 @@
       <p class="text-xs text-muted">Entraînement autonome, non noté dans le bilan C1. Le vocabulaire porte sur le titre, pas sur une analyse automatique du document. Aucune note n’est envoyée aux services IA.</p>
     </form>
   </dialog>
+</section>
+
+  <section id="view-library" class="view-section hidden">
+  <p id="library-notification" role="alert" hidden></p>
+  <div id="library-root"></div>
+  <div id="library-announcement" class="sr-only" aria-live="polite"></div>
 </section>
 
         <!-- 7. ENTRAÎNEMENT & ATELIERS -->
@@ -1175,6 +1184,7 @@
         <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Socle A2 → B1</button>
         <button type="button" data-view="english" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="english" aria-hidden="true"></span>Anglais général · A2–C1</button>
         <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="court" aria-hidden="true"></span>Culture &amp; Histoire</button>
+        <button type="button" data-view="library" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span>Bibliothèque documentaire</button>
         <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span>Mémento &amp; Modèles</button>
         <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span>Laboratoire oral</button>
         <button type="button" data-view="simulations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="briefcase" aria-hidden="true"></span>Dossiers immersifs</button>

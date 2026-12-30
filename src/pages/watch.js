@@ -1,3 +1,4 @@
+import {openLibraryImport} from "./library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {adequateBrief,watchKey} from '../services/unified-curriculum.js';
 import {motionExport,setLoadingMotion} from '../components/motion.js';
@@ -89,6 +90,7 @@ function card(a){
   <div class="watch-card-actions"><a class="watch-link" data-pixel="external" href="${h(a.url)}" target="_blank" rel="noopener noreferrer">Lire la source</a><div class="watch-actions-right">
    <button type="button" class="watch-action" data-pixel="notes" data-watch-action="notes" data-id="${h(a.id)}">${entry.notes?'Mes notes':'Fiche C1'}</button>
    <button type="button" class="watch-action" data-pixel="bookmark" data-watch-action="saved" data-id="${h(a.id)}" aria-pressed="${entry.saved}">${entry.saved?'Favori enregistré':'Favori'}</button>
+   <button type="button" class="watch-action" data-pixel="folder" data-watch-action="library" data-id="${h(a.id)}">Étudier le texte</button>
    <button type="button" class="watch-action" data-pixel="read" data-watch-action="read" data-id="${h(a.id)}" aria-pressed="${entry.read}">${entry.read?'Lu':'Marquer lu'}</button>
   </div></div></article>`;
 }
@@ -180,6 +182,7 @@ export function initWatch(){
   const a=lookup(b.dataset.id);if(!a)return;
   const action=b.dataset.watchAction;
   if(action==='notes')return openNotebook(a);
+  if(action==='library')return openLibraryImport({title:a.title,url:a.url,sourceLabel:articleSource(a).name});
   if(action==='saved'||action==='read'){
    updateJournal(a,{[action]:!entryFor(a)[action]});renderList();
    $$('[data-watch-action]').find(x=>x.dataset.id===a.id&&x.dataset.watchAction===action&&!x.classList.contains('watch-terms'))?.focus({preventScroll:true});

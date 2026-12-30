@@ -1,3 +1,4 @@
+import {relatedDocumentsHTML} from "./library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {englishKey,englishWritingKey,adequateWriting} from '../services/unified-curriculum.js';
 import {appState} from '../state/store.js';
@@ -47,7 +48,7 @@ function renderReader(l){
  const s=state();s.lastLevel=l.level;s.lastLesson=l.id;persist();
  const list=lessonsForLevel(l.level),idx=list.indexOf(l),prev=list[idx-1],next=list[idx+1],e=s.lessons[l.id],p=lessonProgress(s,l);
  $('english-root').innerHTML=`<nav class="english-crumb" aria-label="Fil d’Ariane">${btn('Anglais général','data-english-back')} <span> / </span>${btn(l.level,'data-english-back')} <span> / </span><span>${h(KINDS[l.kind])}</span></nav>
- <header class="english-reader-hero"><div>${meta(l.level+' · '+KINDS[l.kind]+' · Chapitre '+(idx+1)+'/'+list.length)}<h1>${h(l.title)}</h1><p>${h(l.goal)}</p><a class="academy-button" href="#english-practice">S’entraîner ↓</a></div><figure>${cover(l)}<figcaption>Illustration originale LexAscend · scène d’apprentissage</figcaption></figure></header>
+ <header class="english-reader-hero"><div>${meta(l.level+' · '+KINDS[l.kind]+' · Chapitre '+(idx+1)+'/'+list.length)}<h1>${h(l.title)}</h1><p>${h(l.goal)}</p><a class="academy-button" href="#english-practice">S’entraîner ↓</a></div><figure>${cover(l)}<figcaption>Illustration originale LexAscend · scène d’apprentissage</figcaption></figure></header>${relatedDocumentsHTML("english",l.id)}
  <div class="english-reader"><aside class="english-lesson-nav"><nav aria-label="Sections du cours"><a href="#english-rule">Le cours</a><a href="#english-construction">Construction</a><a href="#english-practice">Exercices écrits</a><a href="#english-writing">Rédaction libre</a></nav><div id="english-score" class="english-meter" role="status" aria-live="polite"></div></aside>
  <article class="english-main"><section id="english-rule"><h2>Le cours</h2>${l.rules.map((r,i)=>`<section class="english-rule"><h3><span>${i+1}.</span> ${h(r.heading)}</h3><p>${h(r.explanation)}</p><div class="english-example"><p lang="en">${h(r.example)}</p><small>${h(r.translation)}</small>${btn('Écouter',`data-english-audio="rule-${i}"`)}</div></section>`).join('')}</section>
  <section id="english-construction" class="english-construction"><h2>À retenir</h2><div class="english-pattern">${l.visual.map((v,i)=>`<div><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span><strong lang="en">${h(v)}</strong></div>`).join('')}</div>${table(l)}<p class="english-trap"><strong>Piège fréquent.</strong> ${h(l.trap)}</p></section>
