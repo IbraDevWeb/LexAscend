@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.15
+# LexAscend — Édition · v0.18
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
@@ -17,6 +17,8 @@ La v0.13 unifie le [parcours pédagogique](PARCOURS_UNIFIE.md) : itinéraire de 
 La v0.14 ajoute le [Laboratoire oral](LABORATOIRE_ORAL.md) : phonétique A2–C1, 44 phonèmes de référence, 72 activités connectées, 145 extraits synthétiques intégrés, enregistrement local et atlas de cinq accents avec archives authentiques externes. Le catalogue du parcours atteint 735 activités.
 
 La v0.15 ajoute les [dossiers professionnels immersifs](SIMULATIONS_PROFESSIONNELLES.md) : 6 affaires fictives, 24 pièces, 18 décisions à conséquences scénarisées et 6 productions professionnelles guidées. Les activités clôturées alimentent le parcours commun (741 activités) sans score automatique ni envoi des brouillons au cloud.
+
+La v0.18 refond les [voix et le studio](VOIX_ET_STUDIO.md) : cinq accents Gemini, détection réelle des voix appareil, cache audio isolé par accent, Flite en secours uniquement.
 
 ## 1. Tester immédiatement sur Windows
 

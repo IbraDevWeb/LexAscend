@@ -159,17 +159,19 @@ test('Service Worker : page et JS/CSS disponibles hors ligne', async ({ page, co
   expect(errors).toEqual([]);
 });
 
-test('Audio Gemini : lecture d’une dictée avec un flux PCM simulé', async ({ page }) => {
+test('Audio Gemini : lecture d’une dictée avec Interactions et PCM simulé', async ({ page }) => {
   let requested = false;
+  await page.addInitScript(()=>localStorage.setItem('lexascend_user_gemini_key','TEST_ONLY'));
   await page.route('https://generativelanguage.googleapis.com/**', async route => {
-    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type'};
+    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type,x-goog-api-key'};
     if(route.request().method()==='OPTIONS') return route.fulfill({ status:204, headers });
     const body=JSON.parse(route.request().postData());
-    expect(body.generationConfig.responseModalities).toEqual(['AUDIO']);
+    expect(route.request().url()).toContain('/v1beta/interactions');
+    expect(body.response_format.type).toEqual('audio');
+    expect(body.input[0].content[0].annotations[0].type).toBe('speech_metadata');
     requested=true;
-    // Un échantillon de silence PCM, généré localement pour tester le lecteur.
     const data=Buffer.alloc(48000).toString('base64');
-    return route.fulfill({json:{candidates:[{content:{parts:[{inlineData:{mimeType:'audio/pcm;rate=24000',data}}]}}]},headers});
+    return route.fulfill({json:{status:'completed',steps:[{type:'model_output',content:[{type:'audio',mime_type:'audio/l16;rate=24000',data}]}]},headers});
   });
   await page.goto('/');
   await nav(page,'dictation');

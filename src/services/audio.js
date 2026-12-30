@@ -1,8 +1,9 @@
 // LexAscend — services/audio.js
 import { GEMINI_TTS_FALLBACK, GEMINI_TTS_MODEL } from "../config/settings.js";
-import { fetchWithBackoff, geminiEndpoint } from "./gemini.js";
+import { fetchWithBackoff, getApiKey } from "./gemini.js";
 import { saveState } from "./storage.js";
 import { appState } from "../state/store.js";
+import { buildTTSRequest, readTTSResponse, VOICE_PROFILES, GEMINI_INTERACTIONS_ENDPOINT, TTS_REVISION } from './voice-policy.js';
 import { toast } from "../utils/feedback.js";
 
 export const resolveVoice = (requested = null) => {
@@ -37,9 +38,13 @@ export function b64ToAudioBlob(b64, mimeType = '') {
   for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
   const mime = String(mimeType || '').toLowerCase();
   const isRiff = len >= 4 && bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70;
-  if (isRiff || mime.includes('wav')) return new Blob([bytes], { type:'audio/wav' });
+  if (isRiff && len>44 && String.fromCharCode(...bytes.slice(8,12))==='WAVE') return new Blob([bytes], { type:'audio/wav' });
+  if(mime.includes('wav')||isRiff)throw Error('Fichier WAV invalide.');
   if (mime.includes('mpeg') || mime.includes('mp3')) return new Blob([bytes], { type:'audio/mpeg' });
-  return pcm16ToWavBlob(b64);
+  if (!mime.includes('audio/l16') && !mime.includes('audio/pcm') && mime) throw Error('Format audio inattendu.');
+  const sampleRate=Number(mime.match(/(?:rate|samplerate)\s*=\s*(\d+)/)?.[1]||24000);
+  if (!len || len%2 || sampleRate<8000 || sampleRate>96000) throw Error('Flux PCM invalide.');
+  return pcm16ToWavBlob(b64,sampleRate);
 }
 
 export function openTTSDb() {
@@ -95,43 +100,39 @@ export function splitTTSChunks(text, maxLen = 1050) {
   return out.flatMap(s => s.length <= maxLen ? [s] : s.match(new RegExp(`.{1,${maxLen}}`, 'g')) || [s]);
 }
 
-export async function fetchTTSUrl(text, voice = null, signal = null) {
-  const chosen = resolveVoice(voice);
-  const clean = String(text || '').trim().slice(0, 1200);
+export async function fetchTTSUrl(text, voice = null, signal = null, options = {}) {
+  const chosen = options.accent ? (voice||VOICE_PROFILES[options.accent]?.voice) : resolveVoice(voice);
+  const region = options.accent || (chosen === 'Aoede' || chosen === 'Charon' ? 'GB' : 'US');
+  const clean = String(text || '').trim();
   if (!clean) throw new Error('Texte vide.');
-  const key = `v38::${chosen}::${clean}`;
+  if (clean.length>24000) throw Error('Texte trop long pour un extrait ; découpez-le en segments.');
+  if (!VOICE_PROFILES[region]||!chosen) throw Error('Voix ou accent inconnu.');
+  const key = `${TTS_REVISION}::${GEMINI_TTS_MODEL}::${region}::${chosen}::${clean}`;
+  if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
   if (appState.ttsCache.has(key)) return appState.ttsCache.get(key);
   const cb = await idbGetTTS(key);
+  if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
   if (cb) { const u = URL.createObjectURL(cb); appState.ttsCache.set(key, u); return u; }
-  const isUK = chosen === 'Aoede' || chosen === 'Charon';
-  const ttsStyle = isUK
-    ? 'Clear, articulate British English accent, London law firm tone, natural measured pace.'
-    : 'Clear, articulate General American English accent, New York law firm tone, natural measured pace.';
-  const reqBody = {
-    contents:[{ role:'user', parts:[{ text: clean, speechMetadata:{ style: ttsStyle } }] }],
-    generationConfig:{ responseModalities:['AUDIO'], speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName: chosen } } } }
-  };
-  let res = await fetchWithBackoff(geminiEndpoint(GEMINI_TTS_MODEL), {
-    method:'POST', headers:{ 'Content-Type':'application/json' }, signal, body: JSON.stringify(reqBody)
+  const apiKey=getApiKey();
+  if (!apiKey) throw Error('Ajoutez votre clé Gemini dans Profil & Sauvegarde.');
+  const request=model=>fetchWithBackoff(GEMINI_INTERACTIONS_ENDPOINT, {
+    method:'POST', headers:{ 'Content-Type':'application/json','x-goog-api-key':apiKey }, signal,
+    body:JSON.stringify(buildTTSRequest(model,clean,chosen,region))
   });
-  if (res.status === 404) {
-    res = await fetchWithBackoff(geminiEndpoint(GEMINI_TTS_FALLBACK), {
-      method:'POST', headers:{ 'Content-Type':'application/json' }, signal, body: JSON.stringify(reqBody)
-    });
-  }
+  let res = await request(GEMINI_TTS_MODEL);
+  if (res.status===404) res=await request(GEMINI_TTS_FALLBACK);
   if (!res.ok) {
-    const hint = (res.status === 400 || res.status === 401 || res.status === 403)
-      ? ' Vérifiez votre clé API Google AI Studio dans Profil & Sauvegarde.'
+    const hint = res.status===400||res.status===401||res.status===403
+      ? ' Vérifiez la clé et l’accès à Gemini TTS dans Google AI Studio.'
       : '';
     throw new Error(`Audio studio indisponible (${res.status}).${hint}`);
   }
-  const data = await res.json();
-  const partData = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-  const b64 = partData?.data;
-  if (!b64) throw new Error('Flux audio vide.');
-  const blob = b64ToAudioBlob(b64, partData?.mimeType);
-  const url = URL.createObjectURL(blob);
-  appState.ttsCache.set(key, url); idbSetTTS(key, blob);
+  const partData=readTTSResponse(await res.json());
+  const blob=b64ToAudioBlob(partData.data,partData.mimeType);
+  if(blob.size<100)throw Error('Flux audio vide.');
+  if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
+  const url=URL.createObjectURL(blob);
+  appState.ttsCache.set(key,url);await idbSetTTS(key,blob);
   return url;
 }
 
@@ -155,13 +156,15 @@ export async function speakText(text, voice = null, opts = {}) {
       if (mySeq !== appState.ttsSeqId) return;
       // Prefetch next chunk in background
       if (i + 1 < chunks.length) fetchTTSUrl(chunks[i + 1], chosen).catch(() => {});
-      await new Promise((resolve) => {
+      const played=await new Promise((resolve) => {
         const a = new Audio(url);
         a.playbackRate = opts.rate || 1;
         appState.activeTTSAudio = a;
-        a.onended = resolve; a.onerror = resolve;
-        a.play().catch(resolve);
+        a.preservesPitch=true;
+        a.onended = ()=>resolve(true); a.onerror = ()=>resolve(false);
+        a.play().catch(()=>resolve(false));
       });
+      if(!played)throw Error('Lecture audio interrompue.');
     }
     if (opts.onEnd && mySeq === appState.ttsSeqId) opts.onEnd();
   } catch (e) { if (e.name !== 'AbortError' && mySeq === appState.ttsSeqId) toast(e.message, 'err'); }

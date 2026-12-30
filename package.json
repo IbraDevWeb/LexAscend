@@ -1,6 +1,6 @@
 {
   "name": "lexascend",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "LexAscend — application d’apprentissage de l’anglais juridique",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
     "prepare:pages": "npm run build && node scripts/prepare-pages.mjs",
-    "build:pixel": "node scripts/build-pixel-css.mjs"
+    "build:pixel": "node scripts/build-pixel-css.mjs",
+    "studio:build": "node scripts/build-natural-studio.mjs"
   },
   "type": "module",
   "devDependencies": {

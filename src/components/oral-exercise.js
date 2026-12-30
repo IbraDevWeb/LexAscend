@@ -1,24 +1,37 @@
 import { oralItemFor } from '../data/oral-lab.js';
 import { AUDIO_RATES,evaluateOral,SPEECH_MODES } from '../services/oral-learning.js';
-import { createOralPlayer,oralVoiceStatus,speechOptions } from '../services/oral-audio.js';
+import { createOralPlayer,oralVoiceStatus,speechOptions,pickOralVoice } from '../services/oral-audio.js';
 import { createOralRecorder } from '../services/oral-recorder.js';
 import { escHtml as h } from '../utils/dom.js';
 
-const prefKey='lexascend_oral_preferences_v1';
-export function readOralPreferences(){try{const p=JSON.parse(localStorage.getItem(prefKey)||'{}');return {voice:SPEECH_MODES.includes(p.voice)?p.voice:'offline',rate:AUDIO_RATES.includes(p.rate)?p.rate:1,level:['A2','B1','B2','C1'].includes(p.level)?p.level:'A2'};}catch{return {voice:'offline',rate:1,level:'A2'};}}
+const prefKey='lexascend_oral_preferences_v2',legacyPrefKey='lexascend_oral_preferences_v1';
+export function readOralPreferences(){try{
+ const saved=localStorage.getItem(prefKey),p=JSON.parse(saved||localStorage.getItem(legacyPrefKey)||'{}');
+ // Old defaults must not keep selecting the obsolete Flite recording.
+ const voice=SPEECH_MODES.includes(p.voice)&&(saved||p.voice!=='offline')?p.voice:'auto';
+ return {voice,rate:AUDIO_RATES.includes(p.rate)?p.rate:1,level:['A2','B1','B2','C1'].includes(p.level)?p.level:'A2'};
+}catch{return {voice:'auto',rate:1,level:'A2'};}}
 export function saveOralPreferences(patch){try{localStorage.setItem(prefKey,JSON.stringify({...readOralPreferences(),...patch}));}catch{}}
 export const oralButton=(text,action,primary=false,attrs='')=>`<button type="button" class="${primary?'oral-primary':'oral-button'}" data-oral-action="${action}" ${attrs}>${text}</button>`;
+function voiceOptionHTML(voice){
+ const grouped=new Map();
+ for(const opt of speechOptions()){if(!grouped.has(opt.group))grouped.set(opt.group,[]);grouped.get(opt.group).push(opt);}
+ return `<option value="" ${!voice?'selected':''} disabled>Choisir une voix</option>`+[...grouped].map(([group,opts])=>`<optgroup label="${h(group)}">${opts.map(o=>`<option value="${h(o.id)}" ${o.available?'':'disabled'} ${o.id===voice?'selected':''}>${h(o.label+(o.available?'':' · clé requise'))}</option>`).join('')}</optgroup>`).join('');
+}
 export function voiceControls(){
- const p=readOralPreferences(),opts=speechOptions(),voice=opts.some(([k])=>k===p.voice)?p.voice:'offline';
- return `<div class="oral-audio-controls"><label>Voix<select data-oral-voice>${opts.map(([k,label])=>`<option value="${k}" ${k===voice?'selected':''}>${h(label)}</option>`).join('')}</select></label><label>Vitesse<select data-oral-rate>${AUDIO_RATES.map(r=>`<option value="${r}" ${r===p.rate?'selected':''}>${r} ×</option>`).join('')}</select></label><p class="oral-voice-status" data-oral-voice-status aria-live="polite">${h(oralVoiceStatus(voice))}</p></div>`;
+ const p=readOralPreferences(),voice=pickOralVoice(p.voice);
+ return `<div class="oral-audio-controls"><label>Voix<select data-oral-voice>${voiceOptionHTML(voice)}</select></label><label>Vitesse<select data-oral-rate>${AUDIO_RATES.map(r=>`<option value="${r}" ${r===p.rate?'selected':''}>${r} ×</option>`).join('')}</select></label><p class="oral-voice-status" data-oral-voice-status aria-live="polite">${h(oralVoiceStatus(voice))}</p></div>`;
 }
 export function attachVoiceControls(root,player,onChange){
  const voice=root.querySelector('[data-oral-voice]'),rate=root.querySelector('[data-oral-rate]');
+ let preferred=readOralPreferences().voice;
  const status=()=>{const el=root.querySelector('[data-oral-voice-status]');if(el&&voice)el.textContent=oralVoiceStatus(voice.value);};
- function changed(){player.stop();if(voice&&rate)saveOralPreferences({voice:voice.value,rate:Number(rate.value)});status();onChange?.();}
- voice?.addEventListener('change',changed);rate?.addEventListener('change',changed);
- globalThis.speechSynthesis?.addEventListener?.('voiceschanged',status);
- return {voice:()=>voice?.value||'offline',rate:()=>Number(rate?.value||1),close:()=>{globalThis.speechSynthesis?.removeEventListener?.('voiceschanged',status);player.close();}};
+ function changed(){player.stop();if(voice&&rate)saveOralPreferences({voice:preferred,rate:Number(rate.value)});status();onChange?.();}
+ function voiceChanged(){preferred=voice.value||'auto';changed();}
+ function refresh(){if(!voice)return;const before=voice.value,after=pickOralVoice(preferred==='auto'&&before?before:preferred);voice.innerHTML=voiceOptionHTML(after);status();if(before!==after){player.stop();onChange?.();}}
+ voice?.addEventListener('change',voiceChanged);rate?.addEventListener('change',changed);
+ globalThis.speechSynthesis?.addEventListener?.('voiceschanged',refresh);
+ return {voice:()=>voice?.value||'',rate:()=>Number(rate?.value||1),close:()=>{globalThis.speechSynthesis?.removeEventListener?.('voiceschanged',refresh);player.close();}};
 }
 function feedbackHTML(item,r){
  return `<div class="oral-correction"><h3>${r.correct}/${r.total} réponses reconnues${r.result.type==='practice'?' · avec transcription (non noté)':''}</h3>${r.checks.map((c,i)=>`<div class="oral-correction-line"><strong>${c.ok?'✓':'À revoir'} · ${h(item.questions[i].prompt)}</strong><p lang="en">${h(c.reference)}</p><p>${h(c.explanation)}</p></div>`).join('')}<p class="text-xs text-muted">Les réponses à saisie libre sont comparées aux variantes prévues ; une réponse autrement formulée peut être valable.</p></div>`;
@@ -44,7 +57,7 @@ export function mountOralExercise(root,t,{onComplete=()=>{},coach=false,onNext=n
   let success=true;
   for(let i=0;i<parts.length;i++){
    if(disposed||token!==playSeq){success=false;break;}
-   const part=parts[i];status(parts.length>1?`Lecture du segment ${i+first+1}…`:'Écoute en cours…');
+   const part=parts[i];status(parts.length>1?`Lecture du segment ${i+first+1}…`:'Préparation ou lecture de l’extrait…');
    root.querySelectorAll('[data-oral-segment]').forEach(x=>x.classList.toggle('is-playing',Number(x.dataset.oralSegment)===i+first));
    if(!await player.play(part.id,part.text,controls.voice(),controls.rate())){success=false;break;}
   }
@@ -52,7 +65,7 @@ export function mountOralExercise(root,t,{onComplete=()=>{},coach=false,onNext=n
   root.querySelectorAll('[data-oral-segment]').forEach(x=>x.classList.remove('is-playing'));
   setBusy(false);q('[data-oral-wave]')?.classList.remove('is-playing');
   if(success&&all)heard=true;
-  status(success?(all?'Écoute terminée. À vous de jouer.':'Segment écouté.'):'La lecture n’a pas abouti. Vérifiez la voix sélectionnée ou choisissez le studio intégré.');
+  status(success?(all?'Écoute terminée. À vous de jouer.':'Segment écouté.'):(player.error()||'La lecture n’a pas abouti. Vérifiez la voix sélectionnée.'));
   updateSubmit();updateRecord();return success;
  }
  const wave=`<div class="oral-wave" data-oral-wave aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--h:${[8,14,23,12,30,17,9,24,16,34,11,20,27,13][i%14]}px;--delay:${i*35}ms"></i>`).join('')}</div>`;

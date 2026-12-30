@@ -11,9 +11,9 @@ export const GEMINI_TEXT_MODEL = 'gemini-3.5-flash-lite';
 
 export const GEMINI_TEXT_FALLBACK = 'gemini-3.6-flash';
 
-export const GEMINI_TTS_MODEL = 'gemini-3.8-flash-lite-tts';
+export const GEMINI_TTS_MODEL = 'gemini-3.8-flash-tts';
 
-export const GEMINI_TTS_FALLBACK = 'gemini-3.8-flash-tts';
+export const GEMINI_TTS_FALLBACK = 'gemini-3.8-flash-lite-tts';
 
 export const VIEWS = {
   pedagogy:'EXCELLENCE PÉDAGOGIQUE', coach:'PARCOURS PERSONNALISÉ', dashboard:"ACCUEIL", rewards:'CARRIÈRE & RÉCOMPENSES', foundations:'SOCLE A2 → B1', english:'ANGLAIS GÉNÉRAL',

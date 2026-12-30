@@ -1,5 +1,8 @@
 import audioIndex from '../data/oral-audio-index.json' with {type:'json'};
-import { ORAL_ACCENTS } from '../data/oral-lab.js';
+import naturalIndex from '../data/natural-studio-index.json' with {type:'json'};
+import { ORAL_ACCENTS,speechTexts } from '../data/oral-lab.js';
+import { cloudRegion,studioRegion,VOICE_PROFILES,voiceChoices,preferredVoice } from './voice-policy.js';
+import { appState } from '../state/store.js';
 import { selectRegionalVoice, AUDIO_RATES } from './oral-learning.js';
 import { fetchTTSUrl, stopAllAudio } from './audio.js';
 import { getApiKey } from './gemini.js';
@@ -8,18 +11,20 @@ import { stopPodcast } from '../components/podcast.js';
 export const speechVoices=()=>{try{return globalThis.speechSynthesis?.getVoices()||[];}catch{return [];}};
 const Ctx=()=>globalThis.AudioContext||globalThis.webkitAudioContext;
 const buffers=new Map();
+// A studio is advertised only when all original clips have been rendered.
+const completeStudios=Object.fromEntries(Object.keys(VOICE_PROFILES).filter(r=>Object.keys(speechTexts()).every(id=>naturalIndex[r]?.[id])).map(r=>[r,true]));
+export function speechOptions(){return voiceChoices(speechVoices(),getApiKey(),completeStudios);}
+export function pickOralVoice(saved='auto'){return preferredVoice(speechOptions(),saved,appState.profile.accent);}
+export function isVoiceAvailable(mode){return speechOptions().some(v=>v.id===mode&&v.available);}
 export function oralVoiceStatus(mode){
- if(mode==='offline')return 'Studio intégré · voix US synthétique (Flite), sans API';
- if(mode==='gemini-GB'||mode==='gemini-US')return getApiKey()?'Gemini TTS · voix synthétique, connexion et clé requises':'Clé Gemini absente · choisissez le studio intégré';
+ if(!mode||mode==='auto')return 'Sélectionnez une voix. Ajoutez votre clé Gemini dans Profil & Sauvegarde pour accéder aux cinq accents, ou utilisez une voix réellement installée.';
+ if(mode==='offline')return 'Secours US · Flite, voix robotique ancienne. Préférez le studio Gemini ou une voix de votre appareil.';
+ if(cloudRegion(mode))return getApiKey()?'Synthèse Gemini · accent demandé, pas un locuteur natif garanti. Connexion et clé nécessaires au premier chargement.':'Clé Gemini absente · ajoutez-la dans Profil & Sauvegarde.';
+ if(studioRegion(mode))return completeStudios[studioRegion(mode)]?'Studio préenregistré · synthèse Gemini, sans connexion après téléchargement.':'Studio préenregistré indisponible pour cet accent.';
  const v=selectRegionalVoice(speechVoices(),mode);
- if(!v)return 'Aucune voix régionale correspondante sur cet appareil. Choisissez une autre voix ou écoutez les archives IDEA.';
+ if(!v)return 'Aucune voix correspondante installée. Utilisez Gemini ou les archives IDEA.';
  return v.name+' · '+v.lang+(v.localService?' · voix locale':' · service vocal de l’appareil, réseau possible');
 }
-export const speechOptions=()=>{
- const options=[['offline','Studio intégré (US)'],...ORAL_ACCENTS.map(x=>[x.id,x.label+' · appareil'])];
- if(getApiKey())options.push(['gemini-GB','Studio Gemini UK'],['gemini-US','Studio Gemini US']);
- return options;
-};
 async function decode(ctx,bank,signal){
  if(buffers.has(bank))return buffers.get(bank);
  const url=new URL(import.meta.env.BASE_URL+'media/oral/'+bank,document.baseURI);
@@ -31,10 +36,12 @@ async function decode(ctx,bank,signal){
 // Every successful completion is tied to an actual media ended callback.
 // Stopping, leaving, rejection or a timeout always resolves false.
 export function createOralPlayer(){
- let seq=0,ctx=null,cleanup=null,closed=false;
+ let seq=0,ctx=null,cleanup=null,closed=false,lastError='';
  function stop(){seq++;const c=cleanup;cleanup=null;c?.();}
- async function play(id,text,mode='offline',rate=1){
-  stop();if(closed)return false;
+ async function play(id,text,mode='',rate=1){
+  stop();lastError='';if(closed)return false;
+  if(!mode){lastError=oralVoiceStatus('');return false;}
+  if(!isVoiceAvailable(mode)){lastError=oralVoiceStatus(mode);return false;}
   stopPodcast();stopAllAudio();
   const token=seq,speed=AUDIO_RATES.includes(rate)?rate:1;
   return new Promise(resolve=>{
@@ -49,34 +56,34 @@ export function createOralPlayer(){
     resolve(Boolean(ok)&&!closed&&token===seq);
    };
    const cancel=()=>finish(false);cleanup=cancel;
-   timer=setTimeout(cancel,180000);
+   timer=setTimeout(()=>{lastError='Délai de génération ou d’écoute dépassé. Réessayez.';cancel();},180000);
    const still=()=>!settled&&!closed&&token===seq;
    (async()=>{
     try{
-     if(mode==='offline'){
-      const asset=audioIndex[id],AudioContext=Ctx();
-      if(!asset||!AudioContext)return finish(false);
+     if(mode==='offline'||studioRegion(mode)){
+      const asset=mode==='offline'?audioIndex[id]:naturalIndex[studioRegion(mode)]?.[id],AudioContext=Ctx();
+      if(!asset||!AudioContext)throw Error('Extrait hors ligne indisponible.');
       ctx??=new AudioContext();if(ctx.state==='suspended')await ctx.resume();
       const b=await decode(ctx,asset.bank,aborter.signal);if(!still())return;
-      if(asset.start+asset.duration>b.duration+.1)return finish(false);
+      if(asset.start+asset.duration>b.duration+.1)throw Error('Extrait audio incomplet.');
       source=ctx.createBufferSource();source.buffer=b;source.playbackRate.value=speed;source.connect(ctx.destination);
       source.onended=()=>finish(true);source.start(0,asset.start,Math.min(asset.duration,b.duration-asset.start));
       return;
      }
-     if(mode==='gemini-GB'||mode==='gemini-US'){
-      if(!getApiKey())return finish(false);
-      const url=await fetchTTSUrl(text,mode==='gemini-GB'?'Aoede':'Kore',aborter.signal);if(!still())return;
-      media=new Audio(url);media.playbackRate=speed;media.onended=()=>finish(true);media.onerror=()=>finish(false);await media.play();return;
+     if(cloudRegion(mode)){
+      const region=cloudRegion(mode);
+      const url=await fetchTTSUrl(text,VOICE_PROFILES[region].voice,aborter.signal,{accent:region});if(!still())return;
+      media=new Audio(url);media.playbackRate=speed;media.preservesPitch=true;media.onended=()=>finish(true);media.onerror=()=>{lastError='Le fichier vocal n’a pas pu être lu.';finish(false);};await media.play();return;
      }
      const v=selectRegionalVoice(speechVoices(),mode);
-     if(!v||!globalThis.SpeechSynthesisUtterance||!globalThis.speechSynthesis)return finish(false);
+     if(!v||!globalThis.SpeechSynthesisUtterance||!globalThis.speechSynthesis)throw Error(oralVoiceStatus(mode));
      utterance=new SpeechSynthesisUtterance(text);utterance.voice=v;utterance.lang=v.lang;utterance.rate=speed;
-     utterance.onend=()=>finish(true);utterance.onerror=()=>finish(false);globalThis.speechSynthesis.speak(utterance);
-    }catch{finish(false);}
+     utterance.onend=()=>finish(true);utterance.onerror=()=>{lastError='Le moteur vocal de cet appareil a interrompu la lecture.';finish(false);};globalThis.speechSynthesis.speak(utterance);
+    }catch(e){if(still())lastError=e?.name==='AbortError'?'Lecture arrêtée.':e?.message||'La lecture a échoué.';finish(false);}
    })();
   });
  }
  function close(){closed=true;stop();if(ctx){ctx.close().catch(()=>{});ctx=null;}}
- return {play,stop,close};
+ return {play,stop,close,error:()=>lastError};
 }
 export {audioIndex};

@@ -1,6 +1,6 @@
 import { ORAL_ACCENTS, ORAL_TASKS, oralItemFor } from '../data/oral-lab.js';
 export const AUDIO_RATES=[.75,.9,1,1.15];
-export const SPEECH_MODES=['offline',...ORAL_ACCENTS.map(a=>a.id),'gemini-GB','gemini-US'];
+export const SPEECH_MODES=['auto','offline',...ORAL_ACCENTS.flatMap(a=>[a.id,'gemini-'+a.id,'studio-'+a.id])];
 // A generic English voice must never silently stand in for a regional voice.
 export function voiceMatches(voice,id){
  const lang=String(voice?.lang||'').replace(/_/g,'-').toLowerCase();
@@ -11,7 +11,8 @@ export function voiceMatches(voice,id){
  return lang===a.lang.toLowerCase()||lang.startsWith(a.lang.toLowerCase()+'-')&&(id!=='GB'||!lang.includes('scotland'));
 }
 export function selectRegionalVoice(voices,id){
- return (Array.isArray(voices)?voices:[]).filter(v=>voiceMatches(v,id)).sort((a,b)=>Number(!!b.localService)-Number(!!a.localService)||Number(!!b.default)-Number(!!a.default))[0]||null;
+ const quality=v=>/\b(natural|neural|premium|enhanced)\b/i.test(v.name||'')?1:0;
+ return (Array.isArray(voices)?voices:[]).filter(v=>voiceMatches(v,id)).sort((a,b)=>quality(b)-quality(a)||Number(!!b.localService)-Number(!!a.localService)||Number(!!b.default)-Number(!!a.default))[0]||null;
 }
 export function normalizeOralAnswer(v){
  return String(v??'').normalize('NFKC').toLowerCase().trim().replace(/['’‘]/g,'').replace(/[.!?;,]+$/g,'').replace(/[-–—]/g,' ').replace(/\s+/gu,' ').trim();
