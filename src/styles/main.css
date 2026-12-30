@@ -9,6 +9,8 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 
+@import "./pixels.generated.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -1316,3 +1318,104 @@ button:focus-visible,#fc-scene:focus-visible{outline:2px solid var(--accent);out
 @media(max-width:480px){.sim-index-hero,.sim-case-header{grid-template-columns:1fr}.sim-index-hero figure{min-height:180px}.sim-case-header figure{min-height:137px;max-height:160px}.sim-index-copy h1{font-size:59px}.sim-case-grid{grid-template-columns:1fr;gap:12px}.sim-case-card figure{aspect-ratio:2.05}.sim-catalog-head{margin:23px 0 13px}.sim-filters{width:100%;display:grid}.sim-filters label,.sim-filters input{width:100%}.sim-levels{justify-self:start}.sim-frieze li{padding:6px 3px}.sim-frieze strong{font-size:10px}.sim-frieze small{font-size:9px}.sim-doc-btn strong{font-size:11px}.sim-brief-docs{grid-template-columns:1fr}.sim-debrief-head{padding:16px;gap:7px}.sim-debrief-metrics>div{padding:9px 6px}.sim-debrief-metrics strong{font-size:27px}.sim-debrief-metrics span{font-size:10px}.sim-sheet{padding:15px}.sim-file-stamp{padding:7px 9px}.sim-inbox p[lang=en]{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.sim-hero-pixels i{animation:none}.sim-case-card,.sim-primary,.sim-secondary{transition:none}.sim-case-card:hover{transform:none}}
 .sim-rehearsal h3{margin:8px 0}.sim-rehearsal audio{display:block;width:100%;margin:12px 0;max-width:100%}.sim-rehearsal .sim-bottom-actions{margin-top:13px}
+
+/* LexAscend pixel edition: semantic glyphs and paper vignettes. */
+:is(#btn-claim-chest){--px-action:var(--px-art-archive)}
+:is([data-sim-action="to-stage"]){--px-action:var(--px-art-arrowDown)}
+:is([data-sim-action="to-docs"]){--px-action:var(--px-art-arrowUp)}
+:is(#btn-upg-tts,#btn-bluf-tts,#btn-fc-tts,#btn-fnd-tts,#coach-listen,[data-ctab="live"],[data-lab-tab="pronunciation"],[data-academy-listen],[data-term-audio],[data-english-audio],[data-lab-accent]){--px-action:var(--px-art-audio)}
+:is(#ped-tab-lessons,#cult-tab-essays,#btn-upg-model,#btn-bluf-model,#btn-dict-reveal,[data-ped-tab="lessons"],[data-ped-english-lesson]){--px-action:var(--px-art-book)}
+:is([data-sim-action="active"]){--px-action:var(--px-art-briefcase)}
+:is([data-extab="match"],[data-term-add]){--px-action:var(--px-art-cards)}
+:is(#btn-chat-send,#btn-live-text-send,#btn-chat-mic-send,[data-ctab="chat"],[data-lbtab="nego"],[data-lab-tab="dialogues"]){--px-action:var(--px-art-chat)}
+:is(#btn-dict-check,#btn-save-profile,#coach-check,#coach-flash-master,#coach-speaking-done,#coach-confirm-skip,#coach-confirm-abandon,#ped-finish-offline,#btn-fc-save,[data-sim-action="confirm-restart"],[data-oral-action="speaking-done"],[data-oral-action="submit"],[data-check-order],[data-english-writing-done]){--px-action:var(--px-art-check)}
+:is(#btn-open-chrono,#btn-use-focus,#btn-timer-toggle,[data-extab="mock"],[data-rwdtab="rituals"]){--px-action:var(--px-art-clock)}
+:is(#coach-cancel-skip,#coach-cancel-abandon,#coach-abandon,[data-sim-action="cancel-restart"]){--px-action:var(--px-art-close)}
+:is(#btn-buy-case,#btn-buy-focus,[data-rwdtab="shop"]){--px-action:var(--px-art-coin)}
+:is([data-culttab="essays"]){--px-action:var(--px-art-court)}
+:is(#watch-export,#btn-export-json,#ped-export,#btn-pwa-install,[data-sim-action="export"],[data-academy-export]){--px-action:var(--px-art-download)}
+:is(#cult-tab-comm,[data-culttab="comm"]){--px-action:var(--px-art-economy)}
+:is(#ped-tab-errors,#ped-open-errors,#ped-to-errors,#btn-err-drill,[data-ped-tab="errors"]){--px-action:var(--px-art-errors)}
+:is(#coach-reveal,#ped-compare-model){--px-action:var(--px-art-eye)}
+:is(#btn-mooc-style,#btn-cult-style){--px-action:var(--px-art-filter)}
+:is([data-reftab="fx"],[data-lab-tab="accents"]){--px-action:var(--px-art-globe)}
+:is([data-reftab="gram"]){--px-action:var(--px-art-grammar)}
+:is([data-ctab="shadow"],[data-lab-tab="listening"]){--px-action:var(--px-art-headphones)}
+:is(#btn-ex-prev,#btn-rl-prev,#btn-dict-prev,#btn-fc-prev,#btn-fnd-prev,#welcome-back,#ped-error-prev,[data-sim-action="catalog"],[data-academy-back],[data-prev],[data-english-back]){--px-action:var(--px-art-left)}
+:is(#btn-go-rewards,[data-rwdtab="badges"]){--px-action:var(--px-art-medal)}
+:is([data-ctab="lab"],[data-lab-tab="speaking"],[data-ped-oral-task]){--px-action:var(--px-art-mic)}
+:is(#btn-start-diag,#btn-go-mock,#btn-upg-lab,#btn-bluf-lab,[data-extab="upgrade"],[data-oral-action="transcript"]){--px-action:var(--px-art-notes)}
+:is(#cult-tab-timeline,[data-culttab="timeline"]){--px-action:var(--px-art-path)}
+:is(#btn-dict-pause){--px-action:var(--px-art-pause)}
+:is([data-extab="redline"]){--px-action:var(--px-art-pencil)}
+:is(#btn-go-lb,#btn-duel-new,#btn-duel-join,[data-ctab="partner"],[data-lbtab="duels"]){--px-action:var(--px-art-people)}
+:is(#btn-dict-play,#btn-live-start,[data-oral-action="play"],[data-oral-action="lesson-play"],[data-lab-sound-play]){--px-action:var(--px-art-play)}
+:is(#btn-fc-add-toggle){--px-action:var(--px-art-plus)}
+:is(#btn-print-ref,#btn-print-bluf,#btn-print-err,#ped-print){--px-action:var(--px-art-print)}
+:is(#ped-tab-report,#coach-diagnostic,#btn-live-bilan,[data-ped-tab="report"]){--px-action:var(--px-art-progress)}
+:is(#watch-note-read,[data-extab="qcm"]){--px-action:var(--px-art-read)}
+:is(#btn-live-talk,#btn-chat-mic,#coach-record,[data-sim-action="record"],[data-oral-action="record"]){--px-action:var(--px-art-record)}
+:is([data-reftab="dict"]){--px-action:var(--px-art-reference)}
+:is(#watch-refresh,#btn-match-reset,#btn-timer-reset,#btn-fc-shuffle,#coach-watch-refresh,#coach-flash-again,#btn-dict-clear,[data-sim-action="restart"],[data-watch-reset]){--px-action:var(--px-art-refresh)}
+:is(#btn-ex-next,#btn-rl-next,#btn-dict-next,#btn-fc-next,#btn-fnd-next,#welcome-next,#welcome-begin,#btn-start-guided,#coach-start,#coach-skip,#ped-error-next,#watch-more,[data-sim-action="start"],[data-next]){--px-action:var(--px-art-right)}
+:is([data-rwdtab="cases"]){--px-action:var(--px-art-scales)}
+:is(#btn-buy-shield){--px-action:var(--px-art-shield)}
+:is(#btn-mooc-gen,#btn-art-gen,#btn-ex-gen,#btn-dict-gen,#btn-upg-eval,#btn-bluf-eval,#ped-evaluate-first,#ped-evaluate-revision,#coach-write-ai){--px-action:var(--px-art-spark)}
+:is(#btn-dict-stop,#btn-live-stop,#coach-stop,[data-sim-action="record-stop"],[data-oral-action="stop"],[data-oral-action="record-stop"],[data-lab-accent-stop]){--px-action:var(--px-art-stop)}
+:is([data-lbtab="overview"]){--px-action:var(--px-art-trophy)}
+:is(#ped-tab-writing,#ped-writing-new,#coach-english-writing,#coach-watch-save,#coach-write,#watch-note-save,[data-extab="bluf"],[data-reftab="tpl"],[data-ped-tab="writing"]){--px-action:var(--px-art-write)}
+
+:is(button,a):is([data-pixel],#watch-refresh,#btn-match-reset,#btn-timer-reset,#btn-fc-shuffle,#coach-watch-refresh,#coach-flash-again,#btn-dict-clear,[data-sim-action="restart"],[data-watch-reset],#btn-dict-pause,#btn-print-ref,#btn-print-bluf,#btn-print-err,#ped-print,#btn-claim-chest,#btn-dict-check,#btn-save-profile,#coach-check,#coach-flash-master,#coach-speaking-done,#coach-confirm-skip,#coach-confirm-abandon,#ped-finish-offline,#btn-fc-save,[data-sim-action="confirm-restart"],[data-oral-action="speaking-done"],[data-oral-action="submit"],[data-check-order],[data-english-writing-done],[data-reftab="fx"],[data-lab-tab="accents"],#btn-dict-play,#btn-live-start,[data-oral-action="play"],[data-oral-action="lesson-play"],[data-lab-sound-play],#coach-cancel-skip,#coach-cancel-abandon,#coach-abandon,[data-sim-action="cancel-restart"],[data-reftab="gram"],#btn-ex-next,#btn-rl-next,#btn-dict-next,#btn-fc-next,#btn-fnd-next,#welcome-next,#welcome-begin,#btn-start-guided,#coach-start,#coach-skip,#ped-error-next,#watch-more,[data-sim-action="start"],[data-next],#ped-tab-errors,#ped-open-errors,#ped-to-errors,#btn-err-drill,[data-ped-tab="errors"],#btn-start-diag,#btn-go-mock,#btn-upg-lab,#btn-bluf-lab,[data-extab="upgrade"],[data-oral-action="transcript"],#btn-mooc-gen,#btn-art-gen,#btn-ex-gen,#btn-dict-gen,#btn-upg-eval,#btn-bluf-eval,#ped-evaluate-first,#ped-evaluate-revision,#coach-write-ai,#cult-tab-timeline,[data-culttab="timeline"],[data-extab="redline"],#btn-ex-prev,#btn-rl-prev,#btn-dict-prev,#btn-fc-prev,#btn-fnd-prev,#welcome-back,#ped-error-prev,[data-sim-action="catalog"],[data-academy-back],[data-prev],[data-english-back],[data-sim-action="to-stage"],[data-extab="match"],[data-term-add],[data-sim-action="to-docs"],[data-ctab="shadow"],[data-lab-tab="listening"],#btn-go-rewards,[data-rwdtab="badges"],[data-ctab="lab"],[data-lab-tab="speaking"],[data-ped-oral-task],[data-lbtab="overview"],#ped-tab-lessons,#cult-tab-essays,#btn-upg-model,#btn-bluf-model,#btn-dict-reveal,[data-ped-tab="lessons"],[data-ped-english-lesson],#btn-go-lb,#btn-duel-new,#btn-duel-join,[data-ctab="partner"],[data-lbtab="duels"],[data-rwdtab="cases"],#btn-open-chrono,#btn-use-focus,#btn-timer-toggle,[data-extab="mock"],[data-rwdtab="rituals"],#btn-upg-tts,#btn-bluf-tts,#btn-fc-tts,#btn-fnd-tts,#coach-listen,[data-ctab="live"],[data-lab-tab="pronunciation"],[data-academy-listen],[data-term-audio],[data-english-audio],[data-lab-accent],#btn-chat-send,#btn-live-text-send,#btn-chat-mic-send,[data-ctab="chat"],[data-lbtab="nego"],[data-lab-tab="dialogues"],#btn-mooc-style,#btn-cult-style,#ped-tab-report,#coach-diagnostic,#btn-live-bilan,[data-ped-tab="report"],#coach-reveal,#ped-compare-model,#btn-buy-case,#btn-buy-focus,[data-rwdtab="shop"],#watch-note-read,[data-extab="qcm"],#btn-buy-shield,#ped-tab-writing,#ped-writing-new,#coach-english-writing,#coach-watch-save,#coach-write,#watch-note-save,[data-extab="bluf"],[data-reftab="tpl"],[data-ped-tab="writing"],#btn-fc-add-toggle,#watch-export,#btn-export-json,#ped-export,#btn-pwa-install,[data-sim-action="export"],[data-academy-export],[data-sim-action="active"],#btn-live-talk,#btn-chat-mic,#coach-record,[data-sim-action="record"],[data-oral-action="record"],#cult-tab-comm,[data-culttab="comm"],[data-reftab="dict"],#btn-dict-stop,#btn-live-stop,#coach-stop,[data-sim-action="record-stop"],[data-oral-action="stop"],[data-oral-action="record-stop"],[data-lab-accent-stop],[data-culttab="essays"]):not(.px-icon,.nav-btn,.mob-btn,.shortcut-card,.lex-exported):not(:has(> svg,> .px-icon))::before{content:"";display:inline-block;width:16px;height:16px;flex-shrink:0;vertical-align:-3px;margin-inline-end:5px;background:var(--px-image,var(--px-action)) center/contain no-repeat;image-rendering:pixelated;pointer-events:none}
+/* A little printed pictogram, never a repeated brand mark. */
+.px-icon{display:inline-block;width:20px;height:20px;flex:0 0 20px;vertical-align:middle;background:var(--px-image) center/contain no-repeat;image-rendering:pixelated;pointer-events:none}
+#lex-sidebar-nav .px-icon{width:20px;height:20px;flex-basis:20px}
+#lex-sidebar-nav .nav-btn{min-height:37px;gap:8px}
+#lex-sidebar-nav .nav-btn.is-active{background:rgb(var(--accent-rgb)/.055)}
+#lex-global-header .px-icon{width:16px;height:16px;flex-basis:16px}
+#mob-nav .px-icon{width:20px;height:20px;flex-basis:auto}
+#mob-drawer :is(.mob-drawer-btn,#btn-mob-profile){display:flex;align-items:center;gap:7px;min-width:0}
+#mob-drawer .px-icon{width:18px;height:18px;flex-basis:18px}
+.lex-home .shortcut-card{justify-content:flex-start;gap:10px;flex-wrap:nowrap}
+.lex-home .shortcut-card .px-icon{width:32px;height:32px;flex-basis:32px;padding:2px;background-size:28px}
+.lex-home .shortcut-card>.px-icon+span{flex:1;min-width:0}
+.lex-home .shortcut-card .shortcut-arrow{flex:none}
+.view-section:not(#view-dashboard,#view-watch,#view-simulations) h1::before,
+.view-section :is(h2,h3)[data-pixel]::before{content:"";display:inline-block;vertical-align:-.08em;width:24px;height:24px;margin-inline-end:9px;background:var(--px-image,var(--px-view)) center/contain no-repeat;image-rendering:pixelated}
+.view-section :is(h2,h3)[data-pixel]::before{width:20px;height:20px;margin-inline-end:7px}
+#view-simulations .sim-overline::before{content:"";display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:6px;background:var(--px-view) center/contain no-repeat;image-rendering:pixelated}
+#view-watch .watch-masthead-copy h1::before{content:"";display:block;width:24px;height:24px;margin-bottom:8px;background:var(--px-view) center/contain no-repeat;image-rendering:pixelated}
+.px-vignette{display:block;width:112px;aspect-ratio:112/52;flex:none;border:1px solid var(--hairline);background:var(--px-image) center/100% 100% no-repeat;background-color:var(--paper);image-rendering:pixelated;pointer-events:none}
+.px-lead-top{display:flex;align-items:center;gap:12px;width:100%}
+.px-lead-top .watch-lead-meta{align-content:center;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0}
+.lex-home .dash-brief-link{display:grid;grid-template-columns:112px minmax(0,1fr);align-content:start;align-items:center;column-gap:13px;row-gap:5px}
+.lex-home .dash-brief-link .px-vignette{grid-column:1;grid-row:1/4;align-self:start;margin-top:1px}
+.lex-home .dash-brief-link>:not(.px-vignette){grid-column:2;justify-self:start;min-width:0}
+.lex-home .dash-brief-link .dash-brief-title{overflow-wrap:anywhere}
+[data-pixel="bookmark"][aria-pressed=true]{--px-image:var(--px-art-bookmarkOn)}
+[data-pixel="read"][aria-pressed=true]{--px-image:var(--px-art-readOn)}
+/* Discrete, tactile movement, not a constant animated dashboard. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .px-icon,.px-vignette{transition:transform 140ms steps(2,end)}
+ :is(button,a):hover>.px-icon,:is(button,a):hover>span>.px-icon{transform:translateY(-2px)}
+ :is(button,a):hover>.px-vignette,.watch-lead:hover .px-vignette{transform:translateY(-2px)}
+ :is(button,a):active>.px-icon,:is(button,a):active>span>.px-icon{transform:translateY(1px)}
+ :is(button,a)[data-pixel]:not(.lex-exported):hover::before{transform:translateY(-1px)}
+}
+@media(max-width:640px){
+ .lex-home .dash-brief-link{grid-template-columns:88px minmax(0,1fr);column-gap:9px}
+ .px-vignette{width:88px}
+ .px-lead-top{gap:9px}
+ .lex-home .shortcut-card .px-icon{width:24px;height:24px;flex-basis:24px;background-size:24px}
+ .view-section:not(#view-dashboard,#view-watch,#view-simulations) h1::before{width:20px;height:20px;margin-right:6px}
+}
+@media(forced-colors:active){.px-icon,.px-vignette,.view-section h1::before,.view-section :is(h2,h3)[data-pixel]::before{forced-color-adjust:none}}
+.lex-home .lex-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.px-section-vignette{width:88px}
+.oral-hero-foot>.px-hero-vignette,.sim-index-meta>.px-hero-vignette{width:88px;align-self:center}
+.oral-hero-foot>.px-hero-vignette::before,.sim-index-meta>.px-hero-vignette::before{display:none}
+:is(button,a)[data-lab-tab="phonetics"]{--px-image:var(--px-art-audio)}
+:is(button,a)[data-lab-tab="shadow"]{--px-image:var(--px-art-mic)}
+:is(button,a)[data-lab-tab="podcasts"]{--px-image:var(--px-art-headphones)}
+:is(button,a):is([data-lab-tab="phonetics"],[data-lab-tab="shadow"],[data-lab-tab="podcasts"])::before{content:"";display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:5px;background:var(--px-image) center/contain no-repeat;image-rendering:pixelated}
+:is(.coach-primary,.academy-primary,.oral-primary,.sim-primary,.watch-primary,.editorial-primary):not(.lex-exported)::before{background-color:var(--paper);outline:2px solid var(--paper);outline-offset:0}
+@media(max-width:480px){.px-section-vignette{width:66px}}

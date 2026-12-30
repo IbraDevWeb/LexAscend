@@ -6,12 +6,12 @@
             <h1 class="font-serif text-3xl font-medium tracking-tight">Entraînement &amp; Ateliers</h1>
           </div>
           <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
-            <button type="button" data-extab="qcm" class="extab-btn is-active px-2.5 py-1.5 rounded">QCM</button>
-            <button type="button" data-extab="redline" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Redlining</button>
-            <button type="button" data-extab="upgrade" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Upgrade C1</button>
-            <button type="button" data-extab="bluf" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Emails BLUF</button>
-            <button type="button" data-extab="match" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Match</button>
-            <button type="button" data-extab="mock" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Quiz blanc</button>
+            <button type="button" data-extab="qcm" class="extab-btn is-active px-2.5 py-1.5 rounded" data-pixel="read">QCM</button>
+            <button type="button" data-extab="redline" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="pencil">Redlining</button>
+            <button type="button" data-extab="upgrade" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="notes">Upgrade C1</button>
+            <button type="button" data-extab="bluf" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="write">Emails BLUF</button>
+            <button type="button" data-extab="match" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="cards">Match</button>
+            <button type="button" data-extab="mock" class="extab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="clock">Quiz blanc</button>
           </div>
         </div>
 
@@ -28,14 +28,14 @@
             </div>
             <div class="flex items-center gap-1.5">
               <input id="ex-gen-topic" type="text" placeholder="Thème IA..." class="px-2.5 py-1.5 rounded border border-hairline bg-surface w-28 outline-none focus:border-oxford" />
-              <button type="button" id="btn-ex-gen" class="px-3 py-1.5 rounded bg-oxford text-white font-medium disabled:opacity-60">+5 QCM</button>
+              <button type="button" id="btn-ex-gen" class="px-3 py-1.5 rounded bg-oxford text-white font-medium disabled:opacity-60" data-pixel="spark">+5 QCM</button>
             </div>
           </div>
           <div id="ex-card" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4"></div>
           <div class="flex justify-between items-center text-xs">
-            <button type="button" id="btn-ex-prev" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford">← Préc.</button>
+            <button type="button" id="btn-ex-prev" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="left">← Préc.</button>
             <span id="ex-counter" class="font-mono text-[11px] text-muted">1 / 48</span>
-            <button type="button" id="btn-ex-next" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford">Suiv. →</button>
+            <button type="button" id="btn-ex-next" class="px-3.5 py-2 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="right">Suiv. →</button>
           </div>
         </div>
 
@@ -49,8 +49,8 @@
               <span id="rl-progress" class="font-mono text-oxford font-semibold">0 / 12 clauses maîtrisées</span>
             </div>
             <div class="flex gap-1.5">
-              <button type="button" id="btn-rl-prev" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford">← Préc.</button>
-              <button type="button" id="btn-rl-next" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford">Suiv. →</button>
+              <button type="button" id="btn-rl-prev" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="left">← Préc.</button>
+              <button type="button" id="btn-rl-next" class="px-3 py-1.5 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="right">Suiv. →</button>
             </div>
           </div>
           <div id="rl-card" class="bg-surface border border-hairline rounded-xl p-5 sm:p-7 card-paper space-y-4"></div>
@@ -67,10 +67,10 @@
           <div id="upg-prompt" class="p-4 rounded-lg border border-hairline bg-paper/55 font-serif text-lg"></div>
           <textarea id="upg-input" rows="3" placeholder="Reformulez cette phrase en anglais juridique C1 de cabinet..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-base outline-none focus:border-oxford"></textarea>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="btn-upg-lab" class="coach-secondary">Atelier : correction détaillée &amp; réécriture →</button>
-            <button type="button" id="btn-upg-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (Gemini)</button>
-            <button type="button" id="btn-upg-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle C1</button>
-            <button type="button" id="btn-upg-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
+            <button type="button" id="btn-upg-lab" class="coach-secondary" data-pixel="notes">Atelier : correction détaillée &amp; réécriture →</button>
+            <button type="button" id="btn-upg-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60" data-pixel="spark">Évaluer (Gemini)</button>
+            <button type="button" id="btn-upg-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs" data-pixel="book">Voir modèle C1</button>
+            <button type="button" id="btn-upg-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs" data-pixel="audio">Écouter modèle</button>
           </div>
           <div id="upg-res" class="hidden space-y-3 text-xs"></div>
         </div>
@@ -81,7 +81,7 @@
             <div class="flex items-center gap-2">
               <span id="bluf-best-badge" class="font-mono text-[10px] text-muted"></span>
               <select id="bluf-select" class="px-2.5 py-1.5 rounded border border-hairline bg-paper text-xs outline-none"></select>
-              <button type="button" id="btn-print-bluf" class="no-print px-2.5 py-1.5 rounded border border-hairline hover:border-oxford text-xs">PDF</button>
+              <button type="button" id="btn-print-bluf" class="no-print px-2.5 py-1.5 rounded border border-hairline hover:border-oxford text-xs" data-pixel="print">PDF</button>
             </div>
           </div>
           <div id="bluf-brief" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
@@ -93,10 +93,10 @@
             <textarea id="bluf-input" rows="6" placeholder="Dear [Name],&#10;&#10;In summary, ..." class="w-full p-3.5 rounded-md border border-hairline bg-paper/40 font-serif text-sm sm:text-base outline-none focus:border-oxford"></textarea>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="btn-bluf-lab" class="coach-secondary">Atelier : réviser mon email →</button>
-            <button type="button" id="btn-bluf-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60">Évaluer (4 critères BLUF)</button>
-            <button type="button" id="btn-bluf-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Voir modèle Cabinet C1</button>
-            <button type="button" id="btn-bluf-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs">Écouter modèle</button>
+            <button type="button" id="btn-bluf-lab" class="coach-secondary" data-pixel="notes">Atelier : réviser mon email →</button>
+            <button type="button" id="btn-bluf-eval" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white text-xs font-medium disabled:opacity-60" data-pixel="spark">Évaluer (4 critères BLUF)</button>
+            <button type="button" id="btn-bluf-model" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs" data-pixel="book">Voir modèle Cabinet C1</button>
+            <button type="button" id="btn-bluf-tts" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford text-xs" data-pixel="audio">Écouter modèle</button>
           </div>
           <div id="bluf-res" class="hidden space-y-3 text-xs"></div>
         </div>
@@ -107,7 +107,7 @@
             <div class="flex items-center gap-2 text-xs">
               <select id="match-select" class="px-2.5 py-1.5 rounded border border-hairline bg-paper outline-none"></select>
               <span id="match-stats" class="font-mono text-oxford font-semibold">0/8 · 0s</span>
-              <button type="button" id="btn-match-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford">↺</button>
+              <button type="button" id="btn-match-reset" class="px-3 py-1.5 rounded border border-hairline hover:border-oxford" data-pixel="refresh">↺</button>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

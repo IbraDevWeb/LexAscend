@@ -4,9 +4,9 @@
     <p>Des civilisations anciennes aux institutions contemporaines : explorer l’histoire à travers des objets, des idées, des récits et des sources.</p>
   </header>
   <div class="academy-tabs" role="tablist" aria-label="Explorer la culture">
-    <button type="button" role="tab" aria-selected="true" aria-controls="cult-panel-essays" id="cult-tab-essays" data-culttab="essays" class="culttab-btn is-active">Civilisations &amp; histoires</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-timeline" id="cult-tab-timeline" data-culttab="timeline" class="culttab-btn">Frise du droit</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-comm" id="cult-tab-comm" data-culttab="comm" class="culttab-btn">Commercial Awareness</button>
+    <button type="button" role="tab" aria-selected="true" aria-controls="cult-panel-essays" id="cult-tab-essays" data-culttab="essays" class="culttab-btn is-active" data-pixel="book">Civilisations &amp; histoires</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-timeline" id="cult-tab-timeline" data-culttab="timeline" class="culttab-btn" data-pixel="path">Frise du droit</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="cult-panel-comm" id="cult-tab-comm" data-culttab="comm" class="culttab-btn" data-pixel="economy">Commercial Awareness</button>
   </div>
   <div id="cult-panel-essays" role="tabpanel" aria-labelledby="cult-tab-essays" class="space-y-5">
     <div id="culture-catalog" class="space-y-5">
@@ -19,9 +19,9 @@
         <summary>Fiches d’origine et lectures personnalisées</summary>
         <p class="academy-quiet">Les anciennes validations sont conservées. Les fiches personnalisées générées par Gemini ne sont pas vérifiées.</p>
         <div class="flex flex-wrap gap-2 text-xs">
-          <button type="button" id="btn-cult-style" class="academy-button">Style : Photos</button>
+          <button type="button" id="btn-cult-style" class="academy-button" data-pixel="filter">Style : Photos</button>
           <input id="art-gen-topic" type="text" placeholder="Un sujet de lecture…" class="px-3 py-1.5 rounded border border-hairline bg-surface min-w-0" />
-          <button type="button" id="btn-art-gen" class="academy-primary">Générer une fiche</button>
+          <button type="button" id="btn-art-gen" class="academy-primary" data-pixel="spark">Générer une fiche</button>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div id="art-list" class="lg:col-span-4 bg-surface border border-hairline rounded-lg p-3 space-y-1 max-h-[540px] overflow-y-auto"></div>
@@ -32,12 +32,12 @@
     <div id="culture-reader" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 space-y-5"></div>
   </div>
   <div id="cult-panel-timeline" role="tabpanel" aria-labelledby="cult-tab-timeline" class="hidden space-y-4">
-    <div class="academy-section-heading"><h2>Les transformations du droit anglo-saxon</h2><p id="tl-prog"></p></div>
+    <div class="academy-section-heading"><h2 data-pixel="court">Les transformations du droit anglo-saxon</h2><p id="tl-prog"></p></div>
     <div id="tl-grid" class="academy-timeline"></div>
   </div>
   <div id="cult-panel-comm" role="tabpanel" aria-labelledby="cult-tab-comm" class="hidden space-y-4">
     <div id="comm-catalog" class="space-y-4">
-      <div class="academy-section-heading"><div><h2>Comprendre les enjeux d’affaires</h2><p>Six études de cas pour relier économie, réglementation et pratique du cabinet.</p></div><span id="comm-prog" class="academy-meta"></span></div>
+      <div class="academy-section-heading"><div><h2 data-pixel="economy">Comprendre les enjeux d’affaires</h2><p>Six études de cas pour relier économie, réglementation et pratique du cabinet.</p></div><span id="comm-prog" class="academy-meta"></span></div>
       <div id="comm-grid" class="academy-index"></div>
     </div>
     <div id="comm-reader" class="hidden bg-surface border border-hairline rounded-xl p-5 sm:p-7 space-y-5"></div>

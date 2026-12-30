@@ -69,7 +69,7 @@ function renderEdition(){
  setText('watch-edition-date',snapshot?'Collecte du '+fmtDate(snapshot.checkedAt):'');
  setHTML('watch-leads',picks.map(a=>{
   const s=articleSource(a),status=statusOf(a);
-  return `<article class="watch-lead ${s.category==='legal'?'watch-lead-law':'watch-lead-economy'}"><div class="watch-lead-meta"><span>${categoryLabel(s)}</span><time datetime="${h(a.published)}">${dateLabel(a)} ${fmtDate(a.published)}</time></div><h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="${h(a.url)}">${h(a.title)} <span aria-hidden="true">↗</span></a></h3><p>${h(s.name)}${status!=='current'?' · '+membershipLabels[status]:''}</p><button class="watch-link" type="button" data-watch-action="notes" data-id="${h(a.id)}">Préparer le briefing →</button></article>`;
+  return `<article class="watch-lead ${s.category==='legal'?'watch-lead-law':'watch-lead-economy'}"><div class="px-lead-top"><span class="px-vignette" data-pixel-scene="${s.category==='legal'?'legal':'economy'}" aria-hidden="true"></span><div class="watch-lead-meta"><span>${categoryLabel(s)}</span><time datetime="${h(a.published)}">${dateLabel(a)} ${fmtDate(a.published)}</time></div></div><h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="${h(a.url)}">${h(a.title)} <span aria-hidden="true">↗</span></a></h3><p>${h(s.name)}${status!=='current'?' · '+membershipLabels[status]:''}</p><button class="watch-link" type="button" data-watch-action="notes" data-id="${h(a.id)}">Préparer le briefing →</button></article>`;
  }).join('')||'<p class="text-sm text-muted">Les dernières publications apparaissent après la collecte.</p>');
 }
 function renderRubrics(){
@@ -86,10 +86,10 @@ function card(a){
   <h3 lang="en"><a target="_blank" rel="noopener noreferrer" href="${h(a.url)}">${h(a.title)}</a></h3>
   <p class="watch-byline">${h(s.name)}</p>
   ${terms.length?`<button type="button" class="watch-terms" data-watch-action="notes" data-id="${h(a.id)}"><span>Vocabulaire du titre :</span> <b lang="en">${terms.map(x=>h(x.term)).join(' · ')}</b> <span aria-hidden="true">↗</span></button>`:''}
-  <div class="watch-card-actions"><a class="watch-link" href="${h(a.url)}" target="_blank" rel="noopener noreferrer">Lire la source ↗</a><div class="watch-actions-right">
-   <button type="button" class="watch-action" data-watch-action="notes" data-id="${h(a.id)}">${entry.notes?'Mes notes':'Fiche C1'}</button>
-   <button type="button" class="watch-action" data-watch-action="saved" data-id="${h(a.id)}" aria-pressed="${entry.saved}">${entry.saved?'★ Favori':'☆ Favori'}</button>
-   <button type="button" class="watch-action" data-watch-action="read" data-id="${h(a.id)}" aria-pressed="${entry.read}">${entry.read?'✓ Lu':'Marquer lu'}</button>
+  <div class="watch-card-actions"><a class="watch-link" data-pixel="external" href="${h(a.url)}" target="_blank" rel="noopener noreferrer">Lire la source</a><div class="watch-actions-right">
+   <button type="button" class="watch-action" data-pixel="notes" data-watch-action="notes" data-id="${h(a.id)}">${entry.notes?'Mes notes':'Fiche C1'}</button>
+   <button type="button" class="watch-action" data-pixel="bookmark" data-watch-action="saved" data-id="${h(a.id)}" aria-pressed="${entry.saved}">${entry.saved?'Favori enregistré':'Favori'}</button>
+   <button type="button" class="watch-action" data-pixel="read" data-watch-action="read" data-id="${h(a.id)}" aria-pressed="${entry.read}">${entry.read?'Lu':'Marquer lu'}</button>
   </div></div></article>`;
 }
 function renderList(){
@@ -112,7 +112,7 @@ function renderPreview(){
  const picks=pickWatchEdition(snapshot);
  setHTML('dash-watch-list',picks.map(a=>{
   const s=articleSource(a);
-  return `<a class="dash-brief-link" href="${h(a.url)}" target="_blank" rel="noopener noreferrer"><span class="watch-tag ${s.category==='legal'?'watch-legal':'watch-economy'}">${s.category==='legal'?'LEGAL':'ECONOMY'}</span><span lang="en" class="dash-brief-title">${h(a.title)} ↗</span><span class="watch-byline">${h(s.name)} · ${fmtDate(a.published)}</span></a>`;
+  return `<a class="dash-brief-link" href="${h(a.url)}" target="_blank" rel="noopener noreferrer"><span class="px-vignette" data-pixel-scene="${s.category==='legal'?'legal':'economy'}" aria-hidden="true"></span><span class="watch-tag ${s.category==='legal'?'watch-legal':'watch-economy'}">${s.category==='legal'?'LEGAL':'ECONOMY'}</span><span lang="en" class="dash-brief-title">${h(a.title)} ↗</span><span class="watch-byline">${h(s.name)} · ${fmtDate(a.published)}</span></a>`;
  }).join('')||'<p class="text-sm text-muted">Les publications apparaîtront dès que la copie de veille sera disponible.</p>');
  setText('dash-watch-date',snapshot?'Collecte du '+fmtDate(snapshot.checkedAt):'Veille anglophone');
 }

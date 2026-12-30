@@ -182,3 +182,7 @@ La configuration Vite utilise une base relative pour permettre le sous-chemin `/
 La logique pédagogique, les contenus et les règles de progression de la v0.3 sont conservés ; l'interface a été modernisée.
 Cette étape ne constitue pas un étalonnage ni une certification CECRL. Ce n'est pas une refonte de la sécurité : la gestion de la clé Gemini côté navigateur et les règles Firebase doivent être traitées lors d'une phase séparée. Le diagnostic antérieur est conservé sans effet sur la nouvelle estimation C1. Le calcul de carrière par XP reste ludique ; les corrections non exploitables des productions n'attribuent plus de note ni d'XP.
 Les tests Gemini utilisent des réponses simulées ; le service externe réel, ses modèles et les autorisations Firebase n'ont pas été vérifiés avec des identifiants réels.
+
+### Identité pixel (v0.16)
+
+Les 17 rubriques partagent un vocabulaire original de pictogrammes et de six micro-gravures éditoriales (112 × 52 pixels). Les illustrations et les médias pédagogiques existants sont conservés. Les pictogrammes s'adaptent au thème nuit, aux états interactifs (favoris, lecture) et à la préférence de réduction des animations. Voir [IDENTITE_PIXEL.md](IDENTITE_PIXEL.md) pour le système graphique et sa maintenance.

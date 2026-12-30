@@ -6,11 +6,11 @@
             <h1 class="font-serif text-3xl font-medium tracking-tight">Laboratoire oral</h1>
           </div>
           <div class="flex flex-wrap gap-1 bg-surface border border-hairline rounded-md p-1 text-xs">
-            <button type="button" data-ctab="lab" class="ctab-btn is-active px-2.5 py-1.5 rounded" aria-pressed="true">Laboratoire</button>
-            <button type="button" data-ctab="live" class="ctab-btn text-muted px-2.5 py-1.5 rounded">Oral direct</button>
-            <button type="button" data-ctab="partner" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Entretien Partner</button>
-            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Prononciation classique</button>
-            <button type="button" data-ctab="chat" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink">Écrit &amp; Vocal</button>
+            <button type="button" data-ctab="lab" class="ctab-btn is-active px-2.5 py-1.5 rounded" aria-pressed="true" data-pixel="mic">Laboratoire</button>
+            <button type="button" data-ctab="live" class="ctab-btn text-muted px-2.5 py-1.5 rounded" data-pixel="audio">Oral direct</button>
+            <button type="button" data-ctab="partner" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="people">Entretien Partner</button>
+            <button type="button" data-ctab="shadow" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="headphones">Prononciation classique</button>
+            <button type="button" data-ctab="chat" class="ctab-btn px-2.5 py-1.5 rounded text-muted hover:text-ink" data-pixel="chat">Écrit &amp; Vocal</button>
           </div>
         </div>
 
@@ -43,11 +43,11 @@
               <p id="live-status" class="font-mono text-[10px] text-muted text-center">Prêt à démarrer</p>
             </div>
             <div class="space-y-2">
-              <button type="button" id="btn-live-start" class="w-full py-2.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Démarrer la session</button>
-              <button type="button" id="btn-live-talk" disabled class="w-full py-2 rounded border border-oxford text-oxford hover:bg-oxford-pale/40 font-medium disabled:opacity-40">Prendre la parole (Espace)</button>
+              <button type="button" id="btn-live-start" class="w-full py-2.5 rounded bg-oxford hover:bg-oxford-hover text-white font-medium" data-pixel="play">Démarrer la session</button>
+              <button type="button" id="btn-live-talk" disabled class="w-full py-2 rounded border border-oxford text-oxford hover:bg-oxford-pale/40 font-medium disabled:opacity-40" data-pixel="record">Prendre la parole (Espace)</button>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-live-bilan" disabled class="py-1.5 rounded border border-hairline hover:border-gold text-gold disabled:opacity-40">Bilan C1</button>
-                <button type="button" id="btn-live-stop" disabled class="py-1.5 rounded border border-hairline hover:border-burgundy text-muted disabled:opacity-40">Arrêter</button>
+                <button type="button" id="btn-live-bilan" disabled class="py-1.5 rounded border border-hairline hover:border-gold text-gold disabled:opacity-40" data-pixel="progress">Bilan C1</button>
+                <button type="button" id="btn-live-stop" disabled class="py-1.5 rounded border border-hairline hover:border-burgundy text-muted disabled:opacity-40" data-pixel="stop">Arrêter</button>
               </div>
             </div>
           </div>
@@ -59,7 +59,7 @@
             <div id="live-log" class="flex-1 overflow-y-auto space-y-2.5 max-h-[340px] text-xs"><p class="text-muted text-center py-10">Démarrez une session pour entendre Gemini vous poser la première question en anglais.</p></div>
             <div class="flex gap-2 pt-2 border-t border-hairline text-xs">
               <input id="live-text-input" type="text" placeholder="Réponse écrite de secours si le micro est indisponible..." class="flex-1 px-3 py-2 rounded border border-hairline bg-paper outline-none focus:border-oxford" />
-              <button type="button" id="btn-live-text-send" class="px-3.5 py-2 rounded bg-oxford text-white font-medium">Envoyer</button>
+              <button type="button" id="btn-live-text-send" class="px-3.5 py-2 rounded bg-oxford text-white font-medium" data-pixel="chat">Envoyer</button>
             </div>
           </div>
         </div>
@@ -99,14 +99,14 @@
           <div id="chat-mic-bar" class="hidden p-2.5 rounded border border-gold/40 bg-gold-pale/45 flex items-center justify-between text-xs">
             <span class="font-mono text-[10px] text-gold font-semibold">Enregistrement audio en cours…</span>
             <div class="flex gap-1.5">
-              <button type="button" id="btn-chat-mic-send" class="px-2.5 py-1 rounded bg-oxford text-white text-[11px]">Envoyer audio</button>
+              <button type="button" id="btn-chat-mic-send" class="px-2.5 py-1 rounded bg-oxford text-white text-[11px]" data-pixel="chat">Envoyer audio</button>
               <button type="button" id="btn-chat-mic-cancel" class="px-2.5 py-1 rounded border border-hairline bg-surface text-[11px]">Annuler</button>
             </div>
           </div>
           <div class="flex gap-2 pt-2 border-t border-hairline text-xs">
-            <button type="button" id="btn-chat-mic" title="Enregistrer un message vocal" class="px-3 py-2 rounded border border-hairline bg-paper hover:border-oxford"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg></button>
+            <button type="button" id="btn-chat-mic" title="Enregistrer un message vocal" class="px-3 py-2 rounded border border-hairline bg-paper hover:border-oxford" data-pixel="record"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM5 10a7 7 0 0014 0m-7 7v4m-4 0h8"/></svg></button>
             <input id="chat-input" type="text" placeholder="Écrivez en anglais ou en franglais..." class="flex-1 px-3 py-2 rounded border border-hairline bg-paper outline-none focus:border-oxford" />
-            <button type="button" id="btn-chat-send" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60">Envoyer</button>
+            <button type="button" id="btn-chat-send" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium disabled:opacity-60" data-pixel="chat">Envoyer</button>
           </div>
         </div>
       </section>

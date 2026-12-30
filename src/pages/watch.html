@@ -3,19 +3,19 @@
     <div class="watch-masthead-copy">
       <h1 lang="en">Legal &amp; Economic<br>Briefing.</h1>
       <p>Les publications originales des institutions anglophones, pour lire l’actualité et enrichir votre anglais professionnel.</p>
-      <div class="watch-masthead-actions"><button type="button" id="watch-refresh" class="watch-primary">↻ Actualiser la veille</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
+      <div class="watch-masthead-actions"><button type="button" id="watch-refresh" class="watch-primary" data-pixel="refresh">↻ Actualiser la veille</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
     </div>
     <figure class="watch-masthead-image"><img src="/media/lexascend-briefing.webp" alt="Illustration éditoriale d’un journal et d’un café dans un espace de lecture." width="1200" height="800" loading="eager"></figure>
   </header>
   <div id="watch-status" class="watch-status" role="status">Chargement des publications…</div>
   <section class="watch-edition" aria-labelledby="watch-edition-heading">
-    <div class="watch-section-title"><h2 id="watch-edition-heading">Dernière publication par domaine</h2><p id="watch-edition-date"></p></div>
+    <div class="watch-section-title"><h2 id="watch-edition-heading" data-pixel="news">Dernière publication par domaine</h2><p id="watch-edition-date"></p></div>
     <div id="watch-leads" class="watch-leads"></div>
   </section>
   <div class="watch-layout watch-newsroom">
     <div class="min-w-0 space-y-4">
       <div class="watch-toolbar card-paper">
-        <div class="watch-section-title"><h2>Le fil de veille</h2><button type="button" class="watch-link" data-watch-reset>Réinitialiser</button></div>
+        <div class="watch-section-title"><h2 data-pixel="news">Le fil de veille</h2><button type="button" class="watch-link" data-watch-reset>Réinitialiser</button></div>
         <div class="watch-filters" aria-label="Thème">
           <button type="button" data-watch-category="all" aria-pressed="true" class="watch-filter">Tout</button>
           <button type="button" data-watch-category="legal" aria-pressed="false" class="watch-filter">Juridique</button>
@@ -38,21 +38,21 @@
         <div class="watch-filter-summary"><p id="watch-result-count" class="text-xs text-muted" aria-live="polite"></p><label class="watch-field watch-sort"><span class="sr-only">Trier les publications</span><select id="watch-sort"><option value="recent">Plus récentes</option><option value="oldest">Plus anciennes</option></select></label></div>
       </div>
       <div id="watch-list" class="watch-list" aria-label="Publications anglophones"></div>
-      <button id="watch-more" type="button" class="watch-secondary hidden w-full">Afficher plus de publications</button>
+      <button id="watch-more" type="button" class="watch-secondary hidden w-full" data-pixel="right">Afficher plus de publications</button>
     </div>
     <div role="complementary" class="watch-side space-y-4">
       <div class="watch-panel card-paper watch-reading-panel">
-        <h2 class="font-serif text-2xl">Reading notebook</h2>
+        <h2 class="font-serif text-2xl" data-pixel="notes">Reading notebook</h2>
         <div class="reading-stats">
           <button data-watch-quick="saved" type="button"><strong id="watch-saved-count">0</strong><span>Favoris</span></button>
           <button data-watch-quick="read" type="button"><strong id="watch-read-count">0</strong><span>Lus</span></button>
         </div>
         <button data-watch-quick="notes" type="button" class="watch-secondary w-full">Mes fiches de lecture (<span id="watch-notes-count">0</span>)</button>
         <p class="text-sm text-muted leading-relaxed">Ouvrez une fiche pour préparer votre synthèse en anglais, avec des questions adaptées à la rubrique et le vocabulaire du titre.</p>
-        <button id="watch-export" type="button" class="watch-secondary w-full">Exporter le carnet (.md)</button>
+        <button id="watch-export" type="button" class="watch-secondary w-full" data-pixel="download">Exporter le carnet (.md)</button>
       </div>
       <div class="watch-panel card-paper watch-rubrics">
-        <h2 class="font-serif text-xl">Rubriques</h2>
+        <h2 class="font-serif text-xl" data-pixel="folder">Rubriques</h2>
         <div id="watch-desk-list"></div>
       </div>
       <details class="watch-panel card-paper watch-source-panel" id="watch-source-panel">
@@ -76,7 +76,7 @@
         <p class="mt-2">Identify three useful terms in context; finish with one question for further research.</p>
       </div>
       <label class="watch-field"><span>Notes personnelles (en anglais)</span><textarea id="watch-notes" maxlength="6000" rows="8" placeholder="Key facts, evidence, analysis, vocabulary, follow-up question…"></textarea></label>
-      <div class="flex flex-wrap gap-2"><button type="button" id="watch-note-save" class="watch-primary">Enregistrer les notes</button><button type="button" id="watch-note-read" class="watch-secondary">Marquer comme lu</button></div>
+      <div class="flex flex-wrap gap-2"><button type="button" id="watch-note-save" class="watch-primary" data-pixel="write">Enregistrer les notes</button><button type="button" id="watch-note-read" class="watch-secondary" data-pixel="read">Marquer comme lu</button></div>
       <p id="watch-note-status" class="text-xs text-muted" role="status"></p>
       <p class="text-xs text-muted">Entraînement autonome, non noté dans le bilan C1. Le vocabulaire porte sur le titre, pas sur une analyse automatique du document. Aucune note n’est envoyée aux services IA.</p>
     </form>
