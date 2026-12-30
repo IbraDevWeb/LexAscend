@@ -1,6 +1,14 @@
   <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end" role="dialog" aria-modal="true" aria-labelledby="mob-menu-title">
     <div class="lex-mobile-sheet w-full bg-surface border-t border-hairline">
       <div class="lex-mob-menu-head"><div><p class="lex-menu-brand">Lex<span>Ascend</span></p><h2 id="mob-menu-title">Votre espace d’étude</h2></div><button type="button" id="btn-mob-close" aria-label="Fermer le menu" class="lex-mob-close"><span class="px-icon" data-pixel="close" aria-hidden="true"></span></button></div>
+      <section class="lex-appearance-panel" aria-labelledby="mob-menu-appearance">
+        <h3 id="mob-menu-appearance">Apparence</h3>
+        <div class="lex-appearance-choices" role="group" aria-labelledby="mob-menu-appearance">
+          <button type="button" data-appearance-choice="light" aria-pressed="false"><span class="px-icon" data-pixel="sun" aria-hidden="true"></span>Clair</button>
+          <button type="button" data-appearance-choice="dark" aria-pressed="false"><span class="px-icon" data-pixel="moon" aria-hidden="true"></span>Sombre</button>
+          <button type="button" data-appearance-choice="system" aria-pressed="false"><span class="px-icon" data-pixel="system" aria-hidden="true"></span>Auto</button>
+        </div>
+      </section>
       <section class="lex-mob-menu-group" aria-labelledby="mob-menu-study"><h3 id="mob-menu-study">Parcours &amp; anglais</h3><div>
         <button type="button" data-view="dashboard" aria-current="page" class="mob-drawer-btn"><span class="px-icon" data-pixel="home" aria-hidden="true"></span>Accueil</button>
         <button type="button" data-view="coach" class="mob-drawer-btn"><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Mon parcours</button>
@@ -28,6 +36,6 @@
         <button type="button" data-view="leaderboard" class="mob-drawer-btn"><span class="px-icon" data-pixel="trophy" aria-hidden="true"></span>Classement &amp; Duo</button>
         <button type="button" id="btn-mob-profile" class="mob-drawer-btn"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
       </div></section>
-      <p class="lex-release">LexAscend · v0.19.1</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
+      <p class="lex-release">LexAscend · v0.20</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>

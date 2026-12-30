@@ -21,7 +21,7 @@ export const SHOP_THEMES = [
   { id:'oxford', name:'LexAscend Édition', desc:'Papier ivoire, carbone et bleu outremer.', cost:0 },
   { id:'lincoln', name:"Lincoln's Inn", desc:'Parchemin ancien & bleu marine britannique.', cost:120 },
   { id:'slate', name:'Wall Street Slate', desc:'Ardoise épurée & rigueur new-yorkaise.', cost:180 },
-  { id:'night', name:'Bibliothèque Nocturne', desc:'Mode sombre chaleureux pour soirées tardives.', cost:250 },
+  { id:'night', name:'Bibliothèque Nocturne', desc:'Variante nocturne vert forêt de la collection.', cost:250 },
   { id:'goldseal', name:"Sceau d'Or", desc:'Ivoire noble & dorures d’apparat.', cost:380 }
 ];
 

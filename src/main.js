@@ -22,7 +22,7 @@ import { initCloud } from "./services/firebase.js";
 import { registerPWA } from "./services/pwa.js";
 import { loadLocalState } from "./services/storage.js";
 import { trackStudyMinute } from "./services/study-time.js";
-import { applyTheme } from "./services/theme.js";
+import { initAppearance } from "./services/theme.js";
 import { appState } from "./state/store.js";
 import { $, setText } from "./utils/dom.js";
 import { fmtTime } from "./utils/format.js";
@@ -30,7 +30,7 @@ import { fmtTime } from "./utils/format.js";
 initViewport();
 loadLocalState();
 
-applyTheme(appState.profile.theme);
+initAppearance();
 
 bindEvents();
 initMobileRuntime();

@@ -2,13 +2,16 @@
 // All coordinates are integer design pixels; no strokes, fonts, or external images.
 export const PALETTES = {
   day: { i:'#333a37', b:'#334d88', g:'#bd9e58', d:'#8c713b', s:'#c1bdb1', l:'#dedbd0', p:'#f6f3eb', r:'#923f4e', w:'#fbfaf7' },
-  night: { i:'#e5e3d8', b:'#a6baf1', g:'#e4c47d', d:'#9d814c', s:'#777c79', l:'#4a514f', p:'#303735', r:'#e499a7', w:'#d5d9d3' }
+  night: { i:'#efece3', b:'#b0c1fb', g:'#dabc82', d:'#a48b56', s:'#9299a5', l:'#454c58', p:'#252a34', r:'#eca4ad', w:'#353c48' }
 };
 const art = s => s.trim().split(/\s+/).map(item => {
   const [tone,x,y,w,h] = item.split(',');
   return [tone,...[x,y,w,h].map(Number)];
 });
 export const GLYPHS = Object.fromEntries(Object.entries({
+  moon:'d,5,2,3,2 g,3,4,4,2 g,2,6,5,5 g,4,11,8,2 g,6,13,5,1 g,7,9,5,2 g,11,8,2,3 b,11,2,2,1 b,12,1,1,3',
+  sun:'g,5,5,6,6 g,7,2,2,2 g,7,12,2,2 g,2,7,2,2 g,12,7,2,2 d,3,3,2,2 d,11,3,2,2 d,3,11,2,2 d,11,11,2,2 w,7,6,2,2',
+  system:'i,1,3,14,10 p,2,4,12,8 b,8,4,6,8 g,3,5,4,6 g,7,13,2,2 s,5,14,6,1 w,9,5,4,2',
   home:'s,1,7,14,8 i,1,14,14,1 l,3,7,10,7 b,2,5,12,2 b,4,3,8,2 g,6,1,4,2 i,6,10,4,4',
   path:'l,2,2,12,12 s,2,13,12,1 b,3,11,3,2 b,5,8,3,3 b,7,5,3,3 b,9,3,4,2 g,10,1,4,3 g,12,3,2,4',
   progress:'s,2,2,1,12 s,2,13,12,1 l,4,9,2,3 g,7,6,2,6 b,10,3,3,9 d,12,1,2,2',
