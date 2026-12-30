@@ -49,9 +49,9 @@ test('Personal text import is escaped, survives reload and can be removed; mobil
  await expect(page.locator('#doc-reader-title')).toHaveText('My article');
  expect(await page.evaluate(()=>window.injected)).toBeUndefined();
  await expect(page.locator('#doc-quiz')).toHaveCount(0);
- await page.locator('#doc-general-notes').fill('Notes');
+ await page.locator('.doc-aside [data-lex-study-contents] summary').click();await page.locator('#doc-general-notes').fill('Notes');
  await page.locator('#doc-mark-read').click();
- await page.reload();await expect(page.locator('#doc-general-notes')).toHaveValue('Notes');
+ await page.reload();await expect(page.locator('#doc-general-notes')).toHaveValue('Notes');await page.locator('.doc-aside [data-lex-study-contents] summary').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
  page.on('dialog',d=>d.accept());await page.locator('[data-lib-action=delete]').click();
  await expect(page.locator('.doc-card')).toHaveCount(17);

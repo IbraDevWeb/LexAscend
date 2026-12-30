@@ -1,3 +1,4 @@
+import { openMobileMenu,closeMobileMenu } from './mobile-runtime.js';
 import { selectConversationTab } from '../pages/oral-lab.js';
 import { motionExport } from "../components/motion.js";
 import { shouldOnboard } from "../services/onboarding.js";
@@ -51,9 +52,9 @@ export function bindEvents() {
   on('btn-go-lb', 'click', () => switchView('leaderboard'));
   on('btn-go-mock', 'click', () => { switchView('exercises'); $$('.extab-btn').find(x=>x.dataset.extab==='mock')?.click(); });
   on('btn-go-rewards', 'click', () => switchView('rewards'));
-  on('btn-mob-more', 'click', () => $('mob-drawer')?.classList.remove('hidden'));
-  on('btn-mob-close', 'click', () => $('mob-drawer')?.classList.add('hidden'));
-  on('btn-mob-profile', 'click', () => { $('mob-drawer')?.classList.add('hidden'); $('btn-open-profile')?.click(); });
+  on('btn-mob-more', 'click', openMobileMenu);
+  on('btn-mob-close', 'click', () => closeMobileMenu());
+  on('btn-mob-profile', 'click', () => { closeMobileMenu({restoreFocus:false}); $('btn-open-profile')?.click(); });
   on('btn-hdr-accent', 'click', cycleAccentMode);
   on('btn-hdr-search', 'click', () => { $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); });
   on('btn-close-search', 'click', () => $('modal-search')?.classList.add('hidden'));
@@ -429,7 +430,7 @@ export function bindEvents() {
   document.addEventListener('keydown', e => {
     const inInput = /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); return; }
-    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } closeChrono(); ['modal-profile','modal-search','lex-lightbox','mob-drawer'].forEach(id=>$(id)?.classList.add('hidden')); return; }
+    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } if(closeMobileMenu())return; closeChrono(); ['modal-profile','modal-search','lex-lightbox'].forEach(id=>$(id)?.classList.add('hidden')); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playDictation(appState.dictSpeed); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
     if (inInput) return;

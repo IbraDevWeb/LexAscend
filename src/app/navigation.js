@@ -1,3 +1,4 @@
+import { closeMobileMenu,compactLayout } from './mobile-runtime.js';
 import {renderLibrary,leaveLibrary} from "../pages/library.js";
 import {renderSimulations,leaveSimulations} from "../pages/simulations.js";
 import { renderEnglish, leaveEnglish } from "../pages/english.js";
@@ -44,7 +45,7 @@ export function switchView(id, {history = true} = {}) {
   $$('.mob-btn').forEach(b => { const a = b.dataset.view === id; b.classList.toggle('is-active', a); b.classList.toggle('text-muted', !a); });
   $$('[data-view]').forEach(b => { if (b.matches('.nav-btn,.mob-btn,.mob-drawer-btn')) { if (b.dataset.view===id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); } });
   setText('hdr-view-label', VIEWS[id]);
-  $('mob-drawer')?.classList.add('hidden');
+  const closedMenu=closeMobileMenu({restoreFocus:false});
   if (id === 'pedagogy') renderPedagogy();
   if (id === 'coach') renderCoach();
   if (id === 'watch') renderWatch();
@@ -65,4 +66,6 @@ export function switchView(id, {history = true} = {}) {
   syncUI();
   window.scrollTo({ top:0, behavior:'instant' });
   motionView(id,VIEWS[id],changed);
+  const more=$('btn-mob-more');if(more){const active=!$$('#mob-nav .mob-btn').some(b=>b.dataset.view===id);more.classList.toggle('is-current',active);if(active)more.setAttribute('aria-label','Menu — '+VIEWS[id]);else more.setAttribute('aria-label','Menu des sections');}
+  if(closedMenu&&compactLayout()){const heading=document.querySelector('#view-'+id+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }

@@ -67,19 +67,21 @@ export function renderAcademyReader(root,c,{onClose}={}){
  <header class="academy-hero"><div class="academy-hero-copy"><p class="academy-meta">${e(c.region)} · ${e(c.period)}</p><h2 lang="en">${e(c.title)}</h2><p>${e(c.intro)}</p><p class="academy-meta">${c.chapters.length} chapitres · Environ ${duration(c)} min · Lecture en anglais</p></div>
  <figure class="academy-figure"><img class="academy-plate" src="${imagePath(c)}" alt="${e(imageAlt(c))}" decoding="async"><figcaption>Illustration éditoriale générée · pas un document d’archive</figcaption></figure></header>
  ${relatedDocumentsHTML(c.id.startsWith("ca")?"culture":c.id.startsWith("art")||c.id.startsWith("world-")?"culture":"moocs",c.id)}
- <div class="academy-layout"><aside class="academy-aside"><nav aria-label="Sommaire du cours" data-academy-nav></nav><div class="academy-progress" data-academy-progress aria-live="polite"></div></aside>
+ <div class="academy-layout"><aside class="academy-aside"><details class="lex-study-contents" data-lex-study-contents open><summary><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Sommaire du cours <small data-academy-mobile-position></small></span></summary><nav aria-label="Sommaire du cours" data-academy-nav></nav></details><div class="academy-progress" data-academy-progress aria-live="polite"></div></aside>
  <div class="academy-main" data-academy-main></div></div>
  <details class="academy-notes"><summary>Mon carnet de lecture</summary><label>Notes personnelles <span class="academy-meta">Privées, sur cet appareil</span><textarea rows="5" maxlength="4000" data-academy-notes placeholder="Une anecdote, une question, un mot à retenir…">${e(p.notes)}</textarea></label><p class="academy-meta" data-note-status aria-live="polite">Enregistrement local automatique.</p></details>`;
  const main=root.querySelector('[data-academy-main]'),nav=root.querySelector('[data-academy-nav]'),progress=root.querySelector('[data-academy-progress]'); 
  const bind=(sel,fn,scope=root)=>scope.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
  const updateNav=()=>{
   const pr=courseProgress(state(),c);
+  const mobilePosition=root.querySelector('[data-academy-mobile-position]');if(mobilePosition)mobilePosition.textContent=index<c.chapters.length?'Chapitre '+(index+1)+' / '+c.chapters.length:'Synthèse & atelier';
   nav.innerHTML='<p class="academy-meta">Sommaire</p>'+c.chapters.map((l,i)=>`<button type="button" class="academy-chapter-link" data-academy-chapter="${i}" ${i===index?'aria-current="step"':''}><span class="academy-chapter-num">${String(i+1).padStart(2,'0')}</span><span lang="en">${e(l.title)}</span><span class="academy-check">${chapterPassed(state(),c,i)?'✓':''}</span></button>`).join('')+`<button type="button" class="academy-chapter-link" data-academy-chapter="${c.chapters.length}" ${index===c.chapters.length?'aria-current="step"':''}><span class="academy-chapter-num">↗</span><span>Synthèse &amp; atelier</span><span class="academy-check">${pr.complete?'✓':''}</span></button>`;
   progress.innerHTML=`<div class="academy-progress-track" role="progressbar" aria-label="Progression du cours" aria-valuemin="0" aria-valuemax="${pr.total+1}" aria-valuenow="${pr.done+(pr.ordered?1:0)}"><span style="width:${100*(pr.done+(pr.ordered?1:0))/(pr.total+1)}%"></span></div><p>${pr.complete?'Cours terminé ✓':pr.done+' / '+pr.total+' chapitres acquis'}<small> ${pr.ordered?'· Repères validés':''}</small></p>`;
   bind('[data-academy-chapter]',b=>go(Number(b.dataset.academyChapter)),nav);
  };
  function go(i){
   if(i<0||i>c.chapters.length)return;
+  if(document.documentElement.dataset.lexCompact==='true')root.querySelector('[data-lex-study-contents]').open=false;
   index=i;editCourse(state(),c).position=i;saveState(true,{cloud:false});draw();
   animatePaper(main);main.querySelector('h3')?.focus({preventScroll:true});
   main.scrollIntoView({block:'start',behavior:motionAllowed()?'smooth':'instant'});

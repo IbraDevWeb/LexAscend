@@ -34,7 +34,7 @@ export function registerPWA() {
     setText('pwa-status', 'Installation PWA disponible sur cet appareil.');
   });
   if ('serviceWorker' in navigator && !isPreviewHost && window.isSecureContext) {
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
       .then(() => navigator.serviceWorker.ready)
       .then(() => setText('pwa-status', 'Service Worker actif — mode hors ligne prêt.'))
       .catch(() => setText('pwa-status', 'Service Worker indisponible : vérifiez la compilation et HTTPS.'));

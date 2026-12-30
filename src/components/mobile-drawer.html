@@ -1,25 +1,33 @@
-  <!-- TIROIR MOBILE « PLUS » -->
-  <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end">
-    <div class="lex-mobile-sheet w-full bg-surface rounded-t-2xl border-t border-hairline p-5 space-y-3">
-      <div class="flex justify-between items-center"><p class="font-serif text-lg font-medium">Toutes les sections</p><button type="button" id="btn-mob-close" class="px-2 py-1 text-muted">✕</button></div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button type="button" data-view="coach" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium"><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Parcours personnalisé</button>
-        <button type="button" data-view="pedagogy" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium"><span class="px-icon" data-pixel="progress" aria-hidden="true"></span>Bilan &amp; progrès</button>
-        <button type="button" data-view="rewards" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="medal" aria-hidden="true"></span>Carrière &amp; récompenses</button>
-        <button type="button" data-view="exercises" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span>Entraînement</button>
-        <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Socle A2 → B1</button>
-        <button type="button" data-view="english" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="english" aria-hidden="true"></span>Anglais général · A2–C1</button>
-        <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="court" aria-hidden="true"></span>Culture &amp; Histoire</button>
-        <button type="button" data-view="library" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span>Bibliothèque documentaire</button>
-        <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span>Mémento &amp; Modèles</button>
-        <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span>Laboratoire oral</button>
-        <button type="button" data-view="simulations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="briefcase" aria-hidden="true"></span>Dossiers immersifs</button>
-        <button type="button" data-view="dictation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span>Dictées audio</button>
-        <button type="button" data-view="errors" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="errors" aria-hidden="true"></span>Carnet d’erreurs</button>
-        <button type="button" data-view="leaderboard" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="trophy" aria-hidden="true"></span>Classement &amp; Duo</button>
-        <button type="button" id="btn-mob-profile" class="p-2.5 rounded border border-oxford/30 text-oxford text-left font-medium"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
-      </div>
-      <p data-lex-sync role="status" aria-live="polite" class="mt-3 font-mono text-[10px] text-muted">Sauvegarde locale active</p>
+  <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end" role="dialog" aria-modal="true" aria-labelledby="mob-menu-title">
+    <div class="lex-mobile-sheet w-full bg-surface border-t border-hairline">
+      <div class="lex-mob-menu-head"><div><p class="lex-menu-brand">Lex<span>Ascend</span></p><h2 id="mob-menu-title">Votre espace d’étude</h2></div><button type="button" id="btn-mob-close" aria-label="Fermer le menu" class="lex-mob-close"><span class="px-icon" data-pixel="close" aria-hidden="true"></span></button></div>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-study"><h3 id="mob-menu-study">Parcours &amp; anglais</h3><div>
+        <button type="button" data-view="dashboard" aria-current="page" class="mob-drawer-btn"><span class="px-icon" data-pixel="home" aria-hidden="true"></span>Accueil</button>
+        <button type="button" data-view="coach" class="mob-drawer-btn"><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Mon parcours</button>
+        <button type="button" data-view="english" class="mob-drawer-btn"><span class="px-icon" data-pixel="english" aria-hidden="true"></span>Anglais A2–C1</button>
+        <button type="button" data-view="pedagogy" class="mob-drawer-btn"><span class="px-icon" data-pixel="progress" aria-hidden="true"></span>Bilan &amp; progrès</button>
+        <button type="button" data-view="foundations" class="mob-drawer-btn"><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Socle A2 → B1</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-practice"><h3 id="mob-menu-practice">Pratiquer</h3><div>
+        <button type="button" data-view="exercises" class="mob-drawer-btn"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span>Entraînement</button>
+        <button type="button" data-view="flashcards" class="mob-drawer-btn"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span>Fiches de vocabulaire</button>
+        <button type="button" data-view="conversation" class="mob-drawer-btn"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span>Laboratoire oral</button>
+        <button type="button" data-view="dictation" class="mob-drawer-btn"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span>Dictées audio</button>
+        <button type="button" data-view="errors" class="mob-drawer-btn"><span class="px-icon" data-pixel="errors" aria-hidden="true"></span>Carnet d’erreurs</button>
+        <button type="button" data-view="simulations" class="mob-drawer-btn"><span class="px-icon" data-pixel="briefcase" aria-hidden="true"></span>Dossiers immersifs</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-culture"><h3 id="mob-menu-culture">Savoir &amp; culture</h3><div>
+        <button type="button" data-view="moocs" class="mob-drawer-btn"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>MOOCs · Droit</button>
+        <button type="button" data-view="culture" class="mob-drawer-btn"><span class="px-icon" data-pixel="court" aria-hidden="true"></span>Culture &amp; Histoire</button>
+        <button type="button" data-view="watch" class="mob-drawer-btn"><span class="px-icon" data-pixel="news" aria-hidden="true"></span>Veille anglophone</button>
+        <button type="button" data-view="library" class="mob-drawer-btn"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span>Bibliothèque documentaire</button>
+        <button type="button" data-view="reference" class="mob-drawer-btn"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span>Mémento &amp; Modèles</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-profile"><h3 id="mob-menu-profile">Carrière &amp; profil</h3><div>
+        <button type="button" data-view="rewards" class="mob-drawer-btn"><span class="px-icon" data-pixel="medal" aria-hidden="true"></span>Carrière &amp; récompenses</button>
+        <button type="button" data-view="leaderboard" class="mob-drawer-btn"><span class="px-icon" data-pixel="trophy" aria-hidden="true"></span>Classement &amp; Duo</button>
+        <button type="button" id="btn-mob-profile" class="mob-drawer-btn"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
+      </div></section>
+      <p class="lex-release">LexAscend · v0.19</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>
-

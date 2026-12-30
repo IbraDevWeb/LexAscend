@@ -26,7 +26,7 @@
               <div class="fc-face fc-front bg-surface border border-hairline rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span id="fc-front-tag" class="font-mono text-[10px] uppercase text-oxford font-semibold">M&amp;A</span><button type="button" id="btn-fc-tts" class="p-1.5 rounded border border-hairline hover:border-oxford text-muted hover:text-oxford" title="Écouter" data-pixel="audio"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6"/></svg></button></div>
                 <p id="fc-front-text" class="font-serif text-3xl text-center font-medium px-2"></p>
-                <p class="font-mono text-[9.5px] uppercase text-center text-muted tracking-wider">Cliquez ou Espace pour retourner</p>
+                <p class="font-mono text-[9.5px] uppercase text-center text-muted tracking-wider"><span class="lex-desktop-hint">Cliquez ou Espace pour retourner</span><span class="lex-touch-hint">Touchez pour retourner</span></p>
               </div>
               <div inert aria-hidden="true" class="fc-face fc-back bg-surface border border-oxford/40 rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Réponse &amp; usage</span><span id="fc-ef" class="font-mono text-[10px] text-muted">EF 2.50</span></div>
@@ -34,14 +34,14 @@
                   <p id="fc-back-text" class="font-serif text-2xl sm:text-3xl font-medium text-oxford"></p>
                   <p id="fc-back-ex" class="text-xs italic text-muted leading-relaxed"></p>
                 </div>
-                <p class="font-mono text-[9.5px] uppercase text-center text-muted">Raccourcis clavier : 1 · 2 · 3</p>
+                <p class="font-mono text-[9.5px] uppercase text-center text-muted"><span class="lex-desktop-hint">Raccourcis clavier : 1 · 2 · 3</span><span class="lex-touch-hint">Choisissez une réponse ci-dessous</span></p>
               </div>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2.5 text-xs">
-            <button type="button" data-rate="again" class="btn-fc-rate py-2.5 rounded-lg border border-burgundy/40 bg-burgundy-pale/45 text-burgundy font-medium hover:bg-burgundy hover:text-white transition">À revoir (1)<span id="lbl-int-again" class="block font-mono text-[9.5px] opacity-80">séance</span></button>
-            <button type="button" data-rate="hard" class="btn-fc-rate py-2.5 rounded-lg border border-gold/40 bg-gold-pale/55 text-gold font-medium hover:bg-gold hover:text-white transition">Hésitant (2)<span id="lbl-int-hard" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
-            <button type="button" data-rate="master" class="btn-fc-rate py-2.5 rounded-lg border border-oxford/40 bg-oxford-pale/55 text-oxford font-medium hover:bg-oxford hover:text-white transition">Maîtrisé (3)<span id="lbl-int-master" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
+            <button type="button" data-rate="again" class="btn-fc-rate py-2.5 rounded-lg border border-burgundy/40 bg-burgundy-pale/45 text-burgundy font-medium hover:bg-burgundy hover:text-white transition">À revoir<span class="lex-desktop-hint"> (1)</span><span id="lbl-int-again" class="block font-mono text-[9.5px] opacity-80">séance</span></button>
+            <button type="button" data-rate="hard" class="btn-fc-rate py-2.5 rounded-lg border border-gold/40 bg-gold-pale/55 text-gold font-medium hover:bg-gold hover:text-white transition">Hésitant<span class="lex-desktop-hint"> (2)</span><span id="lbl-int-hard" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
+            <button type="button" data-rate="master" class="btn-fc-rate py-2.5 rounded-lg border border-oxford/40 bg-oxford-pale/55 text-oxford font-medium hover:bg-oxford hover:text-white transition">Maîtrisé<span class="lex-desktop-hint"> (3)</span><span id="lbl-int-master" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
           </div>
           <div class="flex justify-between text-xs">
             <button type="button" id="btn-fc-prev" class="px-4 py-2 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="left">← Précédente</button>

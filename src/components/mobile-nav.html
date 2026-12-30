@@ -1,10 +1,8 @@
-  <!-- NAVIGATION MOBILE -->
-  <nav id="mob-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-surface/95 backdrop-blur border-t border-hairline grid grid-cols-6 text-[9.5px] font-medium">
-    <button type="button" data-view="dashboard" aria-current="page" class="mob-btn is-active flex flex-col items-center justify-center gap-0.5"><span class="px-icon" data-pixel="home" aria-hidden="true"></span><span>Accueil</span></button>
-    <button type="button" data-view="coach" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="path" aria-hidden="true"></span><span>Parcours</span></button>
-    <button type="button" data-view="moocs" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>MOOCs</span></button>
-    <button type="button" data-view="flashcards" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span>Fiches</span></button>
-    <button type="button" data-view="watch" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="news" aria-hidden="true"></span><span>Veille</span></button>
-    <button type="button" id="btn-mob-more" class="flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="menu" aria-hidden="true"></span><span>Plus</span></button>
+  <!-- Navigation rapide au pouce -->
+  <nav id="mob-nav" aria-label="Navigation mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-hairline grid grid-cols-5 font-medium">
+    <button type="button" data-view="dashboard" aria-current="page" class="mob-btn is-active"><span class="px-icon" data-pixel="home" aria-hidden="true"></span><span>Accueil</span></button>
+    <button type="button" data-view="coach" class="mob-btn text-muted"><span class="px-icon" data-pixel="path" aria-hidden="true"></span><span>Parcours</span></button>
+    <button type="button" data-view="english" class="mob-btn text-muted"><span class="px-icon" data-pixel="english" aria-hidden="true"></span><span>Anglais</span></button>
+    <button type="button" data-view="flashcards" class="mob-btn text-muted"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span>Réviser</span></button>
+    <button type="button" id="btn-mob-more" aria-label="Menu des sections" aria-expanded="false" aria-controls="mob-drawer" class="text-muted"><span class="px-icon" data-pixel="menu" aria-hidden="true"></span><span>Menu</span></button>
   </nav>
-

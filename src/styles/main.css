@@ -1564,3 +1564,257 @@ button:focus-visible,#fc-scene:focus-visible{outline:2px solid var(--accent);out
 @media(max-width:540px){.doc-masthead,.doc-reader-header{grid-template-columns:minmax(0,1fr)}.doc-masthead figure{min-height:155px;max-height:175px}.doc-masthead-copy{padding:20px 16px}.doc-masthead h1{font-size:3.2rem}.doc-grid{grid-template-columns:minmax(0,1fr);gap:13px}.doc-card-image{aspect-ratio:2.4}.doc-card h2{font-size:1.6rem}.doc-reader-header figure{min-height:125px;max-height:145px}.doc-reading-layout{margin-top:15px}.doc-passage,.doc-task{padding:13px}.doc-passage>p{font-size:19px}.doc-passage>blockquote{font-size:24px}.doc-filters{gap:9px}.doc-import-row{grid-template-columns:1fr}.doc-categories button,.doc-button,.doc-primary,.doc-icon-button{min-height:40px}.doc-reader-toolbar>div{width:100%;gap:5px}.doc-reading-key{font-size:10px}.doc-aside{padding-right:0}}
 @media(prefers-reduced-motion:reduce){.doc-card,.doc-card-image img{transition:none!important}.doc-card-image:hover img{transform:none}}
 #library-notification:not([hidden]){padding:10px;border:1px solid var(--burgundy);color:var(--burgundy);font-size:12px;margin-bottom:12px}
+
+/* ─── Mobile edition : same editorial identity, a real study workspace ───
+   Normal responsive rules and their wide-viewport mirrors are built by
+   scripts/viewport-media.mjs. A fallback is used only on a touch device
+   whose browser reports an abnormally wide layout viewport. */
+html[data-lex-scaled]{zoom:var(--lex-zoom,1)}
+html[data-lex-scaled] body{min-height:var(--lex-screen-height,100dvh)}
+.lex-study-contents{min-width:0}
+.lex-study-contents>summary,.lex-touch-hint{display:none}
+.lex-study-contents[open]>.academy-notebook,.lex-study-contents[open]>.doc-notebook{min-width:0}
+.lex-mob-menu-head,.lex-mob-menu-group,.lex-mobile-sync{min-width:0}
+.lex-menu-open{overflow:hidden;overscroll-behavior:none}
+@media(max-width:899px){
+ html{scroll-padding-top:calc(76px + env(safe-area-inset-top));scroll-padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+ body{flex-direction:column!important;font-size:16px;line-height:1.55;min-height:var(--lex-screen-height,100dvh);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #lex-sidebar{display:none!important}
+ #lex-main-wrapper{width:100%;min-width:0}
+ #lex-global-header{height:auto;min-height:60px;padding:env(safe-area-inset-top) max(13px,env(safe-area-inset-right)) 0 max(13px,env(safe-area-inset-left));background:var(--paper);gap:7px;box-shadow:none}
+ #lex-global-header>div{gap:3px;min-width:0}
+ #lex-global-header>div:first-child{flex:1}
+ #lex-global-header>div:last-child{flex-shrink:0}
+ #lex-global-header #lex-breadcrumb,#lex-global-header .lex-reading-desktop{display:none!important}
+ #lex-global-header .lex-mobile-brand{display:inline-flex!important;min-height:50px;align-items:center;font-size:25px!important;white-space:nowrap;letter-spacing:-.055em;padding:0 6px 0 0;margin:0}
+ #lex-global-header button:not(.lex-mobile-brand){min-width:44px;min-height:48px;padding:7px 8px;justify-content:center}
+ #lex-global-header #btn-hdr-search>span:not(.px-icon),#lex-global-header #btn-hdr-search kbd,#lex-global-header #btn-hdr-podcast>span:not(.px-icon){display:none!important}
+ #lex-global-header .px-icon{width:18px;height:18px;flex-shrink:0}
+ #lex-global-header #hdr-focus-pill,#lex-global-header #hdr-timer-pill{display:none!important}
+ #hdr-accent-lbl{font-size:12px}
+ #main-content{padding:18px max(16px,env(safe-area-inset-right)) calc(106px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:760px;min-width:0}
+ #mob-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));height:calc(68px + env(safe-area-inset-bottom));padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));background:var(--surface);border-top:1px solid var(--hairline);box-shadow:0 -3px 15px rgb(var(--ink-rgb)/.045)}
+ #mob-nav button{min-width:0;min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;position:relative;font-size:11.5px;line-height:1.1;border-top:2px solid transparent;color:var(--muted);touch-action:manipulation}
+ #mob-nav .px-icon{width:21px;height:21px;flex-shrink:0}
+ #mob-nav .mob-btn.is-active,#mob-nav #btn-mob-more.is-current{color:var(--accent);border-top-color:var(--accent);background:var(--accent-pale);font-weight:600}
+ #mob-drawer:not(.hidden){display:flex!important}
+ #mob-drawer{background:rgb(18 22 26 / .51);overscroll-behavior:contain}
+ #mob-drawer .lex-mobile-sheet{max-height:calc(var(--lex-screen-height,100dvh) - max(14px,env(safe-area-inset-top)));padding:0 max(18px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain;border-radius:12px 12px 0 0;background:var(--surface);max-width:640px;margin:auto auto 0}
+ .lex-mob-menu-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0 12px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--lex-rule);z-index:2}
+ .lex-menu-brand{font:500 19px/1.1 var(--lex-serif);letter-spacing:-.045em}.lex-menu-brand span{color:var(--accent);font-style:italic}
+ .lex-mob-menu-head h2{font:500 25px/1.12 var(--lex-serif);margin:7px 0 0}
+ .lex-mob-close{display:grid;place-items:center;min-height:48px;min-width:48px;border:1px solid var(--hairline);color:var(--accent)}
+ .lex-mob-close .px-icon{width:17px;height:17px}
+ .lex-mob-menu-group{margin-top:16px}
+ .lex-mob-menu-group h3{font:500 12px/1.4 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 7px}
+ .lex-mob-menu-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .mob-drawer-btn{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px 8px;border:1px solid var(--hairline);background:var(--paper);font-size:14px;line-height:1.3;text-align:left;overflow-wrap:anywhere;min-width:0}
+ .mob-drawer-btn .px-icon{width:18px;height:18px;flex-shrink:0}
+ .mob-drawer-btn[aria-current=page]{border-color:var(--accent);color:var(--accent);background:var(--accent-pale);box-shadow:inset 3px 0 var(--accent)}
+ .lex-mobile-sync{font:12px/1.5 'IBM Plex Mono',monospace;color:var(--muted);margin:18px 0 0}
+ body.lex-reading #mob-nav{display:none!important}
+ body.lex-reading #main-content{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+ .lex-mobile-breadcrumb:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;line-height:1.4;margin:0 0 15px}
+ .lex-mobile-breadcrumb>button:first-child{min-height:44px;padding:7px 0}
+ .lex-mobile-breadcrumb .lex-reading-toggle{font-size:12px;min-height:44px;padding:8px 10px}
+ .lex-desktop-hint{display:none!important}.lex-touch-hint{display:inline}
+ /* Common controls: visible language, larger touch targets, iOS-friendly form text. */
+ #main-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),textarea,select),
+ :is(#modal-profile,#modal-diag,#modal-search,#modal-chrono,#podcast-bar) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){font-size:16px!important;min-height:44px;max-width:100%;min-width:0}
+ #main-content :is(textarea,input,select){scroll-margin-block:82px 115px}
+ #main-content textarea{line-height:1.6}
+ #main-content :is(input[type=checkbox],input[type=radio]),:is(#modal-profile,#modal-diag) :is(input[type=checkbox],input[type=radio]){width:19px;height:19px;flex-shrink:0;accent-color:var(--accent)}
+ #main-content button:not(.academy-card-image):not(.lex-plate):not(.doc-card-image),#main-content summary,
+ :is(#modal-profile,#modal-diag,#modal-search,#modal-chrono,#podcast-bar) button{min-height:44px;touch-action:manipulation}
+ #main-content button:disabled{cursor:default}
+ #main-content button,#main-content a,#main-content label,#main-content p,#main-content h1,#main-content h2,#main-content h3,#main-content h4{overflow-wrap:anywhere}
+ #main-content .text-xs{font-size:14px;line-height:1.5}
+ #main-content .text-sm{font-size:15px;line-height:1.6}
+ #main-content .text-\[9px\],#main-content .text-\[9\.5px\],#main-content .text-\[10px\],#main-content .text-\[11px\]{font-size:12px;line-height:1.45}
+ #main-content .font-mono{letter-spacing:.015em}
+ #main-content :is(.view-section,.academy-main,.english-main,.oral-activity-workspace,.doc-reading-main,.sim-sheet,.coach-panel,.ped-panel){min-width:0;max-width:100%}
+ #main-content :is(img,video,audio,canvas,svg){max-width:100%}
+ #main-content :is(.overflow-x-auto,.english-table-wrap,.ped-table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+ #main-content table{font-size:14px}
+ #main-content :is(.extab-btn,.ctab-btn,.reftab-btn,.culttab-btn,.rwd-tab-btn,.lb-tab-btn,.ped-tabs button,.academy-tabs button,.oral-tabs button){font-size:14px;line-height:1.3;padding:10px 12px;white-space:normal}
+ #main-content :is(.academy-primary,.english-primary,.oral-primary,.doc-primary,.coach-primary,.ped-btn-primary,.watch-primary,.sim-primary,.editorial-primary){font-size:15px;min-height:48px;line-height:1.35}
+ #main-content :is(.academy-button,.oral-button,.doc-button,.coach-secondary,.ped-btn,.sim-secondary,.watch-secondary,.watch-action){font-size:14px;line-height:1.35}
+ #main-content :is(.academy-meta,.oral-kicker,.doc-reader-meta,.sim-kicker,.section-eyebrow,.academy-status,.english-lesson-status,.oral-card-meta,.doc-small){font-size:12px;line-height:1.5}
+ #main-content :is(.academy-quiet,.academy-card-intro,.english-rule p,.english-feedback,.oral-card-text small,.oral-voice-status,.oral-status,.oral-lesson-paper p,.doc-card-intro,.doc-task p,.sim-brief p,.watch-article-summary){font-size:15px;line-height:1.6}
+ #main-content :is(.academy-reader,.english-reader,.oral-study-layout,.doc-reading-layout,.sim-workbench,.coach-session-layout){scroll-margin-top:80px}
+ /* Home: keep first session actionable, then editorial image and summaries. */
+ .lex-home{gap:23px}
+ .lex-home-heading{display:block;padding-bottom:12px}
+ .lex-home-heading h1{font-size:27px;line-height:1.15}
+ .lex-home-heading #dash-home-subtitle{display:block;font-size:12px;margin:6px 0 0}
+ .lex-hero{display:flex;flex-direction:column;gap:17px;min-height:0}
+ .lex-hero-copy{width:100%;padding:0;display:block}
+ .lex-hero-label{font-size:12px;margin-bottom:12px}
+ .lex-hero h2{font-size:clamp(36px,8vw,48px);line-height:1.02;max-width:15ch;margin-bottom:12px}
+ .lex-hero #dash-hero-intro{font-size:16px;line-height:1.55;margin-bottom:17px}
+ .lex-welcome{padding-top:13px}
+ .lex-welcome-top{font-size:12px}
+ .lex-welcome legend{font-size:15px;line-height:1.45}
+ .lex-level-options,.lex-duration-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .lex-welcome label>span{font-size:17px;min-height:58px;padding:8px 11px}
+ .lex-welcome label>span small{font-size:13px;line-height:1.4}
+ .lex-unknown-option>span{min-height:50px!important;flex-wrap:wrap}
+ .lex-welcome-actions,.lex-session-actions{gap:6px;display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ .lex-bright{width:100%;font-size:16px;min-height:50px}
+ .lex-hero-link,.lex-outline,.lex-text-action,.lex-secondary-hero{font-size:14px;min-height:44px;justify-content:center}
+ .lex-welcome-note,.lex-reco{font-size:13px;line-height:1.5}
+ .lex-hero-art{min-height:150px;height:clamp(150px,38vw,220px);max-height:220px}
+ .lex-home-main{grid-template-columns:minmax(0,1fr);gap:19px}
+ .lex-learning-summary{border-left:0;border-top:1px solid var(--lex-rule);padding:17px 0 0}
+ .lex-section-title{font-size:27px}
+ .lex-section-caption,.lex-summary-note,.lex-learning-metrics span,.lex-home .shortcut-card small{font-size:13px}
+ .lex-home .shortcut-card{min-height:69px;padding:13px 0}
+ .lex-home .shortcut-card strong{font-size:23px}
+ .lex-home .dash-brief-grid{grid-template-columns:1fr;gap:0}
+ .lex-home .dash-brief-title{font-size:23px}
+ .lex-career-link{flex-wrap:wrap}
+ /* Study menus collapse above content on phones and tablets. */
+ .lex-study-contents>summary{display:flex;align-items:center;gap:11px;width:100%;padding:12px 10px;border:1px solid var(--hairline);background:var(--surface);font-size:15px;font-weight:600;cursor:pointer;list-style:none;color:var(--accent)}
+ .lex-study-contents>summary::-webkit-details-marker{display:none}
+ .lex-study-contents>summary::after{content:"+";font:500 21px/1 var(--lex-serif);margin-left:auto;flex-shrink:0}
+ .lex-study-contents[open]>summary::after{content:"−"}
+ .lex-study-contents>summary small{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.4;margin-top:3px}
+ .lex-study-contents>summary .px-icon{width:19px;height:19px;flex-shrink:0}
+ .lex-study-contents[open]>summary{margin-bottom:8px}
+ .academy-layout,.english-reader,.oral-study-layout,.doc-reading-layout,.sim-workbench{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .academy-aside,.english-lesson-nav,.doc-aside{position:static;top:auto;border:0;padding:0;max-height:none;overflow:visible}
+ .academy-aside nav{grid-template-columns:minmax(0,1fr)}
+ .academy-aside nav>.academy-meta{display:none}
+ .academy-chapter-link{font-size:14px;min-height:48px}
+ .academy-progress,.english-meter{max-width:none;margin:8px 0 0}
+ .academy-hero,.english-reader-hero,.oral-hero,.doc-reader-header{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .academy-hero h2,.english-reader-hero h1{font-size:clamp(32px,7vw,46px);line-height:1.05}
+ .academy-hero-copy>p:not(.academy-meta),.english-reader-hero>div>p:not(.academy-meta){font-size:16px;line-height:1.55}
+ .academy-figure img,.english-reader-hero figure img{width:100%;max-height:210px;object-fit:cover}
+ .academy-reader-top{flex-wrap:wrap;gap:5px}
+ .academy-prose{font-size:20px;line-height:1.65}
+ .academy-lesson-heading h3,.english-main h2{font-size:28px;line-height:1.13}
+ .academy-option{font-size:16px;line-height:1.5;padding:13px 12px;min-height:52px!important}
+ .academy-question legend{font-size:21px;line-height:1.4}
+ .academy-feedback,.academy-practice>p,.academy-notes label{font-size:15px;line-height:1.6}
+ .academy-order li{grid-template-columns:19px minmax(0,1fr) auto;gap:7px;font-size:14px}
+ .academy-order-actions .academy-button{min-width:44px;padding:6px}
+ .academy-page-turn,.english-page-turn{display:flex;flex-wrap:wrap;gap:8px}
+ .academy-page-turn>*:not(span),.english-page-turn>*:not(span){flex:1 1 155px;justify-content:center}
+ .english-lesson-nav nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .english-lesson-nav a{display:flex;align-items:center;min-height:44px;border:1px solid var(--hairline);padding:8px;font-size:14px;text-decoration:none}
+ .english-main section[id]{scroll-margin-top:80px}
+ .english-rule p,.english-feedback{font-size:16px;line-height:1.62}
+ .english-example p{font-size:21px;line-height:1.45}.english-example small{font-size:14px}
+ .english-response{flex-wrap:wrap}.english-response input{flex-basis:100%}.english-response button{width:100%}
+ .english-table-wrap{overflow-x:auto}.english-reference-table{min-width:420px}.english-reference-table th,.english-reference-table td{padding:9px 10px}
+ .english-lesson-link{padding:13px 6px;min-height:66px}.english-lesson-link strong{font-size:17px}.english-lesson-link small{font-size:13px;line-height:1.4}
+ .english-lesson-status{max-width:100px}
+ /* Audio: no long row of tiny choices; ensure controls and answers fit. */
+ .oral-hero-copy{padding:19px 16px}.oral-hero h2{font-size:43px;line-height:1.02}.oral-hero-copy>p:not(.oral-kicker){font-size:16px}
+ .oral-hero figure{min-height:145px;max-height:180px}
+ .oral-level-bar{align-items:flex-start;flex-wrap:wrap}.oral-levels button{min-width:48px;font-size:15px}
+ .oral-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .oral-tabs button{text-align:center;border:1px solid var(--hairline);padding:9px;min-height:46px}
+ .oral-course-list{grid-template-columns:minmax(0,1fr);gap:0}
+ .oral-activity-card{padding:12px;min-height:68px}.oral-card-text strong{font-size:20px}.oral-card-text small{font-size:14px}
+ .oral-activity-card img{display:block;width:60px;height:60px}
+ .oral-audio-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(68px,100px);gap:10px}
+ .oral-audio-controls label:first-child{max-width:100%;min-width:0;display:grid}
+ .oral-audio-controls label{font-size:13px}.oral-audio-controls p{grid-column:1/-1}
+ .oral-audio-controls select{width:100%;max-width:100%}
+ .oral-exercise-head h3{font-size:29px;line-height:1.13}
+ .oral-exercise-head p{font-size:15px}
+ .oral-player-buttons{gap:8px}.oral-player-buttons button{flex:1 1 120px}
+ .oral-player-buttons .oral-primary{flex:1 1 100%}
+ .oral-answer{font-size:16px;padding:12px;min-height:50px}
+ .oral-question legend{font-size:20px;line-height:1.35}
+ .oral-question-form>.oral-primary{width:100%;justify-self:stretch}
+ .oral-segment{font-size:15px;line-height:1.5}
+ .oral-phoneme-grid{grid-template-columns:repeat(auto-fit,minmax(61px,1fr))}
+ .oral-phoneme-grid button{min-height:62px}
+ .oral-atlas-layout{grid-template-columns:minmax(0,1fr)}
+ .oral-accent-list{grid-template-columns:minmax(0,1fr)}
+ .oral-accent-card{gap:10px}
+ /* Revision, practical case and news. */
+ #fc-scene{height:clamp(265px,44vh,340px)}
+ #fc-scene .fc-face{padding:17px}
+ #fc-front-text,#fc-back-text{font-size:clamp(24px,6.6vw,32px);line-height:1.2}
+ #fc-back-ex{font-size:15px}
+ .btn-fc-rate{min-height:58px!important;padding:9px 4px;font-size:14px;line-height:1.3}
+ #fc-deck{max-width:100%}
+ .sim-frieze{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-frieze li{flex-direction:row;padding:10px 6px;font-size:13px}.sim-frieze strong,.sim-frieze small{font-size:12px}
+ .sim-doc-list{grid-template-columns:minmax(0,1fr)}.sim-doc-btn{min-height:56px}.sim-doc-btn strong{font-size:14px}
+ .sim-inbox p[lang=en],.doc-passage>p{font-size:20px;line-height:1.55}
+ .doc-aside>.lex-study-contents[open]>.doc-notebook{margin-bottom:12px}
+ .doc-passage,.doc-task,.sim-sheet{padding:14px}
+ .doc-reading-key{font-size:12px;flex-wrap:wrap}
+ .watch-leads,.watch-newsroom .watch-side{grid-template-columns:1fr}
+ .watch-article h3{font-size:23px;line-height:1.25}
+ .watch-article button{min-height:44px}
+ /* Overlays and player respect the keyboard/safe area, not desktop vh. */
+ :is(#modal-profile,#modal-diag,#modal-chrono,#modal-search){padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));align-items:flex-start;overflow:auto;overscroll-behavior:contain}
+ :is(#modal-profile,#modal-diag,#modal-chrono,#modal-search)>div{max-height:calc(var(--lex-screen-height,100dvh) - 25px - env(safe-area-inset-bottom));overflow-y:auto;padding:16px;font-size:15px;max-width:100%;min-width:0}
+ #modal-profile label,#modal-profile .font-mono,#modal-diag .font-mono,#modal-diag .text-xs,#modal-search .text-xs,#sr-results{font-size:14px;line-height:1.45}
+ #modal-profile :is(.text-\[9\.5px\],.text-\[10px\],.text-\[11px\]),#modal-diag :is(.text-\[10px\],.text-\[11px\]){font-size:12px}
+ #diag-body{font-size:16px;line-height:1.55}
+ #modal-search{padding-top:calc(10px + env(safe-area-inset-top))}#sr-input{min-width:0}#sr-results{max-height:calc(var(--lex-screen-height,100dvh) - 180px);overflow-y:auto}#sr-results button{padding:12px}
+ #podcast-bar:not(.hidden){left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));width:auto;max-width:none;padding:11px;border-radius:5px;font-size:13px;z-index:41}
+ #podcast-bar #pod-title{font-size:16px;white-space:normal;overflow-wrap:anywhere}
+ #podcast-bar>div:first-child{flex-wrap:wrap;align-items:center}
+ #podcast-bar #pod-source{max-width:175px}
+ #podcast-bar #pod-status{font-size:12px;max-width:85px}
+ #podcast-bar button{min-width:44px;min-height:44px;font-size:14px}
+ body.lex-reading #podcast-bar:not(.hidden){bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+ #main-content{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ .academy-index,.doc-grid,.sim-case-grid,.curriculum-map-grid,.curriculum-recommendations,.curriculum-reports,.ped-skills,.ped-errors-grid{grid-template-columns:minmax(0,1fr)}
+ .academy-card-image,.doc-card-image,.sim-case-card figure{aspect-ratio:2/1}
+ .academy-card h2,.doc-card h2,.sim-case-card h2{font-size:26px;line-height:1.12}
+ .academy-card-intro,.doc-card-intro{font-size:15px;line-height:1.6}
+ .oral-hero h2{font-size:40px}
+ .oral-audio-controls{grid-template-columns:minmax(0,1fr) 80px}
+ #main-content .curriculum-recommendations article{grid-template-columns:1fr}
+ #main-content .curriculum-recommendations article>img{width:100%;height:auto;aspect-ratio:2.4;object-fit:cover}
+ .sim-index-hero,.sim-case-header,.doc-masthead,.watch-masthead{grid-template-columns:minmax(0,1fr)!important}
+ .sim-index-copy h1,.doc-masthead h1,.watch-masthead-copy h1{font-size:clamp(34px,8.5vw,47px)!important;line-height:1.04}
+ #main-content .watch-input-row{grid-template-columns:minmax(0,1fr)}
+ #main-content .watch-input-row>*{grid-column:auto}
+ .watch-main-filters,.doc-filters,.watch-advanced-grid{grid-template-columns:minmax(0,1fr)}
+ .watch-main-filters>label:first-child{grid-column:auto}
+ .lex-mobile-breadcrumb .lex-reading-toggle{margin-left:auto}
+}
+@media(max-width:360px){
+ #lex-global-header .lex-mobile-brand{font-size:22px!important}
+ #lex-global-header button:not(.lex-mobile-brand){min-width:43px;padding:6px}
+ #mob-nav button{font-size:10.5px}
+ .lex-mob-menu-group>div{grid-template-columns:minmax(0,1fr)}
+ .lex-hero h2{font-size:38px}
+ .oral-audio-controls{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.lex-mobile-sheet,.lex-study-contents{animation:none!important;transition:none!important}}
+@media(max-width:899px){
+ .lex-welcome input[type=radio]{width:1px!important;height:1px!important;opacity:0}
+ .lex-home .lex-welcome[hidden],.lex-home .lex-session-actions[hidden]{display:none!important}
+}
+.doc-aside .doc-notebook{margin-bottom:12px}
+.lex-release{display:none}
+@media(max-width:899px){
+ body.lex-reading .lex-mobile-breadcrumb{top:calc(60px + env(safe-area-inset-top));padding:5px 0}
+ .lex-release{display:block;color:var(--muted);font:500 11px/1.5 'IBM Plex Mono',monospace;margin:15px 0 0}
+ .lex-mobile-sync{margin:4px 0 0}
+ #lex-global-header:has(#hdr-timer-pill.lex-timer-active){padding-bottom:24px}
+ #lex-global-header #hdr-timer-pill.lex-timer-active{display:inline-flex!important;position:absolute;bottom:2px;right:max(12px,env(safe-area-inset-right));font-size:12px}
+ #main-content .academy-sources li a,#main-content .english-sources li a{display:block;min-height:44px;padding:8px 0;overflow-wrap:anywhere}
+ #main-content .doc-dialog,#main-content .watch-dialog{max-width:calc(100% - 24px);max-height:calc(var(--lex-screen-height,100dvh) - 24px);padding:16px}
+ #main-content .doc-glossary li button,#main-content .doc-glossary li span{font-size:15px;line-height:1.55}
+ #main-content .fc-back{overflow-y:auto}
+ html[data-lex-keyboard] #mob-nav,html[data-lex-keyboard] #podcast-bar{display:none!important}
+ html[data-lex-keyboard] #main-content{padding-bottom:35px}
+}
+@media print{
+ html[data-lex-scaled]{zoom:1!important}
+ #mob-nav,#mob-drawer,#podcast-bar,#lex-global-header,.lex-mobile-breadcrumb,.lex-study-contents>summary{display:none!important}
+ #main-content{padding:0!important;max-width:none!important}
+}

@@ -13,12 +13,12 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-SSrhDtAv.js"></script>
+  <script type="module" crossorigin src="./assets/index-BxJ0TdrH.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-kLqF4Us1.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CSqVCXHr.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DZCave-S.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -83,7 +83,7 @@
 
 
   <!-- MAIN WRAPPER -->
-  <div class="flex-1 flex flex-col min-w-0">
+  <div id="lex-main-wrapper" class="flex-1 flex flex-col min-w-0">
     <!-- HEADER -->
       <header id="lex-global-header" class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-paper/95 backdrop-blur border-b border-hairline flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
@@ -877,7 +877,7 @@
               <div class="fc-face fc-front bg-surface border border-hairline rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span id="fc-front-tag" class="font-mono text-[10px] uppercase text-oxford font-semibold">M&amp;A</span><button type="button" id="btn-fc-tts" class="p-1.5 rounded border border-hairline hover:border-oxford text-muted hover:text-oxford" title="Écouter" data-pixel="audio"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 4a4.5 4.5 0 010 6"/></svg></button></div>
                 <p id="fc-front-text" class="font-serif text-3xl text-center font-medium px-2"></p>
-                <p class="font-mono text-[9.5px] uppercase text-center text-muted tracking-wider">Cliquez ou Espace pour retourner</p>
+                <p class="font-mono text-[9.5px] uppercase text-center text-muted tracking-wider"><span class="lex-desktop-hint">Cliquez ou Espace pour retourner</span><span class="lex-touch-hint">Touchez pour retourner</span></p>
               </div>
               <div inert aria-hidden="true" class="fc-face fc-back bg-surface border border-oxford/40 rounded-xl p-6 card-paper flex flex-col justify-between">
                 <div class="flex justify-between items-center"><span class="font-mono text-[10px] uppercase text-gold font-semibold">Réponse &amp; usage</span><span id="fc-ef" class="font-mono text-[10px] text-muted">EF 2.50</span></div>
@@ -885,14 +885,14 @@
                   <p id="fc-back-text" class="font-serif text-2xl sm:text-3xl font-medium text-oxford"></p>
                   <p id="fc-back-ex" class="text-xs italic text-muted leading-relaxed"></p>
                 </div>
-                <p class="font-mono text-[9.5px] uppercase text-center text-muted">Raccourcis clavier : 1 · 2 · 3</p>
+                <p class="font-mono text-[9.5px] uppercase text-center text-muted"><span class="lex-desktop-hint">Raccourcis clavier : 1 · 2 · 3</span><span class="lex-touch-hint">Choisissez une réponse ci-dessous</span></p>
               </div>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2.5 text-xs">
-            <button type="button" data-rate="again" class="btn-fc-rate py-2.5 rounded-lg border border-burgundy/40 bg-burgundy-pale/45 text-burgundy font-medium hover:bg-burgundy hover:text-white transition">À revoir (1)<span id="lbl-int-again" class="block font-mono text-[9.5px] opacity-80">séance</span></button>
-            <button type="button" data-rate="hard" class="btn-fc-rate py-2.5 rounded-lg border border-gold/40 bg-gold-pale/55 text-gold font-medium hover:bg-gold hover:text-white transition">Hésitant (2)<span id="lbl-int-hard" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
-            <button type="button" data-rate="master" class="btn-fc-rate py-2.5 rounded-lg border border-oxford/40 bg-oxford-pale/55 text-oxford font-medium hover:bg-oxford hover:text-white transition">Maîtrisé (3)<span id="lbl-int-master" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
+            <button type="button" data-rate="again" class="btn-fc-rate py-2.5 rounded-lg border border-burgundy/40 bg-burgundy-pale/45 text-burgundy font-medium hover:bg-burgundy hover:text-white transition">À revoir<span class="lex-desktop-hint"> (1)</span><span id="lbl-int-again" class="block font-mono text-[9.5px] opacity-80">séance</span></button>
+            <button type="button" data-rate="hard" class="btn-fc-rate py-2.5 rounded-lg border border-gold/40 bg-gold-pale/55 text-gold font-medium hover:bg-gold hover:text-white transition">Hésitant<span class="lex-desktop-hint"> (2)</span><span id="lbl-int-hard" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
+            <button type="button" data-rate="master" class="btn-fc-rate py-2.5 rounded-lg border border-oxford/40 bg-oxford-pale/55 text-oxford font-medium hover:bg-oxford hover:text-white transition">Maîtrisé<span class="lex-desktop-hint"> (3)</span><span id="lbl-int-master" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>
           </div>
           <div class="flex justify-between text-xs">
             <button type="button" id="btn-fc-prev" class="px-4 py-2 rounded border border-hairline bg-surface hover:border-oxford" data-pixel="left">← Précédente</button>
@@ -1161,42 +1161,48 @@
     </main>
   </div>
 
-    <!-- NAVIGATION MOBILE -->
-  <nav id="mob-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-surface/95 backdrop-blur border-t border-hairline grid grid-cols-6 text-[9.5px] font-medium">
-    <button type="button" data-view="dashboard" aria-current="page" class="mob-btn is-active flex flex-col items-center justify-center gap-0.5"><span class="px-icon" data-pixel="home" aria-hidden="true"></span><span>Accueil</span></button>
-    <button type="button" data-view="coach" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="path" aria-hidden="true"></span><span>Parcours</span></button>
-    <button type="button" data-view="moocs" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>MOOCs</span></button>
-    <button type="button" data-view="flashcards" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span>Fiches</span></button>
-    <button type="button" data-view="watch" class="mob-btn flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="news" aria-hidden="true"></span><span>Veille</span></button>
-    <button type="button" id="btn-mob-more" class="flex flex-col items-center justify-center gap-0.5 text-muted"><span class="px-icon" data-pixel="menu" aria-hidden="true"></span><span>Plus</span></button>
+    <!-- Navigation rapide au pouce -->
+  <nav id="mob-nav" aria-label="Navigation mobile" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-hairline grid grid-cols-5 font-medium">
+    <button type="button" data-view="dashboard" aria-current="page" class="mob-btn is-active"><span class="px-icon" data-pixel="home" aria-hidden="true"></span><span>Accueil</span></button>
+    <button type="button" data-view="coach" class="mob-btn text-muted"><span class="px-icon" data-pixel="path" aria-hidden="true"></span><span>Parcours</span></button>
+    <button type="button" data-view="english" class="mob-btn text-muted"><span class="px-icon" data-pixel="english" aria-hidden="true"></span><span>Anglais</span></button>
+    <button type="button" data-view="flashcards" class="mob-btn text-muted"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span>Réviser</span></button>
+    <button type="button" id="btn-mob-more" aria-label="Menu des sections" aria-expanded="false" aria-controls="mob-drawer" class="text-muted"><span class="px-icon" data-pixel="menu" aria-hidden="true"></span><span>Menu</span></button>
   </nav>
 
-
-    <!-- TIROIR MOBILE « PLUS » -->
-  <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end">
-    <div class="lex-mobile-sheet w-full bg-surface rounded-t-2xl border-t border-hairline p-5 space-y-3">
-      <div class="flex justify-between items-center"><p class="font-serif text-lg font-medium">Toutes les sections</p><button type="button" id="btn-mob-close" class="px-2 py-1 text-muted">✕</button></div>
-      <div class="grid grid-cols-2 gap-2 text-xs">
-        <button type="button" data-view="coach" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium"><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Parcours personnalisé</button>
-        <button type="button" data-view="pedagogy" class="mob-drawer-btn p-2.5 rounded border border-oxford text-left text-oxford font-medium"><span class="px-icon" data-pixel="progress" aria-hidden="true"></span>Bilan &amp; progrès</button>
-        <button type="button" data-view="rewards" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="medal" aria-hidden="true"></span>Carrière &amp; récompenses</button>
-        <button type="button" data-view="exercises" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span>Entraînement</button>
-        <button type="button" data-view="foundations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Socle A2 → B1</button>
-        <button type="button" data-view="english" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="english" aria-hidden="true"></span>Anglais général · A2–C1</button>
-        <button type="button" data-view="culture" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="court" aria-hidden="true"></span>Culture &amp; Histoire</button>
-        <button type="button" data-view="library" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span>Bibliothèque documentaire</button>
-        <button type="button" data-view="reference" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span>Mémento &amp; Modèles</button>
-        <button type="button" data-view="conversation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span>Laboratoire oral</button>
-        <button type="button" data-view="simulations" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="briefcase" aria-hidden="true"></span>Dossiers immersifs</button>
-        <button type="button" data-view="dictation" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span>Dictées audio</button>
-        <button type="button" data-view="errors" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="errors" aria-hidden="true"></span>Carnet d’erreurs</button>
-        <button type="button" data-view="leaderboard" class="mob-drawer-btn p-2.5 rounded border border-hairline text-left"><span class="px-icon" data-pixel="trophy" aria-hidden="true"></span>Classement &amp; Duo</button>
-        <button type="button" id="btn-mob-profile" class="p-2.5 rounded border border-oxford/30 text-oxford text-left font-medium"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
-      </div>
-      <p data-lex-sync role="status" aria-live="polite" class="mt-3 font-mono text-[10px] text-muted">Sauvegarde locale active</p>
+    <div id="mob-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-black/50 flex items-end" role="dialog" aria-modal="true" aria-labelledby="mob-menu-title">
+    <div class="lex-mobile-sheet w-full bg-surface border-t border-hairline">
+      <div class="lex-mob-menu-head"><div><p class="lex-menu-brand">Lex<span>Ascend</span></p><h2 id="mob-menu-title">Votre espace d’étude</h2></div><button type="button" id="btn-mob-close" aria-label="Fermer le menu" class="lex-mob-close"><span class="px-icon" data-pixel="close" aria-hidden="true"></span></button></div>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-study"><h3 id="mob-menu-study">Parcours &amp; anglais</h3><div>
+        <button type="button" data-view="dashboard" aria-current="page" class="mob-drawer-btn"><span class="px-icon" data-pixel="home" aria-hidden="true"></span>Accueil</button>
+        <button type="button" data-view="coach" class="mob-drawer-btn"><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Mon parcours</button>
+        <button type="button" data-view="english" class="mob-drawer-btn"><span class="px-icon" data-pixel="english" aria-hidden="true"></span>Anglais A2–C1</button>
+        <button type="button" data-view="pedagogy" class="mob-drawer-btn"><span class="px-icon" data-pixel="progress" aria-hidden="true"></span>Bilan &amp; progrès</button>
+        <button type="button" data-view="foundations" class="mob-drawer-btn"><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Socle A2 → B1</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-practice"><h3 id="mob-menu-practice">Pratiquer</h3><div>
+        <button type="button" data-view="exercises" class="mob-drawer-btn"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span>Entraînement</button>
+        <button type="button" data-view="flashcards" class="mob-drawer-btn"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span>Fiches de vocabulaire</button>
+        <button type="button" data-view="conversation" class="mob-drawer-btn"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span>Laboratoire oral</button>
+        <button type="button" data-view="dictation" class="mob-drawer-btn"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span>Dictées audio</button>
+        <button type="button" data-view="errors" class="mob-drawer-btn"><span class="px-icon" data-pixel="errors" aria-hidden="true"></span>Carnet d’erreurs</button>
+        <button type="button" data-view="simulations" class="mob-drawer-btn"><span class="px-icon" data-pixel="briefcase" aria-hidden="true"></span>Dossiers immersifs</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-culture"><h3 id="mob-menu-culture">Savoir &amp; culture</h3><div>
+        <button type="button" data-view="moocs" class="mob-drawer-btn"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>MOOCs · Droit</button>
+        <button type="button" data-view="culture" class="mob-drawer-btn"><span class="px-icon" data-pixel="court" aria-hidden="true"></span>Culture &amp; Histoire</button>
+        <button type="button" data-view="watch" class="mob-drawer-btn"><span class="px-icon" data-pixel="news" aria-hidden="true"></span>Veille anglophone</button>
+        <button type="button" data-view="library" class="mob-drawer-btn"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span>Bibliothèque documentaire</button>
+        <button type="button" data-view="reference" class="mob-drawer-btn"><span class="px-icon" data-pixel="reference" aria-hidden="true"></span>Mémento &amp; Modèles</button>
+      </div></section>
+      <section class="lex-mob-menu-group" aria-labelledby="mob-menu-profile"><h3 id="mob-menu-profile">Carrière &amp; profil</h3><div>
+        <button type="button" data-view="rewards" class="mob-drawer-btn"><span class="px-icon" data-pixel="medal" aria-hidden="true"></span>Carrière &amp; récompenses</button>
+        <button type="button" data-view="leaderboard" class="mob-drawer-btn"><span class="px-icon" data-pixel="trophy" aria-hidden="true"></span>Classement &amp; Duo</button>
+        <button type="button" id="btn-mob-profile" class="mob-drawer-btn"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
+      </div></section>
+      <p class="lex-release">LexAscend · v0.19</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>
-
 
     <!-- MODALE PROFIL & SAUVEGARDE -->
   <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
@@ -1322,21 +1328,21 @@
         <p id="pod-title" class="font-serif text-sm font-medium truncate">Écoute continue</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <select id="pod-source" class="px-1.5 py-0.5 rounded border border-hairline bg-paper font-mono text-[9.5px] outline-none">
+        <select id="pod-source" aria-label="Source du podcast" class="px-1.5 py-0.5 rounded border border-hairline bg-paper font-mono text-[9.5px] outline-none">
           <option value="moocs">Leçons MOOC</option><option value="essays">Essais C1</option><option value="flashcards">Fiches maîtrisées</option><option value="comm">Commercial Awareness</option>
         </select>
-        <button type="button" id="btn-pod-close" class="px-1.5 py-0.5 text-muted hover:text-ink">✕</button>
+        <button type="button" id="btn-pod-close" aria-label="Fermer le lecteur audio" class="px-1.5 py-0.5 text-muted hover:text-ink">✕</button>
       </div>
     </div>
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
-        <button type="button" id="btn-pod-prev" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏮</button>
+        <button type="button" id="btn-pod-prev" aria-label="Épisode précédent" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏮</button>
         <button type="button" id="btn-pod-toggle" class="px-3.5 py-1.5 rounded bg-oxford text-white font-medium">Lecture</button>
-        <button type="button" id="btn-pod-next" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏭</button>
+        <button type="button" id="btn-pod-next" aria-label="Épisode suivant" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏭</button>
       </div>
       <div class="flex items-center gap-2">
         <span id="pod-status" class="font-mono text-[9.5px] text-muted truncate max-w-[96px]">Prêt</span>
-        <button type="button" id="btn-pod-speed" class="px-2 py-1 rounded border border-hairline bg-paper font-mono text-[10px] font-semibold">1.0×</button>
+        <button type="button" id="btn-pod-speed" aria-label="Modifier la vitesse de lecture" class="px-2 py-1 rounded border border-hairline bg-paper font-mono text-[10px] font-semibold">1.0×</button>
       </div>
     </div>
   </div>

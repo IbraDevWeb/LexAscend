@@ -129,8 +129,8 @@ test('Navigation mobile et recherche globale', async ({ page }) => {
   await page.setViewportSize({ width:390, height:844 });
   await page.goto('/');
   await expect(page.locator('#mob-nav')).toBeVisible();
-  await expect(page.locator('aside')).toBeHidden();
-  await page.locator('#mob-nav [data-view="moocs"]').click();
+  await expect(page.locator('#lex-sidebar')).toBeHidden();
+  await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="moocs"]').click();
   await expect(page.locator('#view-moocs')).toBeVisible();
   await page.locator('#btn-mob-more').click();
   await expect(page.locator('#mob-drawer')).toBeVisible();

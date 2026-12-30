@@ -61,7 +61,7 @@ test('Frise et Commercial Awareness : navigation et affichage mobile à mouvemen
  await page.locator('[data-culttab="comm"]').click();
  await expect(page.locator('#comm-grid .academy-card')).toHaveCount(6);
  await page.locator('#comm-grid [data-academy-open="ca1"]').first().click();
- await page.locator('#comm-reader [data-academy-chapter="1"]').click();
+ await page.locator('#comm-reader [data-lex-study-contents] summary').click();await page.locator('#comm-reader [data-academy-chapter="1"]').click();
  await expect(page.locator('#comm-reader .academy-practice')).toContainText('£30m');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
 });

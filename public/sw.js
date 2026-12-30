@@ -9,7 +9,7 @@ const ASSET_URLS = new Set(PRE_CACHE.map(path => new URL(path, self.registration
 self.addEventListener('install', event => {
   // A new release is not activated until all local assets have been cached.
   event.waitUntil(caches.open(CACHE_NAME)
-    .then(cache => cache.addAll([...ASSET_URLS]))
+    .then(cache => cache.addAll([...ASSET_URLS].map(url=>new Request(url,{cache:'reload'}))))
     .then(() => self.skipWaiting()));
 });
 
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        return await fetch(request);
+        return await fetch(request,{cache:'no-cache'});
       } catch {
         const cache = await caches.open(CACHE_NAME);
         return (await cache.match(SHELL_URL)) || Response.error();

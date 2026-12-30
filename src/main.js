@@ -1,3 +1,4 @@
+import { initViewport,initMobileRuntime } from './app/mobile-runtime.js';
 import { bindLibraryLinks,focusDocument } from "./pages/library.js";
 import { initMotion, motionView } from "./components/motion.js";
 // LexAscend — main.js
@@ -26,11 +27,13 @@ import { appState } from "./state/store.js";
 import { $, setText } from "./utils/dom.js";
 import { fmtTime } from "./utils/format.js";
 
+initViewport();
 loadLocalState();
 
 applyTheme(appState.profile.theme);
 
 bindEvents();
+initMobileRuntime();
 bindLibraryLinks();
 bindHome();
 initMotion();

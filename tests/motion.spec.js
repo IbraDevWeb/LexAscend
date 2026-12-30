@@ -46,7 +46,7 @@ test('Justesse et fin de séance : progression issue des activités, aucun bonus
 });
 test('Mobile : mode lecture accessible, mouvement réduit et pas de débordement',async({page})=>{
  await page.setViewportSize({width:320,height:740});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
- await page.locator('#mob-nav [data-view="watch"]').click();
+ await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="watch"]').click();
  await expect(page.locator('#lex-mobile-breadcrumb')).toBeVisible();
  await page.locator('#lex-mobile-breadcrumb [data-lex-reading]').click();
  await expect(page.locator('#mob-nav')).toBeHidden();await expect(page.locator('#lex-mobile-breadcrumb [data-lex-reading]')).toContainText('Quitter');

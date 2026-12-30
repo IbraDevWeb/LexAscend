@@ -6,21 +6,21 @@
         <p id="pod-title" class="font-serif text-sm font-medium truncate">Écoute continue</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <select id="pod-source" class="px-1.5 py-0.5 rounded border border-hairline bg-paper font-mono text-[9.5px] outline-none">
+        <select id="pod-source" aria-label="Source du podcast" class="px-1.5 py-0.5 rounded border border-hairline bg-paper font-mono text-[9.5px] outline-none">
           <option value="moocs">Leçons MOOC</option><option value="essays">Essais C1</option><option value="flashcards">Fiches maîtrisées</option><option value="comm">Commercial Awareness</option>
         </select>
-        <button type="button" id="btn-pod-close" class="px-1.5 py-0.5 text-muted hover:text-ink">✕</button>
+        <button type="button" id="btn-pod-close" aria-label="Fermer le lecteur audio" class="px-1.5 py-0.5 text-muted hover:text-ink">✕</button>
       </div>
     </div>
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
-        <button type="button" id="btn-pod-prev" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏮</button>
+        <button type="button" id="btn-pod-prev" aria-label="Épisode précédent" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏮</button>
         <button type="button" id="btn-pod-toggle" class="px-3.5 py-1.5 rounded bg-oxford text-white font-medium">Lecture</button>
-        <button type="button" id="btn-pod-next" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏭</button>
+        <button type="button" id="btn-pod-next" aria-label="Épisode suivant" class="px-2.5 py-1.5 rounded border border-hairline hover:border-oxford">⏭</button>
       </div>
       <div class="flex items-center gap-2">
         <span id="pod-status" class="font-mono text-[9.5px] text-muted truncate max-w-[96px]">Prêt</span>
-        <button type="button" id="btn-pod-speed" class="px-2 py-1 rounded border border-hairline bg-paper font-mono text-[10px] font-semibold">1.0×</button>
+        <button type="button" id="btn-pod-speed" aria-label="Modifier la vitesse de lecture" class="px-2 py-1 rounded border border-hairline bg-paper font-mono text-[10px] font-semibold">1.0×</button>
       </div>
     </div>
   </div>

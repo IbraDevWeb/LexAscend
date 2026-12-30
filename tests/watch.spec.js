@@ -57,9 +57,9 @@ test('Veille mobile : images locales, absence de débordement, navigation et bou
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
   await expect(page.locator('#dash-watch-list a')).toHaveCount(2);
-  await page.locator('#mob-nav [data-view="watch"]').click();
+  await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="watch"]').click();
   await expect(page.locator('#view-watch')).toBeVisible();
-  await expect(page.locator('#mob-nav [data-view="watch"]')).toHaveAttribute('aria-current','page');
+  await expect(page.locator('#mob-drawer [data-view="watch"]')).toHaveAttribute('aria-current','page');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(await page.locator('#view-watch img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
   await page.goBack();await expect(page.locator('#view-dashboard')).toBeVisible();
