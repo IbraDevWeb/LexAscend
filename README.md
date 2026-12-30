@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.20
+# LexAscend — Édition · v0.21
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 
@@ -19,6 +19,8 @@ La v0.14 ajoute le [Laboratoire oral](LABORATOIRE_ORAL.md) : phonétique A2–C1
 La v0.15 ajoute les [dossiers professionnels immersifs](SIMULATIONS_PROFESSIONNELLES.md) : 6 affaires fictives, 24 pièces, 18 décisions à conséquences scénarisées et 6 productions professionnelles guidées. Les activités clôturées alimentent le parcours commun (741 activités) sans score automatique ni envoi des brouillons au cloud.
 
 La v0.18 refond les [voix et le studio](VOIX_ET_STUDIO.md) : cinq accents Gemini, détection réelle des voix appareil, cache audio isolé par accent, Flite en secours uniquement.
+
+La v0.21 inaugure un [guide de découverte interactif](GUIDE_DECOUVERTE.md) : repérage écrit facultatif, configuration du rythme, visite progressive des 18 sections et lancement d’une première séance réelle.
 
 La v0.20 ajoute une [édition nocturne](APPARENCE.md) gratuite : mode clair, sombre ou automatique, pictogrammes adaptés et préférence mémorisée sur l’appareil. Les thèmes de collection et toutes les illustrations restent conservés.
 

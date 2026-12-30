@@ -8,12 +8,13 @@ import { saveState } from '../services/storage.js';
 import { learningReport } from '../services/learning-analytics.js';
 import { planSession, reviewCounts, dayKey } from '../services/adaptive-engine.js';
 import { activeSession, hasLearningActivity, shouldOnboard, onboardingSelection } from '../services/onboarding.js';
+import { placementReport } from '../services/guide.js';
 
-let step=1, lastProfile=null;
+let step=1, lastProfile=null, directConfiguration=false;
 const selected=name=>document.querySelector('input[name="'+name+'"]:checked')?.value;
 const show=(id,visible)=>{const el=$(id);if(el)el.hidden=!visible;};
 function resetFlow() {
-  step=1;
+  step=1;directConfiguration=false;
   document.querySelector('input[name="welcome-level"][value="unknown"]').checked=true;
   document.querySelector('input[name="welcome-duration"][value="10"]').checked=true;
   $('welcome-focus').value='balanced';
@@ -23,7 +24,10 @@ function renderStep() {
   show('welcome-step-one',step===1);show('welcome-step-two',step===2);
   setText('welcome-step-indicator','Étape '+step+' sur 2');
   $('welcome-step-bar')?.classList.toggle('is-filled',step===2);
-  if(shouldOnboard(appState.profile)) $('welcome-actions-'+(step===1?'one':'two'))?.append($('btn-start-guided'));
+  if(shouldOnboard(appState.profile)){
+    const target=directConfiguration?'welcome-actions-'+(step===1?'one':'two'):'welcome-guide-actions';
+    $(target)?.append($('btn-start-guided'));
+  }
   if(step===2) {
     const unknown=selected('welcome-level')==='unknown';
     setText('welcome-mode-note',unknown?'Le premier bilan dure jusqu’à 12 min ; le rythme choisi sera utilisé pour les séances suivantes. Il ne certifie pas votre niveau.':'Le palier est un repère de départ, pas une évaluation. Vous pourrez modifier votre rythme à tout moment.');
@@ -31,7 +35,7 @@ function renderStep() {
   }
 }
 function persistChoice(status) {
-  appState.profile.onboarding={status};
+  appState.profile.onboarding={...appState.profile.onboarding,status};
   saveState(true,{cloud:false});
 }
 function begin() {
@@ -46,26 +50,32 @@ function begin() {
   switchView('coach');
 }
 export function bindHome() {
+  on('welcome-config-direct','click',()=>{directConfiguration=true;renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
+  on('welcome-back-to-guide','click',()=>{directConfiguration=false;renderHome();$('welcome-guide-start')?.focus();});
   on('welcome-next','click',()=>{if(!selected('welcome-level'))return;step=2;renderStep();motionOnboarding(step);$('welcome-step-two').querySelector('input:checked')?.focus();});
   on('welcome-back','click',()=>{step=1;renderStep();motionOnboarding(step);$('welcome-step-one').querySelector('input:checked')?.focus();});
   on('welcome-begin','click',begin);
-  on('welcome-reopen','click',()=>{if(hasLearningActivity(appState.profile)){switchView('coach');return;}persistChoice('pending');resetFlow();renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
+  on('welcome-reopen','click',()=>{if(hasLearningActivity(appState.profile)){switchView('coach');return;}persistChoice('pending');resetFlow();directConfiguration=true;renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
 }
 export function renderHome() {
   const p=appState.profile;
   if(lastProfile!==p){resetFlow();lastProfile=p;}
   const welcome=shouldOnboard(p), active=activeSession(p), started=hasLearningActivity(p);
-  show('welcome-flow',welcome);show('welcome-reopen',!welcome&&!started);
+  show('welcome-flow',welcome&&directConfiguration);
+  show('welcome-guide-intro',welcome&&!directConfiguration);
+  show('welcome-reopen',!welcome&&!started);
+  show('guide-home-reopen',!welcome);
+  setText('welcome-guide-label',p.onboarding?.guide?.status==='draft'&&p.onboarding.guide.mode==='setup'?'Reprendre le guide':'Commencer le guide');
   document.body.classList.toggle('lex-new-learner',!started);
   if(!welcome)$('dash-session-actions')?.prepend($('btn-start-guided'));
   show('dash-session-actions',!welcome);
   $('btn-start-guided')?.classList.toggle('lex-secondary-hero',welcome);
   $('dash-session-actions')?.classList.toggle('lex-welcome-secondary',welcome);
   $('view-dashboard')?.classList.toggle('lex-home-new',welcome);
-  setText('dash-kicker',welcome?'Configuration du parcours':active?'Séance en cours':'Programme personnel');
-  setText('dash-hero-title',welcome?'Votre première séance.':active?'Reprendre votre séance.':started?'Votre séance du jour.':'Commencer votre parcours.');
-  setText('dash-hero-intro',welcome?'Choisissez votre point de départ. Le parcours s’adaptera à vos réponses.':active?'Votre programme est conservé. Continuez à votre rythme.':'Des activités adaptées à vos réponses et à votre temps disponible.');
-  setText('dash-guided-label',welcome?'Passer et ouvrir le parcours':active?'Reprendre ma séance':'Préparer ma séance');
+  setText('dash-kicker',welcome?(directConfiguration?'Configuration du parcours':'Votre guide de découverte'):active?'Séance en cours':'Programme personnel');
+  setText('dash-hero-title',welcome?(directConfiguration?'Votre première séance.':'Apprendre, un pas à la fois.'):active?'Reprendre votre séance.':started?'Votre séance du jour.':'Commencer votre parcours.');
+  setText('dash-hero-intro',welcome?(directConfiguration?'Choisissez votre point de départ. Le parcours s’adaptera à vos réponses.':'Faites connaissance avec LexAscend, choisissez votre palier et préparez votre première séance.'):active?'Votre programme est conservé. Continuez à votre rythme.':'Des activités adaptées à vos réponses et à votre temps disponible.');
+  setText('dash-guided-label',welcome?(directConfiguration?'Passer et ouvrir le parcours':'Passer le guide'):active?'Reprendre ma séance':'Préparer ma séance');
   setText('dash-guided-duration',welcome||active?'':'· '+p.adaptive.settings.minutes+' min');
   if(welcome) setText('dash-reco','Premiers exercices disponibles sans clé API.');
   else if(active) setText('dash-reco',active.steps.filter(x=>x.status==='done').length+' activité(s) effectuée(s) sur '+active.steps.length+'.');
@@ -80,5 +90,9 @@ export function renderHome() {
       '<div class="lex-learning-metrics"><div><strong>'+r.total.distinct+'</strong><span>Activités pratiquées</span></div><div><strong>'+r.activeDays+'</strong><span>Jours actifs</span></div>'+(r.total.objectiveCount>=3?'<div><strong>'+r.total.score+' %</strong><span>Score objectif · n='+r.total.objectiveCount+'</span></div>':'')+'</div><p class="lex-summary-note">Observations des 30 derniers jours. '+(r.total.objectiveCount<3?'Encore quelques réponses pour afficher un score objectif.':'Les notes IA restent à part.')+'</p>':
       '<div class="lex-empty-progress"><p>'+(started?'Pas encore d’observations sur les 30 derniers jours.':'Votre progression commence ici.')+'</p><small>Vos réponses alimenteront ce bilan, sans score fictif ni classement imposé.</small></div>');
   }
+  const placement=p.onboarding?.placement;
+  const rep=placement?placementReport(placement.answers):null;
+  show('dash-placement-note',!!rep?.complete);
+  if(rep?.complete)setText('dash-placement-note','Repérage initial : '+rep.suggested+' conseillé, '+placement.chosen+' choisi. Non certifié.');
   show('dash-assessment-details',!!p.assessmentHistory?.length||!!p.diagnostic);
 }

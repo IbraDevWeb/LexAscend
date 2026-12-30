@@ -5,9 +5,10 @@ const nav=(page,v)=>page.locator('aside .nav-btn[data-view="'+v+'"]').click();
 test.beforeEach(async({page})=>page.route('https://**/*',r=>r.abort()));
 test('Premier accueil : composition éditoriale, aucune surcharge XP, pas de performance artificielle',async({page})=>{
   await page.goto('/');
-  await expect(page.locator('#welcome-flow')).toBeVisible();
-  await expect(page.locator('#welcome-step-one')).toBeVisible();
-  await expect(page.locator('#welcome-step-two')).toBeHidden();
+  await expect(page.locator('#welcome-guide-intro')).toBeVisible();
+  await expect(page.locator('#welcome-flow')).toBeHidden();
+  await expect(page.locator('#welcome-guide-start')).toBeVisible();
+  await expect(page.locator('#lex-guide')).toBeHidden();
   await expect(page.locator('#view-dashboard #kpi-xp')).toHaveCount(0);
   await expect(page.locator('#view-dashboard #dash-quests')).toHaveCount(0);
   await expect(page.locator('#view-dashboard #dash-analytics-chart')).toHaveCount(0);
@@ -22,6 +23,7 @@ test('Premier accueil : composition éditoriale, aucune surcharge XP, pas de per
 });
 test('Deux clics de validation : palier A2, 10 minutes, grammaire et séance réelle directement accessible',async({page})=>{
   await page.goto('/');
+  await page.locator('#welcome-config-direct').click();
   await page.locator('input[name="welcome-level"][value="A2"]+span').click();
   await page.locator('#welcome-next').click();
   await expect(page.locator('#welcome-step-indicator')).toHaveText('Étape 2 sur 2');
@@ -40,7 +42,7 @@ test('Deux clics de validation : palier A2, 10 minutes, grammaire et séance ré
   expect((await saved(page)).adaptive.session.id).toBe(p.adaptive.session.id);
 });
 test('Je ne sais pas : bilan de départ, durée des séances suivantes sauvegardée, aucune décision C1',async({page})=>{
-  await page.goto('/');await page.locator('#welcome-next').click();
+  await page.goto('/');await page.locator('#welcome-config-direct').click();await page.locator('#welcome-next').click();
   await expect(page.locator('#welcome-mode-note')).toContainText('12 min');
   await page.locator('input[name="welcome-duration"][value="30"]+span').click();
   await page.locator('#welcome-back').click();await expect(page.locator('input[name="welcome-level"][value="unknown"]')).toBeChecked();
@@ -84,7 +86,7 @@ test('Mobile 320–390 px : accès au parcours, retour, tiroir et réduction des
   await page.goto('/');
   await expect(page.locator('.lex-image-motion i').first()).toHaveCSS('animation-name','none');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.locator('#welcome-next').click();await expect(page.locator('#welcome-begin')).toBeVisible();
+  await page.locator('#welcome-config-direct').click();await page.locator('#welcome-next').click();await expect(page.locator('#welcome-begin')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.setViewportSize({width:390,height:844});await page.locator('#mob-nav [data-view="coach"]').click();
   await expect(page.locator('#view-coach')).toBeVisible();

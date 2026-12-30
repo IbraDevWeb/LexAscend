@@ -1,0 +1,25 @@
+<dialog id="lex-guide" class="lex-guide" aria-labelledby="guide-title">
+  <div class="guide-top">
+    <div class="guide-identification">
+      <span class="guide-wordmark">Lex<span>Ascend</span></span>
+      <span id="guide-step-label" class="guide-step-label">Votre guide</span>
+      <div id="guide-progress" class="guide-progress" aria-hidden="true"></div>
+    </div>
+    <button type="button" id="guide-close" class="guide-close" title="Enregistrer et reprendre plus tard"><span class="px-icon" data-pixel="close" aria-hidden="true"></span><span>Plus tard</span></button>
+  </div>
+  <div id="guide-scroll" class="guide-scroll">
+    <div class="guide-heading">
+      <h2 id="guide-title" tabindex="-1"></h2>
+      <p id="guide-lead"></p>
+    </div>
+    <div id="guide-stage" class="guide-stage"></div>
+  </div>
+  <div class="guide-footer">
+    <p id="guide-message" class="guide-message" role="status" aria-live="polite"></p>
+    <div class="guide-footer-actions">
+      <button type="button" id="guide-back" class="guide-secondary"><span class="px-icon" data-pixel="left" aria-hidden="true"></span>Retour</button>
+      <button type="button" id="guide-extra" class="guide-text"></button>
+      <button type="button" id="guide-next" class="guide-primary"><span id="guide-next-label">Continuer</span><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>

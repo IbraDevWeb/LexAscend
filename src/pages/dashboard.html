@@ -8,7 +8,20 @@
       <div class="lex-hero-label"><span id="dash-kicker">Votre parcours</span></div>
       <h2 id="dash-hero-title">Tout commence par un premier pas.</h2>
       <p id="dash-hero-intro">Choisissez votre point de départ. Le parcours s’adaptera à vos réponses.</p>
-      <div id="welcome-flow" class="lex-welcome">
+      <div id="welcome-guide-intro" class="lex-welcome lex-guide-intro">
+        <div class="guide-intro-route" aria-label="Le guide en trois étapes">
+          <span><span class="px-icon" data-pixel="steps" aria-hidden="true"></span>Votre niveau</span>
+          <span><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Les espaces</span>
+          <span><span class="px-icon" data-pixel="path" aria-hidden="true"></span>Votre séance</span>
+        </div>
+        <div id="welcome-guide-actions" class="lex-welcome-actions">
+          <button type="button" class="lex-bright" id="welcome-guide-start" data-open-guide><span id="welcome-guide-label">Commencer le guide</span> <span aria-hidden="true">→</span></button>
+          <button type="button" class="lex-hero-link" id="welcome-config-direct">Configurer directement</button>
+        </div>
+        <p class="lex-welcome-note">Visite interactive, facultative et enregistrée au fur et à mesure.</p>
+      </div>
+      <div id="welcome-flow" class="lex-welcome" hidden>
+        <button type="button" id="welcome-back-to-guide" class="lex-hero-link guide-return">← Revenir au guide</button>
         <div class="lex-welcome-top"><span id="welcome-step-indicator">Étape 1 sur 2</span><span class="lex-step-track" aria-hidden="true"><i></i><i id="welcome-step-bar"></i></span></div>
         <div id="welcome-step-one">
           <fieldset>
@@ -48,6 +61,7 @@
         <button type="button" id="welcome-reopen" class="lex-hero-link" hidden>Configurer mon parcours</button>
       </div>
       <p id="dash-reco" class="lex-reco" aria-live="polite"></p>
+      <button type="button" id="guide-home-reopen" data-open-guide hidden class="guide-reopen"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Découvrir les espaces de LexAscend</button>
     </div>
     <figure class="lex-hero-art" aria-hidden="true">
       <img class="lex-editorial-image" src="/media/lexascend-architecture.webp" alt="" width="1200" height="900" fetchpriority="high">
@@ -70,6 +84,7 @@
       <div class="lex-section-heading"><h2 id="dash-learning-title" data-pixel="progress" class="lex-section-title">Mon apprentissage</h2><span class="px-vignette px-section-vignette" data-pixel-scene="route" aria-hidden="true"></span></div>
       <div id="dash-learning-evidence"></div>
       <button type="button" data-view="pedagogy" class="lex-outline lex-full">Voir mon bilan pédagogique <span aria-hidden="true">→</span></button>
+      <p id="dash-placement-note" class="guide-placement-note" hidden></p>
       <div class="lex-assessment-entry"><div><strong>Évaluation C1</strong><small id="kpi-cefr">Non évalué</small><span id="kpi-cefr-sub" class="sr-only"></span></div><button type="button" id="btn-start-diag" class="lex-text-action" aria-label="Ouvrir l’évaluation C1" data-pixel="notes">Ouvrir →</button></div>
       <details class="lex-assessment-details" id="dash-assessment-details" hidden><summary>Détails de l’évaluation</summary><div id="dash-diag-card" class="hidden"></div></details>
     </section>

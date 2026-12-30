@@ -59,7 +59,7 @@ export function bindEvents() {
   on('btn-hdr-search', 'click', () => { $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); });
   on('btn-close-search', 'click', () => $('modal-search')?.classList.add('hidden'));
   on('sr-input', 'input', runGlobalSearch);
-  on('btn-start-guided', 'click', () => { if(shouldOnboard(appState.profile)){appState.profile.onboarding={status:'skipped'};saveState(true,{cloud:false});} switchView('coach'); });
+  on('btn-start-guided', 'click', () => { if(shouldOnboard(appState.profile)){appState.profile.onboarding={...appState.profile.onboarding,status:'skipped'};saveState(true,{cloud:false});} switchView('coach'); });
   on('btn-start-diag', 'click', openDiagnostic);
   on('btn-close-diag', 'click', () => closeDiagnostic());
   // Timer

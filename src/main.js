@@ -23,6 +23,7 @@ import { registerPWA } from "./services/pwa.js";
 import { loadLocalState } from "./services/storage.js";
 import { trackStudyMinute } from "./services/study-time.js";
 import { initAppearance } from "./services/theme.js";
+import { bindGuide } from './components/guide.js';
 import { appState } from "./state/store.js";
 import { $, setText } from "./utils/dom.js";
 import { fmtTime } from "./utils/format.js";
@@ -36,6 +37,7 @@ bindEvents();
 initMobileRuntime();
 bindLibraryLinks();
 bindHome();
+bindGuide();
 initMotion();
 
 renderFoundation();

@@ -1,15 +1,19 @@
 import { LEVELS, DURATIONS, SKILLS, DEFAULT_SETTINGS, isFinished } from './adaptive-engine.js';
+import { normalizeGuide,normalizePlacementRecord } from './guide.js';
 
 export function hasLearningActivity(p={}) {
   return Number(p.xp)>0||Number(p.attempted)>0||Number(p.convCount)>0||
     !!p.adaptive?.session||!!p.adaptive?.attempts?.length||!!p.adaptive?.history?.length||
     !!p.assessmentHistory?.length||!!p.diagnostic||
     ['exMastered','exWrong','fndDone','fcStatus','moocDone','moocLessons','dictBest','artRead','upgBest','blufBest','rlDone','rlLongDone'].some(k=>Object.keys(p[k]||{}).length>0)||
-    !!p.mockHistory?.length||!!p.pedagogy?.writingHistory?.length;
+    !!p.mockHistory?.length||!!p.pedagogy?.writingHistory?.length||
+    [p.english?.lessons,p.academy?.courses,p.simulations?.dossiers,p.documentLibrary?.entries].some(x=>Object.keys(x||{}).length>0)||
+    !!p.documentLibrary?.personal?.length;
 }
 export function normalizeOnboarding(raw,p={}) {
-  if(['completed','skipped'].includes(raw?.status))return {status:raw.status};
-  return {status:hasLearningActivity(p)?'skipped':'pending'};
+  const status=['completed','skipped'].includes(raw?.status)?raw.status:hasLearningActivity(p)?'skipped':'pending';
+  const guide=normalizeGuide(raw?.guide),placement=normalizePlacementRecord(raw?.placement);
+  return {status,...(guide?{guide}:{}),...(placement?{placement}:{})};
 }
 export function shouldOnboard(p) {
   return p.onboarding?.status==='pending'&&!hasLearningActivity(p);
