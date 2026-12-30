@@ -822,6 +822,12 @@ button:focus-visible,#fc-scene:focus-visible{outline:2px solid var(--accent);out
 .academy-tabs{display:flex;flex-wrap:wrap;gap:4px 20px;border-bottom:1px solid var(--hairline);position:relative}
 .academy-tabs button{font-size:13px;text-align:left;padding:11px 3px;color:var(--muted);border-bottom:2px solid transparent}
 .academy-tabs button.is-active{font-weight:600;color:var(--accent);border-bottom-color:var(--accent)}
+/* Keep the animated pixel inside the Culture track, even while wrapping. */
+#view-culture .academy-tabs{min-width:0;max-width:100%;overflow:clip}
+#view-culture .academy-tabs .culttab-btn.is-active{background:var(--accent-pale);color:var(--accent)}
+#view-culture .academy-tabs button:focus-visible{outline-offset:-3px}
+#view-culture .academy-filter label{min-width:0}
+#view-culture .academy-filter select,#view-culture .academy-filter input{width:100%}
 .academy-author-tools{border-top:1px solid var(--hairline);padding:17px 0;color:var(--ink)}
 .academy-author-tools summary,.academy-notes summary,.academy-reperes summary,.academy-practice summary,.academy-timeline-more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
 .academy-author-tools[open]>:not(summary){margin-top:14px}
@@ -1770,6 +1776,12 @@ html[data-lex-scaled] body{min-height:var(--lex-screen-height,100dvh)}
 @media(max-width:560px){
  #main-content{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
  .academy-index,.doc-grid,.sim-case-grid,.curriculum-map-grid,.curriculum-recommendations,.curriculum-reports,.ped-skills,.ped-errors-grid{grid-template-columns:minmax(0,1fr)}
+ #view-culture .academy-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #view-culture .academy-tabs button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ #view-culture .academy-tabs button:last-of-type{grid-column:1/-1}
+ #view-culture .academy-filter{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #view-culture .academy-filter label{min-width:0}
+ 
  .academy-card-image,.doc-card-image,.sim-case-card figure{aspect-ratio:2/1}
  .academy-card h2,.doc-card h2,.sim-case-card h2{font-size:26px;line-height:1.12}
  .academy-card-intro,.doc-card-intro{font-size:15px;line-height:1.6}

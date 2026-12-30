@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.19
+# LexAscend — Édition · v0.19.1
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 

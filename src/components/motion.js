@@ -1,5 +1,6 @@
 // LexAscend — one restrained motion vocabulary. Effects never change learning state.
 import { $, $$, setText } from '../utils/dom.js';
+import { tabMarkerGeometry } from '../services/mobile-layout.js';
 
 const readingViews = new Set(['watch','culture','moocs','reference','english','library']);
 const tabSelector = '.rwd-tab-btn,.culttab-btn,.reftab-btn,.extab-btn,.ctab-btn,.lb-tab-btn,.ped-tabs button,[data-watch-category]';
@@ -119,9 +120,16 @@ export function motionTabs(){
     buttons.forEach(b=>b.classList.toggle('lex-motion-tab-active',b===active));
     let line=tabMarkers.get(parent);
     if(!line){line=document.createElement('i');line.className='lex-tab-marker';line.setAttribute('aria-hidden','true');parent.classList.add('lex-tab-track');parent.append(line);tabMarkers.set(parent,line);}
-    if(!active||!parent.getClientRects().length){line.hidden=true;continue;}
-    const r=active.getBoundingClientRect(),p=parent.getBoundingClientRect();
-    line.hidden=false;line.style.width=Math.max(12,r.width-12)+'px';line.style.transform='translate('+Math.round(r.left-p.left+parent.scrollLeft+6)+'px,'+Math.round(r.bottom-p.top+parent.scrollTop-2)+'px)';
+    if(!active||!parent.getClientRects().length||active.offsetParent!==parent){line.hidden=true;continue;}
+    // The marker is positioned in layout CSS pixels, not viewport pixels.
+    // Bounding rectangles already include the mobile fallback CSS zoom.
+    // Reusing those rectangles as CSS widths/transforms doubles that scale.
+    const geometry=tabMarkerGeometry({left:active.offsetLeft,top:active.offsetTop,
+      width:active.offsetWidth,height:active.offsetHeight,
+      trackWidth:parent.clientWidth,trackHeight:parent.clientHeight});
+    if(!geometry){line.hidden=true;continue;}
+    line.hidden=false;line.style.width=geometry.width+'px';
+    line.style.transform='translate('+geometry.x+'px,'+geometry.y+'px)';
   }
   for(const [p,line] of tabMarkers)if(!p.isConnected){line.remove();tabMarkers.delete(p);}
   updateBreadcrumb();

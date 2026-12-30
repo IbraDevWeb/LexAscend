@@ -44,3 +44,32 @@ for(const width of [320,390,430]){
   expect(errors).toEqual([]);
  });
 }
+
+for(const forced of [false,true]){
+ test('Culture : onglets et images dans la largeur '+(forced?'viewport forcé':'mobile natif'),async({page})=>{
+  const width=forced?980:390;
+  await page.setViewportSize({width,height:forced?2118:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  if(forced)await page.addInitScript(()=>{Object.defineProperty(navigator,'maxTouchPoints',{value:5});Object.defineProperty(screen,'width',{value:390});Object.defineProperty(screen,'height',{value:844});});
+  await page.goto('/?view=culture');
+  if(forced)await expect(page.locator('html')).toHaveAttribute('data-lex-scaled','true');
+  await expect(page.locator('#view-culture')).toBeVisible();
+  for(const name of ['essays','timeline','comm','essays']){
+   const tab=page.locator('#cult-tab-'+name);
+   await tab.click();
+   await expect(tab).toHaveAttribute('aria-selected','true');
+   await expect(tab).toBeVisible();
+   await expect.poll(()=>page.evaluate(()=>{
+    const track=document.querySelector('#view-culture .academy-tabs');
+    const marker=track.querySelector('.lex-tab-marker');
+    if(!marker||marker.hidden)return false;
+    const t=track.getBoundingClientRect(),m=marker.getBoundingClientRect();
+    const b=track.querySelector('[aria-selected="true"]');
+    const a=b.getBoundingClientRect(),s=getComputedStyle(b);
+    return m.left>=t.left-1&&m.right<=t.right+1&&m.left>=a.left-1&&m.right<=a.right+1&&Math.abs(m.bottom-a.bottom)<3&&s.color!==s.backgroundColor;
+   })).toBe(true);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+  await expect(page.locator('#culture-grid .academy-card').first()).toBeVisible();
+ });
+}

@@ -9,6 +9,10 @@
 - L’ancien mode lecture reste disponible. Le lecteur podcast est placé au-dessus de la navigation. Les fenêtres de recherche, profil et diagnostic tiennent compte de la hauteur disponible.
 - Le Service Worker sollicite une revalidation pour la page et charge les nouveaux fichiers au moment d’une installation, sans effacer la progression ni forcer un rechargement au milieu d’un exercice.
 
+## Correctif v0.19.1
+- Le marqueur pixel des onglets utilise les coordonnées CSS locales, sans cumuler la correction de zoom. Sa géométrie est bornée à la barre d’onglets.
+- Culture & Histoire : onglet actif contrasté, barre sans débordement, filtres empilés sur les petits écrans. Les contenus et illustrations sont inchangés.
+
 ## Architecture
 `src/services/mobile-layout.js` : politique pure de largeur et breakpoints. `src/app/mobile-runtime.js` : détection, accessibilité du menu et sommaires. `scripts/viewport-media.mjs` : miroir des media queries de largeur uniquement pour le cas du viewport forcé, avec conservation de la cascade et des règles d’impression/mouvement réduit. `src/styles/main.css` : édition compacte, navigation et ergonomie de lecture.
 

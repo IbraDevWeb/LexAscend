@@ -24,3 +24,14 @@ export function widthQueryTokens(query){
  if(matches.some(m=>!m))return null;
  return matches.map(m=>m[1].toLowerCase()+'-'+Number(m[2]));
 }
+
+// Inputs are unscaled CSS layout dimensions relative to the positioned track.
+// Clamp to its padding box, including the marker's 2px thickness.
+export function tabMarkerGeometry({left,top,width,height,trackWidth,trackHeight}){
+ if(![left,top,width,height,trackWidth,trackHeight].every(Number.isFinite)||
+    width<=12||height<5||trackWidth<=0||trackHeight<5)return null;
+ const x=Math.max(0,left+6),right=Math.min(trackWidth,left+width-6);
+ const y=Math.min(trackHeight-2,top+height-2);
+ if(right<=x||y<3)return null;
+ return {x,y,width:right-x};
+}
