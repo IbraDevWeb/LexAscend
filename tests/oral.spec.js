@@ -41,12 +41,12 @@ test('Accents : le menu suit les voix installées, et Flite ne devient pas un d�
  });
  await page.goto('/?view=conversation');
  const menu=page.locator('[data-oral-voice]');
- await expect(menu).toHaveValue('');
+ await expect(menu).toHaveValue('kokoro-bf_emma');
  await expect(menu.locator('option[value="IE"]')).toHaveCount(0);
  await expect(menu.locator('option[value="gemini-IE"]')).toBeDisabled();
  await page.evaluate(()=>window.addTestVoice());
  await expect(menu.locator('option[value="US"]')).toHaveText(/US Natural/);
- await expect(menu).toHaveValue('US');
+ await expect(menu).toHaveValue('kokoro-bf_emma');
 });
 test('Clé locale : studio américain disponible sans voix système',async({page})=>{
  await page.addInitScript(()=>{

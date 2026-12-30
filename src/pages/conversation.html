@@ -30,11 +30,10 @@
               </select>
             </div>
             <div class="space-y-1.5">
-              <label class="font-mono text-[9.5px] uppercase text-muted">Voix naturelle Gemini</label>
+              <label class="font-mono text-[9.5px] uppercase text-muted">Voix de lecture</label>
               <select id="live-voice" class="w-full px-2.5 py-2 rounded border border-hairline bg-paper outline-none">
                 <option value="GLOBAL">Accent global (en-tête)</option>
-                <option value="Aoede">Aoede — UK posée</option><option value="Charon">Charon — UK grave</option>
-                <option value="Kore">Kore — US claire</option><option value="Puck">Puck — US vive</option><option value="Fenrir">Fenrir — US ferme</option>
+                <optgroup label="Kokoro · sans quota API"><option value="kokoro-bf_emma">Emma — UK</option><option value="kokoro-bm_george">George — UK</option><option value="kokoro-af_heart">Heart — US</option><option value="kokoro-am_michael">Michael — US</option></optgroup><optgroup label="Gemini · clé requise"><option value="gemini:Aoede">Aoede — UK</option><option value="gemini:Kore">Kore — US</option><option value="gemini:Puck">Puck — US</option><option value="gemini:Fenrir">Fenrir — US</option></optgroup>
               </select>
             </div>
             <label class="flex items-center gap-2 cursor-pointer"><input id="live-handsfree" type="checkbox" class="accent-oxford" /><span>Mode mains libres (silence ~1.8s)</span></label>

@@ -27,7 +27,15 @@ function htmlPartials() {
   };
 }
 
+// The local worker requests the exact ORT runtime on demand and caches it. Avoid
+// Vite eagerly emitting the library's unused 21 MB fallback WASM into Pages.
+function kokoroRuntimeAssets(){return {name:'kokoro-runtime-on-demand',enforce:'pre',transform(code,id){
+ if(!id.includes('onnxruntime-web')||!id.endsWith('.mjs'))return;
+ const source='new URL("ort-wasm-simd-threaded.jsep.wasm",import.meta.url).href';
+ if(code.includes(source))return code.replaceAll(source,'"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/ort-wasm-simd-threaded.jsep.wasm"');
+}};}
 export default defineConfig({
+  worker: {format:'es',plugins:()=>[kokoroRuntimeAssets()]},
   base: './',
   plugins: [htmlPartials()],
   server: { host: '127.0.0.1' },

@@ -1,3 +1,4 @@
+import { readAudioPreferences } from '../services/kokoro-policy.js';
 import { FORMS, RUBRICS } from '../data/assessment.js';
 import { assessHistory, createSession, nextForm, recordFromSession, SKILLS, skillStatus, wordCount } from '../services/assessment.js';
 import { gradeAssessment } from '../services/assessment-rating.js';
@@ -50,7 +51,7 @@ function renderIntro(){
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${SKILLS.map(([key,label],i)=>`<div class="border border-hairline rounded-lg p-2.5 bg-paper/50"><p class="text-xs font-medium">${label}</p><p class="font-mono text-[10px] text-muted mt-1">${['10 questions','10 questions','220–300 mots','2 prises audio'][i]}</p></div>`).join('')}</div>
     ${notice('Conditions conseillées : environ 45–60 min par sujet, sans traducteur, IA, notes ni aide extérieure. Deux écoutes maximum par extrait ; corrigé uniquement à la fin. Les voix de synthèse ne remplacent pas des échanges authentiques.')}
     ${FORMS.map(f=>{const r=summary.latest.find(x=>x?.formId===f.id),seen=p.assessmentSeen?.[f.id]||0;return `<button type="button" data-form="${f.id}" class="w-full text-left flex justify-between items-center gap-2 p-3 rounded-lg border ${f.id===preferred.id?'border-oxford bg-oxford-pale/30':'border-hairline bg-paper/50'} hover:border-oxford"><span><strong>${h(f.name)}</strong><span class="block text-[11px] text-muted mt-1">${seen?`Déjà présenté ${seen} fois · entraînement si reprise`:'Sujet encore inédit'}${r?' · bilan enregistré':''}</span></span><span class="text-oxford font-medium">Commencer →</span></button>`}).join('')}
-    ${notice(getApiKey()?'Clé Gemini détectée. Les productions peuvent être soumises, avec votre accord, à deux corrections IA selon une grille fixe. Chaque correction peut consommer votre quota.':'Sans clé Gemini : lecture évaluée, écoute possible avec une voix anglaise locale, productions non évaluées (aucune note de secours).')}
+    ${notice(getApiKey()?'Clé Gemini détectée. Les productions peuvent être soumises, avec votre accord, à deux corrections IA selon une grille fixe. Chaque correction peut consommer votre quota.':'Sans clé Gemini : lecture évaluée, écoute possible avec Kokoro ou une voix anglaise locale, productions non évaluées (aucune note de secours).')}
     <div class="p-3 rounded-lg border border-hairline"><p class="text-xs text-muted">Dernier bilan</p><p class="font-serif text-xl">${h(summary.label)}</p><p class="text-xs mt-1 text-muted">Seuils internes provisoires ; aucune certification CECRL. Les sujets sont publics et le test n’est pas surveillé.</p></div>
     <p class="text-[11px] text-muted">Les scores résumés sont enregistrés localement et inclus dans votre export JSON ; ils ne sont pas envoyés au classement Firebase. Les brouillons et fichiers audio de ce test ne sont pas sauvegardés dans LexAscend. N’utilisez pas de données réelles ou confidentielles. <a class="underline" target="_blank" rel="noopener noreferrer" href="https://www.coe.int/fr/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale">Référentiel CECRL</a>.</p></div>`);
   $$('[data-form]',$('diag-body')).forEach(b=>on(b,'click',()=>startForm(b.dataset.form)));
@@ -94,7 +95,7 @@ async function playPassage(s,b){
     const synth=window.speechSynthesis;
     const voice=synth?.getVoices().filter(v=>/^en(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(b.localService)-Number(a.localService)||Number(b.lang==='en-GB')-Number(a.lang==='en-GB'))[0];
     setText('dg-audio-status','Lecture en cours…');
-    if(voice&&window.SpeechSynthesisUtterance){
+    if(readAudioPreferences().engine==='gemini'&&voice&&window.SpeechSynthesisUtterance){
       source='voix locale';await new Promise((resolve,reject)=>{
         const u=new SpeechSynthesisUtterance(b.text);s.utterance=u;u.voice=voice;u.lang=voice.lang;u.rate=1;
         const timer=setTimeout(()=>{synth.cancel();reject(new Error('Délai de lecture dépassé.'));},180000);
@@ -104,8 +105,8 @@ async function playPassage(s,b){
         ctl.signal.addEventListener('abort',cancel,{once:true});synth.speak(u);
       });
     }else{
-      if(!getApiKey())throw new Error('Aucune voix anglaise disponible ; ajoutez une clé Gemini ou passez cette partie.');
-      source='Gemini TTS';
+      if(readAudioPreferences().engine==='gemini'&&!getApiKey())throw new Error('Aucune voix anglaise disponible ; choisissez Kokoro dans le profil ou passez cette partie.');
+      source=readAudioPreferences().engine==='kokoro'?'Kokoro local':'Gemini TTS';
       const url=await fetchTTSUrl(b.text,s.form.id==='A'?'Aoede':'Kore',ctl.signal);
       if(!active(s))return;
       await new Promise((resolve,reject)=>{

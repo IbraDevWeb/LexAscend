@@ -31,7 +31,7 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-BGDFhosG.js"></script>
+  <script type="module" crossorigin src="./assets/index-BwhgHs4A.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-CW_KQPoT.js">
@@ -942,7 +942,7 @@
       <section id="view-dictation" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Voix studio Gemini TTS · Correcteur LCS · Alt+R réécouter · Alt+P pause</p>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Kokoro local / Gemini optionnel · Correcteur LCS · Alt+R réécouter · Alt+P pause</p>
             <h1 class="font-serif text-3xl font-medium tracking-tight">Dictées audio</h1>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
@@ -1022,11 +1022,10 @@
               </select>
             </div>
             <div class="space-y-1.5">
-              <label class="font-mono text-[9.5px] uppercase text-muted">Voix naturelle Gemini</label>
+              <label class="font-mono text-[9.5px] uppercase text-muted">Voix de lecture</label>
               <select id="live-voice" class="w-full px-2.5 py-2 rounded border border-hairline bg-paper outline-none">
                 <option value="GLOBAL">Accent global (en-tête)</option>
-                <option value="Aoede">Aoede — UK posée</option><option value="Charon">Charon — UK grave</option>
-                <option value="Kore">Kore — US claire</option><option value="Puck">Puck — US vive</option><option value="Fenrir">Fenrir — US ferme</option>
+                <optgroup label="Kokoro · sans quota API"><option value="kokoro-bf_emma">Emma — UK</option><option value="kokoro-bm_george">George — UK</option><option value="kokoro-af_heart">Heart — US</option><option value="kokoro-am_michael">Michael — US</option></optgroup><optgroup label="Gemini · clé requise"><option value="gemini:Aoede">Aoede — UK</option><option value="gemini:Kore">Kore — US</option><option value="gemini:Puck">Puck — US</option><option value="gemini:Fenrir">Fenrir — US</option></optgroup>
               </select>
             </div>
             <label class="flex items-center gap-2 cursor-pointer"><input id="live-handsfree" type="checkbox" class="accent-oxford" /><span>Mode mains libres (silence ~1.8s)</span></label>
@@ -1273,6 +1272,14 @@
         <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Accent audio par défaut</label><select id="prof-accent" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"><option value="UK">UK (Britannique)</option><option value="US">US (Américain)</option><option value="MIX">Alternance UK / US</option></select></div>
         <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 cursor-pointer"><input id="prof-sound" type="checkbox" checked class="accent-oxford" />Carillons de récompense</label></div>
       </div>
+      <section class="border-y border-hairline py-4 space-y-3" aria-labelledby="prof-audio-title">
+        <h3 id="prof-audio-title" class="font-serif text-xl"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span> Voix &amp; écoute</h3>
+        <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="block space-y-1">Voix britannique<select id="prof-kokoro-gb" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label><label class="block space-y-1">Voix américaine<select id="prof-kokoro-us" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label></div>
+        <p class="text-muted">Premier chargement : environ 115 Mo (modèle et calcul), puis génération locale. Le navigateur peut libérer son cache ; un téléchargement supplémentaire peut être nécessaire. Préférez le Wi-Fi.</p>
+        <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer Kokoro</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
+        <p id="prof-kokoro-status" class="text-muted" role="status" aria-live="polite"></p>
+      </section>
       <div class="p-3 rounded-lg border border-hairline bg-paper/55 space-y-1.5">
         <label class="font-mono text-[9.5px] uppercase text-muted">Clé API Gemini personnelle (optionnelle · mode hors Canvas)</label>
         <input id="prof-apikey" type="password" placeholder="AIza... (stockée uniquement dans ce navigateur)" class="w-full px-3 py-1.5 rounded border border-hairline bg-surface font-mono text-[11px] outline-none" />

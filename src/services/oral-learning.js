@@ -1,6 +1,7 @@
+import { KOKORO_VOICES } from './kokoro-policy.js';
 import { ORAL_ACCENTS, ORAL_TASKS, oralItemFor } from '../data/oral-lab.js';
 export const AUDIO_RATES=[.75,.9,1,1.15];
-export const SPEECH_MODES=['auto','offline',...ORAL_ACCENTS.flatMap(a=>[a.id,'gemini-'+a.id,'studio-'+a.id])];
+export const SPEECH_MODES=['auto','offline',...KOKORO_VOICES.map(v=>'kokoro-'+v.id),...ORAL_ACCENTS.flatMap(a=>[a.id,'gemini-'+a.id,'studio-'+a.id])];
 // A generic English voice must never silently stand in for a regional voice.
 export function voiceMatches(voice,id){
  const lang=String(voice?.lang||'').replace(/_/g,'-').toLowerCase();

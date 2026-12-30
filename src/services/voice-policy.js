@@ -1,3 +1,4 @@
+import { KOKORO_VOICES,readAudioPreferences,KOKORO_DEFAULTS } from './kokoro-policy.js';
 import { ORAL_ACCENTS } from '../data/oral-lab.js';
 import { selectRegionalVoice } from './oral-learning.js';
 
@@ -29,8 +30,9 @@ export function readTTSResponse(data){
  if(output.length!==1)throw Error('Le studio n’a pas renvoyé un extrait audio complet.');
  return {data:output[0].data,mimeType:output[0].mime_type||'audio/wav'};
 }
-export function voiceChoices(voices,key,studio={}){
+export function voiceChoices(voices,key,studio={},kokoro=false){
  const entries=[];
+ if(kokoro)for(const v of KOKORO_VOICES)entries.push({id:'kokoro-'+v.id,label:`${v.name} · ${v.region==='GB'?'UK':'US'} · ${v.gender}`,group:'Kokoro · local, sans quota API',available:true});
  for(const a of ORAL_ACCENTS){
   entries.push({id:'gemini-'+a.id,label:a.label+' · '+VOICE_PROFILES[a.id].voice,group:'Gemini · synthèse avec accent demandé',available:!!key});
  }
@@ -44,11 +46,12 @@ export function voiceChoices(voices,key,studio={}){
  entries.push({id:'offline',label:'US · ancienne voix robotique (Flite)',group:'Secours uniquement',available:true});
  return entries;
 }
-export function preferredVoice(choices,saved,accent='UK'){
+export function preferredVoice(choices,saved,accent='UK',prefs=readAudioPreferences()){
  if(saved&&saved!=='auto'&&choices.some(c=>c.id===saved&&c.available))return saved;
  // No silent switch for an explicitly selected regional mode that's now unavailable.
  if(saved&&saved!=='auto')return '';
  const regional=accent==='US'?'US':'GB';
- const ordered=['gemini-'+regional,'studio-'+regional,regional,'gemini-US','gemini-GB','studio-US','studio-GB','US','GB',...choices.filter(c=>c.id!=='offline').map(c=>c.id)];
+ const local='kokoro-'+(prefs[regional]||KOKORO_DEFAULTS[regional]);
+ const ordered=[...(prefs.engine==='kokoro'?[local]:[]),'gemini-'+regional,'studio-'+regional,regional,local,'gemini-US','gemini-GB','studio-US','studio-GB','US','GB',...choices.filter(c=>c.id!=='offline').map(c=>c.id)];
  return ordered.find(id=>choices.some(c=>c.id===id&&c.available))||'';
 }

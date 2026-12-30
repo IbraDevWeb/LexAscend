@@ -1,3 +1,4 @@
+import { readAudioPreferences } from '../services/kokoro-policy.js';
 // LexAscend — components/podcast.js
 import { COMMERCIAL_AWARENESS } from "../data/culture.js";
 import { fetchTTSUrl, splitTTSChunks, stopAllAudio } from "../services/audio.js";
@@ -25,6 +26,7 @@ export function updateMediaSession(item) {
 }
 
 export function preloadNextPodcast() {
+  if(readAudioPreferences().engine==='kokoro')return;
   const nextChunk = appState.podChunks[appState.podChunkIdx + 1];
   if (nextChunk) { if (appState.podPreloadKey !== nextChunk) { appState.podPreloadKey = nextChunk; fetchTTSUrl(nextChunk).catch(()=>{}); } return; }
   const nextItem = appState.podQueue[(appState.podIdx + 1) % Math.max(1, appState.podQueue.length)];

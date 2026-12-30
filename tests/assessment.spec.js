@@ -15,7 +15,7 @@ const sample1=wav(40),sample2=wav(20);
 async function fakeVoice(page){
   await page.addInitScript(()=>{
     Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class {constructor(text){this.text=text;}}});
-    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'en-GB',localService:true}],speak:u=>setTimeout(()=>u.onend?.(),20),cancel:()=>{}}});
+    localStorage.setItem('lexascend_audio_preferences_v1',JSON.stringify({engine:'gemini'}));Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'en-GB',localService:true}],speak:u=>setTimeout(()=>u.onend?.(),20),cancel:()=>{}}});
   });
 }
 async function openForm(page,formId){

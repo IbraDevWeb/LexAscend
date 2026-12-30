@@ -4,6 +4,8 @@ import { fetchWithBackoff, getApiKey } from "./gemini.js";
 import { saveState } from "./storage.js";
 import { appState } from "../state/store.js";
 import { buildTTSRequest, readTTSResponse, VOICE_PROFILES, GEMINI_INTERACTIONS_ENDPOINT, TTS_REVISION } from './voice-policy.js';
+import { readAudioPreferences,kokoroVoiceFor,kokoroRegion,kokoroMode,KOKORO_REVISION } from './kokoro-policy.js';
+import { synthesizeKokoro } from './kokoro.js';
 import { toast } from "../utils/feedback.js";
 
 export const resolveVoice = (requested = null) => {
@@ -101,18 +103,28 @@ export function splitTTSChunks(text, maxLen = 1050) {
 }
 
 export async function fetchTTSUrl(text, voice = null, signal = null, options = {}) {
-  const chosen = options.accent ? (voice||VOICE_PROFILES[options.accent]?.voice) : resolveVoice(voice);
-  const region = options.accent || (chosen === 'Aoede' || chosen === 'Charon' ? 'GB' : 'US');
+  const explicitLocal=kokoroMode(voice),explicitGemini=typeof voice==='string'&&voice.startsWith('gemini:');
+  const prefs=readAudioPreferences(),provider=options.provider||(explicitLocal?'kokoro':explicitGemini?'gemini':prefs.engine);
+  const requested=explicitGemini?voice.slice(7):voice;
+  const chosen=options.accent?(requested||VOICE_PROFILES[options.accent]?.voice):resolveVoice(requested);
+  const region=options.accent||(explicitLocal?kokoroRegion(explicitLocal):chosen==='Aoede'||chosen==='Charon'?'GB':'US');
   const clean = String(text || '').trim();
   if (!clean) throw new Error('Texte vide.');
   if (clean.length>24000) throw Error('Texte trop long pour un extrait ; découpez-le en segments.');
   if (!VOICE_PROFILES[region]||!chosen) throw Error('Voix ou accent inconnu.');
-  const key = `${TTS_REVISION}::${GEMINI_TTS_MODEL}::${region}::${chosen}::${clean}`;
+  const localVoice=provider==='kokoro'?kokoroVoiceFor(explicitLocal||null,region,prefs):null;
+  const key = localVoice?`${KOKORO_REVISION}::${localVoice}::${clean}`:`${TTS_REVISION}::${GEMINI_TTS_MODEL}::${region}::${chosen}::${clean}`;
   if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
   if (appState.ttsCache.has(key)) return appState.ttsCache.get(key);
   const cb = await idbGetTTS(key);
   if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
   if (cb) { const u = URL.createObjectURL(cb); appState.ttsCache.set(key, u); return u; }
+  if(localVoice){
+    const blob=await synthesizeKokoro(clean,localVoice,signal);
+    if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
+    if(!blob||blob.size<=44)throw Error('Extrait Kokoro incomplet.');
+    const url=URL.createObjectURL(blob);appState.ttsCache.set(key,url);await idbSetTTS(key,blob);return url;
+  }
   const apiKey=getApiKey();
   if (!apiKey) throw Error('Ajoutez votre clé Gemini dans Profil & Sauvegarde.');
   const request=model=>fetchWithBackoff(GEMINI_INTERACTIONS_ENDPOINT, {
@@ -138,6 +150,7 @@ export async function fetchTTSUrl(text, voice = null, signal = null, options = {
 
 export function stopAllAudio() {
   appState.ttsSeqId += 1;
+  appState.ttsAbort?.abort();appState.ttsAbort=null;
   if (appState.activeTTSAudio) { try { appState.activeTTSAudio.pause(); } catch {} appState.activeTTSAudio = null; }
   if (appState.dictAudio) { try { appState.dictAudio.pause(); } catch {} }
   clearInterval(appState.dictProgressTimer);
@@ -148,24 +161,28 @@ export async function speakText(text, voice = null, opts = {}) {
   if (!chunks.length) return;
   stopAllAudio();
   const mySeq = appState.ttsSeqId;
+  const ctl=new AbortController();appState.ttsAbort=ctl;
+  const externalAbort=()=>ctl.abort();if(opts.signal?.aborted)ctl.abort();else opts.signal?.addEventListener('abort',externalAbort,{once:true});
   const chosen = resolveVoice(voice);
   try {
     for (let i = 0; i < chunks.length; i++) {
       if (mySeq !== appState.ttsSeqId) return;
-      const url = await fetchTTSUrl(chunks[i], chosen, opts.signal || null);
+      const url = await fetchTTSUrl(chunks[i], chosen, ctl.signal);
       if (mySeq !== appState.ttsSeqId) return;
-      // Prefetch next chunk in background
-      if (i + 1 < chunks.length) fetchTTSUrl(chunks[i + 1], chosen).catch(() => {});
+      // Local inference is serialized; avoid duplicate speculative work.
+      if (readAudioPreferences().engine==='gemini'&&!kokoroMode(chosen)&&i+1<chunks.length) fetchTTSUrl(chunks[i+1],chosen).catch(()=>{});
       const played=await new Promise((resolve) => {
         const a = new Audio(url);
         a.playbackRate = opts.rate || 1;
         appState.activeTTSAudio = a;
         a.preservesPitch=true;
-        a.onended = ()=>resolve(true); a.onerror = ()=>resolve(false);
-        a.play().catch(()=>resolve(false));
+        const done=ok=>{ctl.signal.removeEventListener('abort',cancel);a.onended=null;a.onerror=null;resolve(ok);};
+        const cancel=()=>{a.pause();done(false);};if(ctl.signal.aborted){cancel();return;}ctl.signal.addEventListener('abort',cancel,{once:true});
+        a.onended = ()=>done(true); a.onerror = ()=>done(false);
+        a.play().catch(()=>done(false));
       });
-      if(!played)throw Error('Lecture audio interrompue.');
+      if(!played){if(ctl.signal.aborted)return;throw Error('Lecture audio interrompue. Si nécessaire, relancez l’extrait déjà généré.');}
     }
     if (opts.onEnd && mySeq === appState.ttsSeqId) opts.onEnd();
-  } catch (e) { if (e.name !== 'AbortError' && mySeq === appState.ttsSeqId) toast(e.message, 'err'); }
+  } catch (e) { if (e.name !== 'AbortError' && mySeq === appState.ttsSeqId) toast(e.message, 'err'); } finally {opts.signal?.removeEventListener('abort',externalAbort);if(appState.ttsAbort===ctl)appState.ttsAbort=null;}
 }

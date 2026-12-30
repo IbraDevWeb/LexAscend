@@ -17,6 +17,7 @@ export function renderDictationList() {
 
 export function loadDict(id, soft = false) {
   const d = getDictations().find(x => x.id === id) || getDictations()[0]; if (!d) return;
+  if(!soft)stopAllAudio();
   if (!soft && appState.dictAudio) { try { appState.dictAudio.pause(); } catch {} appState.dictAudio = null; }
   clearInterval(appState.dictProgressTimer); appState.dictActiveId = d.id;
   setText('dict-meta', `${d.lvl} · ${d.cat}`); setText('dict-title', d.title);
@@ -26,13 +27,14 @@ export function loadDict(id, soft = false) {
 
 export async function playDictation(speed = 1) {
   const d = getDictations().find(x => x.id === appState.dictActiveId); if (!d) return;
-  appState.dictSpeed = speed; stopAllAudio(); setText('dict-status', 'Génération voix studio…');
+  appState.dictSpeed = speed; stopAllAudio(); const token=appState.ttsSeqId,ctl=new AbortController();appState.ttsAbort=ctl; setText('dict-status', 'Préparation de la voix…');
   try {
-    const url = await fetchTTSUrl(d.text, null);
+    const url = await fetchTTSUrl(d.text, null, ctl.signal);
+    if(token!==appState.ttsSeqId||appState.dictActiveId!==d.id)return;
     const a = new Audio(url); a.playbackRate = speed; appState.dictAudio = a; appState.dictLastText = d.text;
     a.onloadedmetadata = () => setText('dict-time', `0:00 / ${fmtTime(a.duration)}`);
     a.onended = () => { if(appState.dictActiveId===d.id) appState.adaptiveDictListened=d.id; clearInterval(appState.dictProgressTimer); setText('dict-status', 'Terminé'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '100%'; };
     await a.play(); setText('dict-status', `Lecture ${speed}×`);
     appState.dictProgressTimer = setInterval(() => { if (!appState.dictAudio) return; const d0 = appState.dictAudio.duration || 1; const pf = $('dict-prog-fill'); if (pf) pf.style.width = `${Math.min(100,(appState.dictAudio.currentTime/d0)*100)}%`; setText('dict-time', `${fmtTime(appState.dictAudio.currentTime)} / ${fmtTime(d0)}`); }, 120);
-  } catch (e) { setText('dict-status', 'Audio indisponible'); toast(e.message, 'err'); }
+  } catch (e) { if(e.name!=='AbortError'&&token===appState.ttsSeqId){setText('dict-status', 'Audio indisponible'); toast(e.message, 'err');} } finally {if(appState.ttsAbort===ctl)appState.ttsAbort=null;}
 }

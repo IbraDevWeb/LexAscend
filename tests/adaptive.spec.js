@@ -41,7 +41,7 @@ test('Rédaction hors ligne : texte nécessaire, modèle disponible, aucune note
  const p=(await saved(page)).profile;expect(p.adaptive.attempts[0].result).toEqual({type:'practice'});expect(JSON.stringify(p.adaptive)).not.toContain('We shall circulate');
 });
 test('Dictée : lecture requise et mots ajoutés pénalisés (voix simulée)',async({page})=>{
- await page.addInitScript(()=>{Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-GB',localService:true}],speak:u=>setTimeout(()=>u.onend(),50),cancel:()=>{}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;} };});
+ await page.addInitScript(()=>{localStorage.setItem('lexascend_audio_preferences_v1',JSON.stringify({engine:'gemini'}));Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-GB',localService:true}],speak:u=>setTimeout(()=>u.onend(),50),cancel:()=>{}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;} };});
  await coach(page,'listening');await expect(page.locator('#coach-check')).toBeDisabled();await page.locator('#coach-listen').click();await expect(page.locator('#coach-check')).toBeEnabled();
  const p=(await saved(page)).profile;const t=taskFor(p.adaptive.session.steps[0].key);
  await page.locator('#coach-answer').fill(t.text+' extra extra extra extra');await page.locator('#coach-check').click();

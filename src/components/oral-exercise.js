@@ -31,7 +31,8 @@ export function attachVoiceControls(root,player,onChange){
  function refresh(){if(!voice)return;const before=voice.value,after=pickOralVoice(preferred==='auto'&&before?before:preferred);voice.innerHTML=voiceOptionHTML(after);status();if(before!==after){player.stop();onChange?.();}}
  voice?.addEventListener('change',voiceChanged);rate?.addEventListener('change',changed);
  globalThis.speechSynthesis?.addEventListener?.('voiceschanged',refresh);
- return {voice:()=>voice?.value||'',rate:()=>Number(rate?.value||1),close:()=>{globalThis.speechSynthesis?.removeEventListener?.('voiceschanged',refresh);player.close();}};
+ window.addEventListener('lex-kokoro-status',status);
+ return {voice:()=>voice?.value||'',rate:()=>Number(rate?.value||1),close:()=>{globalThis.speechSynthesis?.removeEventListener?.('voiceschanged',refresh);window.removeEventListener('lex-kokoro-status',status);player.close();}};
 }
 function feedbackHTML(item,r){
  return `<div class="oral-correction"><h3>${r.correct}/${r.total} réponses reconnues${r.result.type==='practice'?' · avec transcription (non noté)':''}</h3>${r.checks.map((c,i)=>`<div class="oral-correction-line"><strong>${c.ok?'✓':'À revoir'} · ${h(item.questions[i].prompt)}</strong><p lang="en">${h(c.reference)}</p><p>${h(c.explanation)}</p></div>`).join('')}<p class="text-xs text-muted">Les réponses à saisie libre sont comparées aux variantes prévues ; une réponse autrement formulée peut être valable.</p></div>`;

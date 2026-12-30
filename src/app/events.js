@@ -1,3 +1,5 @@
+import { KOKORO_VOICES,readAudioPreferences,saveAudioPreferences } from '../services/kokoro-policy.js';
+import { prepareKokoro,kokoroStatus } from '../services/kokoro.js';
 import { openMobileMenu,closeMobileMenu } from './mobile-runtime.js';
 import { selectConversationTab } from '../pages/oral-lab.js';
 import { motionExport } from "../components/motion.js";
@@ -27,7 +29,7 @@ import { renderLeaderboard, startDuel } from "../pages/leaderboard.js";
 import { renderMoocs } from "../pages/moocs.js";
 import { renderLegalDict, renderMarketTable } from "../pages/reference.js";
 import { renderRewards } from "../pages/rewards.js";
-import { cycleAccentMode, speakText } from "../services/audio.js";
+import { cycleAccentMode, speakText, stopAllAudio } from "../services/audio.js";
 import { getCustomFirebaseCfg, initCloud } from "../services/firebase.js";
 import { callGemini, getApiKey } from "../services/gemini.js";
 import { addXP, logError, resolveError } from "../services/progression.js";
@@ -265,7 +267,7 @@ export function bindEvents() {
   on('btn-dict-next', 'click', () => { const l=getDictations(), i=l.findIndex(x=>x.id===appState.dictActiveId); loadDict(l[(i+1)%l.length].id); });
   on('btn-dict-play', 'click', () => playDictation(1)); on('btn-dict-slow', 'click', () => playDictation(0.8)); on('btn-dict-fast', 'click', () => playDictation(1.15));
   on('btn-dict-pause', 'click', () => { if (!appState.dictAudio) return; if (appState.dictAudio.paused) { appState.dictAudio.play().catch(()=>{}); setText('btn-dict-pause','Pause'); setText('dict-status',`Lecture ${appState.dictSpeed}×`); } else { appState.dictAudio.pause(); setText('btn-dict-pause','Reprendre'); setText('dict-status','En pause'); } });
-  on('btn-dict-stop', 'click', () => { if (appState.dictAudio) { appState.dictAudio.pause(); appState.dictAudio.currentTime = 0; } clearInterval(appState.dictProgressTimer); setText('dict-status','Arrêté'); setText('btn-dict-pause','Pause'); const pf=$('dict-prog-fill'); if (pf) pf.style.width='0%'; });
+  on('btn-dict-stop', 'click', () => { stopAllAudio(); if (appState.dictAudio) { appState.dictAudio.pause(); appState.dictAudio.currentTime = 0; } clearInterval(appState.dictProgressTimer); setText('dict-status','Arrêté'); setText('btn-dict-pause','Pause'); const pf=$('dict-prog-fill'); if (pf) pf.style.width='0%'; });
   on('dict-seek-bar', 'click', e => { if (!appState.dictAudio || !appState.dictAudio.duration) return; const r = e.currentTarget.getBoundingClientRect(); appState.dictAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * appState.dictAudio.duration; });
   on('btn-dict-clear', 'click', () => { setVal('dict-input',''); $('dict-result')?.classList.add('hidden'); });
   on('btn-dict-reveal', 'click', () => { const d = getDictations().find(x=>x.id===appState.dictActiveId), r = $('dict-result'); if (d && r) { appState.adaptiveDictRevealed=d.id; r.classList.remove('hidden'); r.innerHTML = `<div class="p-3.5 rounded-lg border border-oxford/35 bg-oxford-pale/30"><strong>Corrigé :</strong> <span class="font-serif text-sm">${escHtml(d.text)}</span></div>`; } });
@@ -364,12 +366,18 @@ export function bindEvents() {
     setVal('prof-name', appState.profile.name); setVal('prof-initials', appState.profile.initials); setVal('prof-cohort', appState.profile.cohort);
     setVal('prof-goal', appState.profile.dailyGoal); setVal('prof-accent', appState.profile.accent || 'UK'); $('prof-sound').checked = !!appState.profile.soundOn;
     setVal('prof-apikey', getApiKey());
+    const audioPrefs=readAudioPreferences();setVal('prof-audio-engine',audioPrefs.engine);
+    for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}</option>`).join(''));setVal(id,audioPrefs[region]);}
+    setText('prof-kokoro-status',kokoroStatus().message);
     setVal('prof-fbcfg', getCustomFirebaseCfg());
     const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
     if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }
     else { sel.value = '__CUSTOM__'; setVal('prof-firm-custom', appState.profile.firm); $('prof-firm-custom-wrap')?.classList.remove('hidden'); }
     $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.remove('hidden');
   });
+  window.addEventListener('lex-kokoro-status',e=>{setText('prof-kokoro-status',e.detail.message+(e.detail.percent===null?'':` ${e.detail.percent} %`));});
+  on('btn-kokoro-prepare','click',async()=>{const b=$('btn-kokoro-prepare');b.disabled=true;try{await prepareKokoro([$('prof-kokoro-gb').value,$('prof-kokoro-us').value]);setText('prof-kokoro-status','Kokoro et les deux voix sélectionnées sont prêts. Testez leur prononciation.');}catch(e){setText('prof-kokoro-status',e.message);}finally{b.disabled=false;}});
+  for(const region of ['gb','us'])on('btn-kokoro-preview-'+region,'click',()=>speakText('The court considered the evidence before delivering its judgment.', 'kokoro-'+$('prof-kokoro-'+region).value));
   on('prof-firm', 'change', e => $('prof-firm-custom-wrap')?.classList.toggle('hidden', e.target.value !== '__CUSTOM__'));
   on('btn-close-profile', 'click', () => $('modal-profile')?.classList.add('hidden'));
   on('btn-save-profile', 'click', () => {
@@ -391,7 +399,8 @@ export function bindEvents() {
         else if (fbRaw !== prevFb) toast('Config Firebase modifiée — rechargez la page.', 'info');
       } else localStorage.removeItem(FIREBASE_CFG_STORAGE);
     } catch (err) { return toast(`Config Firebase invalide : ${err.message}`, 'err'); }
-    saveState(); if(['coach','pedagogy','library'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
+    saveAudioPreferences({engine:$('prof-audio-engine')?.value,GB:$('prof-kokoro-gb')?.value,US:$('prof-kokoro-us')?.value});
+    saveState(); if(['coach','pedagogy','library','conversation'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
   });
   on('btn-pwa-install', 'click', async () => {
     if (!appState.pwaDeferredPrompt) return;

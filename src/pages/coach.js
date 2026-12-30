@@ -1,3 +1,4 @@
+import { readAudioPreferences } from '../services/kokoro-policy.js';
 import { mountOralExercise } from '../components/oral-exercise.js';
 import { findEnglishLesson, englishCover } from '../data/english.js';
 import { courseById } from '../data/academy.js';
@@ -168,8 +169,8 @@ function renderDictation(s,t){
     try{
       const lang=appState.profile.accent==='US'?'en-US':'en-GB';
       const voices=window.speechSynthesis?.getVoices()||[], voice=voices.find(v=>v.lang===lang&&v.localService)||voices.find(v=>v.lang.startsWith('en')&&v.localService)||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith('en'));
-      if(voice&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(t.text);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechActive=true;timer=setTimeout(()=>{if(token===epoch){window.speechSynthesis.cancel();speechActive=false;end(false);}},30000);u.onend=()=>{speechActive=false;end(true);};u.onerror=()=>{speechActive=false;end(false);};window.speechSynthesis.speak(u);return;}
-      if(!getApiKey())return end(false);
+      if(readAudioPreferences().engine==='gemini'&&voice&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(t.text);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechActive=true;timer=setTimeout(()=>{if(token===epoch){window.speechSynthesis.cancel();speechActive=false;end(false);}},30000);u.onend=()=>{speechActive=false;end(true);};u.onerror=()=>{speechActive=false;end(false);};window.speechSynthesis.speak(u);return;}
+      if(readAudioPreferences().engine==='gemini'&&!getApiKey())return end(false);
       const url=await fetchTTSUrl(t.text);if(token!==epoch)return;
       audio=new Audio(url);audio.onended=()=>end(true);audio.onerror=()=>end(false);await audio.play();
     }catch{end(false);}
