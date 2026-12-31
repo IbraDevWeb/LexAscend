@@ -1,3 +1,4 @@
+import {speakText} from '../services/audio.js';
 import {relatedDocumentsHTML} from "./library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {englishKey,englishWritingKey,adequateWriting} from '../services/unified-curriculum.js';
@@ -58,17 +59,16 @@ function renderReader(l){
  <nav class="english-page-turn" aria-label="Chapitres voisins">${prev?btn('← '+h(prev.title),`data-english-open="${prev.id}"`):btn('← Sommaire','data-english-back')}${next?btn(h(next.title)+' →',`data-english-open="${next.id}"`):btn('Retour au niveau '+l.level,'data-english-back','academy-primary')}</nav></article></div>`;
  score(l);
 }
-function speak(text,button){
- if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance!=='function'){button.textContent='Audio indisponible sur cet appareil';return;}
- try{
-  const utterance=new SpeechSynthesisUtterance(text);utterance.lang=appState.profile.accent==='US'?'en-US':'en-GB';utterance.rate=.84;
-  const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang===utterance.lang)||voices.find(v=>v.lang.startsWith('en'));if(voice)utterance.voice=voice;
-  const original=button.textContent;utterance.onstart=()=>{button.textContent='Lecture…';};utterance.onend=()=>{button.textContent=original;};utterance.onerror=()=>{button.textContent='Audio indisponible · réessayer';};
-  speechSynthesis.cancel();speechSynthesis.speak(utterance);
- }catch{button.textContent='Audio indisponible · réessayer';}
+let englishAudio=null;
+function stopEnglishAudio(){englishAudio?.abort();englishAudio=null;}
+async function speak(text,button){
+ stopEnglishAudio();const ctl=new AbortController();englishAudio=ctl;
+ const label=button.textContent;button.textContent='Écoute…';button.disabled=true;
+ try{await speakText(text,null,{rate:.84,signal:ctl.signal});}
+ finally{button.textContent=label;button.disabled=false;if(englishAudio===ctl)englishAudio=null;}
 }
-function move(id){if('speechSynthesis' in window)speechSynthesis.cancel();appState.englishOpenId=id;renderEnglish();window.scrollTo({top:0,behavior:'instant'});}
-export function leaveEnglish(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+function move(id){stopEnglishAudio();appState.englishOpenId=id;renderEnglish();window.scrollTo({top:0,behavior:'instant'});}
+export function leaveEnglish(){stopEnglishAudio();}
 export function renderEnglish(){
  const root=$('english-root');if(!root)return;
  const l=findEnglishLesson(appState.englishOpenId);

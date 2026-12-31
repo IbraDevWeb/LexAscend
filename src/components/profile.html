@@ -26,8 +26,9 @@
         <h3 id="prof-audio-title" class="font-serif text-xl"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span> Voix &amp; écoute</h3>
         <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="block space-y-1">Voix britannique<select id="prof-kokoro-gb" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label><label class="block space-y-1">Voix américaine<select id="prof-kokoro-us" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label></div>
-        <p class="text-muted">Premier chargement : environ 115 Mo (modèle et calcul), puis génération locale. Le navigateur peut libérer son cache ; un téléchargement supplémentaire peut être nécessaire. Préférez le Wi-Fi.</p>
+        <p class="text-muted">Les contenus fixes sont préenregistrés progressivement avec Emma (UK) et Heart (US) ; ils sont téléchargés à la demande. Pour un texte personnel ou une autre voix, Kokoro calcule localement (première préparation : environ 115 Mo). Préférez le Wi-Fi pour cette préparation.</p>
         <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer Kokoro</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
+        <p id="prof-studio-coverage" class="text-muted font-mono text-[10px]" role="status"></p>
         <p id="prof-kokoro-status" class="text-muted" role="status" aria-live="polite"></p>
       </section>
       <div class="p-3 rounded-lg border border-hairline bg-paper/55 space-y-1.5">

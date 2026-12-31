@@ -1,3 +1,6 @@
+import {studioCoverage} from '../services/kokoro-studio.js';
+import {STUDIO_VOICES} from '../services/kokoro-library-policy.js';
+import {VOICE_PREVIEW} from '../data/audio-text.js';
 import { KOKORO_VOICES,readAudioPreferences,saveAudioPreferences } from '../services/kokoro-policy.js';
 import { prepareKokoro,kokoroStatus } from '../services/kokoro.js';
 import { openMobileMenu,closeMobileMenu } from './mobile-runtime.js';
@@ -367,8 +370,9 @@ export function bindEvents() {
     setVal('prof-goal', appState.profile.dailyGoal); setVal('prof-accent', appState.profile.accent || 'UK'); $('prof-sound').checked = !!appState.profile.soundOn;
     setVal('prof-apikey', getApiKey());
     const audioPrefs=readAudioPreferences();setVal('prof-audio-engine',audioPrefs.engine);
-    for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}</option>`).join(''));setVal(id,audioPrefs[region]);}
+    for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}${STUDIO_VOICES.includes(v.id)?' · Studio fixe':''}</option>`).join(''));setVal(id,audioPrefs[region]);}
     setText('prof-kokoro-status',kokoroStatus().message);
+    setText('prof-studio-coverage','Vérification du studio fixe…');studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.GB===c.total&&c.US===c.total?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
     setVal('prof-fbcfg', getCustomFirebaseCfg());
     const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
     if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }
@@ -377,7 +381,7 @@ export function bindEvents() {
   });
   window.addEventListener('lex-kokoro-status',e=>{setText('prof-kokoro-status',e.detail.message+(e.detail.percent===null?'':` ${e.detail.percent} %`));});
   on('btn-kokoro-prepare','click',async()=>{const b=$('btn-kokoro-prepare');b.disabled=true;try{await prepareKokoro([$('prof-kokoro-gb').value,$('prof-kokoro-us').value]);setText('prof-kokoro-status','Kokoro et les deux voix sélectionnées sont prêts. Testez leur prononciation.');}catch(e){setText('prof-kokoro-status',e.message);}finally{b.disabled=false;}});
-  for(const region of ['gb','us'])on('btn-kokoro-preview-'+region,'click',()=>speakText('The court considered the evidence before delivering its judgment.', 'kokoro-'+$('prof-kokoro-'+region).value));
+  for(const region of ['gb','us'])on('btn-kokoro-preview-'+region,'click',()=>speakText(VOICE_PREVIEW, 'kokoro-'+$('prof-kokoro-'+region).value));
   on('prof-firm', 'change', e => $('prof-firm-custom-wrap')?.classList.toggle('hidden', e.target.value !== '__CUSTOM__'));
   on('btn-close-profile', 'click', () => $('modal-profile')?.classList.add('hidden'));
   on('btn-save-profile', 'click', () => {

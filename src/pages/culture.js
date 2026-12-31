@@ -1,3 +1,4 @@
+import {plainArticle} from '../data/audio-text.js';
 import { ACADEMY_CULTURE, ACADEMY_COMMERCIAL, TIMELINE_DETAILS, matchesCourse, courseById } from "../data/academy.js";
 import { courseProgress } from "../services/academy-progress.js";
 import { academyCardHTML, bindAcademyCards, renderAcademyReader, sourceHTML } from "../components/academy-reader.js";
@@ -39,7 +40,7 @@ function renderLegacyArticle() {
   wirePlates($('art-reader'));
   on('btn-art-prev', 'click', () => { appState.artIdx -= 1; renderLegacyArticle(); });
   on('btn-art-next', 'click', () => { appState.artIdx += 1; renderLegacyArticle(); });
-  on('btn-art-tts', 'click', () => speakText(a.body.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g, '$1')));
+  on('btn-art-tts', 'click', () => speakText(plainArticle(a.body)));
   $$('[data-gen]', $('art-reader')).forEach(b => on(b, 'click', () => {
     const en = b.dataset.gen, fr = b.dataset.gfr, pop = $('art-gloss-pop');
     if (pop) { pop.classList.remove('hidden'); pop.innerHTML = `<span><strong>${escHtml(en)}</strong> — ${escHtml(fr)}</span><div class="flex gap-2"><button type="button" id="btn-gl-tts" class="font-mono text-[10px] text-oxford hover:underline">Écouter</button><button type="button" id="btn-gl-add" class="px-2 py-1 rounded bg-oxford text-white font-mono text-[10px]">+ Fiche 3D</button></div>`; }

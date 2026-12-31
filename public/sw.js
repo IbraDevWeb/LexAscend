@@ -3,6 +3,8 @@ const BUILD_ID = '__LEXASCEND_BUILD_ID__';
 const PRE_CACHE = /* precache:start */ ['./index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'] /* precache:end */;
 const CACHE_PREFIX = 'lexascend-shell:' + self.registration.scope + ':';
 const CACHE_NAME = CACHE_PREFIX + BUILD_ID;
+const AUDIO_CACHE = 'lexascend-studio-banks-v1:' + self.registration.scope;
+const STUDIO_PREFIX = new URL('./media/kokoro-library/', self.registration.scope).href;
 const SHELL_URL = new URL('./index.html', self.registration.scope).href;
 const ASSET_URLS = new Set(PRE_CACHE.map(path => new URL(path, self.registration.scope).href));
 
@@ -59,6 +61,28 @@ self.addEventListener('fetch', event => {
       }
     })());
     return;
+  }
+
+  if(url.href.startsWith(STUDIO_PREFIX)){
+    const name=url.pathname.split('/').pop();
+    const bank=/^(?:bf_emma|af_heart)-[0-9a-f]{24}\.mp3$/.test(name);
+    const index=/^(?:bf_emma|af_heart|coverage)\.json$/.test(name);
+    if(!bank&&!index)return;
+    event.respondWith((async()=>{
+      let cache;try{cache=await caches.open(AUDIO_CACHE);}catch{}
+      if(bank){const cached=await cache?.match(request);if(cached)return cached;}
+      try{
+        const response=await fetch(request);
+        if(response.ok&&cache){
+          try{await cache.put(request,response.clone());const entries=await cache.keys();
+            // The two voice indexes are retained; limit immutable banks to 96.
+            const audio=entries.filter(k=>k.url.endsWith('.mp3'));
+            for(const k of audio.slice(0,Math.max(0,audio.length-96)))await cache.delete(k);
+          }catch{}
+        }
+        return response;
+      }catch{const saved=await cache?.match(request);return saved||Response.error();}
+    })());return;
   }
 
   if (ASSET_URLS.has(url.href)) {

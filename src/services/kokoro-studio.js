@@ -1,18 +1,62 @@
 import studio from '../data/kokoro-studio.json' with {type:'json'};
 import { KOKORO_REVISION } from './kokoro-policy.js';
-const normalize=text=>String(text||'').trim().replace(/\s+/gu,' ');
-const banks=new Map();
+import {STUDIO_VOICES,STUDIO_REVISION,validStudioEntry} from './kokoro-library-policy.js';
+import {normalizeAudioText as normalize} from '../data/audio-text.js';
+const banks=new Map(),indices=new Map();
 function entry(text,voice){const entries=studio.revision===KOKORO_REVISION&&studio.voices?.[voice],key=normalize(text);return entries&&Object.hasOwn(entries,key)?entries[key]:null;}
 export const hasStudioClip=(text,voice)=>Boolean(entry(text,voice));
+function url(path){return new URL(import.meta.env.BASE_URL+'media/'+path,document.baseURI);}
+function makeAbortError(){return new DOMException('Lecture arrêtée','AbortError');}
+async function boundedFetch(path,timeout=5000,options={},body='blob'){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
+ try{const response=await fetch(url(path),{credentials:'same-origin',...options,signal:ctl.signal});if(!response.ok)throw Error('Studio indisponible.');return await response[body]();}
+ finally{clearTimeout(timer);}
+}
+// Only the selected default voice's small manifest is fetched, once per tab.
+// Do not delay playback indefinitely on a failed or incomplete deployment.
+async function libraryIndex(voice){
+ if(!STUDIO_VOICES.includes(voice))return null;
+ const cached=indices.get(voice);if(cached&&cached.until>Date.now())return cached.promise;
+ const record={until:Infinity,promise:null};
+ record.promise=boundedFetch('kokoro-library/'+voice+'.json',3500,{cache:'no-cache'},'json').then(data=>{
+   if(data.revision!==STUDIO_REVISION||data.voice!==voice||!data.entries||typeof data.entries!=='object')throw Error('Index audio incompatible.');
+   return data.entries;
+ }).catch(()=>{record.until=Date.now()+60000;return null;});
+ indices.set(voice,record);return record.promise;
+}
+async function getBank(path){
+ let pending=banks.get(path);
+ if(!pending){
+   pending=boundedFetch(path,12000).catch(e=>{banks.delete(path);throw e;});
+   banks.set(path,pending);while(banks.size>4)banks.delete(banks.keys().next().value);
+ }
+ return pending;
+}
 export async function getStudioClip(text,voice,signal){
- const e=entry(text,voice);if(!e)return null;
- const [file,start,length]=e;
- if(!/^[a-z_]+-\d+\.mp3$/.test(file)||!Number.isInteger(start)||start<0||!Number.isInteger(length)||length<=0)return null;
+ if(signal?.aborted)throw makeAbortError();
+ const old=entry(text,voice);let e=old,folder='kokoro/';
+ if(old){
+   if(!/^[a-z_]+-\d+\.mp3$/.test(old[0])||!Number.isInteger(old[1])||old[1]<0||!Number.isInteger(old[2])||old[2]<=44)return null;
+ }else{
+   const index=await libraryIndex(voice),key=normalize(text);
+   if(signal?.aborted)throw makeAbortError();
+   e=index&&Object.hasOwn(index,key)?index[key]:null;
+   if(!validStudioEntry(e,voice))return null;
+   folder='kokoro-library/';
+ }
+ const [file,start,length]=e,path=folder+file;
  try{
-  let pending=banks.get(file);
-  if(!pending){pending=fetch(new URL(import.meta.env.BASE_URL+'media/kokoro/'+file,document.baseURI),{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Studio indisponible.');return r.blob();});banks.set(file,pending);while(banks.size>4)banks.delete(banks.keys().next().value);}
-  const bank=await pending;if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
-  if(start+length>bank.size)throw Error('Banque audio incomplète.');
-  return bank.slice(start,start+length,'audio/mpeg');
- }catch(e){banks.delete(file);if(e.name==='AbortError')throw e;return null;}
+   const bank=await getBank(path);
+   if(signal?.aborted)throw makeAbortError();
+   if(start+length>bank.size)throw Error('Banque audio incomplète.');
+   return bank.slice(start,start+length,'audio/mpeg');
+ }catch(e){banks.delete(path);if(signal?.aborted)throw makeAbortError();return null;}
+}
+
+export async function studioCoverage(){
+ try{
+  const c=await boundedFetch('kokoro-library/coverage.json',3500,{cache:'no-cache'},'json');
+  if(!Number.isInteger(c.segments)||c.segments<=0||!Number.isInteger(c.coverage?.bf_emma)||!Number.isInteger(c.coverage?.af_heart)||Object.values(c.coverage).some(n=>n<0||n>c.segments))return null;
+  return {total:c.segments,GB:c.coverage.bf_emma,US:c.coverage.af_heart};
+ }catch{return null;}
 }

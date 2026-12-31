@@ -1,0 +1,126 @@
+name: Build complete Kokoro audio library
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kokoro-library.yml'
+      - 'scripts/kokoro-library.mjs'
+      - 'src/data/audio-catalog.js'
+      - 'src/data/audio-text.js'
+      - 'src/data/academy*.js'
+      - 'src/data/adaptive.js'
+      - 'src/data/assessment.js'
+      - 'src/data/conversation.js'
+      - 'src/data/culture.js'
+      - 'src/data/dictations.js'
+      - 'src/data/english*.js'
+      - 'src/data/exercises.js'
+      - 'src/data/flashcards.js'
+      - 'src/data/foundations.js'
+      - 'src/data/moocs.js'
+      - 'src/data/oral-lab.js'
+      - 'src/data/reference.js'
+      - 'src/data/roleplay.js'
+      - 'src/services/kokoro-library-policy.js'
+      - 'src/services/kokoro-policy.js'
+permissions:
+  contents: read
+concurrency:
+  group: lexascend-kokoro-library
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        voice: [bf_emma, af_heart]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Reuse the pinned Kokoro model download
+        uses: actions/cache@v4
+        with:
+          path: node_modules/@huggingface/transformers/.cache
+          key: kokoro-82m-q8-transformers-3.8.1-v1-${{ runner.os }}
+      - name: Ensure MP3 encoder is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+      - name: Render missing static passages
+        env:
+          VOICE: ${{ matrix.voice }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node scripts/kokoro-library.mjs generate --voice "$VOICE" --shard "$SHARD" --shards 12 --out .studio-cache/shard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-${{ matrix.voice }}-${{ matrix.shard }}
+          path: .studio-cache/shard/
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  publish:
+    needs: render
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kokoro-*
+          path: .studio-cache/artifacts
+      - name: Validate complete coverage against the current catalogue
+        run: |
+          node scripts/kokoro-library.mjs assemble --artifacts .studio-cache/artifacts --out .studio-cache/complete
+          cat .studio-cache/complete/coverage.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish banks and voice indices
+        run: |
+          rm -rf public/media/kokoro-library media/kokoro-library
+          mkdir -p public/media/kokoro-library media/kokoro-library
+          cp -a .studio-cache/complete/. public/media/kokoro-library/
+          cp -a .studio-cache/complete/. media/kokoro-library/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/media/kokoro-library media/kokoro-library
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(audio): publish verified Kokoro library"
+            git pull --rebase origin main
+            # Recheck the latest corpus after a concurrent merge.
+            node scripts/kokoro-library.mjs catalog > /tmp/catalog.json
+            node -e "const a=require('/tmp/catalog.json'),b=require('./media/kokoro-library/coverage.json');if(a.digest!==b.digest||!b.complete)process.exit(1)"
+            git push origin HEAD:main
+          fi
+      - name: Request Pages build for the generated audio update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A normal push made by GITHUB_TOKEN does not trigger a Pages build.
+          # Explicitly request one, without requiring the owner's API key.
+          for attempt in 1 2 3; do
+            if gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::Audio library is committed; GitHub Pages did not accept the explicit rebuild. Trigger a Pages build from repository settings or push a new commit."
+          exit 1

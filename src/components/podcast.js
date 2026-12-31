@@ -1,3 +1,4 @@
+import {plainArticle,moocPodcastText,cardPodcastText,commercialPodcastText} from '../data/audio-text.js';
 // LexAscend — components/podcast.js
 import { COMMERCIAL_AWARENESS } from "../data/culture.js";
 import { planTTSPlayback, playTTSParts, stopAllAudio } from "../services/audio.js";
@@ -7,10 +8,10 @@ import { $, setText } from "../utils/dom.js";
 import { toast } from "../utils/feedback.js";
 
 export function buildPodcastQueue(src = 'moocs') {
-  if (src === 'essays') return getArticles().map(a => ({ meta:`ESSAI · ${a.tag}`, title:a.title, text:a.body.replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,'$1') }));
-  if (src === 'flashcards') { const m = getFlashcards().filter(c => appState.profile.fcStatus[c.id] === 'master'); const l = m.length ? m : getFlashcards().slice(0,15); return l.map(c => ({ meta:`FICHE · ${c.deck}`, title:c.en, text:`${c.en}. ${c.ex||c.fr}` })); }
-  if (src === 'comm') return COMMERCIAL_AWARENESS.map(c => ({ meta:`BRIEFING · ${c.tag}`, title:c.title, text:`${c.title}. ${c.summary}` }));
-  return getMoocs().flatMap(m => (m.lessons || []).map(l => ({ meta:`MOOC · ${m.title}`, title:l.t, text:`${m.title}, ${l.t}. ${l.body}` })));
+  if (src === 'essays') return getArticles().map(a => ({ meta:`ESSAI · ${a.tag}`, title:a.title, text:plainArticle(a.body) }));
+  if (src === 'flashcards') { const m = getFlashcards().filter(c => appState.profile.fcStatus[c.id] === 'master'); const l = m.length ? m : getFlashcards().slice(0,15); return l.map(c => ({ meta:`FICHE · ${c.deck}`, title:c.en, text:cardPodcastText(c) })); }
+  if (src === 'comm') return COMMERCIAL_AWARENESS.map(c => ({ meta:`BRIEFING · ${c.tag}`, title:c.title, text:commercialPodcastText(c) }));
+  return getMoocs().flatMap(m => (m.lessons || []).map(l => ({ meta:`MOOC · ${m.title}`, title:l.t, text:moocPodcastText(m,l) })));
 }
 
 export function updateMediaSession(item) {

@@ -1,3 +1,4 @@
+import {partnerPrompts,CHAT_WELCOME} from '../data/audio-text.js';
 import { isTrainingRating } from "../services/training-rating.js";
 // LexAscend — pages/conversation.js
 import { SHADOWING } from "../data/conversation.js";
@@ -111,12 +112,7 @@ export function renderPartnerBox() {
     ${hist.length?`<div class="pt-3 border-t border-hairline space-y-1.5 text-xs"><p class="font-mono text-[10px] uppercase text-muted">Entretiens passés</p>${hist.map(h=>`<div class="flex justify-between p-2 rounded border border-hairline bg-paper/45"><span>${escHtml(h.date)} · ${escHtml(h.deal)}</span><strong class="font-mono text-oxford">${h.score}/100</strong></div>`).join('')}</div>`:''}`;
     on('btn-pt-start', 'click', () => {
       const deal = PARTNER_DEALS.find(x => x.id === $('pt-deal')?.value) || PARTNER_DEALS[0];
-      appState.partnerState = { deal, step:0, answers:[], prompts:[
-        'Why international law, why our firm, and why a cross-border practice?',
-        'Tell me about a time you solved a difficult legal issue under tight deadlines (STAR).',
-        `Deal Case: ${deal.title}. What are the top two legal risks and your commercial advice?`,
-        'How would you push back diplomatically on an aggressive cap from opposing counsel? And what questions do you have for me?'
-      ] };
+      appState.partnerState = { deal, step:0, answers:[], prompts:partnerPrompts(deal) };
       renderPartnerBox();
     });
     return;
@@ -177,7 +173,7 @@ export function renderShadowCard() {
 }
 
 export function renderChat() {
-  if (!appState.chatHist.length) appState.chatHist.push({ role:'ai', en:'Hello! I am your LexAscend senior tutor. Write or record a message in English (or franglais) and I will reply and upgrade it to C1 cabinet style.', fr:'' });
+  if (!appState.chatHist.length) appState.chatHist.push({ role:'ai', en:CHAT_WELCOME, fr:'' });
   setHTML('chat-log', appState.chatHist.map(m => `<div class="p-3 rounded-lg border ${m.role==='ai'?'border-oxford/30 bg-oxford-pale/25 mr-6':'border-hairline bg-paper/60 ml-6'} space-y-1.5"><div class="flex justify-between font-mono text-[9.5px] uppercase text-muted"><span>${m.role==='ai'?'Gemini':'Vous'}</span>${m.role==='ai'?`<button type="button" data-ctts="${escHtml(m.en)}" class="btn-ch-tts text-oxford hover:underline">Écouter</button>`:''}</div><p class="font-serif text-sm">${escHtml(m.en)}</p>${m.fr?`<div class="p-2 rounded border border-gold/35 bg-gold-pale/45 text-[11px]"><strong>Note C1 :</strong> ${escHtml(m.fr)}</div>`:''}</div>`).join(''));
   $$('.btn-ch-tts').forEach(b => on(b, 'click', () => speakText(b.dataset.ctts)));
   const log = $('chat-log'); if (log) log.scrollTop = log.scrollHeight;

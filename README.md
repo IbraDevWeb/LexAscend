@@ -20,6 +20,8 @@ La v0.15 ajoute les [dossiers professionnels immersifs](SIMULATIONS_PROFESSIONNE
 
 La v0.18 refond les [voix et le studio](VOIX_ET_STUDIO.md) : cinq accents Gemini, détection réelle des voix appareil, cache audio isolé par accent, Flite en secours uniquement.
 
+La v0.24 ajoute le [studio complet Kokoro](KOKORO.md) : catalogue des contenus fixes écoutables, rendu parallèle et publication conditionnée à la vérification des deux voix UK/US. Chargement des banques à la demande.
+
 La v0.23 accélère la lecture Kokoro : démarrage par segments, anticipation du segment suivant, cache audio élargi et banque de dictées pré-enregistrées.
 
 La v0.22 intègre [Kokoro local](KOKORO.md) comme moteur de lecture par défaut, sans clé Gemini ni quota API.

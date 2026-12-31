@@ -18,7 +18,7 @@ for (const f of files) {
 }
 const worker = await readFile(workerPath, 'utf8');
 hash.update(worker);
-const assets = files.map(f => './' + relative(dist, f).split(sep).join('/'));
+const assets = files.filter(f=>!relative(dist,f).split(sep).join('/').startsWith('media/kokoro-library/')).map(f => './' + relative(dist, f).split(sep).join('/'));
 if (!assets.includes('./index.html')) throw new Error('Production shell missing');
 if (!worker.includes('__LEXASCEND_BUILD_ID__')) throw new Error('Service worker template missing');
 const id = hash.digest('hex').slice(0, 16);

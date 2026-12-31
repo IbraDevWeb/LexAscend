@@ -1,4 +1,4 @@
-# LexAscend v0.23 — Kokoro local
+# LexAscend v0.24 — Kokoro local
 
 Dans **Profil & Sauvegarde → Voix & écoute**, choisir Kokoro (défaut), la voix UK et la voix US, puis enregistrer. Le bouton Préparer Kokoro charge le moteur et les deux profils vocaux sélectionnés ; les boutons Écouter lisent un exemple. Le modèle quantifié q8 (92,4 Mo), le runtime WASM (environ 22 Mo) et les profils de voix sont téléchargés à la demande. Les 28 voix anglaises authentifiées par les identifiants du modèle couvrent UK/US, pas les variantes irlandaises, écossaises ou australiennes. Il n'y a pas d'envoi du texte au prestataire de modèle : la synthèse s'exécute dans un Web Worker, WASM mono-thread, sans clé ni serveur de calcul.
 
@@ -15,3 +15,13 @@ Une lecture dynamique ne bloque plus sur un passage entier : le texte est décou
 Les dix premières dictées disposent d'un studio rapide local pour Emma (UK) et Heart (US), les deux voix par défaut. Les clips sont encodés en MP3 depuis le même modèle Kokoro q8 ; chaque extrait est indépendant et référencé par texte exact, voix et plage d'octets. Aucun calcul vocal ni téléchargement du modèle n'est requis pour ces extraits ; les autres textes et voix utilisent le moteur local progressif. Les banques accompagnent les autres ressources PWA.
 
 Régénération par le mainteneur : `npm run studio:kokoro` (Node.js, ffmpeg, modèle Kokoro disponible via le cache ou téléchargement). `KOKORO_STUDIO_LIMIT` permet d'augmenter le nombre de textes ; `KOKORO_STUDIO_VOICES` permet de régénérer uniquement une voix. Vérifier les fichiers, puis reconstruire la version Pages.
+
+## Studio de l'ensemble des textes fixes
+
+Le catalogue `src/data/audio-catalog.js` énumère les textes réellement écoutables, sans contenu personnel ni réponses IA : académie, MOOCs, culture, dictées et parcours, anglais général, laboratoire oral, vocabulaire, memento, exercices, diagnostic et podcasts. Le rendu utilise le même découpage de 150 caractères que le lecteur et les mêmes deux voix par défaut (Emma/UK, Heart/US). Les autres voix restent disponibles en génération locale. Les contenus sans bouton d'écoute ne sont pas inclus.
+
+`npm run studio:catalog` fournit les totaux vérifiables. Le workflow **Build complete Kokoro audio library** produit les segments manquants sur 24 jobs parallèles (max. 12 simultanés), puis vérifie la couverture de 100 % et les plages audio avant toute publication complète. Les banques MP3 (360 ko max.) sont adressées par leur SHA-256, chargées uniquement lors de l'écoute, et réutilisées lors d'une régénération. La disponibilité réelle figure dans Profil & Sauvegarde. Si le réseau ou un index échoue, Kokoro synthétise normalement. Les banques ne font pas partie du précache obligatoire de la PWA.
+
+Lancer ou relancer par Actions → Build complete Kokoro audio library → Run workflow (branche main). La génération ne requiert aucune clé API. La première exécution peut prendre du temps ; les rendus déjà publiés sont reutilisés. Après publication, le workflow appelle l'API GitHub Pages pour demander une reconstruction (le push par GITHUB_TOKEN seul ne suffit pas). Si ce dernier appel échoue, la bibliothèque prête reste dans le dépôt et un déploiement Pages doit être déclenché. Aucun résultat incomplet n'est présenté comme complet.
+
+Pour reproduire localement : `node scripts/kokoro-library.mjs generate --voice bf_emma --shard 0 --shards 1 --out .studio-cache/artifacts/uk`, de même pour `af_heart`; puis `node scripts/kokoro-library.mjs assemble --artifacts .studio-cache/artifacts --out .studio-cache/complete`. Copier le résultat dans `public/media/kokoro-library` puis `npm run prepare:pages`. L'option `--partial yes` de l'assemblage sert exclusivement à la validation locale/au déploiement initial d'un petit échantillon ; le workflow de production ne l'utilise pas.

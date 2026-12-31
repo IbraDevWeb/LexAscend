@@ -4,8 +4,9 @@ import { fetchWithBackoff, getApiKey } from "./gemini.js";
 import { saveState } from "./storage.js";
 import { appState } from "../state/store.js";
 import { buildTTSRequest, readTTSResponse, VOICE_PROFILES, GEMINI_INTERACTIONS_ENDPOINT, TTS_REVISION } from './voice-policy.js';
-import { readAudioPreferences,kokoroVoiceFor,kokoroRegion,kokoroMode,KOKORO_REVISION,splitKokoroText } from './kokoro-policy.js';
+import { readAudioPreferences,kokoroVoiceFor,kokoroRegion,kokoroMode,KOKORO_REVISION } from './kokoro-policy.js';
 import { synthesizeKokoro } from './kokoro.js';
+import {studioChunks} from './kokoro-library-policy.js';
 import { hasStudioClip,getStudioClip } from './kokoro-studio.js';
 import { playSegments,audioAbort } from './audio-pipeline.js';
 import { toast } from "../utils/feedback.js";
@@ -116,7 +117,7 @@ export function resolveTTSRoute(voice=null,options={}){
 }
 export function planTTSPlayback(text,voice=null,options={}){
   const route=resolveTTSRoute(voice,options);const clean=String(text||'').trim().replace(/\s+/gu,' ');
-  const chunks=!clean?[]:route.localVoice?(hasStudioClip(clean,route.localVoice)?[clean]:splitKokoroText(clean,150)):splitTTSChunks(clean,1050);
+  const chunks=!clean?[]:route.localVoice?(hasStudioClip(clean,route.localVoice)?[clean]:studioChunks(clean)):splitTTSChunks(clean,1050);
   return {chunks,voice:route.localVoice?'kokoro-'+route.localVoice:route.chosen,options:{accent:route.region,provider:route.provider}};
 }
 export async function fetchTTSUrl(text, voice = null, signal = null, options = {}) {
@@ -135,7 +136,7 @@ export async function fetchTTSUrl(text, voice = null, signal = null, options = {
     const blob=studio||await synthesizeKokoro(clean,localVoice,signal);
     if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
     if(!blob||blob.size<=44)throw Error('Extrait Kokoro incomplet.');
-    const url=URL.createObjectURL(blob);appState.ttsCache.set(key,url);if(!studio)await idbSetTTS(key,blob);return url;
+    const url=URL.createObjectURL(blob);appState.ttsCache.set(key,url);await idbSetTTS(key,blob);return url;
   }
   const apiKey=getApiKey();
   if (!apiKey) throw Error('Ajoutez votre clé Gemini dans Profil & Sauvegarde.');
