@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.27
+# LexAscend — Édition · v0.27.1
+
+**v0.27.1 — Manuel illustré.** Une illustration originale pour chacun des 72 chapitres, vignettes dans le sommaire, images WebP locales et disponibles hors ligne ; les 12 couvertures historiques demeurent.
 
 **v0.27 — Manuel d’anglais général A2–C1.** 72 chapitres (18 par niveau), quatre disciplines, 360 exercices, 72 rédactions, explications développées et suivi de lecture indépendant. Les 40 chapitres précédents et leur bibliothèque audio sont conservés. [Documentation pédagogique](ANGLAIS_GENERAL.md).
 

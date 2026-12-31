@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
-import {ENGLISH_LESSONS,LEGACY_ENGLISH_LESSONS,LEVELS,KINDS,TYPES,findEnglishLesson,lessonsForLevel,matchesEnglish,englishCover,englishAlt,lessonMinutes} from '../src/data/english.js';
+import {existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {ENGLISH_LESSONS,LEGACY_ENGLISH_LESSONS,LEVELS,KINDS,TYPES,findEnglishLesson,lessonsForLevel,matchesEnglish,englishCover,englishAlt,englishCategoryCover,englishCategoryAlt,lessonMinutes} from '../src/data/english.js';
 import {ENGLISH_TABLES} from '../src/data/english-tables.js';
 import {freshEnglish,normalizeEnglish,recordEnglishAnswer,entryFor,lessonProgress,levelProgress,isEnglishCorrect,markEnglishRead} from '../src/services/english-progress.js';
 import {normalizeProfile} from '../src/state/profile.js';
@@ -11,8 +12,15 @@ test('72 chapitres, 216 règles, 360 exercices et 72 rédactions',()=>{
  for(const level of LEVELS){const lessons=lessonsForLevel(level.id);assert.equal(lessons.length,18); assert.equal(new Set(lessons.map(l=>l.kind)).size,4);}
  for(const l of ENGLISH_LESSONS){assert.ok(KINDS[l.kind]);assert.equal(l.rules.length,3);assert.equal(l.items.length,5);assert.equal(l.visual.length,3);assert.ok(l.writing.check.length===3&&l.writing.model&&l.writing.prompt);assert.ok(l.trap);for(const r of l.rules)assert.ok(r.explanation.length>100&&r.example&&r.translation);for(const q of l.items){assert.ok(TYPES[q.type]&&q.explanation&&q.prompt);assert.ok(q.answers.every(a=>a.trim()&&isEnglishCorrect(q,a)));assert.equal(isEnglishCorrect(q,''),false);}if(l.kind==='verbs')assert.ok(l.referenceTable||ENGLISH_TABLES[l.id]);}
 });
-test('12 illustrations locales, descriptions et recherche accent-insensible',()=>{
- const covers=new Set();for(const l of ENGLISH_LESSONS){const path=englishCover(l);covers.add(path);assert.ok(existsSync('public/'+path));assert.ok(englishAlt(l));}assert.equal(covers.size,12);assert.ok(matchesEnglish(findEnglishLesson('a2-past'),'preterit'));assert.ok(!matchesEnglish(findEnglishLesson('a2-past'),'subjonctif'));
+test('72 illustrations distinctes et 12 couvertures historiques locales',()=>{
+ const covers=new Set(),categories=new Set(),digests=new Set();
+ for(const l of ENGLISH_LESSONS){
+  const path=englishCover(l),category=englishCategoryCover(l);covers.add(path);categories.add(category);
+  assert.ok(path.endsWith('/'+l.id+'.webp'));assert.ok(existsSync('public/'+path));assert.ok(existsSync('public/'+category));assert.ok(englishAlt(l));assert.ok(englishCategoryAlt(l));
+  const bytes=readFileSync('public/'+path);assert.equal(bytes.subarray(8,12).toString(),'WEBP');assert.ok(bytes.length<100000);digests.add(createHash('sha256').update(bytes).digest('hex'));
+ }
+ assert.equal(covers.size,72);assert.equal(digests.size,72);assert.equal(categories.size,12);
+ assert.ok(matchesEnglish(findEnglishLesson('a2-past'),'preterit'));assert.ok(!matchesEnglish(findEnglishLesson('a2-past'),'subjonctif'));
 });
 test('ponctuation et dictées sensibles à la casse, apostrophes normalisées',()=>{
  let q=findEnglishLesson('a2-punctuation').items[0];assert.ok(isEnglishCorrect(q,'I study English on Monday.'));assert.ok(!isEnglishCorrect(q,'i study english on monday'));assert.ok(!isEnglishCorrect(q,'I study English on Monday'));

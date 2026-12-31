@@ -1,11 +1,11 @@
-# Manuel d’anglais général — v0.27
+# Manuel d’anglais général — v0.27.1
 
 Dans **Apprendre → Anglais général · A2–C1**, choisir l’un des quatre niveaux. Chaque niveau propose 18 chapitres consultables librement, répartis en grammaire, conjugaison, syntaxe et orthographe. Le sommaire permet de sélectionner une discipline, de rechercher une notion ou de retrouver les exercices à revoir. Les 40 chapitres précédents sont conservés et développés ; 32 nouveaux chapitres complètent les notions.
 
 ## Étudier
 
 - Lire les explications en français, les contrastes entre exemples anglais et les méthodes pour raisonner plutôt que mémoriser mécaniquement.
-- Consulter les schémas de construction, tableaux, pièges fréquents et exemples traduits. Les 12 illustrations locales existantes sont conservées et 17 schémas grammaticaux expliquent le rôle des groupes de mots.
+- Consulter les schémas de construction, tableaux, pièges fréquents et exemples traduits. Les 12 couvertures locales existantes sont conservées. Chaque chapitre possède une illustration originale (72 au total), affichée en vignette dans le sommaire puis en ouverture du cours. Les scènes contextualisent les exemples ; les 17 schémas grammaticaux expliquent le rôle des groupes de mots. Les nouvelles images WebP sont stockées localement et précachées par le service worker.
 - Marquer un cours comme lu indépendamment de la réussite des exercices. Le sommaire et les liens entre chapitres guident la progression.
 - Répondre aux cinq exercices d’application par chapitre, puis rédiger un texte libre avec modèle et critères de relecture : 360 exercices et 72 rédactions. Les nouvelles activités sont intégrées au parcours adaptatif.
 - Le temps de lecture est une estimation éditoriale ; prévoir davantage pour les exercices et la révision.

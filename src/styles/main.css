@@ -2232,3 +2232,30 @@ html[data-lex-compact=true] .english-subjects button:first-child{grid-column:1/-
 html[data-lex-compact=true] .english-subjects button{min-height:46px}
 html[data-lex-compact=true] .english-lesson-link{grid-template-columns:23px minmax(0,1fr) auto;gap:6px}
 html[data-lex-compact=true] .english-main{max-width:100%}
+
+/* Illustrated chapter index — same paper, pixel and editorial palette. */
+.english-lesson-link{grid-template-columns:24px minmax(72px,104px) minmax(0,1fr) auto;align-items:center;gap:12px}
+.english-chapter-number{align-self:start;padding-top:5px}
+.english-chapter-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--hairline)}
+.english-reader-hero figure img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:850px){
+ .english-lesson-link{grid-template-columns:20px minmax(60px,84px) minmax(0,1fr) auto;gap:9px}
+}
+@media(max-width:560px){
+ .english-lesson-link,html[data-lex-compact=true] .english-lesson-link{grid-template-columns:64px minmax(0,1fr) auto;gap:9px;padding:13px 0}
+ .english-lesson-link .english-chapter-number{display:none}
+ .english-chapter-thumb{align-self:start;margin-top:3px;aspect-ratio:4/3}
+ .english-lesson-link .english-lesson-status{max-width:48px;overflow-wrap:anywhere;font-size:10px}
+ .english-reader-hero figure img{max-height:none;aspect-ratio:16/9}
+}
+html[data-lex-compact=true] .english-lesson-link{grid-template-columns:64px minmax(0,1fr) auto;gap:9px}
+html[data-lex-compact=true] .english-lesson-link .english-chapter-number{display:none}
+html[data-lex-compact=true] .english-chapter-thumb{align-self:start;margin-top:3px;aspect-ratio:4/3}
+@media(max-width:560px){
+ .english-lesson-link,html[data-lex-compact=true] .english-lesson-link{grid-template-columns:72px minmax(0,1fr);column-gap:11px;row-gap:5px}
+ .english-lesson-link .english-lesson-status{grid-column:2;justify-self:start;max-width:none;overflow-wrap:normal;white-space:normal;text-align:left}
+ .english-chapter-thumb{grid-row:1/3;align-self:start}
+}
+html[data-lex-compact=true] .english-lesson-link{grid-template-columns:72px minmax(0,1fr);column-gap:11px;row-gap:5px}
+html[data-lex-compact=true] .english-lesson-link .english-lesson-status{grid-column:2;justify-self:start;max-width:none;overflow-wrap:normal;white-space:normal;text-align:left}
+html[data-lex-compact=true] .english-chapter-thumb{grid-row:1/3;align-self:start}

@@ -5,7 +5,7 @@ import {englishKey,englishWritingKey,adequateWriting,PREREQUISITES} from '../ser
 import {appState} from '../state/store.js';
 import {saveState} from '../services/storage.js';
 import {$,escHtml as h} from '../utils/dom.js';
-import {LEVELS,KINDS,TYPES,ENGLISH_SOURCES,findEnglishLesson,lessonsForLevel,matchesEnglish,englishCover,englishAlt,lessonMinutes} from '../data/english.js';
+import {LEVELS,KINDS,TYPES,ENGLISH_SOURCES,findEnglishLesson,lessonsForLevel,matchesEnglish,englishCover,englishAlt,englishCategoryCover,englishCategoryAlt,lessonMinutes} from '../data/english.js';
 import {ENGLISH_DIAGRAMS} from '../data/english-diagrams.js';
 import {ENGLISH_TABLES} from '../data/english-tables.js';
 import {freshEnglish,entryFor,recordEnglishAnswer,lessonProgress,levelProgress,isEnglishCorrect,markEnglishRead} from '../services/english-progress.js';
@@ -14,7 +14,7 @@ const persist=()=>saveState(true,{cloud:false});
 let filter='', reviewOnly=false, subject='all';
 const categoryIcons={grammar:'book',verbs:'steps',syntax:'path',spelling:'pencil'};
 const categoryIntro={grammar:'Les mots et leurs fonctions',verbs:'Les formes du verbe, les temps et les aspects',syntax:'Construire, relier et organiser les phrases',spelling:'Graphie, ponctuation et conventions de l’écrit'};
-const cover=(l,cls='')=>`<img class="${cls}" src="${englishCover(l)}" alt="${h(englishAlt(l))}" width="475" height="264" decoding="async" loading="lazy">`;
+const cover=(l,cls='',category=false)=>`<img class="${cls}" src="${category?englishCategoryCover(l):englishCover(l)}" alt="${h(category?englishCategoryAlt(l):englishAlt(l))}" width="475" height="264" decoding="async" loading="lazy">`;
 const meta=(txt)=>`<p class="academy-meta">${h(txt)}</p>`;
 const btn=(txt,attr,cls='academy-button')=>`<button type="button" class="${cls}" ${attr}>${txt}</button>`;
 const allSources=kind=>['cefr','bc','cam',...(kind==='syntax'?['syntax']:kind==='spelling'?['spell','punct']:[])].map(k=>ENGLISH_SOURCES[k]);
@@ -26,9 +26,9 @@ function listHtml(){
  return Object.entries(KINDS).filter(([kind])=>subject==='all'||subject===kind).map(([kind,label])=>{
   const list=levels.filter(l=>l.kind===kind&&matchesEnglish(l,filter)&&(!reviewOnly||lessonProgress(s,l).toReview));
   if(!list.length)return '';
-  return `<section class="english-category"><div class="english-category-cover">${cover(list[0])}<div><h2>${h(label)}</h2><p>${h(categoryIntro[kind])}</p><p class="english-category-count">${list.length} ${list.length===1?'chapitre':'chapitres'}</p></div></div><div class="english-lessons">${list.map(l=>{
+  return `<section class="english-category"><div class="english-category-cover">${cover(list[0],'',true)}<div><h2>${h(label)}</h2><p>${h(categoryIntro[kind])}</p><p class="english-category-count">${list.length} ${list.length===1?'chapitre':'chapitres'}</p></div></div><div class="english-lessons">${list.map(l=>{
    const p=lessonProgress(s,l),read=s.lessons[l.id]?.read;
-   return `<button class="english-lesson-link" type="button" data-english-open="${l.id}"><span class="english-chapter-number">${String(levels.indexOf(l)+1).padStart(2,'0')}</span><span class="english-chapter-copy"><strong>${h(l.title)}</strong><small>${h(l.goal)}</small><small class="english-chapter-meta">Lecture ≈ ${lessonMinutes(l)} min · ${l.items.length} exercices${read?' · Lu':''}</small></span><span class="english-lesson-status ${p.complete?'is-done':''}">${h(progressText(l))}<span aria-hidden="true"> →</span></span></button>`;
+   return `<button class="english-lesson-link" type="button" data-english-open="${l.id}"><span class="english-chapter-number">${String(levels.indexOf(l)+1).padStart(2,'0')}</span><img class="english-chapter-thumb" src="${englishCover(l)}" alt="" width="112" height="63" decoding="async" loading="lazy"><span class="english-chapter-copy"><strong>${h(l.title)}</strong><small>${h(l.goal)}</small><small class="english-chapter-meta">Lecture ≈ ${lessonMinutes(l)} min · ${l.items.length} exercices${read?' · Lu':''}</small></span><span class="english-lesson-status ${p.complete?'is-done':''}">${h(progressText(l))}<span aria-hidden="true"> →</span></span></button>`;
   }).join('')}</div></section>`;
  }).join('')||'<p class="english-empty">Aucun chapitre correspondant. Modifie la recherche ou le filtre.</p>';
 }

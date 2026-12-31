@@ -33,3 +33,36 @@ test('Nouveau manuel : syntaxe, schéma, lecture et exercice distincts',async({p
  await page.reload();await page.locator('[data-english-open="a2-sentence-order"]').first().click();await expect(page.locator('[data-english-read]')).toHaveAttribute('aria-pressed','true');
  await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);
 });
+
+test('Chaque niveau possède 18 vignettes distinctes ; le lecteur affiche sa propre illustration',async({page})=>{
+ await nav(page);
+ const srcs=new Set();
+ for(const level of ['A2','B1','B2','C1']){
+  await page.locator('[data-english-level="'+level+'"]').click();
+  const tiles=page.locator('.english-chapter-thumb');
+  await expect(tiles).toHaveCount(18);
+  for(const src of await tiles.evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src'))))srcs.add(src);
+  const tile=tiles.first();await tile.scrollIntoViewIfNeeded();await expect.poll(()=>tile.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ }
+ expect(srcs.size).toBe(72);
+ const lesson=page.locator('[data-english-open="c1-inversion"]');await lesson.click();
+ const art=page.locator('.english-reader-hero img');
+ await expect(art).toHaveAttribute('src','./media/english/chapters/c1-inversion.webp');await expect(art).toHaveAttribute('alt',/séminaire/);await expect.poll(()=>art.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+ await page.setViewportSize({width:320,height:780});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});
+test('Illustrations précachées : consultation hors ligne d’un chapitre non encore ouvert',async({page,context})=>{
+ test.skip(process.env.LEX_TEST_DEV==='1','Uses production service worker.');
+ await nav(page);await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const cached=await page.evaluate(async()=>{
+  const keys=await caches.keys();let entries=[];
+  for(const key of keys){if(key.startsWith('lexascend-offline-studio'))continue;const cache=await caches.open(key);entries.push(...(await cache.keys()).map(r=>r.url));}
+  return new Set(entries.filter(url=>url.includes('/media/english/chapters/')&&url.endsWith('.webp'))).size;
+ });
+ expect(cached).toBe(72);
+ await context.setOffline(true);
+ await page.locator('[data-english-level="C1"]').click();await page.locator('[data-english-open="c1-editing"]').click();
+ const picture=page.locator('.english-reader-hero img');
+ await expect.poll(()=>picture.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+ await context.setOffline(false);
+});
