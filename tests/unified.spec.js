@@ -36,13 +36,13 @@ test('Unification : cours et coach partagent la réponse ; bilan et carte réell
  const p=await profile(page);expect(p.adaptive.attempts.map(x=>x.result.type)).toEqual(['objective','knowledge','practice']);
  expect(p.adaptive.attempts[2].result.articleId).toMatch(/^https:/);
  await page.locator('#curriculum-reports summary').click();await expect(page.locator('.curriculum-report-stats').first().locator('strong').nth(1)).toHaveText('3');
- await page.locator('#curriculum-map summary').click();await expect(page.locator('.curriculum-node')).toHaveCount(40);
+ await page.locator('#curriculum-map summary').click();await expect(page.locator('.curriculum-node')).toHaveCount(72);
  expect(errors).toEqual([]);
 });
 test('Mobile : carte repliable, prérequis cliquable, aucune largeur excessive',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/?view=coach');
  await page.locator('#curriculum-map summary').click();
- await expect(page.locator('.curriculum-node')).toHaveCount(40);
+ await expect(page.locator('.curriculum-node')).toHaveCount(72);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
  await page.locator('.curriculum-prereq [data-curriculum-open="a2-present"]').first().click();
  await expect(page.locator('#view-english')).toBeVisible();

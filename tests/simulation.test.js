@@ -17,7 +17,7 @@ function completeDecisions(state,c,quality='aligned'){
 }
 test('Six affaires illustrées, vingt-quatre pièces et dix-huit décisions à trois branches',()=>{
  assert.equal(SIMULATION_CASES.length,6);assert.equal(SIM_TASKS.length,6);assert.equal(new Set(SIM_TASKS.map(x=>x.key)).size,6);
- assert.equal(TASKS.length,741);assert.equal(new Set(TASKS.map(x=>x.key)).size,TASKS.length);
+ assert.equal(TASKS.length,933);assert.equal(new Set(TASKS.map(x=>x.key)).size,TASKS.length);
  let docs=0,scenes=0,choices=0;
  for(const c of SIMULATION_CASES){docs+=c.docs.length;scenes+=c.scenes.length;assert.equal(c.docs.length,4);assert.equal(c.people.length>=3,true);assert.equal(c.scenes.length,3);assert.ok(existsSync(new URL('../public/'+simCover(c).slice(2),import.meta.url)));assert.ok(c.deliverable.model&&c.deliverable.checks.length===4);assert.ok(c.sources.every(id=>SIMULATION_SOURCES[id]?.url.startsWith('https://')));
   const ids=c.docs.map(x=>x.id);assert.equal(new Set(ids).size,4);assert.equal(new Set(c.scenes.map(x=>x.id)).size,3);

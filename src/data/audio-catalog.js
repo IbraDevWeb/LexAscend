@@ -14,14 +14,14 @@ import {PARTNER_DEALS,NEGO_CASES} from './roleplay.js';
 import {SHADOWING} from './conversation.js';
 import {FORMS} from './assessment.js';
 import {speechTexts} from './oral-lab.js';
-import {ENGLISH_LESSONS} from './english.js';
+import {LEGACY_ENGLISH_LESSONS} from './english.js';
 import {normalizeAudioText,plainArticle,moocPodcastText,cardPodcastText,commercialPodcastText,partnerPrompts,CHAT_WELCOME,VOICE_PREVIEW} from './audio-text.js';
 export function fixedAudioCatalog(){
  const rows=new Map();
  const add=(category,text)=>{const key=normalizeAudioText(text);if(!key)return;if(!rows.has(key))rows.set(key,new Set());rows.get(key).add(category);};
  for(const d of [...DICTATIONS,...A2_DICTATIONS])add('dictations',d.text);
  for(const text of Object.values(speechTexts()))add('oral',text);
- for(const l of ENGLISH_LESSONS){for(const rule of l.rules)add('anglais A2–C1',rule.example);for(const q of l.items)if(q.type==='dictation')add('anglais A2–C1',q.answers[0]);}
+ for(const l of LEGACY_ENGLISH_LESSONS){for(const rule of l.rules)add('anglais A2–C1',rule.example);for(const q of l.items)if(q.type==='dictation')add('anglais A2–C1',q.answers[0]);}
  for(const c of FLASHCARDS){add('vocabulaire',c.en);add('podcast vocabulaire',cardPodcastText(c));}
  for(const f of FOUNDATIONS)add('socle',f.ex);
  for(const r of ADVANCED_REDLINES)add('entraînement',r.revised);

@@ -16,6 +16,7 @@ export function normalizeEnglish(raw){
  for(const l of ENGLISH_LESSONS){
   const old=raw?.lessons?.[l.id]; if(!old||typeof old!=='object')continue;
   const entry={answers:{},draft:bounded(old.draft,4000)};
+  if(old.read===true)entry.read=true;
   for(const q of l.items){
    const a=old.answers?.[q.id],value=bounded(a?.value,500),first=bounded(a?.first,500);
    if(value.trim())entry.answers[q.id]={value,first:first.trim()?first:value,attempts:Math.max(1,Math.min(999,Number.isInteger(a?.attempts)?a.attempts:1))};
@@ -23,6 +24,10 @@ export function normalizeEnglish(raw){
   s.lessons[l.id]=entry;
  }
  return s;
+}
+export function markEnglishRead(s,id,read=true){
+ if(!findEnglishLesson(id))return false;
+ const entry=entryFor(s,id);if(read)entry.read=true;else delete entry.read;return true;
 }
 export function entryFor(s,id){return s.lessons[id]??={answers:{},draft:''};}
 export function recordEnglishAnswer(s,id,qid,value){

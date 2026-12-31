@@ -2161,3 +2161,74 @@ body.lex-reading #lex-space-nav{display:none!important}
 @media(prefers-reduced-motion:reduce){.lex-module-btn{transition:none}}
 
 .lex-more-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.lex-more-copy strong{font-weight:600}.lex-more-copy small{color:var(--muted);font:11px/1.35 Inter,sans-serif}.lex-more-spaces .mob-drawer-btn{min-height:76px;padding:12px 8px}
+
+/* v0.27 — Manuel d'anglais : table des matières, lecture et application. */
+.english-subjects{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--hairline);margin:18px 0 15px;padding-bottom:8px;min-width:0}
+.english-subjects button{display:flex;align-items:center;gap:7px;min-height:42px;padding:8px 11px;color:var(--muted);font:500 12px/1.35 Inter,sans-serif;border:1px solid var(--hairline);background:var(--surface);text-align:left;overflow-wrap:anywhere;min-width:0}
+.english-subjects button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-pale);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.english-subjects button .px-icon{width:16px;height:16px;flex-shrink:0}
+.english-subjects small{font:500 10px/1.2 'IBM Plex Mono',monospace;margin-left:auto}
+.english-subjects button:focus-visible,.english-read-check button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.english-study-summary{font:500 11px/1.5 'IBM Plex Mono',monospace!important;color:var(--accent)!important;margin-top:12px!important}
+.english-category-count{font:500 11px/1.4 'IBM Plex Mono',monospace!important;color:var(--accent)!important;margin-top:7px!important}
+.english-lesson-link{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;gap:10px;padding:17px 9px}
+.english-chapter-number{font:400 12px/1.5 'IBM Plex Mono',monospace;color:var(--accent);padding-top:2px}
+.english-chapter-copy{min-width:0}
+.english-lesson-link .english-chapter-meta{font:400 10px/1.4 'IBM Plex Mono',monospace;color:var(--muted);margin-top:7px}
+.english-lesson-status{align-self:center}
+.english-reader{grid-template-columns:minmax(155px,190px) minmax(0,1fr)}
+.english-lesson-nav{min-width:0}
+.english-lesson-nav nav{gap:9px}
+.english-lesson-nav nav a{font-size:13px;line-height:1.55}
+.english-main{max-width:850px;min-width:0}
+.english-main #english-rule,.english-main #english-worked{color:var(--ink)}
+.english-reading-intro{border-bottom:1px solid var(--hairline);padding:17px 0 22px;margin-bottom:9px;max-width:76ch}
+.english-reading-intro p{font:500 clamp(20px,2.1vw,25px)/1.53 var(--lex-serif);letter-spacing:-.012em}
+.english-textbook-section{padding:18px 0 7px;max-width:76ch}
+.english-textbook-section h3,.english-method h3{font:500 clamp(22px,2.2vw,27px)/1.25 var(--lex-serif);margin:0 0 11px;color:var(--ink)}
+.english-textbook-section p,.english-rule>p,.english-method p{font:400 clamp(15px,1.3vw,16px)/1.83 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.english-rule-summary{font:500 22px/1.35 var(--lex-serif);margin:24px 0 6px;padding-top:16px;border-top:1px solid var(--hairline);color:var(--muted)}
+.english-rule{padding:19px 0;max-width:76ch}
+.english-rule h3{font-size:clamp(22px,2.2vw,26px)}
+.english-example{padding:15px 19px}
+.english-example p{font:500 clamp(18px,2.2vw,23px)/1.45 var(--lex-serif);overflow-wrap:anywhere}
+.english-example small{font-size:14px;line-height:1.55}
+.english-syntax-diagram{margin:18px 0;padding:16px;border:1px solid var(--hairline);background:var(--surface)}
+.english-syntax-diagram figcaption{font-size:13px;font-weight:600;line-height:1.5;margin:0 0 12px}
+.english-syntax-diagram>div{display:flex;flex-wrap:wrap;gap:7px}
+.english-syntax-part{min-width:0;max-width:100%;display:flex;flex-direction:column;gap:7px;background:var(--paper);border:1px solid var(--hairline);border-top:3px solid var(--accent);padding:10px 12px}
+.english-syntax-part[data-role-index="1"]{border-top-color:#a78a50}
+.english-syntax-part[data-role-index="2"]{border-top-color:#8f5960}
+.english-syntax-part[data-role-index="3"]{border-top-color:#6e8d75}
+.english-syntax-part small{font:500 10px/1.3 'IBM Plex Mono',monospace;color:var(--muted)}
+.english-syntax-part strong{font:500 18px/1.35 var(--lex-serif);overflow-wrap:anywhere}
+.english-worked-examples article{padding:16px 3px;border-bottom:1px solid var(--hairline)}
+.english-worked-examples article p:first-child{font:500 clamp(20px,2.1vw,23px)/1.4 var(--lex-serif);color:var(--ink);overflow-wrap:anywhere}
+.english-worked-examples article p+p{font:400 14px/1.65 Inter,sans-serif;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+.english-method{background:var(--surface);border-left:3px solid var(--accent);padding:17px 19px;margin-top:20px}
+.english-method h3{font-size:21px}
+.english-read-check{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px;align-items:center}
+.english-read-check>*{min-height:44px;max-width:100%;display:inline-flex;align-items:center;text-align:left}
+.english-read-check button[aria-pressed=true]{background:var(--accent-pale);color:var(--accent);border-color:var(--accent)}
+.english-prereq{border-top:1px solid var(--hairline);margin-top:15px;padding-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.english-prereq button{color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:normal;text-align:left;min-height:28px}
+@media(max-width:850px){.english-reader{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .english-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .english-subjects button:first-child{grid-column:1/-1}
+ .english-subjects button{min-height:46px;padding:8px;font-size:12px}
+ .english-lesson-link{grid-template-columns:23px minmax(0,1fr) auto;gap:7px;padding:14px 0}
+ .english-chapter-number{font-size:11px}
+ .english-lesson-status{max-width:68px;font-size:10px}
+ .english-syntax-diagram{padding:12px}
+ .english-syntax-part{flex:1 1 43%;padding:8px}
+ .english-textbook-section p,.english-rule>p,.english-method p{font-size:16px;line-height:1.75}
+ .english-reading-intro p{font-size:21px}
+ .english-method{padding:13px}
+}
+html[data-lex-compact=true] .english-reader{grid-template-columns:minmax(0,1fr)}
+html[data-lex-compact=true] .english-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-lex-compact=true] .english-subjects button:first-child{grid-column:1/-1}
+html[data-lex-compact=true] .english-subjects button{min-height:46px}
+html[data-lex-compact=true] .english-lesson-link{grid-template-columns:23px minmax(0,1fr) auto;gap:6px}
+html[data-lex-compact=true] .english-main{max-width:100%}

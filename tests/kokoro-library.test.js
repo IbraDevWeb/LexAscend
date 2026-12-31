@@ -4,7 +4,7 @@ import {fixedAudioCatalog} from '../src/data/audio-catalog.js';
 import {DICTATIONS} from '../src/data/dictations.js';
 import {A2_DICTATIONS} from '../src/data/adaptive.js';
 import {COURSES} from '../src/data/academy.js';
-import {ENGLISH_LESSONS} from '../src/data/english.js';
+import {LEGACY_ENGLISH_LESSONS} from '../src/data/english.js';
 import {speechTexts} from '../src/data/oral-lab.js';
 import {STUDIO_VOICES,STUDIO_REVISION,studioChunks,validStudioEntry} from '../src/services/kokoro-library-policy.js';
 import {normalizeAudioText} from '../src/data/audio-text.js';
@@ -15,7 +15,7 @@ test('Studio : couverture des textes réellement proposés par les activités fi
  assert.equal(texts.size,rows.length);assert.ok(rows.length>1000);
  const core=[...DICTATIONS,...A2_DICTATIONS].map(d=>d.text)
   .concat(Object.values(speechTexts()),COURSES.flatMap(c=>c.chapters.flatMap(l=>[l.paragraphs.join(' '),...l.terms.map(t=>t.en)])),
-   ENGLISH_LESSONS.flatMap(l=>[...l.rules.map(r=>r.example),...l.items.filter(q=>q.type==='dictation').map(q=>q.answers[0])]));
+   LEGACY_ENGLISH_LESSONS.flatMap(l=>[...l.rules.map(r=>r.example),...l.items.filter(q=>q.type==='dictation').map(q=>q.answers[0])]));
  for(const text of core)assert.ok(texts.has(normalizeAudioText(text)),text);
  assert.ok(rows.every(r=>r.categories.length&&r.text===normalizeAudioText(r.text)));
  const chunks=new Set(rows.flatMap(r=>studioChunks(r.text)));
