@@ -1,3 +1,4 @@
+import {goModule} from './navigation-helper.js';
 import { test,expect } from '@playwright/test';
 import { taskFor } from '../src/services/adaptive-engine.js';
 const key='lexascend_state_v3';
@@ -20,11 +21,11 @@ test('Séance personnalisée : résultat réel, reprise et fin sans bonus artifi
  expect(p.xp).toBe(raw.profile.xp);expect(p.credits).toBe(raw.profile.credits);
 });
 test('Les erreurs des QCM classiques alimentent le parcours, le premier essai prévaut',async({page})=>{
- await page.goto('/');await page.locator('aside [data-view="exercises"]').click();
+ await page.goto('/');await goModule(page,'exercises');
  await page.locator('.btn-ex-opt[data-qok="0"]').first().click();
  await page.locator('.btn-ex-opt[data-qok="1"]').first().click();
  const p=(await saved(page)).profile;expect(p.adaptive.attempts).toHaveLength(1);expect(p.adaptive.attempts[0].result.score).toBe(0);
- await page.locator('aside [data-view="coach"]').click();await expect(page.locator('#coach-skills')).toContainText('0 %');
+ await goModule(page,'coach');await expect(page.locator('#coach-skills')).toContainText('0 %');
 });
 test('Mobile : une activité passée reste non effectuée ; aucune largeur excédentaire',async({page})=>{
  await page.setViewportSize({width:390,height:844});await coach(page,'reading');

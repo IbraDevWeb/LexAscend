@@ -1,3 +1,4 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {taskFor} from '../src/services/adaptive-engine.js';
@@ -63,6 +64,6 @@ test('Correction IA : preuve halluciné refusée, deux jets notés et scores pri
 test('Mobile : quatre onglets, tableau défilable localement, mini-leçons et rédaction sans débordement',async({page})=>{
  await page.setViewportSize({width:390,height:844});await open(page);
  for(const name of ['report','errors','lessons','writing']){await tab(page,name);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
- await page.locator('#ped-draft').fill(first);await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="errors"]').click();
+ await page.locator('#ped-draft').fill(first);await page.locator('#btn-mob-more').click();await goModule(page,'errors');
  await expect(page.locator('#view-errors')).toBeVisible();await expect(page.locator('#ped-draft')).toHaveCount(0);
 });

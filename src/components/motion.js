@@ -98,7 +98,7 @@ function updateBreadcrumb(){
   const btn=$('lex-breadcrumb-home'),sep=$('lex-breadcrumb-separator');
   if(btn)btn.hidden=activeView==='dashboard';if(sep)sep.hidden=activeView==='dashboard';
   const mobile=$('lex-mobile-breadcrumb');if(mobile)mobile.hidden=activeView==='dashboard';
-  const selected=document.querySelector('#lex-sidebar-nav .nav-btn.is-active span.truncate');
+  const selected=document.querySelector('#lex-space-nav .lex-module-btn.is-active > span:not(.px-icon):not(.lex-space-count)');
   const label=selected?.textContent?.trim()||$('hdr-view-label')?.textContent||'';
   setText('lex-mobile-current',label);
   const tab=document.querySelector('#view-'+activeView+' .lex-motion-tab-active');

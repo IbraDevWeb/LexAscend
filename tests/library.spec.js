@@ -55,5 +55,5 @@ test('Personal text import is escaped, survives reload and can be removed; mobil
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
  page.on('dialog',d=>d.accept());await page.locator('[data-lib-action=delete]').click();
  await expect(page.locator('.doc-card')).toHaveCount(17);
- await page.locator('#btn-mob-more').click();await expect(page.locator('#mob-drawer [data-view=library]')).toBeVisible();
+ await page.locator('#btn-mob-more').click();await expect(page.locator('#mob-drawer [data-space=academy]')).toBeVisible();
 });

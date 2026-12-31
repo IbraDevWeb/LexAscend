@@ -1,3 +1,4 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
 import {taskFor} from '../src/services/adaptive-engine.js';
 import {findEnglishLesson} from '../src/data/english.js';
@@ -22,7 +23,7 @@ test('Unification : cours et coach partagent la réponse ; bilan et carte réell
  await page.locator('[data-english-exercise="'+task.itemId+'"] button[type="submit"]').click();
  expect((await profile(page)).adaptive.attempts.filter(x=>x.key===task.key)).toHaveLength(1);
  expect((await profile(page)).adaptive.attempts.find(x=>x.key===task.key).result.score).toBe(0);
- await page.locator('aside [data-view="coach"]').click();
+ await goModule(page,'coach');
  await page.locator('#coach-next').click();
  await expect(page.locator('[data-coach-knowledge]')).not.toHaveCount(0);
  await page.locator('[data-coach-knowledge="0"]').click();

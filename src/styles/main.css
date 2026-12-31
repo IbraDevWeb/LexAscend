@@ -505,7 +505,7 @@ body>aside nav .nav-btn.is-active::before{display:none}
 @keyframes lexPageIn{from{opacity:.55}to{opacity:1}}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #view-watch .editorial-hero{background:var(--ink);box-shadow:none;border-radius:0}
-.lex-new-learner #side-fc-due,.lex-new-learner #side-err-cnt{display:none!important}
+.lex-new-learner #side-review-due,.lex-new-learner #side-fc-due,.lex-new-learner #side-err-cnt{display:none!important}
 
 /* Home — a single composition, not a banner or tiled dashboard. */
 .lex-home{display:flex;flex-direction:column;gap:27px}
@@ -2127,3 +2127,37 @@ html:has(#lex-guide[open]){overflow:hidden}
 .offline-studio-details p{margin-block:5px;}
 @media (max-width:640px){.offline-studio button{min-height:44px;}.offline-studio-voice{padding:10px;}.offline-studio-row-actions{gap:4px 12px;}}
 @media(prefers-reduced-motion:reduce){.offline-studio-indicator[data-state=active]{animation:none;}}
+
+/* Six spaces, eighteen preserved modules — editorial navigation v0.26. */
+#lex-sidebar-nav.lex-space-primary{display:flex;flex-direction:column;gap:4px;padding-top:18px}
+#lex-sidebar-nav.lex-space-primary .nav-btn{display:flex;align-items:center;width:100%;min-height:47px;padding:10px 12px;gap:11px;text-align:left;font-size:14px;border:0;border-bottom:1px solid transparent}
+#lex-sidebar-nav.lex-space-primary .nav-btn.is-active{font-weight:600;background:var(--accent-pale);color:var(--accent)}
+#lex-sidebar-nav.lex-space-primary .lex-nav-marker{left:4px}
+.lex-sidebar-guide{margin:0 12px 12px;padding:12px 4px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--hairline);text-align:left;color:var(--muted);font-size:12px}
+.lex-sidebar-guide:hover{color:var(--accent)}
+.lex-space-count{font:500 10px/1.2 'IBM Plex Mono',monospace;color:var(--accent);background:var(--accent-pale);padding:3px 5px;margin-left:auto;white-space:nowrap;flex-shrink:0}
+.lex-space-count[hidden],.lex-space-tabs[hidden]{display:none!important}
+#lex-space-nav{min-width:0;max-width:100%;margin:0 0 24px;border-bottom:1px solid var(--hairline)}
+.lex-space-tabs{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:stretch}
+.lex-module-btn{display:flex;gap:7px;align-items:center;min-height:42px;padding:8px 10px;max-width:100%;min-width:0;color:var(--muted);border-bottom:2px solid transparent;font:500 13px/1.3 Inter,sans-serif;text-align:left;overflow-wrap:anywhere;transition:background .16s,color .16s,border-color .16s}
+.lex-module-btn .px-icon{width:17px;height:17px;flex-shrink:0}
+.lex-module-btn:hover{color:var(--ink);background:var(--surface)}
+.lex-module-btn.is-active{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-pale);font-weight:600}
+.lex-module-btn:focus-visible,.lex-sidebar-guide:focus-visible,.mob-drawer-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lex-module-action{margin-left:auto;color:var(--accent)}
+.lex-more-spaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.lex-more-spaces .mob-drawer-btn{min-height:50px;text-align:left}
+.lex-more-spaces .mob-drawer-btn.is-active{border-color:var(--accent);color:var(--accent);background:var(--accent-pale)}
+.lex-more-profile{width:100%;margin-top:8px}
+body.lex-reading #lex-space-nav{display:none!important}
+:is(html[data-lex-compact=true]) #lex-space-nav{margin-bottom:20px}
+:is(html[data-lex-compact=true]) .lex-space-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;padding-bottom:5px}
+:is(html[data-lex-compact=true]) .lex-space-tabs[hidden]{display:none!important}
+:is(html[data-lex-compact=true]) .lex-module-btn{min-height:48px;padding:7px 6px;font-size:12px;gap:5px}
+:is(html[data-lex-compact=true]) .lex-module-btn .px-icon{width:15px;height:15px}
+:is(html[data-lex-compact=true]) .lex-module-action{margin-left:0}
+:is(html[data-lex-compact=true]) #mob-nav .mob-btn .truncate{max-width:100%;padding-inline:1px;font-size:11px}
+@media print{#lex-space-nav{display:none!important}}
+@media(prefers-reduced-motion:reduce){.lex-module-btn{transition:none}}
+
+.lex-more-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.lex-more-copy strong{font-weight:600}.lex-more-copy small{color:var(--muted);font:11px/1.35 Inter,sans-serif}.lex-more-spaces .mob-drawer-btn{min-height:76px;padding:12px 8px}

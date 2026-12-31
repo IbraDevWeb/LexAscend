@@ -1,3 +1,4 @@
+import {SPACES,QUICK_SPACES,MORE_SPACES} from '../src/config/spaces.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -32,9 +33,10 @@ test('CSS fallback mirrors width queries at the correct cascade position and lea
 });
 test('One complete grouped mobile menu, five primary navigation targets, viewport allows pinch zoom',()=>{
  const drawer=readFileSync('src/components/mobile-drawer.html','utf8'),nav=readFileSync('src/components/mobile-nav.html','utf8'),index=readFileSync('src/index.template.html','utf8');
- const entries=[...drawer.matchAll(/data-view="(\w+)"/g)].map(m=>m[1]);
+ const entries=SPACES.flatMap(s=>s.modules.map(m=>m.view));
  assert.deepEqual([...new Set(entries)].sort(),Object.keys(VIEWS).sort());assert.equal(entries.length,Object.keys(VIEWS).length);
- assert.equal((nav.match(/<button /g)||[]).length,5);
+ assert.equal(QUICK_SPACES.length+1,5);assert.equal(MORE_SPACES.length,2);
+ assert.match(drawer,/id="lex-more-spaces"/);
  assert.match(nav,/aria-expanded="false" aria-controls="mob-drawer"/);
  assert.match(drawer,/role="dialog" aria-modal="true"/);
  assert.match(index,/width=device-width, initial-scale=1.0, viewport-fit=cover/);assert.doesNotMatch(index,/maximum-scale|user-scalable=no/);

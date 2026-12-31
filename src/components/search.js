@@ -1,3 +1,4 @@
+import { SPACES, moduleForView, spaceForView } from '../config/spaces.js';
 import {allDocuments} from "../services/document-library.js";
 import {matchesDocument} from "../data/document-library.js";
 import {focusDocument} from "../pages/library.js";
@@ -19,7 +20,9 @@ export function runGlobalSearch() {
   const q = ($('sr-input')?.value || '').toLowerCase().trim();
   const hits = [];
   if (q) {
-    Object.entries(VIEWS).filter(([,label])=>label.toLowerCase().includes(q)).forEach(([view,label])=>hits.push({tag:'Section',t:label,go:()=>switchView(view)}));
+    const query=searchKey(q);
+    SPACES.filter(s=>searchKey(s.label).includes(query)).forEach(s=>hits.push({tag:'Espace',t:s.label,go:()=>switchView(s.modules[0].view)}));
+    Object.entries(VIEWS).filter(([view,label])=>searchKey(label+' '+moduleForView(view)?.label).includes(query)).forEach(([view])=>hits.push({tag:spaceForView(view).label,t:moduleForView(view).label,go:()=>switchView(view)}));
     searchWatch(q).forEach(a=>hits.push({tag:'Veille',t:a.title,go:()=>{switchView('watch');showWatchSearch(a.title);}}));
   }
   allDocuments(appState.profile.documentLibrary).forEach(d=>{if(q&&matchesDocument(d,q))hits.push({tag:"Document "+d.level,t:d.title,go:()=>{focusDocument(d.id);switchView("library");}});});

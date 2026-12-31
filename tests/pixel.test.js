@@ -1,3 +1,4 @@
+import {SPACES,moduleForView} from '../src/config/spaces.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -15,12 +16,11 @@ test('Original pixel art fits the integer grid and uses only the local palette',
  assert.equal(new Set(Object.keys(GLYPHS).map(n=>pixelSVG(n))).size,Object.keys(GLYPHS).length);
 });
 test('Every section and desktop navigation entry has its designated glyph',()=>{
- const sidebar=source('src/components/sidebar.html');
+ for(const space of SPACES)assert(GLYPHS[space.icon],space.id);
  assert.equal(Object.keys(VIEW_GLYPHS).length,18);
  for(const [v,g] of Object.entries(VIEW_GLYPHS)){
   assert(GLYPHS[g],v);
-  const buttons=[...sidebar.matchAll(new RegExp('<button[^>]*data-view="'+v+'"[^>]*>[\\s\\S]*?<\\/button>','g'))];
-  assert(buttons.some(([html])=>html.includes('data-pixel="'+g+'"')&&html.includes('aria-hidden="true"')),v);
+  assert.equal(moduleForView(v)?.icon,g,v);
  }
 });
 test('Generated CSS contains both palettes, all glyphs and every editorial plate',()=>{

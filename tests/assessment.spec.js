@@ -1,3 +1,4 @@
+import {goModule} from './navigation-helper.js';
 import { test, expect } from '@playwright/test';
 import { FORMS, RUBRICS } from '../src/data/assessment.js';
 const key='lexascend_state_v3';
@@ -136,7 +137,7 @@ test('Évaluation accessible sur mobile, fermeture et sujet vu enregistrés',asy
 test('Les anciennes corrections Upgrade, BLUF et Partner ne fabriquent plus de note hors ligne',async({page})=>{
   test.setTimeout(30000);
   await page.goto('/');
-  await page.locator('aside [data-view="exercises"]').click();
+  await goModule(page,'exercises');
   await page.locator('[data-extab="upgrade"]').click();
   await page.locator('#upg-input').fill('I am trying to improve this sentence.');
   await page.locator('#btn-upg-eval').click();
@@ -145,7 +146,7 @@ test('Les anciennes corrections Upgrade, BLUF et Partner ne fabriquent plus de n
   await page.locator('#bluf-input').fill('Dear client, I recommend reviewing the proposal.');
   await page.locator('#btn-bluf-eval').click();
   await expect(page.locator('#bluf-res')).toContainText('Non évalué');
-  await page.locator('aside [data-view="conversation"]').click();
+  await goModule(page,'conversation');
   await page.locator('[data-ctab="partner"]').click();
   await page.locator('#btn-pt-start').click();
   for(let i=0;i<4;i++){await page.locator('#pt-ans').fill('I would ask for further evidence before advising a client.');await page.locator('#btn-pt-next').click();}

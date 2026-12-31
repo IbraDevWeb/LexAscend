@@ -1,7 +1,8 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
 const key='lexascend_state_v3';
 const saved=page=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).profile,key);
-const nav=(page,v)=>page.locator('aside .nav-btn[data-view="'+v+'"]').click();
+const nav=goModule;
 test.beforeEach(async({page})=>page.route('https://**/*',r=>r.abort()));
 test('Premier accueil : composition éditoriale, aucune surcharge XP, pas de performance artificielle',async({page})=>{
   await page.goto('/');
@@ -88,9 +89,9 @@ test('Mobile 320–390 px : accès au parcours, retour, tiroir et réduction des
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.locator('#welcome-config-direct').click();await page.locator('#welcome-next').click();await expect(page.locator('#welcome-begin')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.setViewportSize({width:390,height:844});await page.locator('#mob-nav [data-view="coach"]').click();
+  await page.setViewportSize({width:390,height:844});await goModule(page,'coach');
   await expect(page.locator('#view-coach')).toBeVisible();
-  await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="exercises"]').click();
+  await page.locator('#btn-mob-more').click();await goModule(page,'exercises');
   await expect(page.locator('#view-exercises')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

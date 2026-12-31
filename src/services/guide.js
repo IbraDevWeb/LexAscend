@@ -44,7 +44,7 @@ export function addGuideAnswer(raw,id,choice){
  return [...answers,{id,choice}];
 }
 export function newGuide(mode='setup'){
- return {version:GUIDE_VERSION,status:'draft',mode:mode==='tour'?'tour':'setup',stage:mode==='tour'?'tour':'start',answers:[],reviewing:false,level:null,minutes:20,focus:'balanced',goal:'C1',chapter:0,choices:{}};
+ return {version:GUIDE_VERSION,structure:2,status:'draft',mode:mode==='tour'?'tour':'setup',stage:mode==='tour'?'tour':'start',answers:[],reviewing:false,level:null,minutes:20,focus:'balanced',goal:'C1',chapter:0,choices:{}};
 }
 export function normalizeGuide(raw){
  if(!raw||raw.version!==GUIDE_VERSION)return null;
@@ -59,8 +59,10 @@ export function normalizeGuide(raw){
  g.focus=validFocus(raw.focus)?raw.focus:DEFAULT_SETTINGS.focus;
  g.goal=LEVELS.includes(raw.goal)&&(!g.level||LEVELS.indexOf(raw.goal)>=LEVELS.indexOf(g.level))?raw.goal:'C1';
  g.chapter=Number.isInteger(raw.chapter)?Math.max(0,Math.min(GUIDE_CHAPTERS.length-1,raw.chapter)):0;
+ // Only the tour navigation changed. Preserve placement, preferences and status.
+ if(raw.structure!==2&&g.stage==='tour')g.chapter=0;
  for(const chapter of GUIDE_CHAPTERS){
-  const selected=raw.choices?.[chapter.id];
+  const selected=raw.structure===2?raw.choices?.[chapter.id]:Object.values(raw.choices||{}).find(v=>chapter.sections.some(s=>s.view===v));
   if(chapter.sections.some(s=>s.view===selected))g.choices[chapter.id]=selected;
  }
  const result=placementReport(g.answers);
@@ -84,8 +86,9 @@ export function guideSetupSettings(guide){
  return {level:g.level,minutes:g.minutes,focus:g.focus,goal:g.goal};
 }
 export function guideProgress(g){
- if(g.mode==='tour')return {current:g.stage==='finish'?5:g.chapter+1,total:5};
- return {current:g.stage==='finish'?7:g.stage==='tour'?g.chapter+3:g.stage==='preferences'?2:1,total:7};
+ const total=GUIDE_CHAPTERS.length+(g.mode==='tour'?1:3);
+ if(g.mode==='tour')return {current:g.stage==='finish'?total:g.chapter+1,total};
+ return {current:g.stage==='finish'?total:g.stage==='tour'?g.chapter+3:g.stage==='preferences'?2:1,total};
 }
 /** A learner explicitly confirms this change. A session already in progress is never replaced. */
 export function applyGuideSetup(profile,guide,{start=true,day=dayKey(),watchDesks=[]}={}){

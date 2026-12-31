@@ -1,3 +1,4 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
 import {VIEWS} from '../src/config/settings.js';
 test.beforeEach(async({page})=>{await page.route('https://**/*',r=>r.abort());});
@@ -8,8 +9,8 @@ test('Mobile 390 px : navigation au pouce, menu complet, retour et rotation',asy
  const navbar=await page.locator('#mob-nav').boundingBox();expect(navbar.height).toBeGreaterThanOrEqual(64);
  await page.locator('#btn-mob-more').click();await expect(page.locator('#mob-drawer')).toBeVisible();await expect(page.locator('#lex-main-wrapper')).toHaveJSProperty('inert',true);
  await expect(page.locator('#btn-mob-close')).toBeFocused();
- await expect(page.locator('#mob-drawer [data-view]')).toHaveCount(Object.keys(VIEWS).length);
- await page.locator('#mob-drawer [data-view="english"]').click();
+ await expect(page.locator('#mob-drawer [data-space]')).toHaveCount(2);
+ await goModule(page,'english');
  await expect(page.locator('#view-english')).toBeVisible();await expect(page.locator('#lex-main-wrapper')).toHaveJSProperty('inert',false);
  await page.locator('[data-english-open="a2-present"]').click();
  await expect(page.locator('.english-lesson-nav details')).not.toHaveAttribute('open','');
@@ -28,7 +29,7 @@ test('Viewport 980 px imposé sur un écran tactile de 390 px : interface mobile
  await expect(page.locator('html')).toHaveAttribute('data-lex-scaled','true');
  await expect(page.locator('#lex-sidebar')).toBeHidden();await expect(page.locator('#mob-nav')).toBeVisible();
  expect(await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).zoom))).toBeCloseTo(980/390,2);
- await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="conversation"]').click();
+ await page.locator('#btn-mob-more').click();await goModule(page,'conversation');
  await expect(page.locator('#view-conversation')).toBeVisible();
  await expect(page.locator('#oral-lab-content [data-lex-study-contents]')).not.toHaveAttribute('open','');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(981);

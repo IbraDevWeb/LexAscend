@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.22
+# LexAscend — Édition · v0.26
+
+**v0.26 — Architecture en six espaces.** Accueil, Apprendre, Pratiquer, Réviser, Académie et Progression regroupent les 18 modules existants ; le guide suit désormais ce même découpage. Les routes, contenus, données locales, images et audios Kokoro sont inchangés. Voir [REFONTE_STRUCTURELLE.md](REFONTE_STRUCTURELLE.md).
 
 Reprise de la direction artistique à partir de la v0.7 locale : composition éditoriale ouverte, mot-symbole typographique unique dans la navigation, illustration architecturale originale, palette papier/carbone/outremer, micro-animation pixel dans la marge de l'image. Le tableau de bord simplifié et l'onboarding facultatif restent fonctionnels.
 

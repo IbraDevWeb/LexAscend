@@ -1,3 +1,4 @@
+import { initSpaces } from './app/spaces.js';
 import { initViewport,initMobileRuntime } from './app/mobile-runtime.js';
 import { bindLibraryLinks,focusDocument } from "./pages/library.js";
 import { initMotion, motionView } from "./components/motion.js";
@@ -33,6 +34,7 @@ loadLocalState();
 
 initAppearance();
 
+initSpaces();
 bindEvents();
 initMobileRuntime();
 bindLibraryLinks();

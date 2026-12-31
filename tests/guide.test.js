@@ -82,9 +82,9 @@ test('A draft and its feedback survive a profile export/import without granting 
 });
 test('Normalization limits draft fields and recovers consistently from incomplete or corrupt state',()=>{
  assert.equal(normalizeGuide({version:99}),null);
- const normalized=normalizeGuide({...newGuide(),stage:'finish',level:'C2',minutes:100,focus:'__proto__',goal:'C2',chapter:999,choices:{route:'rewards',culture:'moocs'}});
+ const normalized=normalizeGuide({...newGuide(),stage:'finish',level:'C2',minutes:100,focus:'__proto__',goal:'C2',chapter:999,choices:{home:'rewards',academy:'moocs'}});
  assert.equal(normalized.stage,'start');assert.equal(normalized.level,null);assert.equal(normalized.minutes,20);assert.equal(normalized.focus,'balanced');
- assert.equal(normalized.goal,'C1');assert.equal(normalized.chapter,3);assert.deepEqual(normalized.choices,{culture:'moocs'});
+ assert.equal(normalized.goal,'C1');assert.equal(normalized.chapter,5);assert.deepEqual(normalized.choices,{academy:'moocs'});
  const result=normalizeGuide({...newGuide(),stage:'placement',answers:good,reviewing:false});
  assert.equal(result.stage,'result');assert.equal(result.level,'C1');
  assert.equal(normalizeGuide({...newGuide(),stage:'result',answers:good.slice(0,2)}).stage,'placement');
@@ -121,13 +121,13 @@ test('Save-only, tour-only and already-active sessions are handled without overw
  assert.equal(applyGuideSetup(p,newGuide('tour'),{day}).applied,false);
  assert.equal(JSON.stringify(p.adaptive),previous);
 });
-test('Guide progress has seven setup steps and five nonintrusive tour steps',()=>{
- assert.deepEqual(guideProgress(newGuide()),{current:1,total:7});
- assert.deepEqual(guideProgress({...newGuide(),stage:'preferences'}),{current:2,total:7});
- assert.deepEqual(guideProgress({...newGuide(),stage:'tour',chapter:3}),{current:6,total:7});
- assert.deepEqual(guideProgress(setup()),{current:7,total:7});
- assert.deepEqual(guideProgress(newGuide('tour')),{current:1,total:5});
- assert.deepEqual(guideProgress({...newGuide('tour'),stage:'finish'}),{current:5,total:5});
+test('Guide progress has nine setup steps and seven nonintrusive tour steps',()=>{
+ assert.deepEqual(guideProgress(newGuide()),{current:1,total:9});
+ assert.deepEqual(guideProgress({...newGuide(),stage:'preferences'}),{current:2,total:9});
+ assert.deepEqual(guideProgress({...newGuide(),stage:'tour',chapter:3}),{current:6,total:9});
+ assert.deepEqual(guideProgress(setup()),{current:9,total:9});
+ assert.deepEqual(guideProgress(newGuide('tour')),{current:1,total:7});
+ assert.deepEqual(guideProgress({...newGuide('tour'),stage:'finish'}),{current:7,total:7});
  const firebase=readFileSync(new URL('../src/services/firebase.js',import.meta.url),'utf8');
  assert.match(firebase,/const\s*\{[^}]*\bonboarding\b[^}]*\.\.\.sharedProfile\s*\}/);
 });

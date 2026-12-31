@@ -1,6 +1,7 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
 import {taskFor} from '../src/services/adaptive-engine.js';
-const key='lexascend_state_v3', nav=(page,v)=>page.locator('#lex-sidebar [data-view="'+v+'"].nav-btn').click();
+const key='lexascend_state_v3', nav=goModule;
 test.beforeEach(async({page})=>page.route('https://**/*',r=>r.abort()));
 test('Le compteur Cr est visible sur tous les onglets et reflète le coffre',async({page})=>{
  await page.goto('/');await nav(page,'rewards');
@@ -14,12 +15,10 @@ test('Le compteur Cr est visible sur tous les onglets et reflète le coffre',asy
  }
  await page.reload();await expect(page.locator('#rwd-credits')).toHaveText(balance.toLocaleString('fr-FR')+' Cr');
 });
-test('Navigation, fil d’Ariane, section repliable, mode lecture et fiche R/V',async({page})=>{
+test('Navigation, fil d’Ariane, navigation par espaces, mode lecture et fiche R/V',async({page})=>{
  await page.goto('/');
- const group=page.locator('.lex-nav-group').nth(1);
- await group.locator('button.lex-nav-group-toggle').click();
- await expect(group.locator('.lex-nav-group-toggle')).toHaveAttribute('aria-expanded','false');
- await group.locator('button.lex-nav-group-toggle').click();
+ await expect(page.locator('#lex-sidebar-nav [data-space]')).toHaveCount(6);
+ await expect(page.locator('#lex-space-nav [data-space-tabs=home]')).toBeVisible();
  await nav(page,'watch');await expect(page.locator('#lex-breadcrumb-home')).toBeVisible();
  await page.locator('#lex-global-header [data-lex-reading]').click();
  await expect(page.locator('#lex-sidebar')).toBeHidden();
@@ -46,7 +45,7 @@ test('Justesse et fin de séance : progression issue des activités, aucun bonus
 });
 test('Mobile : mode lecture accessible, mouvement réduit et pas de débordement',async({page})=>{
  await page.setViewportSize({width:320,height:740});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
- await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="watch"]').click();
+ await page.locator('#btn-mob-more').click();await goModule(page,'watch');
  await expect(page.locator('#lex-mobile-breadcrumb')).toBeVisible();
  await page.locator('#lex-mobile-breadcrumb [data-lex-reading]').click();
  await expect(page.locator('#mob-nav')).toBeHidden();await expect(page.locator('#lex-mobile-breadcrumb [data-lex-reading]')).toContainText('Quitter');

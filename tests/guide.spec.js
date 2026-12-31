@@ -93,7 +93,7 @@ test('existing user: optional tour only, active session and settings preserved',
  await page.goto('/');
  await expect(page.locator('#welcome-guide-intro')).toBeHidden();
  await page.locator('#guide-home-reopen').click();
- await expect(page.locator('#guide-title')).toContainText('Votre fil conducteur');
+ await expect(page.locator('#guide-title')).toContainText('Accueil');
  await expect(page.locator('[data-guide-test]')).toHaveCount(0);
  await page.locator('#guide-extra').click();await next(page);
  await expect(page.locator('#lex-guide')).toBeHidden();

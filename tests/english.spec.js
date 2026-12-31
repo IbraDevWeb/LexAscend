@@ -1,5 +1,6 @@
+import {goModule} from './navigation-helper.js';
 import {test,expect} from '@playwright/test';
-const nav=p=>p.locator('aside [data-view="english"]').click();
+const nav=p=>goModule(p,'english');
 test.beforeEach(async({page})=>{await page.route('https://**/*',r=>r.abort());await page.goto('/');});
 test('Anglais général : catalogue, 4 niveaux et 3 catégories, illustrations',async({page})=>{
  await nav(page);await expect(page.locator('#view-english')).toBeVisible();await expect(page.locator('[data-english-level]')).toHaveCount(4);await expect(page.locator('.english-category')).toHaveCount(3);

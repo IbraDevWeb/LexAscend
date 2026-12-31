@@ -57,7 +57,8 @@ test('download, interrupt, resume verified banks; offline read without model; de
 });
 test('production PWA: actual published pack survives an offline reload on mobile',async({page,context})=>{
  test.skip(process.env.LEX_TEST_DEV==='1','Uses the production service worker.');
- test.skip(!Object.keys(original.entries).length||Object.keys(original.entries).length>20,'Uses the small initial published pack; the controlled dev test exercises downloads for larger deployments.');
+ test.skip(!Object.keys(original.entries).length,'Requires published audio.');
+ test.setTimeout(120000);
  await page.setViewportSize({width:390,height:844});await page.route('https://**/*',r=>r.abort());
  await page.goto('/?view=dashboard');
  await page.evaluate(()=>navigator.serviceWorker.ready);
@@ -67,12 +68,12 @@ test('production PWA: actual published pack survives an offline reload on mobile
  const row=page.locator('[data-offline-voice="'+voice+'"]');
  await expect(row.locator('[data-offline-download]')).toBeEnabled({timeout:15000});
  await row.locator('[data-offline-download]').click();
- await expect(row.locator('[data-pack-status]')).toContainText('Pack partiel prêt',{timeout:20000});
+ await expect(row.locator('[data-pack-status]')).toContainText(/Prêt hors ligne|Pack partiel prêt/,{timeout:90000});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await context.setOffline(true);
  await page.reload();
  await page.locator('#btn-mob-more').click();await page.locator('#btn-mob-profile').click();
- await expect(row.locator('[data-pack-status]')).toContainText('Pack partiel prêt',{timeout:15000});
+ await expect(row.locator('[data-pack-status]')).toContainText(/Prêt hors ligne|Pack partiel prêt/,{timeout:15000});
  const n=await page.evaluate(async()=>{
   const keys=(await caches.keys()).filter(k=>k.startsWith('lexascend-offline-studio-v1:')&&k.endsWith(':af_heart'));
   let count=0;for(const k of keys){const c=await caches.open(k);count+=(await c.keys()).filter(x=>x.url.endsWith('.mp3')).length;}return count;

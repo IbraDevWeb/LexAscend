@@ -1,9 +1,10 @@
+import {goModule} from './navigation-helper.js';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { DICTATIONS } from '../src/data/dictations.js';
 
 const storageKey = 'lexascend_state_v3';
-const nav = (page, view) => page.locator('aside .nav-btn[data-view="' + view + '"]').click();
+const nav=goModule;
 const saved = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey);
 
 test.beforeEach(async ({ page }) => {
@@ -130,11 +131,11 @@ test('Navigation mobile et recherche globale', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#mob-nav')).toBeVisible();
   await expect(page.locator('#lex-sidebar')).toBeHidden();
-  await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="moocs"]').click();
+  await page.locator('#btn-mob-more').click();await goModule(page,'moocs');
   await expect(page.locator('#view-moocs')).toBeVisible();
   await page.locator('#btn-mob-more').click();
   await expect(page.locator('#mob-drawer')).toBeVisible();
-  await page.locator('#mob-drawer [data-view="reference"]').click();
+  await goModule(page,'reference');
   await expect(page.locator('#view-reference')).toBeVisible();
   await page.locator('#btn-hdr-search').click();
   await page.locator('#sr-input').fill('contract');
@@ -161,7 +162,7 @@ test('Service Worker : page et JS/CSS disponibles hors ligne', async ({ page, co
 
 test('Audio Gemini : lecture d’une dictée avec Interactions et PCM simulé', async ({ page }) => {
   let requested = false;
-  await page.addInitScript(()=>localStorage.setItem('lexascend_user_gemini_key','TEST_ONLY'));
+  await page.addInitScript(()=>{localStorage.setItem('lexascend_user_gemini_key','TEST_ONLY');localStorage.setItem('lexascend_audio_preferences_v1',JSON.stringify({engine:'gemini'}));});
   await page.route('https://generativelanguage.googleapis.com/**', async route => {
     const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type,x-goog-api-key'};
     if(route.request().method()==='OPTIONS') return route.fulfill({ status:204, headers });

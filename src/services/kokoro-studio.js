@@ -35,24 +35,32 @@ async function getBank(path,voice){
 }
 export async function getStudioClip(text,voice,signal){
  if(signal?.aborted)throw makeAbortError();
- const old=entry(text,voice);let e=old,folder='kokoro/';
- if(old){
-   if(!/^[a-z_]+-\d+\.mp3$/.test(old[0])||!Number.isInteger(old[1])||old[1]<0||!Number.isInteger(old[2])||old[2]<=44)return null;
- }else{
-   const key=normalize(text),pinned=await pinnedStudioIndex(voice);
-   const index=pinned&&Object.hasOwn(pinned,key)?pinned:await libraryIndex(voice);
-   if(signal?.aborted)throw makeAbortError();
-   e=index&&Object.hasOwn(index,key)?index[key]:null;
-   if(!validStudioEntry(e,voice))return null;
-   folder='kokoro-library/';
+ const key=normalize(text),old=entry(text,voice),pinned=await pinnedStudioIndex(voice);
+ if(signal?.aborted)throw makeAbortError();
+ async function read(e,folder){
+   const [file,start,length]=e,path=folder+file;
+   try{
+     const bank=await getBank(path,voice);
+     if(signal?.aborted)throw makeAbortError();
+     if(start+length>bank.size)throw Error('Banque audio incomplète.');
+     return bank.slice(start,start+length,'audio/mpeg');
+   }catch(e){banks.delete(path);if(signal?.aborted)throw makeAbortError();return null;}
  }
- const [file,start,length]=e,path=folder+file;
- try{
-   const bank=await getBank(path,voice);
-   if(signal?.aborted)throw makeAbortError();
-   if(start+length>bank.size)throw Error('Banque audio incomplète.');
-   return bank.slice(start,start+length,'audio/mpeg');
- }catch(e){banks.delete(path);if(signal?.aborted)throw makeAbortError();return null;}
+ // A user-installed, verified pack must win over the legacy preview bank,
+ // including texts that appear in both. The old bank remains a fallback.
+ const local=pinned&&Object.hasOwn(pinned,key)?pinned[key]:null;
+ if(validStudioEntry(local,voice)){
+   const clip=await read(local,'kokoro-library/');
+   if(clip)return clip;
+ }
+ if(old&&/^[a-z_]+-\d+\.mp3$/.test(old[0])&&Number.isInteger(old[1])&&old[1]>=0&&Number.isInteger(old[2])&&old[2]>44){
+   const clip=await read(old,'kokoro/');
+   if(clip)return clip;
+ }
+ const index=await libraryIndex(voice);
+ if(signal?.aborted)throw makeAbortError();
+ const e=index&&Object.hasOwn(index,key)?index[key]:null;
+ return validStudioEntry(e,voice)?read(e,'kokoro-library/'):null;
 }
 
 export async function studioCoverage(){

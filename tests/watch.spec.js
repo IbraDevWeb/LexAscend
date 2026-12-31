@@ -1,9 +1,10 @@
+import {goModule} from './navigation-helper.js';
 import {test, expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const snapshot=JSON.parse(readFileSync(new URL('../public/watch.json',import.meta.url)));
 const jurCount=snapshot.articles.filter(a=>a.source==='judiciary').length;
 const healthy=Object.values(snapshot.sources).filter(s=>s.status==='ok').length;
-const watch = page => page.locator('aside .nav-btn[data-view="watch"]').click();
+const watch = page => goModule(page,'watch');
 test.beforeEach(async({page})=>{await page.route('https://**/*',r=>r.abort());});
 test('Veille : publications authentiques, filtres, pagination et recherche',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -57,15 +58,16 @@ test('Veille mobile : images locales, absence de débordement, navigation et bou
   await page.setViewportSize({width:390,height:844});
   await page.goto('/');
   await expect(page.locator('#dash-watch-list a')).toHaveCount(2);
-  await page.locator('#btn-mob-more').click();await page.locator('#mob-drawer [data-view="watch"]').click();
+  await page.locator('#btn-mob-more').click();await goModule(page,'watch');
   await expect(page.locator('#view-watch')).toBeVisible();
-  await expect(page.locator('#mob-drawer [data-view="watch"]')).toHaveAttribute('aria-current','page');
+  await expect(page.locator('#lex-more-spaces [data-space=academy]')).toHaveAttribute('aria-current','location');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(await page.locator('#view-watch img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBeTruthy();
+  await page.goBack();await expect(page.locator('#view-moocs')).toBeVisible();
   await page.goBack();await expect(page.locator('#view-dashboard')).toBeVisible();
-  await page.goForward();await expect(page.locator('#view-watch')).toBeVisible();
+  await page.goForward();await page.goForward();await expect(page.locator('#view-watch')).toBeVisible();
   await page.locator('#btn-mob-more').click();
-  await page.locator('#mob-drawer [data-view="conversation"]').click();
+  await goModule(page,'conversation');
   await expect(page.locator('#view-conversation')).toBeVisible();
 });
 test('Veille : copie locale accessible hors connexion et état honnête',async({page,context})=>{

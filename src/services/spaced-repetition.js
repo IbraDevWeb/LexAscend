@@ -1,7 +1,7 @@
 // LexAscend — services/spaced-repetition.js
 import { getFlashcards } from "../state/content.js";
 import { appState } from "../state/store.js";
-import { setText } from "../utils/dom.js";
+import { $, setText } from "../utils/dom.js";
 import { todayKey } from "../utils/format.js";
 
 export function getSM2(id) { return appState.profile.fcSM2[id] || { reps:0, interval:0, ease:2.5, due:'' }; }
@@ -35,4 +35,6 @@ export function refreshDueCounters() {
   setText('dash-fc-due-pill', `${due} fiche${due > 1 ? 's' : ''} due${due > 1 ? 's' : ''}`);
   const openErr = (appState.profile.errorLog || []).filter(e => !e.resolved).length;
   setText('side-err-cnt', openErr);
+  const badge=$('side-review-due');
+  if(badge){badge.hidden=due===0&&openErr===0;badge.textContent=due+openErr;badge.setAttribute('aria-label',due+' fiches à réviser, '+openErr+' erreurs à retravailler');}
 }

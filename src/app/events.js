@@ -68,6 +68,7 @@ export function bindEvents() {
   on('sr-input', 'input', runGlobalSearch);
   on('btn-start-guided', 'click', () => { if(shouldOnboard(appState.profile)){appState.profile.onboarding={...appState.profile.onboarding,status:'skipped'};saveState(true,{cloud:false});} switchView('coach'); });
   on('btn-start-diag', 'click', openDiagnostic);
+  on('space-open-diagnostic', 'click', openDiagnostic);
   on('btn-close-diag', 'click', () => closeDiagnostic());
   // Timer
   $$('.btn-tpreset').forEach(b => on(b, 'click', () => { clearInterval(appState.sesTimer); appState.sesRunning = false; $('hdr-timer-pill')?.classList.remove('lex-timer-active'); appState.sesTotal = appState.sesRemain = Number(b.dataset.tmin) * 60; setText('timer-display', fmtTime(appState.sesRemain)); setText('hdr-timer-pill', fmtTime(appState.sesRemain)); setText('btn-timer-toggle','Démarrer'); }));

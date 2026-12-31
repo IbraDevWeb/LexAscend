@@ -1,3 +1,4 @@
+import { SPACES } from '../config/spaces.js';
 // A short, original orientation exercise. These tiers are editorial working
 // levels, not calibrated CEFR test items or evidence for the C1 assessment.
 const q=(id,level,skill,prompt,choices,correct,feedback,passage='')=>({id,level,skill,prompt,choices,correct,feedback,passage});
@@ -17,7 +18,7 @@ export const GUIDE_QUESTIONS=[
 ];
 
 const section=(view,label,glyph,description,example)=>({view,label,glyph,description,example});
-export const GUIDE_CHAPTERS=[
+const LEGACY_GUIDE_CHAPTERS=[
  {id:'route',title:'Votre fil conducteur',lead:'Commencez ici. Ces espaces structurent le travail et permettent de mesurer les progrès.',scene:'route',image:'media/lexascend-architecture.webp',imageAlt:'Escalier et bibliothèque, une montée progressive vers la connaissance.',prompt:'Vous avez 20 minutes devant vous. Où trouver une séance à votre mesure ?',target:'coach',sections:[
   section('dashboard','Accueil','home','Votre point de départ : séance, accès rapides et dernières lectures.','Revenez ici à chaque connexion pour retrouver les priorités du jour.'),
   section('coach','Mon parcours','path','Prépare et organise des séances adaptées à votre palier, votre temps et vos réponses.','Choisissez 20 minutes et la grammaire, puis démarrez une séance ciblée.'),
@@ -45,5 +46,21 @@ export const GUIDE_CHAPTERS=[
   section('leaderboard','Classement & Duo','trophy','Défis et coopération ; les fonctions synchronisées nécessitent une configuration compatible.','Utilisez un défi avec votre binôme si vous souhaitez travailler ensemble.')
  ]}
 ];
+
+// Keep every existing explanation and example; the chapter sequence follows the navigation registry.
+const GUIDE_SECTIONS = Object.fromEntries(LEGACY_GUIDE_CHAPTERS.flatMap(c=>c.sections.map(s=>[s.view,s])));
+const [route,culture,practice,career] = LEGACY_GUIDE_CHAPTERS;
+const TOUR = {
+ home:{...route,lead:'Retrouvez votre séance du jour et votre parcours personnalisé.'},
+ learn:{...route,scene:'study',image:'media/english/b2-spelling.webp',imageAlt:'Illustration du carnet d’anglais.',lead:'Étudiez les règles de grammaire, d’orthographe et de conjugaison à votre rythme.',prompt:'Vous voulez revoir le present perfect avec un vrai cours. Quel module choisir ?',target:'english'},
+ practice:{...practice,lead:'Entraînez-vous à écrire, écouter, parler et traiter des dossiers professionnels.',prompt:'Vous souhaitez écouter une phrase puis la retranscrire. Quel module choisir ?',target:'dictation'},
+ review:{...practice,lead:'Consolidez ce que vous apprenez, retrouvez vos erreurs et les références utiles.'},
+ academy:{...culture},
+ progress:{...career,lead:'Suivez vos progrès, passez l’évaluation C1 et retrouvez vos récompenses. Le classement reste facultatif.'}
+};
+export const GUIDE_CHAPTERS=SPACES.map(space=>({
+ ...TOUR[space.id], id:space.id, title:space.label,
+ sections:space.modules.map(m=>GUIDE_SECTIONS[m.view])
+}));
 
 export const GUIDE_LEVEL_LABELS={A2:'Bases et phrases courantes',B1:'Autonomie dans les échanges courants',B2:'Comprendre et argumenter avec aisance',C1:'Nuances et usages complexes'};
