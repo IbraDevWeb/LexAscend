@@ -1,4 +1,4 @@
-# LexAscend v0.24 — Kokoro local
+# LexAscend v0.25 — Kokoro local
 
 Dans **Profil & Sauvegarde → Voix & écoute**, choisir Kokoro (défaut), la voix UK et la voix US, puis enregistrer. Le bouton Préparer Kokoro charge le moteur et les deux profils vocaux sélectionnés ; les boutons Écouter lisent un exemple. Le modèle quantifié q8 (92,4 Mo), le runtime WASM (environ 22 Mo) et les profils de voix sont téléchargés à la demande. Les 28 voix anglaises authentifiées par les identifiants du modèle couvrent UK/US, pas les variantes irlandaises, écossaises ou australiennes. Il n'y a pas d'envoi du texte au prestataire de modèle : la synthèse s'exécute dans un Web Worker, WASM mono-thread, sans clé ni serveur de calcul.
 
@@ -25,3 +25,12 @@ Le catalogue `src/data/audio-catalog.js` énumère les textes réellement écout
 Lancer ou relancer par Actions → Build complete Kokoro audio library → Run workflow (branche main). La génération ne requiert aucune clé API. La première exécution peut prendre du temps ; les rendus déjà publiés sont reutilisés. Après publication, le workflow appelle l'API GitHub Pages pour demander une reconstruction (le push par GITHUB_TOKEN seul ne suffit pas). Si ce dernier appel échoue, la bibliothèque prête reste dans le dépôt et un déploiement Pages doit être déclenché. Aucun résultat incomplet n'est présenté comme complet.
 
 Pour reproduire localement : `node scripts/kokoro-library.mjs generate --voice bf_emma --shard 0 --shards 1 --out .studio-cache/artifacts/uk`, de même pour `af_heart`; puis `node scripts/kokoro-library.mjs assemble --artifacts .studio-cache/artifacts --out .studio-cache/complete`. Copier le résultat dans `public/media/kokoro-library` puis `npm run prepare:pages`. L'option `--partial yes` de l'assemblage sert exclusivement à la validation locale/au déploiement initial d'un petit échantillon ; le workflow de production ne l'utilise pas.
+
+
+## Télécharger le studio hors ligne
+
+Dans **Profil & Sauvegarde → Voix & écoute → Bibliothèque hors ligne**, choisir Emma (UK), Heart (US) ou les deux. Le catalogue indique les segments publiés par la CI ; tant que le rendu intégral n'est pas publié, seuls les extraits disponibles peuvent être téléchargés, sans être annoncés comme une bibliothèque complète. Le compteur de complétude est comparé au digest du catalogue courant calculé à chaque build.
+
+Les banques sont vérifiées par leur empreinte SHA-256 (préfixe de 24 caractères dans le nom) et leurs plages MP3, puis placées dans des caches dédiés par voix et par origine, distincts du cache tournant. En cas d'interruption, les banques déjà validées sont réutilisées. Un index de lecture est validé seulement après vérification de toutes les banques du pack disponible ; une mise à jour interrompue conserve l'ancien index. Les fichiers obsolètes sont supprimés après la validation du nouvel index. Le bouton Supprimer efface le pack choisi, pas les progrès ni la seconde voix. Le cache de lecture ordinaire ou la mémoire peuvent encore contenir des extraits consultés.
+
+Le navigateur doit autoriser Cache Storage sur HTTPS (ou localhost). L'utilisateur peut demander le stockage persistant ; le navigateur décide. Il peut aussi évincer les données, notamment en mode privé. Vérifier la disponibilité avant de voyager ; garder l'application ouverte pendant le téléchargement. Les bibliothèques complètes restent accessibles dans la PWA hors connexion avec les voix Emma et Heart. Les anciennes dictées pré-enregistrées restent dans le précache du shell, et les autres voix ou textes personnels dépendent du moteur Kokoro local préparé au préalable ; les réponses Gemini et les nouveaux articles de veille exigent Internet.

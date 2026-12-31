@@ -27,9 +27,28 @@
         <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="block space-y-1">Voix britannique<select id="prof-kokoro-gb" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label><label class="block space-y-1">Voix américaine<select id="prof-kokoro-us" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label></div>
         <p class="text-muted">Les contenus fixes sont préenregistrés progressivement avec Emma (UK) et Heart (US) ; ils sont téléchargés à la demande. Pour un texte personnel ou une autre voix, Kokoro calcule localement (première préparation : environ 115 Mo). Préférez le Wi-Fi pour cette préparation.</p>
-        <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer Kokoro</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
+        <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer le moteur local</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
         <p id="prof-studio-coverage" class="text-muted font-mono text-[10px]" role="status"></p>
         <p id="prof-kokoro-status" class="text-muted" role="status" aria-live="polite"></p>
+        <section class="offline-studio" aria-labelledby="offline-studio-title">
+          <div class="offline-studio-heading">
+            <h4 id="offline-studio-title" class="font-serif text-lg"><span class="px-icon" data-pixel="download" aria-hidden="true"></span> Bibliothèque hors ligne</h4>
+            <button type="button" class="offline-studio-link" id="offline-studio-refresh">Vérifier</button>
+          </div>
+          <p class="text-muted">Choisissez une voix ou les deux. Les extraits enregistrés sur cet appareil ne nécessitent plus de réseau ni de synthèse locale.</p>
+          <div id="offline-studio-voices" class="offline-studio-voices"></div>
+          <div class="offline-studio-actions">
+            <button type="button" id="offline-studio-all" class="offline-studio-primary">Télécharger les deux voix</button>
+            <button type="button" id="offline-studio-stop" class="offline-studio-secondary hidden">Interrompre</button>
+          </div>
+          <p id="offline-studio-progress" role="status" aria-live="polite" class="text-xs text-muted"></p>
+          <p id="offline-studio-storage" class="offline-studio-size"></p>
+          <details class="offline-studio-details">
+            <summary>À savoir pour étudier hors ligne</summary>
+            <p>Pour utiliser ces packs, sélectionnez Kokoro avec Emma (UK) ou Heart (US) ci-dessus, puis enregistrez le profil. Les téléchargements sont conservés séparément du cache de lecture. En cas d’interruption, les banques déjà vérifiées sont réutilisées. Gardez cette page ouverte pendant le téléchargement. Le navigateur peut libérer son stockage : vérifiez la bibliothèque avant de partir.</p>
+            <p>Pour les textes personnels, préparez aussi le moteur local Kokoro. Gemini et les nouveaux articles de veille nécessitent toujours Internet.</p>
+          </details>
+        </section>
       </section>
       <div class="p-3 rounded-lg border border-hairline bg-paper/55 space-y-1.5">
         <label class="font-mono text-[9.5px] uppercase text-muted">Clé API Gemini personnelle (optionnelle · mode hors Canvas)</label>

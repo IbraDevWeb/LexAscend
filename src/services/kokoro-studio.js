@@ -1,3 +1,4 @@
+import {pinnedStudioIndex,pinnedStudioBank} from './studio-offline.js';
 import studio from '../data/kokoro-studio.json' with {type:'json'};
 import { KOKORO_REVISION } from './kokoro-policy.js';
 import {STUDIO_VOICES,STUDIO_REVISION,validStudioEntry} from './kokoro-library-policy.js';
@@ -24,10 +25,10 @@ async function libraryIndex(voice){
  }).catch(()=>{record.until=Date.now()+60000;return null;});
  indices.set(voice,record);return record.promise;
 }
-async function getBank(path){
+async function getBank(path,voice){
  let pending=banks.get(path);
  if(!pending){
-   pending=boundedFetch(path,12000).catch(e=>{banks.delete(path);throw e;});
+   pending=(path.startsWith('kokoro-library/')?pinnedStudioBank(path.split('/').pop(),voice).then(blob=>blob||boundedFetch(path,12000)):boundedFetch(path,12000)).catch(e=>{banks.delete(path);throw e;});
    banks.set(path,pending);while(banks.size>4)banks.delete(banks.keys().next().value);
  }
  return pending;
@@ -38,7 +39,8 @@ export async function getStudioClip(text,voice,signal){
  if(old){
    if(!/^[a-z_]+-\d+\.mp3$/.test(old[0])||!Number.isInteger(old[1])||old[1]<0||!Number.isInteger(old[2])||old[2]<=44)return null;
  }else{
-   const index=await libraryIndex(voice),key=normalize(text);
+   const key=normalize(text),pinned=await pinnedStudioIndex(voice);
+   const index=pinned&&Object.hasOwn(pinned,key)?pinned:await libraryIndex(voice);
    if(signal?.aborted)throw makeAbortError();
    e=index&&Object.hasOwn(index,key)?index[key]:null;
    if(!validStudioEntry(e,voice))return null;
@@ -46,7 +48,7 @@ export async function getStudioClip(text,voice,signal){
  }
  const [file,start,length]=e,path=folder+file;
  try{
-   const bank=await getBank(path);
+   const bank=await getBank(path,voice);
    if(signal?.aborted)throw makeAbortError();
    if(start+length>bank.size)throw Error('Banque audio incomplète.');
    return bank.slice(start,start+length,'audio/mpeg');

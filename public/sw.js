@@ -64,13 +64,19 @@ self.addEventListener('fetch', event => {
   }
 
   if(url.href.startsWith(STUDIO_PREFIX)){
+    // Explicit refresh bypasses both offline packs and the transient cache.
+    if(url.searchParams.has('lexascend-refresh'))return;
     const name=url.pathname.split('/').pop();
     const bank=/^(?:bf_emma|af_heart)-[0-9a-f]{24}\.mp3$/.test(name);
     const index=/^(?:bf_emma|af_heart|coverage)\.json$/.test(name);
     if(!bank&&!index)return;
     event.respondWith((async()=>{
       let cache;try{cache=await caches.open(AUDIO_CACHE);}catch{}
-      if(bank){const cached=await cache?.match(request);if(cached)return cached;}
+      // Explicitly downloaded banks are independent of the 96-bank rolling cache.
+      if(bank){
+        try{const voice=name.split('-')[0],pinned=await caches.open('lexascend-offline-studio-v1:'+self.registration.scope+':'+voice);const saved=await pinned.match(request);if(saved?.headers.get('X-LexAscend-Verified')==='1')return saved;}catch{}
+        const cached=await cache?.match(request);if(cached)return cached;
+      }
       try{
         const response=await fetch(request);
         if(response.ok&&cache){
@@ -81,7 +87,11 @@ self.addEventListener('fetch', event => {
           }catch{}
         }
         return response;
-      }catch{const saved=await cache?.match(request);return saved||Response.error();}
+      }catch{
+        const saved=await cache?.match(request);if(saved)return saved;
+        if(index&&name!=='coverage.json'){try{const voice=name.slice(0,-5),pinned=await caches.open('lexascend-offline-studio-v1:'+self.registration.scope+':'+voice);const r=await pinned.match(request);if(r)return r;}catch{}}
+        return Response.error();
+      }
     })());return;
   }
 
