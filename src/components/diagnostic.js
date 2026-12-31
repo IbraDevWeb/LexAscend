@@ -3,7 +3,7 @@ import { FORMS, RUBRICS } from '../data/assessment.js';
 import { assessHistory, createSession, nextForm, recordFromSession, SKILLS, skillStatus, wordCount } from '../services/assessment.js';
 import { gradeAssessment } from '../services/assessment-rating.js';
 import { prepareClip } from '../services/assessment-audio.js';
-import { fetchTTSUrl, stopAllAudio } from '../services/audio.js';
+import { playTTSParts, stopAllAudio } from '../services/audio.js';
 import { getApiKey } from '../services/gemini.js';
 import { saveState } from '../services/storage.js';
 import { appState } from '../state/store.js';
@@ -107,16 +107,8 @@ async function playPassage(s,b){
     }else{
       if(readAudioPreferences().engine==='gemini'&&!getApiKey())throw new Error('Aucune voix anglaise disponible ; choisissez Kokoro dans le profil ou passez cette partie.');
       source=readAudioPreferences().engine==='kokoro'?'Kokoro local':'Gemini TTS';
-      const url=await fetchTTSUrl(b.text,s.form.id==='A'?'Aoede':'Kore',ctl.signal);
-      if(!active(s))return;
-      await new Promise((resolve,reject)=>{
-        const a=new Audio(url);s.listeningAudio=a;
-        const timer=setTimeout(()=>{a.pause();reject(new Error('Délai audio dépassé.'));},180000);
-        const finish=fn=>{clearTimeout(timer);s.listeningAudio=null;ctl.signal.removeEventListener('abort',cancel);fn();};
-        const cancel=()=>{a.pause();finish(()=>reject(new Error('Lecture interrompue.')));};
-        a.onended=()=>finish(resolve);a.onerror=()=>finish(()=>reject(new Error('Lecture audio impossible.')));
-        ctl.signal.addEventListener('abort',cancel,{once:true});a.play().catch(()=>finish(()=>reject(new Error('Lecture audio impossible.'))));
-      });
+      const timer=setTimeout(()=>ctl.abort(),180000);
+      appState.ttsAbort=ctl;try{const ok=await playTTSParts(b.text,s.form.id==='A'?'Aoede':'Kore',{signal:ctl.signal,onAudio:a=>{s.listeningAudio=a;},onBuffering:(i,total)=>{if(active(s))setText('dg-audio-status',i?`Préparation de la suite · ${i+1}/${total}`:'Préparation de la voix…');}});if(!ok)throw Error('Écoute incomplète.');}finally{clearTimeout(timer);s.listeningAudio=null;if(appState.ttsAbort===ctl)appState.ttsAbort=null;}
     }
     if(!active(s))return;
     s.heard[b.id]=(s.heard[b.id]||0)+1;s.audioSources[b.id]=source;s.audioBusy=false;renderReception(s);if(panel)panel.scrollTop=top;

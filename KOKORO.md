@@ -1,4 +1,4 @@
-# LexAscend v0.22 — Kokoro local
+# LexAscend v0.23 — Kokoro local
 
 Dans **Profil & Sauvegarde → Voix & écoute**, choisir Kokoro (défaut), la voix UK et la voix US, puis enregistrer. Le bouton Préparer Kokoro charge le moteur et les deux profils vocaux sélectionnés ; les boutons Écouter lisent un exemple. Le modèle quantifié q8 (92,4 Mo), le runtime WASM (environ 22 Mo) et les profils de voix sont téléchargés à la demande. Les 28 voix anglaises authentifiées par les identifiants du modèle couvrent UK/US, pas les variantes irlandaises, écossaises ou australiennes. Il n'y a pas d'envoi du texte au prestataire de modèle : la synthèse s'exécute dans un Web Worker, WASM mono-thread, sans clé ni serveur de calcul.
 
@@ -7,3 +7,11 @@ Les ressources sont mises en cache par Transformers.js et Kokoro ; le runtime ve
 Kokoro remplace la lecture par défaut (dictées, fiches, lectures de cours, podcasts, écoute du diagnostic et coaching). Les corrections et conversations IA utilisent encore Gemini ; leurs quotas ne sont pas supprimés. Les anciens modes audio restent disponibles dans le Laboratoire oral. Un choix de voix explicitement mémorisé par ce laboratoire est conservé.
 
 Sources : [hexgrad/kokoro](https://github.com/hexgrad/kokoro/tree/main/kokoro.js) (Apache-2.0), [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) (voix, taille et échantillons), [Transformers.js](https://huggingface.co/docs/transformers.js). Versions du runtime verrouillées dans package-lock.json. Aucun modèle ou son Gemini préenregistré ajouté au dépôt.
+
+## Lecture progressive et studio rapide
+
+Une lecture dynamique ne bloque plus sur un passage entier : le texte est découpé en extraits d'au plus 150 caractères. Dès que le premier est disponible, il est lu ; le segment suivant est synthétisé en parallèle de l'écoute, avec une seule anticipation maximum. Les segments de même texte et de même voix sont réutilisés en mémoire ou dans IndexedDB (240 extraits, 64 Mio au maximum sur disque). Si la synthèse est plus lente que la lecture, une courte interruption reste possible ; le premier chargement du modèle reste nécessaire pour les textes non préenregistrés. L'interface indique la préparation et permet l'arrêt. Aucune écoute interrompue ne valide une activité.
+
+Les dix premières dictées disposent d'un studio rapide local pour Emma (UK) et Heart (US), les deux voix par défaut. Les clips sont encodés en MP3 depuis le même modèle Kokoro q8 ; chaque extrait est indépendant et référencé par texte exact, voix et plage d'octets. Aucun calcul vocal ni téléchargement du modèle n'est requis pour ces extraits ; les autres textes et voix utilisent le moteur local progressif. Les banques accompagnent les autres ressources PWA.
+
+Régénération par le mainteneur : `npm run studio:kokoro` (Node.js, ffmpeg, modèle Kokoro disponible via le cache ou téléchargement). `KOKORO_STUDIO_LIMIT` permet d'augmenter le nombre de textes ; `KOKORO_STUDIO_VOICES` permet de régénérer uniquement une voix. Vérifier les fichiers, puis reconstruire la version Pages.

@@ -1,5 +1,5 @@
 // LexAscend — pages/dictation.js
-import { fetchTTSUrl, stopAllAudio } from "../services/audio.js";
+import { playTTSParts, stopAllAudio } from "../services/audio.js";
 import { getDictations } from "../state/content.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML, setText, setVal } from "../utils/dom.js";
@@ -27,14 +27,26 @@ export function loadDict(id, soft = false) {
 
 export async function playDictation(speed = 1) {
   const d = getDictations().find(x => x.id === appState.dictActiveId); if (!d) return;
-  appState.dictSpeed = speed; stopAllAudio(); const token=appState.ttsSeqId,ctl=new AbortController();appState.ttsAbort=ctl; setText('dict-status', 'Préparation de la voix…');
+  appState.dictSpeed = speed; stopAllAudio(); appState.dictAudio=null;
+  const token=appState.ttsSeqId,ctl=new AbortController();appState.ttsAbort=ctl;
+  const live=()=>token===appState.ttsSeqId&&appState.dictActiveId===d.id;
+  const update=msg=>{if(live())setText('dict-status',msg);};
+  let waiting=false;
+  const progress=e=>{if(waiting&&live()){const {message,percent}=e.detail;update(message+(percent===null?'':` ${percent} %`));}};
+  window.addEventListener('lex-kokoro-status',progress);
   try {
-    const url = await fetchTTSUrl(d.text, null, ctl.signal);
-    if(token!==appState.ttsSeqId||appState.dictActiveId!==d.id)return;
-    const a = new Audio(url); a.playbackRate = speed; appState.dictAudio = a; appState.dictLastText = d.text;
-    a.onloadedmetadata = () => setText('dict-time', `0:00 / ${fmtTime(a.duration)}`);
-    a.onended = () => { if(appState.dictActiveId===d.id) appState.adaptiveDictListened=d.id; clearInterval(appState.dictProgressTimer); setText('dict-status', 'Terminé'); const pf = $('dict-prog-fill'); if (pf) pf.style.width = '100%'; };
-    await a.play(); setText('dict-status', `Lecture ${speed}×`);
-    appState.dictProgressTimer = setInterval(() => { if (!appState.dictAudio) return; const d0 = appState.dictAudio.duration || 1; const pf = $('dict-prog-fill'); if (pf) pf.style.width = `${Math.min(100,(appState.dictAudio.currentTime/d0)*100)}%`; setText('dict-time', `${fmtTime(appState.dictAudio.currentTime)} / ${fmtTime(d0)}`); }, 120);
-  } catch (e) { if(e.name!=='AbortError'&&token===appState.ttsSeqId){setText('dict-status', 'Audio indisponible'); toast(e.message, 'err');} } finally {if(appState.ttsAbort===ctl)appState.ttsAbort=null;}
+    const ok=await playTTSParts(d.text,null,{rate:speed,signal:ctl.signal,
+      onBuffering:(i,total)=>{waiting=true;clearInterval(appState.dictProgressTimer);appState.dictAudio=null;update(i?`Préparation de la suite · ${i+1}/${total}`:'Préparation de la voix…');},
+      onAudio:(a,i,total)=>{
+        if(!live())return;waiting=false;appState.dictAudio=a;appState.dictLastText=d.text;
+        const part=total>1?` · Partie ${i+1}/${total}`:'';update(`Lecture ${speed}×${part}`);setText('btn-dict-pause','Pause');
+        a.onloadedmetadata=()=>{if(live())setText('dict-time',`0:00 / ${fmtTime(a.duration)}${part}`);};
+        clearInterval(appState.dictProgressTimer);appState.dictProgressTimer=setInterval(()=>{
+          if(!live()||appState.dictAudio!==a)return;const duration=a.duration||1,pf=$('dict-prog-fill');if(pf)pf.style.width=`${Math.min(100,a.currentTime/duration*100)}%`;setText('dict-time',`${fmtTime(a.currentTime)} / ${fmtTime(duration)}${part}`);
+        },120);
+      }
+    });
+    if(ok&&live()){appState.adaptiveDictListened=d.id;update('Terminé');const pf=$('dict-prog-fill');if(pf)pf.style.width='100%';}
+  }catch(e){if(e.name!=='AbortError'&&live()){update('Audio indisponible');toast(e.message,'err');}}
+  finally{window.removeEventListener('lex-kokoro-status',progress);if(live())clearInterval(appState.dictProgressTimer);if(appState.ttsAbort===ctl)appState.ttsAbort=null;}
 }

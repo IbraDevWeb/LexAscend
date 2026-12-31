@@ -10,7 +10,7 @@ import { switchView } from "./navigation.js";
 import { closeChrono, openChrono } from "../components/chrono.js";
 import { openDiagnostic, closeDiagnostic } from "../components/diagnostic.js";
 import { renderPlateInner } from "../components/media-plates.js";
-import { buildPodcastQueue, playPodcastItem, stopPodcast } from "../components/podcast.js";
+import { buildPodcastQueue, playPodcastItem, pausePodcast, stopPodcast } from "../components/podcast.js";
 import { populateFirms } from "../components/profile.js";
 import { runGlobalSearch } from "../components/search.js";
 import { POD_SPEEDS } from "../config/preferences.js";
@@ -79,7 +79,7 @@ export function bindEvents() {
     else { stopPodcast(); appState.podActive = false; bar?.classList.add('hidden'); }
   });
   on('btn-pod-close', 'click', () => { stopPodcast(); appState.podActive = false; $('podcast-bar')?.classList.add('hidden'); });
-  on('btn-pod-toggle', 'click', () => { if (appState.podAudio && appState.podPlaying) stopPodcast(); else if (appState.podAudio?.paused && appState.podActive) { appState.podPlaying = true; appState.podAudio.playbackRate = appState.podSpeed; appState.podAudio.play().catch(()=>{}); setText('btn-pod-toggle','Pause'); setText('pod-status',`Lecture ${appState.podSpeed}×`); } else playPodcastItem(); });
+  on('btn-pod-toggle', 'click', () => { if (appState.podPlaying) pausePodcast(); else if (appState.podAudio?.paused && appState.podActive) { appState.podPlaying = true; appState.podAudio.playbackRate = appState.podSpeed; appState.podAudio.play().catch(()=>{}); setText('btn-pod-toggle','Pause'); setText('pod-status',`Lecture ${appState.podSpeed}×`); } else playPodcastItem(); });
   on('btn-pod-next', 'click', () => { appState.podIdx += 1; appState.podChunkIdx = 0; playPodcastItem(); });
   on('btn-pod-prev', 'click', () => { appState.podIdx -= 1; appState.podChunkIdx = 0; playPodcastItem(); });
   on('pod-source', 'change', e => { stopPodcast(); appState.podQueue = buildPodcastQueue(e.target.value); appState.podIdx = 0; appState.podChunkIdx = 0; playPodcastItem(); });
@@ -266,7 +266,7 @@ export function bindEvents() {
   on('btn-dict-prev', 'click', () => { const l=getDictations(), i=l.findIndex(x=>x.id===appState.dictActiveId); loadDict(l[(i-1+l.length)%l.length].id); });
   on('btn-dict-next', 'click', () => { const l=getDictations(), i=l.findIndex(x=>x.id===appState.dictActiveId); loadDict(l[(i+1)%l.length].id); });
   on('btn-dict-play', 'click', () => playDictation(1)); on('btn-dict-slow', 'click', () => playDictation(0.8)); on('btn-dict-fast', 'click', () => playDictation(1.15));
-  on('btn-dict-pause', 'click', () => { if (!appState.dictAudio) return; if (appState.dictAudio.paused) { appState.dictAudio.play().catch(()=>{}); setText('btn-dict-pause','Pause'); setText('dict-status',`Lecture ${appState.dictSpeed}×`); } else { appState.dictAudio.pause(); setText('btn-dict-pause','Reprendre'); setText('dict-status','En pause'); } });
+  on('btn-dict-pause', 'click', () => { if (!appState.dictAudio || appState.dictAudio.ended || !appState.ttsAbort) return; if (appState.dictAudio.paused) { appState.dictAudio.play().catch(()=>{}); setText('btn-dict-pause','Pause'); setText('dict-status',`Lecture ${appState.dictSpeed}×`); } else { appState.dictAudio.pause(); setText('btn-dict-pause','Reprendre'); setText('dict-status','En pause'); } });
   on('btn-dict-stop', 'click', () => { stopAllAudio(); if (appState.dictAudio) { appState.dictAudio.pause(); appState.dictAudio.currentTime = 0; } clearInterval(appState.dictProgressTimer); setText('dict-status','Arrêté'); setText('btn-dict-pause','Pause'); const pf=$('dict-prog-fill'); if (pf) pf.style.width='0%'; });
   on('dict-seek-bar', 'click', e => { if (!appState.dictAudio || !appState.dictAudio.duration) return; const r = e.currentTarget.getBoundingClientRect(); appState.dictAudio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * appState.dictAudio.duration; });
   on('btn-dict-clear', 'click', () => { setVal('dict-input',''); $('dict-result')?.classList.add('hidden'); });

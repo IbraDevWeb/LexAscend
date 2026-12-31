@@ -19,7 +19,7 @@ import { appState } from '../state/store.js';
 import { saveState } from '../services/storage.js';
 import { rateSM2, refreshDueCounters } from '../services/spaced-repetition.js';
 import { getApiKey, callGemini } from '../services/gemini.js';
-import { fetchTTSUrl } from '../services/audio.js';
+import { playTTSParts,stopAllAudio } from '../services/audio.js';
 import { isScore, isFeedback } from '../services/training-rating.js';
 import { $, $$, escHtml as h, setHTML, setText, on } from '../utils/dom.js';
 import { safeParseJSON } from '../utils/format.js';
@@ -30,14 +30,14 @@ const kinds={choice:'QCM',flash:'Fiche de vocabulaire',reading:'Lecture',dictati
 const a=()=>appState.profile.adaptive;
 const btn=(id,label,primary=false,attrs='')=>`<button type="button" id="${id}" class="${primary?'coach-primary':'coach-secondary'}" ${attrs}>${label}</button>`;
 let oralDispose=null;
-let pendingClosure=null, review=null, epoch=0, recorder=null, stream=null, audio=null, clipURL=null, timer=null, speechActive=false, abortAI=null;
+let pendingClosure=null, review=null, epoch=0, recorder=null, stream=null, audio=null, clipURL=null, timer=null, speechActive=false, abortAI=null, audioAborter=null;
 function persist() {saveState(true,{cloud:false});refreshDueCounters();}
 function status(message){setText('coach-message',message);}
 export function leaveCoach(){
   oralDispose?.();oralDispose=null;
   epoch++;if(timer)clearTimeout(timer);timer=null;
   if(speechActive){window.speechSynthesis?.cancel();speechActive=false;}
-  if(audio){audio.pause();audio=null;}
+  audioAborter?.abort();audioAborter=null;if(audio){audio.pause();audio=null;}
   if(abortAI){abortAI.abort();abortAI=null;}
   if(recorder&&recorder.state!=='inactive'){try{recorder.stop();}catch{}}
   stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;
@@ -161,7 +161,7 @@ function renderWatchTask(s,t){
  show();
 }
 function renderDictation(s,t){
-  setHTML('coach-task',`<p class="font-serif text-lg">${h(t.title)}</p><p class="text-xs text-muted my-2">Écoutez la phrase avant de la transcrire. Voix anglaise du navigateur si disponible, sinon Gemini si une clé est configurée.</p>${btn('coach-listen','Écouter la phrase',true)}<label class="coach-input-label mt-3">Votre transcription<textarea id="coach-answer" rows="4" maxlength="4000" placeholder="Type the sentence in English…"></textarea></label>${btn('coach-check','Corriger ma dictée',true,'disabled')}`);
+  setHTML('coach-task',`<p class="font-serif text-lg">${h(t.title)}</p><p class="text-xs text-muted my-2">Écoutez la phrase avant de la transcrire. Voix Kokoro par défaut, sans quota API ; autres moteurs selon vos préférences.</p>${btn('coach-listen','Écouter la phrase',true)}<label class="coach-input-label mt-3">Votre transcription<textarea id="coach-answer" rows="4" maxlength="4000" placeholder="Type the sentence in English…"></textarea></label>${btn('coach-check','Corriger ma dictée',true,'disabled')}`);
   const token=epoch;let listened=false,playing=false;
   const end=ok=>{if(token!==epoch||!active(s,t))return;if(timer)clearTimeout(timer);timer=null;playing=false;$('coach-listen').disabled=false;setLoadingMotion($('coach-listen'),false);if(ok){listened=true;$('coach-check').disabled=false;status('Lecture terminée. Vous pouvez corriger votre transcription.');}else status('Audio indisponible. Réessayez ou passez cette activité sans validation.');};
   on('coach-listen','click',async()=>{
@@ -171,8 +171,7 @@ function renderDictation(s,t){
       const voices=window.speechSynthesis?.getVoices()||[], voice=voices.find(v=>v.lang===lang&&v.localService)||voices.find(v=>v.lang.startsWith('en')&&v.localService)||voices.find(v=>v.lang===lang)||voices.find(v=>v.lang.startsWith('en'));
       if(readAudioPreferences().engine==='gemini'&&voice&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(t.text);u.voice=voice;u.lang=voice.lang;u.rate=.9;speechActive=true;timer=setTimeout(()=>{if(token===epoch){window.speechSynthesis.cancel();speechActive=false;end(false);}},30000);u.onend=()=>{speechActive=false;end(true);};u.onerror=()=>{speechActive=false;end(false);};window.speechSynthesis.speak(u);return;}
       if(readAudioPreferences().engine==='gemini'&&!getApiKey())return end(false);
-      const url=await fetchTTSUrl(t.text);if(token!==epoch)return;
-      audio=new Audio(url);audio.onended=()=>end(true);audio.onerror=()=>end(false);await audio.play();
+      stopAllAudio();audioAborter=new AbortController();const ctl=audioAborter;appState.ttsAbort=ctl;try{const ok=await playTTSParts(t.text,null,{signal:ctl.signal,onAudio:a=>{audio=a;}});end(ok);}finally{audio=null;if(appState.ttsAbort===ctl)appState.ttsAbort=null;if(audioAborter===ctl)audioAborter=null;}
     }catch{end(false);}
   });
   on('coach-check','click',()=>{const value=$('coach-answer').value.trim();if(!listened||!value)return status('Écoutez et saisissez une transcription avant de corriger.');const r=diffLCS(t.text,value,true);const score=Math.round(100*r.ok/Math.max(r.total,value.split(/\s+/).length));const omitted=r.tokens.filter(x=>x.st==='miss').length,added=r.tokens.filter(x=>x.st==='extra').length;
