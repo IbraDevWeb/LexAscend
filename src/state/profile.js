@@ -1,3 +1,4 @@
+import {freshImmersion,normalizeImmersion} from '../services/immersion-progress.js';
 import { freshDocumentLibrary, normalizeDocumentLibrary } from "../services/document-library.js";
 import {freshSimulations,normalizeSimulations} from "../services/simulation-engine.js";
 import { freshEnglish, normalizeEnglish } from "../services/english-progress.js";
@@ -28,7 +29,7 @@ export const createFreshProfile = (uid = 'local-user', keep = null) => ({
   weekly: { week: isoWeekKey(), xp:0, qcm:0, dict:0, mooc:0, claimed:{} },
   weeklyHist: {}, studyMinutes: 0,
   badges: { first: true }, badgesClaimed: {}, cases: [],
-  mockHistory: [], errorLog: [], diagnostic: null, academy: freshAcademy(), english: freshEnglish(), simulations:freshSimulations(), documentLibrary:freshDocumentLibrary(), adaptive: freshAdaptive(), pedagogy:freshPedagogy(), assessmentHistory: [], assessmentSeen: {}, onboarding:{status:'pending'},
+  mockHistory: [], errorLog: [], diagnostic: null, academy: freshAcademy(), english: freshEnglish(), simulations:freshSimulations(), immersion:freshImmersion(), documentLibrary:freshDocumentLibrary(), adaptive: freshAdaptive(), pedagogy:freshPedagogy(), assessmentHistory: [], assessmentSeen: {}, onboarding:{status:'pending'},
   shadowDone: {}, partnerHistory: [], duels: [],
   secretNight: false, updatedAt: Date.now(), resetVersion: keep?.resetVersion || 0
 });
@@ -41,6 +42,7 @@ export function normalizeProfile(raw) {
   p.academy = normalizeAcademy(p.academy);
   p.english = normalizeEnglish(p.english);
   p.simulations = normalizeSimulations(p.simulations);
+  p.immersion = normalizeImmersion(p.immersion);
   p.documentLibrary = normalizeDocumentLibrary(p.documentLibrary);
   p.adaptive = normalizeAdaptive(p.adaptive);
   p.pedagogy = normalizePedagogy(p.pedagogy);

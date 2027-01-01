@@ -1,3 +1,5 @@
+import { mountImmersion } from '../components/immersion.js';
+import { immersionById } from '../data/immersion.js';
 import { readAudioPreferences } from '../services/kokoro-policy.js';
 import { revealStudy } from '../app/mobile-runtime.js';
 import { ORAL_LEVELS,ORAL_SOURCES,ORAL_ACCENTS,ACCENT_SCRIPT,PHONETICS,PHONEMES,MINIMAL_PAIRS,LISTENINGS,PODCASTS,SHADOW_PHRASES,DIALOGUES,ORAL_TASKS,oralTaskForId } from '../data/oral-lab.js';
@@ -11,7 +13,7 @@ import { stopLiveSession } from './conversation.js';
 import { stopAllAudio } from '../services/audio.js';
 import { $, $$, escHtml as h } from '../utils/dom.js';
 
-const tabs=[['phonetics','Phonétique'],['listening','Écoute active'],['shadow','Shadowing'],['dialogues','Dialogues'],['accents','Accents'],['podcasts','Podcasts']];
+const tabs=[['phonetics','Phonétique'],['immersion','Immersion'],['listening','Écoute active'],['shadow','Shadowing'],['dialogues','Dialogues'],['accents','Accents'],['podcasts','Podcasts']];
 const groups={consonants:'Consonnes',vowels:'Voyelles simples',diphthongs:'Diphtongues'};
 let tab='phonetics',selected=null,turn=0,level=null,dispose=null,activeConv='lab',selectedPhoneme='i-short';
 const root=()=>$('oral-lab-root');
@@ -31,6 +33,7 @@ export function selectConversationTab(value){
  if(value==='lab'&&appState.currentView==='conversation')renderOralLab();
 }
 export function enterOralLab(){selectConversationTab(activeConv);}
+export function focusImmersion(id){const s=immersionById(id);if(s){level=s.level;selected=id;}else selected=null;tab='immersion';activeConv='lab';}
 export function focusOralTask(key){
  const t=taskFor(key);if(!t||t.domain!=='oral')return;
  level=t.level;selected=t.oralId;turn=t.turn||0;
@@ -39,14 +42,15 @@ export function focusOralTask(key){
 function currentLevel(){return level||=readOralPreferences().level;}
 function updateSummary(){
  const el=$('oral-lab-observations');if(!el)return;
+ if(tab==='immersion'){el.textContent='Situations du quotidien et du travail · oral et écrit';return;}
  const s=oralSummary(appState.profile.adaptive,currentLevel());
  el.textContent=s.observed?s.observed+'/'+s.available+' activités pratiquées à ce palier'+(s.objective?' · '+s.accuracy+' % sur '+s.objective+' exercices d’écoute':' · aucune écoute notée'):'Choisissez un atelier pour commencer.';
 }
 function drawShell(){
  const l=currentLevel(),r=root();if(!r)return;
- r.innerHTML=`<section class="oral-hero"><div class="oral-hero-copy"><p class="oral-kicker">LEXASCEND · LABORATOIRE</p><h2>À l’oreille.<br>À la voix.</h2><p>Comprendre les sons, écouter sans filet et trouver une voix claire en anglais, de A2 à C1.</p><div class="oral-hero-foot"><span class="px-vignette px-hero-vignette" data-pixel-scene="oral" aria-hidden="true"></span><span>Voix régionales · studio Gemini</span><span>Enregistrement privé</span></div></div><figure><img src="./media/lexascend-study.webp" alt="Scène éditoriale de travail et d’apprentissage" decoding="async"><figcaption>LexAscend · Atelier de langue</figcaption><div class="oral-hero-signal" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i style="--h:${[12,25,40,58,24,17,42,66,21,32][i%10]}px;--delay:${i*40}ms"></i>`).join('')}</div></figure></section>
+ r.innerHTML=`<section class="oral-hero" ${tab==='immersion'?'hidden':''}><div class="oral-hero-copy"><p class="oral-kicker">LEXASCEND · LABORATOIRE</p><h2>À l’oreille.<br>À la voix.</h2><p>Comprendre les sons, écouter sans filet et trouver une voix claire en anglais, de A2 à C1.</p><div class="oral-hero-foot"><span class="px-vignette px-hero-vignette" data-pixel-scene="oral" aria-hidden="true"></span><span>Voix régionales · Kokoro UK / US</span><span>Enregistrement privé</span></div></div><figure><img src="./media/lexascend-study.webp" alt="Scène éditoriale de travail et d’apprentissage" decoding="async"><figcaption>LexAscend · Atelier de langue</figcaption><div class="oral-hero-signal" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i style="--h:${[12,25,40,58,24,17,42,66,21,32][i%10]}px;--delay:${i*40}ms"></i>`).join('')}</div></figure></section>
  <div class="oral-level-bar"><div><p class="oral-kicker">Palier de travail</p><div role="group" aria-label="Niveau des ateliers" class="oral-levels">${ORAL_LEVELS.map(v=>`<button type="button" data-lab-level="${v}" aria-pressed="${v===l}">${v}</button>`).join('')}</div></div><p id="oral-lab-observations" class="oral-observations" aria-live="polite"></p></div>
- <nav class="oral-tabs" aria-label="Ateliers du laboratoire">${tabs.map(([k,v])=>`<button type="button" data-lab-tab="${k}" aria-pressed="${tab===k}">${h(v)}</button>`).join('')}</nav><div id="oral-lab-content"></div>`;
+ <nav class="oral-tabs" aria-label="Ateliers du laboratoire">${tabs.map(([k,v])=>`<button type="button" data-lab-tab="${k}" ${k==='immersion'?'data-pixel="chat"':''} aria-pressed="${tab===k}">${h(v)}</button>`).join('')}</nav><div id="oral-lab-content"></div>`;
  r.querySelectorAll('[data-lab-level]').forEach(b=>b.onclick=()=>{level=b.dataset.labLevel;saveOralPreferences({level});selected=null;turn=0;renderOralLab();});
  r.querySelectorAll('[data-lab-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.labTab;selected=null;turn=0;renderOralLab();});
  updateSummary();
@@ -100,6 +104,6 @@ function accents(content){
 }
 function renderContent(){
  const c=$('oral-lab-content'),l=currentLevel();if(!c)return;
- if(tab==='phonetics')phonetics(c,l);else if(tab==='accents')accents(c);else practice(c,l,tab);
+ if(tab==='phonetics')phonetics(c,l);else if(tab==='accents')accents(c);else if(tab==='immersion')dispose=mountImmersion(c,l,{initialId:selected,onSelect:id=>{selected=id;}});else practice(c,l,tab);
 }
 export function renderOralLab(){if(!root()||!isLabActive())return;cleanup();drawShell();renderContent();}

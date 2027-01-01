@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.28.0
+# LexAscend — Édition · v0.29.0
+
+**v0.29 — Immersion linguistique.** 12 conversations originales à embranchements, A2–C1, modes oral et écrit, reprise locale, aide facultative et voix Kokoro ; 24 nouvelles activités non notées. [Fonctionnement](IMMERSION_LINGUISTIQUE.md).
 
 **v0.28 — Excellence du parcours.** Plan détaillé avant le lancement, objectif du jour, priorité aux révisions réellement dues, reprise, calendrier hebdomadaire et bilan de séance. [Fonctionnement](EXCELLENCE_PARCOURS.md).
 

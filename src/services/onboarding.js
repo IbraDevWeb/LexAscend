@@ -7,7 +7,7 @@ export function hasLearningActivity(p={}) {
     !!p.assessmentHistory?.length||!!p.diagnostic||
     ['exMastered','exWrong','fndDone','fcStatus','moocDone','moocLessons','dictBest','artRead','upgBest','blufBest','rlDone','rlLongDone'].some(k=>Object.keys(p[k]||{}).length>0)||
     !!p.mockHistory?.length||!!p.pedagogy?.writingHistory?.length||
-    [p.english?.lessons,p.academy?.courses,p.simulations?.dossiers,p.documentLibrary?.entries].some(x=>Object.keys(x||{}).length>0)||
+    [p.english?.lessons,p.academy?.courses,p.simulations?.dossiers,p.immersion?.records,p.documentLibrary?.entries].some(x=>Object.keys(x||{}).length>0)||
     !!p.documentLibrary?.personal?.length;
 }
 export function normalizeOnboarding(raw,p={}) {

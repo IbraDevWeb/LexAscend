@@ -1,3 +1,4 @@
+import {immersionTexts} from './immersion.js';
 // Fixed texts actually offered by LexAscend's listening controls. No generated,
 // uploaded or user-specific content belongs here. Keep this catalogue in sync
 // with audio buttons; identical text is rendered once per voice.
@@ -20,6 +21,7 @@ export function fixedAudioCatalog(){
  const rows=new Map();
  const add=(category,text)=>{const key=normalizeAudioText(text);if(!key)return;if(!rows.has(key))rows.set(key,new Set());rows.get(key).add(category);};
  for(const d of [...DICTATIONS,...A2_DICTATIONS])add('dictations',d.text);
+ for(const text of immersionTexts())add('immersion',text);
  for(const text of Object.values(speechTexts()))add('oral',text);
  for(const l of LEGACY_ENGLISH_LESSONS){for(const rule of l.rules)add('anglais A2–C1',rule.example);for(const q of l.items)if(q.type==='dictation')add('anglais A2–C1',q.answers[0]);}
  for(const c of FLASHCARDS){add('vocabulaire',c.en);add('podcast vocabulaire',cardPodcastText(c));}

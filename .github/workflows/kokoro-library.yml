@@ -7,6 +7,7 @@ on:
       - '.github/workflows/kokoro-library.yml'
       - 'scripts/kokoro-library.mjs'
       - 'src/data/audio-catalog.js'
+      - 'src/data/immersion.js'
       - 'src/data/audio-text.js'
       - 'src/data/academy*.js'
       - 'src/data/adaptive.js'

@@ -1,3 +1,4 @@
+import { IMMERSION_TASKS } from '../data/immersion.js';
 import { SIM_TASKS } from "../data/simulations.js";
 // Local formative learning planner. Scores are practice evidence, never CEFR certification.
 import { TOPICS, TRANSFER_TASKS, topicForTask, READING_FEEDBACK } from '../data/pedagogy.js';
@@ -36,8 +37,10 @@ export const TASKS = [
   ].map(([id,q,hint])=>({id,key:'speaking:'+id,skill:'speaking',kind:'speaking',label:'Brief oral',minutes:3,q,hint})),
   ...CURRICULUM_TASKS,
   ...ORAL_TASKS,
-  ...SIM_TASKS
+  ...SIM_TASKS,
+  ...IMMERSION_TASKS
 ];
+const PLANNABLE_TASKS=TASKS.filter(t=>!['simulation','immersion'].includes(t.domain));
 const byKey = new Map(TASKS.map(x=>[x.key,x]));
 export const taskFor = key => byKey.get(key);
 export const freshAdaptive = () => ({ settings:{...DEFAULT_SETTINGS}, attempts:[], session:null, history:[], programStart:null });
@@ -51,6 +54,7 @@ function validResult(t,r) {
   if(!t||!r)return false;
   if(t.domain==="oral")return validOralResult(t,r);
   if(t.domain==="simulation")return r.type==="practice";
+  if(t.domain==="immersion")return r.type==="practice"&&r.score===undefined;
   if(['choice','reading','dictation'].includes(t.kind)) {
     if(r.type!=='objective'||!Number.isInteger(r.score)||r.score<0||r.score>100||(t.kind!=='dictation'&&![0,100].includes(r.score)))return false;
     return r.selected===undefined || (t.kind!=='dictation'&&Number.isInteger(r.selected)&&r.selected>=0&&r.selected<t.opts.length&&(r.selected===t.a?100:0)===r.score);
@@ -68,7 +72,7 @@ function cleanSession(s) {
   if(!s||!dateValid(s.day)||!Array.isArray(s.steps)||!s.steps.length||s.steps.length>45||typeof s.id!=='string') return null;
   const keys=new Set();
   const steps=s.steps.map(x=>{
-    const t=taskFor(x?.key); if(!t||t.domain==='simulation'||keys.has(x.key))return null; keys.add(x.key);
+    const t=taskFor(x?.key); if(!t||['simulation','immersion'].includes(t.domain)||keys.has(x.key))return null; keys.add(x.key);
     const status=x.status==='done'&&validResult(t,x.result)?'done':x.status==='skipped'?'skipped':'pending';
     return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
   });
@@ -94,7 +98,7 @@ export function itemStatus(state,key) {
   const list=state.attempts.filter(a=>a.key===key), last=list.at(-1), t=taskFor(key);
   if(!last)return {attempts:0,last:null,due:null,weak:false};
   const r=last.result;
-  if(r.type==='practice')return {attempts:list.length,last,due:t?.domain==='simulation'?null:plusDays(last.day,3),weak:false};
+  if(r.type==='practice')return {attempts:list.length,last,due:['simulation','immersion'].includes(t?.domain)?null:plusDays(last.day,3),weak:false};
   if(r.type==='self') return {attempts:list.length,last,due:plusDays(last.day,r.rating==='again'?1:r.rating==='hard'?2:6),weak:r.rating==='again'};
   const weak=r.score<70;
   let streak=0; for(let i=list.length-1;i>=0;i--) { if(list[i].result.score>=90)streak++;else break; }
@@ -144,7 +148,7 @@ export function reviewCounts(state,profile={},day=dayKey()) {
   return {due,errors};
 }
 export function reviewSchedule(state,profile={},day=dayKey(),options={}) {
-  return TASKS.filter(t=>t.domain!=='simulation'&&(t.kind!=='watch'||!options.watchDesks||options.watchDesks.includes(t.desk))).map(t=>{
+  return PLANNABLE_TASKS.filter(t=>(t.kind!=='watch'||!options.watchDesks||options.watchDesks.includes(t.desk))).map(t=>{
     const s=statusFor(state,t,profile,day);
     return {key:t.key,due:s.due,weak:s.weak,today:s.today,eligible:!s.today&&(s.dueNow||s.weak&&!s.last)};
   }).filter(x=>x.due||x.eligible).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||Number(b.weak)-Number(a.weak)||(a.due||day).localeCompare(b.due||day)||a.key.localeCompare(b.key));
@@ -173,7 +177,7 @@ export function previewSession(state,profile={},day=dayKey(),mode='daily',option
   function saw(t){return !!statuses.get(t.key).last;}
   let anchorLesson=null;
   function pick(skill,domain=null,dueOnly=false,maxCost=remaining) {
-    const candidates=TASKS.filter(t=>t.domain!=="simulation"&&(!t.key.startsWith('transfer:')||saw(t))&&(skill?t.skill===skill:skills.includes(t.skill))&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||dueOnly||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=Math.min(remaining,maxCost)&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
+    const candidates=PLANNABLE_TASKS.filter(t=>(!t.key.startsWith('transfer:')||saw(t))&&(skill?t.skill===skill:skills.includes(t.skill))&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||dueOnly||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=Math.min(remaining,maxCost)&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
       const s=statuses.get(t.key),target=targetFor(t.skill),distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
       if(dueOnly&&!s.dueNow&&!(s.weak&&!s.last))return null;
       // Do not schedule items before the next review date, or repeat the same item on the same day.
@@ -181,7 +185,7 @@ export function previewSession(state,profile={},day=dayKey(),mode='daily',option
       const reason=diagnostic?'diagnostic':s.weak?'error':s.dueNow?'due':!s.last?'new':'review';
       const score=(s.weak?180:s.dueNow?115:35)-distance*25+(t.level===target?15:0)+(t.kind==='flash'?0:5)+(t.lessonId&&nextLessons.has(t.lessonId)?10:0)+(t.lessonId&&t.lessonId===anchorLesson?35:0)+curriculumPriority(profile,t);
       return {t,reason,score};
-    }).filter(Boolean).sort((a,b)=>b.score-a.score||((TASKS.indexOf(a.t)+dayIndex)%TASKS.length)-((TASKS.indexOf(b.t)+dayIndex)%TASKS.length));
+    }).filter(Boolean).sort((a,b)=>b.score-a.score||((TASKS.indexOf(a.t)+dayIndex)%(TASKS.length-IMMERSION_TASKS.length))-((TASKS.indexOf(b.t)+dayIndex)%(TASKS.length-IMMERSION_TASKS.length)));
     const choice=candidates[0]; if(!choice)return false;
     used.add(choice.t.key); remaining-=choice.t.minutes;
     if(choice.t.kind==='english'&&!anchorLesson)anchorLesson=choice.t.lessonId;

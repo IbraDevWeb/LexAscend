@@ -11,7 +11,7 @@ test('Laboratoire : corpus complet, activités uniques et niveaux cohérents',()
  assert.equal(PHONEMES.length,44);assert.equal(new Set(PHONEMES.map(p=>p.id)).size,44);
  assert.equal(ORAL_ACCENTS.length,5);assert.equal(PHONETICS.length,12);
  assert.deepEqual([MINIMAL_PAIRS.length,LISTENINGS.length,PODCASTS.length,SHADOW_PHRASES.length,DIALOGUES.length],[16,8,8,16,8]);
- assert.equal(ORAL_TASKS.length,72);assert.equal(TASKS.length,933);
+ assert.equal(ORAL_TASKS.length,72);assert.equal(TASKS.length,957);
  assert.equal(new Set(TASKS.map(t=>t.key)).size,TASKS.length);
  for(const level of ORAL_LEVELS){assert.equal(PHONETICS.filter(l=>l.level===level).length,3);assert.equal(LISTENINGS.filter(x=>x.level===level).length,2);assert.equal(PODCASTS.filter(x=>x.level===level).length,2);assert.equal(DIALOGUES.filter(x=>x.level===level).length,2);}
  for(const t of ORAL_TASKS){const item=oralItemFor(t);assert.ok(item);assert.equal(t.level,item.level);assert.equal(oralTaskForId(t.kind,t.oralId,t.turn),t);if(item.parts){assert.ok(item.parts.every(Boolean));assert.deepEqual(evaluateOral(item,answers(item),{heard:true}).result,{type:'objective',score:100});}else if(t.kind==='oral-dialogue'){assert.ok(item.turns[t.turn].prompt&&item.turns[t.turn].model);}}

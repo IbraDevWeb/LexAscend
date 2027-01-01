@@ -1,6 +1,7 @@
+import {recommendImmersion} from '../services/immersion-progress.js';
 import { nextSimulation,caseEntry } from "../services/simulation-engine.js";
 import { focusSimulation } from "../pages/simulations.js";
-import {focusOralTask,selectConversationTab} from '../pages/oral-lab.js';
+import {focusOralTask,focusImmersion,selectConversationTab} from '../pages/oral-lab.js';
 import { ENGLISH_LESSONS, findEnglishLesson, englishCover, KINDS } from '../data/english.js';
 import { ACADEMY_MOOCS, ACADEMY_CULTURE, ACADEMY_COMMERCIAL, courseById } from '../data/academy.js';
 import { courseProgress, chapterPassed, editCourse } from '../services/academy-progress.js';
@@ -18,6 +19,7 @@ export function openCurriculum(id,domain,chapter){
  if(domain==='english'){if(!findEnglishLesson(id))return;appState.englishOpenId=id;switchView('english');return;}
  if(domain==='watch'){switchView('watch');return;}
  if(domain==='simulation'){focusSimulation(id);switchView('simulations');return;}
+ if(domain==='immersion'){focusImmersion(id);switchView('conversation');selectConversationTab('lab');return;}
  if(domain==='oral'){focusOralTask(id);switchView('conversation');selectConversationTab('lab');return;}
  const c=courseById(id);if(!c)return;
  if(Number.isInteger(chapter))editCourse(p.academy,c).position=chapter;
@@ -37,6 +39,7 @@ export function renderCurriculum(){
  const target=LEVELS[Math.min(LEVELS.indexOf(recommendedLevel(s,'grammar')),LEVELS.indexOf(plan.phases[plan.stage].level))];
  const lessons=recommendLessons(s,p,day,target);
  const recommendation=lessons[0],courseRecommendations=['mooc','culture'].flatMap(d=>recommendCourses(p,d).map(c=>({c,d})));
+ const immersion=recommendImmersion(p.immersion,s.settings.level);
  const dossier=nextSimulation(p.simulations,s.settings.level),dossierState=caseEntry(p.simulations,dossier.id);
  const total=ENGLISH_LESSONS.filter(l=>lessonEvidence(s,l).status==='consolidated').length;
  const active=ENGLISH_LESSONS.filter(l=>lessonEvidence(s,l).status==='review').length;
@@ -49,6 +52,7 @@ export function renderCurriculum(){
   ${courseRecommendations.map(({c,d})=>`<article><img src="./media/academy/${h(c.cover)}.webp" alt="" loading="lazy"><div><p class="academy-meta">${h(DOMAIN_LABELS[d])}</p><h4 lang="en">${h(c.title)}</h4><p class="text-xs text-muted">${courseProgress(p.academy,c).done}/${c.chapters.length} chapitres réussis</p>${openButton(c.id,d)}</div></article>`).join('')}
   <article class="curriculum-brief"><div><p class="academy-meta">Veille anglophone</p><h4>Read, question, brief.</h4><p class="text-xs text-muted">Une publication officielle, une synthèse personnelle. Aucune note automatique.</p>${openButton('watch','watch','Explorer la veille →')}</div></article></div>
   <p class="text-sm">${openButton("oral","oral","Travailler l’écoute et la voix au laboratoire →")}</p>
+  <div class="sim-curriculum-callout"><div><p class="section-eyebrow">Immersion · ${immersion.level} · ~${immersion.minutes} min</p><h3 lang="en">${h(immersion.title)}</h3><p class="text-xs text-muted">Conversation scénarisée, réponses personnelles à l’oral ou à l’écrit.</p></div>${openButton(immersion.id,"immersion","Pratiquer en situation →")}</div>
   <div class="sim-curriculum-callout"><div><p class="section-eyebrow">Mise en situation · ${dossier.level} · ~${dossier.minutes} min</p><h3 lang="en">${h(dossier.title)}</h3><p class="text-xs text-muted">Une affaire complète à traiter à part, avec décisions, pièces et livrable non noté.</p></div>${openButton(dossier.id,"simulation",dossierState.current&&!dossierState.current.completed?"Reprendre le dossier →":"Ouvrir le dossier →")}</div>
   <details id="curriculum-map" class="curriculum-details"><summary><span>Carte des notions & prérequis</span><span class="text-xs text-muted">${total} consolidées · ${active} à revoir</span></summary>
   <p class="text-xs text-muted">Une notion est consolidée après au moins 3 exercices distincts, au moins 80 % de derniers résultats corrects, aucune erreur restante parmi les exercices observés et une réussite répétée à 2 jours d’intervalle minimum. Les dictées audio et productions libres ne sont pas incluses. Les prérequis sont conseillés, jamais bloquants.</p>
