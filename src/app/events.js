@@ -27,7 +27,7 @@ import { addCardQuick, renderArticle, renderCommercial, renderTimeline, setCultu
 import { loadDict, playDictation, renderDictationList } from "../pages/dictation.js";
 import { renderErrorLog } from "../pages/errors.js";
 import { awardBestScore, renderBluf, renderExercise, renderMatch, renderRedline, renderUpgrade } from "../pages/exercises.js";
-import { getFcFiltered, renderFlashcard, flipFlashcard } from "../pages/flashcards.js";
+import { getFcFiltered, renderFlashcard, flipFlashcard, initKnowledgeReview } from "../pages/flashcards.js";
 import { renderFoundation } from "../pages/foundations.js";
 import { renderLeaderboard, startDuel } from "../pages/leaderboard.js";
 import { renderMoocs } from "../pages/moocs.js";
@@ -246,6 +246,7 @@ export function bindEvents() {
   on('match-select', 'change', e => { appState.matchCur = MATCH_SETS.find(x=>x.id===e.target.value)||MATCH_SETS[0]; appState.matchMatched.clear(); appState.matchSelEn=null; clearInterval(appState.matchTimer); appState.matchTimer=null; appState.matchSec=0; renderMatch(); });
   on('btn-match-reset', 'click', () => { appState.matchMatched.clear(); appState.matchSelEn=null; clearInterval(appState.matchTimer); appState.matchTimer=null; appState.matchSec=0; renderMatch(); });
   // Flashcards SM-2
+  initKnowledgeReview();
   on('fc-deck', 'change', e => { appState.fcDeck = e.target.value; appState.fcIdx = 0; appState.fcOrder = []; renderFlashcard(); });
   on('fc-due-only', 'change', () => { appState.fcIdx = 0; renderFlashcard(); });
   on('btn-fc-dir', 'click', () => { appState.fcReverse = !appState.fcReverse; setText('btn-fc-dir', appState.fcReverse?'FR → EN':'EN → FR'); renderFlashcard(); });
@@ -259,12 +260,12 @@ export function bindEvents() {
   on('fc-scene', 'click', e => { if (e.target.closest('#btn-fc-tts')) return; flipFlashcard(); });
   on('btn-fc-tts', 'click', e => { e.stopPropagation(); const c = getFcFiltered()[appState.fcIdx]; if (c) speakText(c.en); });
   $$('.btn-fc-rate').forEach(b => on(b, 'click', () => {
-    const list = getFcFiltered(), c = list[appState.fcIdx]; if (!c) return;
+    const list = getFcFiltered(), c = list[appState.fcIdx]; if (!c||b.disabled) return;
     const rate = b.dataset.rate, wasM = appState.profile.fcStatus[c.id] === 'master';
     if(appState.fcFlipped) trackPractice("flash:"+c.id,{type:"self",rating:rate});
     rateSM2(c.id, rate); appState.profile.daily.fc = (appState.profile.daily.fc || 0) + 1;
     addXP(wasM ? 2 : (rate==='master'?6:3), 'vocab', { noBoost: wasM });
-    playChime(rate==='again'?'err':'ok'); appState.fcIdx += 1; renderFlashcard();
+    playChime(rate==='again'?'err':'ok'); if(getFcFiltered().some(x=>x.id===c.id))appState.fcIdx += 1; renderFlashcard();
   }));
   on('btn-fc-prev', 'click', () => { appState.fcIdx -= 1; renderFlashcard(); }); on('btn-fc-next', 'click', () => { appState.fcIdx += 1; renderFlashcard(); });
   // Dictations

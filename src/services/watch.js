@@ -65,7 +65,7 @@ export function mergeJournal(articles,journal){
  const map=new Map(articles.map(a=>[a.id,a]));
  for(const entry of Object.values(journal)){
   const article=normalizeArticle(entry?.article);
-  if(article&&(entry.saved||entry.read||entry.notes)&&!map.has(article.id))map.set(article.id,article);
+  if(article&&(entry.saved||entry.read||entry.notes||entry.collected)&&!map.has(article.id))map.set(article.id,article);
  }
  return [...map.values()];
 }
@@ -84,7 +84,7 @@ export function readJournal(storage){
   const raw=JSON.parse(storage.getItem('lexascend_watch_journal_v1')||'{}');
   for(const entry of Object.values(raw).slice(0,1000)){
    const article=normalizeArticle(entry?.article);
-   if(article)result[article.id]={article,saved:entry.saved===true,read:entry.read===true,notes:typeof entry.notes==='string'?entry.notes.slice(0,6000):''};
+   if(article)result[article.id]={article,saved:entry.saved===true,read:entry.read===true,...(entry.collected===true?{collected:true}:{}),notes:typeof entry.notes==='string'?entry.notes.slice(0,6000):''};
   }
  }catch{}
  return result;

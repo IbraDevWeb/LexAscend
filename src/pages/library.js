@@ -1,8 +1,8 @@
+import {collect,captureMessage} from '../components/knowledge-capture.js';
 import {DOCUMENTS,DOCUMENT_CATEGORIES,documentPassages} from '../data/document-library.js';
 import {MAX_PERSONAL,MAX_TEXT,MAX_NOTE,MAX_DRAFT,allDocuments,documentById,readLibraryEntry,editLibraryEntry,filterDocuments,documentProgress,clozeCorrect,glossarySegments,addPersonalDocument,removePersonalDocument,exportDocumentNotes,safeDocumentURL,analysisWordCount,minimumAnalysisWords} from '../services/document-library.js';
 import {appState} from '../state/store.js';
 import {saveState} from '../services/storage.js';
-import {getFlashcards} from '../state/content.js';
 import {refreshDueCounters} from '../services/spaced-repetition.js';
 import {switchView} from '../app/navigation.js';
 import {motionExport,animatePaper,motionValidation} from '../components/motion.js';
@@ -106,11 +106,13 @@ function showTerm(d,index,trigger){
 }
 function addTerm(d,e,index){
  const t=d.terms[index];if(!t)return;
- const existing=getFlashcards().find(card=>String(card.en||'').toLowerCase()===t.en.toLowerCase()&&String(card.fr||'').toLowerCase()===t.fr.toLowerCase());
- if(!existing)appState.customFlashcards.push({id:'doc-'+d.id+'-'+index,deck:'Bibliothèque',en:t.en,fr:t.fr,ex:t.example});
- if(!e.terms.includes(t.en))e.terms.push(t.en);
- const ok=persist();refreshDueCounters();
- $('doc-term-status').textContent=ok===false?'Sauvegarde locale indisponible.':existing?'Cette fiche est déjà dans votre vocabulaire.':'Fiche ajoutée à vos révisions SM-2.';
+ const r=collect({deck:'Bibliothèque',en:t.en,fr:t.fr,ex:t.example},{type:'document',id:d.id,part:String(index),label:d.title});
+ if(['created','linked','existing'].includes(r.status)){
+  const prior=e.terms.slice();if(!e.terms.includes(t.en))e.terms.push(t.en);
+  if(persist()===false)e.terms=prior;
+ }
+ $('doc-term-status').textContent=captureMessage(r);
+
 }
 function exportNotes(d,e,b){
  const url=URL.createObjectURL(new Blob([exportDocumentNotes(d,e)],{type:'text/markdown;charset=utf-8'}));

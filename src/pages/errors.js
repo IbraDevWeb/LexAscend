@@ -1,3 +1,6 @@
+import {collectWithFeedback} from '../components/knowledge-capture.js';
+import {taskCapture} from '../services/knowledge-cards.js';
+import {taskFor} from '../services/adaptive-engine.js';
 // LexAscend — pages/errors.js
 import { renderObservedErrorSummary } from "./pedagogy.js";
 import { addCardQuick } from "./culture.js";
@@ -17,6 +20,6 @@ export function renderErrorLog() {
     ${e.tip?`<p class="text-[11px] text-muted">${escHtml(e.tip)}</p>`:''}
     <div class="flex gap-2 pt-1"><button type="button" data-efc="${escHtml(e.key)}" class="btn-err-fc font-mono text-[10px] text-oxford hover:underline">+ Fiche SM-2</button>${!e.resolved?`<button type="button" data-eres="${escHtml(e.key)}" class="btn-err-res font-mono text-[10px] text-muted hover:text-oxford ml-auto">Marquer résolue</button>`:''}</div>
   </div>`).join('') || '<p class="text-xs text-muted col-span-full py-6">Aucune erreur dans ce filtre.</p>');
-  $$('.btn-err-fc').forEach(b => on(b, 'click', () => { const e = appState.profile.errorLog.find(x => x.key === b.dataset.efc); if (e) addCardQuick('Carnet erreurs', e.answer || e.title.slice(0,40), e.title.slice(0,80), e.tip || ''); }));
+  $$('.btn-err-fc').forEach(b => on(b, 'click', () => { const e = appState.profile.errorLog.find(x => x.key === b.dataset.efc); if(e){const data=taskCapture(taskFor(e.key));if(data)collectWithFeedback(data,b);else addCardQuick('Carnet erreurs', e.answer || e.title.slice(0,40), e.title.slice(0,80), e.tip || '');} }));
   $$('.btn-err-res').forEach(b => on(b, 'click', () => { resolveError(b.dataset.eres); saveState(); renderErrorLog(); }));
 }

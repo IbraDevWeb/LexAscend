@@ -2,7 +2,7 @@
       <section id="view-flashcards" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Répétition espacée SM-2 · 64 fiches</p>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">Répétition espacée SM-2 · <span id="fc-total">64</span> fiches</p>
             <h1 class="font-serif text-3xl font-medium tracking-tight">Fiches de révision</h1>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
@@ -19,6 +19,11 @@
           <input id="fc-new-fr" type="text" placeholder="Traduction FR" class="px-2.5 py-1.5 rounded border border-hairline bg-paper outline-none" />
           <button type="button" id="btn-fc-save" class="px-3 py-1.5 rounded bg-oxford text-white font-medium" data-pixel="check">Ajouter</button>
         </div>
+        <section id="knowledge-shelf" class="knowledge-shelf" aria-label="Mes acquis">
+          <div class="knowledge-shelf-heading"><div><h2 class="font-serif text-xl" data-pixel="bookmark">Mes acquis</h2><p id="knowledge-count" class="text-xs text-muted" role="status"></p></div><div class="knowledge-actions"><button type="button" class="coach-secondary" id="knowledge-all">Tout retrouver</button><button type="button" class="coach-primary" id="knowledge-due">Réviser mes acquis →</button></div></div>
+          <div id="knowledge-filters" hidden><label>Origine<select id="knowledge-source-filter"><option value="all">Toutes</option></select></label><label>Rechercher<input id="knowledge-search" type="search" placeholder="Notion, terme, chapitre…"></label><button id="knowledge-exit" class="curriculum-link" type="button">Toutes les fiches →</button></div>
+          <details id="knowledge-catalogue" hidden><summary id="knowledge-list-title">Retrouver une fiche</summary><div id="knowledge-list"></div></details>
+        </section>
         <div class="max-w-xl mx-auto space-y-4">
           <div class="flex justify-between font-mono text-[11px] text-muted"><span id="fc-counter">1 / 64</span><span id="fc-meta">Nouvelle fiche</span></div>
           <div id="fc-scene" tabindex="0" role="group" aria-label="Fiche de vocabulaire. Espace pour retourner." class="fc-scene h-72 sm:h-80 cursor-pointer select-none">
@@ -38,6 +43,7 @@
               </div>
             </div>
           </div>
+          <div id="knowledge-origins" hidden aria-live="polite"></div>
           <div class="grid grid-cols-3 gap-2.5 text-xs">
             <button type="button" data-rate="again" class="btn-fc-rate py-2.5 rounded-lg border border-burgundy/40 bg-burgundy-pale/45 text-burgundy font-medium hover:bg-burgundy hover:text-white transition">À revoir<span class="lex-desktop-hint"> (1)</span><span id="lbl-int-again" class="block font-mono text-[9.5px] opacity-80">séance</span></button>
             <button type="button" data-rate="hard" class="btn-fc-rate py-2.5 rounded-lg border border-gold/40 bg-gold-pale/55 text-gold font-medium hover:bg-gold hover:text-white transition">Hésitant<span class="lex-desktop-hint"> (2)</span><span id="lbl-int-hard" class="block font-mono text-[9.5px] opacity-80">1 j</span></button>

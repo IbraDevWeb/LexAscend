@@ -9,7 +9,7 @@ import { toast } from "../utils/feedback.js";
 
 export function buildPodcastQueue(src = 'moocs') {
   if (src === 'essays') return getArticles().map(a => ({ meta:`ESSAI · ${a.tag}`, title:a.title, text:plainArticle(a.body) }));
-  if (src === 'flashcards') { const m = getFlashcards().filter(c => appState.profile.fcStatus[c.id] === 'master'); const l = m.length ? m : getFlashcards().slice(0,15); return l.map(c => ({ meta:`FICHE · ${c.deck}`, title:c.en, text:cardPodcastText(c) })); }
+  if (src === 'flashcards') { const cards=getFlashcards().filter(c=>c.kind!=='recall'); const m = cards.filter(c => appState.profile.fcStatus[c.id] === 'master'); const l = m.length ? m : cards.slice(0,15); return l.map(c => ({ meta:`FICHE · ${c.deck}`, title:c.en, text:cardPodcastText(c) })); }
   if (src === 'comm') return COMMERCIAL_AWARENESS.map(c => ({ meta:`BRIEFING · ${c.tag}`, title:c.title, text:commercialPodcastText(c) }));
   return getMoocs().flatMap(m => (m.lessons || []).map(l => ({ meta:`MOOC · ${m.title}`, title:l.t, text:moocPodcastText(m,l) })));
 }

@@ -16,6 +16,6 @@ export const getExercises = () => [...EXERCISES, ...appState.customExercises];
 
 export const getRedlines = () => [...REDLINES, ...appState.customRedlines];
 
-export const getFlashcards = () => [...FLASHCARDS, ...appState.customFlashcards];
+export const getFlashcards = () => [...FLASHCARDS, ...appState.customFlashcards, ...(appState.profile.knowledge?.cards||[])];
 
 export const getDictations = () => [...DICTATIONS, ...appState.customDictations];

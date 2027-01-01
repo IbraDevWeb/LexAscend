@@ -1,3 +1,8 @@
+import {knowledgeSummary} from '../services/knowledge.js';
+import {getFlashcards} from '../state/content.js';
+import {openKnowledgeReview} from './flashcards.js';
+import {collectWithFeedback} from '../components/knowledge-capture.js';
+import {taskCapture} from '../services/knowledge-cards.js';
 import {mountPersonalization} from '../components/personalization-panel.js';
 import {conceptInfo} from '../services/personalization.js';
 import {openPedagogyTopic} from './pedagogy.js';
@@ -85,7 +90,7 @@ function renderSetup(){
   <div class="coach-settings"><label>Temps disponible<select id="coach-minutes">${DURATIONS.map(v=>`<option value="${v}" ${v===sett.minutes?'selected':''}>${v} minutes</option>`).join('')}</select></label><label>Priorité<select id="coach-focus"><option value="balanced">Toutes les compétences</option>${Object.entries(SKILLS).map(([k,v])=>`<option value="${k}" ${k===sett.focus?'selected':''}>${h(v)}</option>`).join('')}</select></label><label>Palier des exercices<select id="coach-level">${LEVELS.map(v=>`<option ${v===sett.level?'selected':''}>${v}</option>`).join('')}</select></label><label>Objectif du programme<select id="coach-goal">${LEVELS.map(v=>`<option ${v===sett.goal?'selected':''}>${v}</option>`).join('')}</select></label></div>
   <div id="coach-plan-preview" class="daily-route"><div id="coach-plan-summary" aria-live="polite"></div><div class="flex flex-wrap gap-2 daily-launch">${btn('coach-start',todayDone?'Démarrer une séance supplémentaire →':'Démarrer ma séance →',true)}${btn('coach-diagnostic','Faire un bilan de départ')}</div><div id="coach-plan-list"></div></div><p class="text-xs text-muted">Bilan : jusqu’à 4 exercices de repérage en grammaire, vocabulaire, lecture et dictée. Il ne valide ni le niveau C1, ni l’expression écrite ou orale.</p><p class="text-xs text-burgundy" role="status" id="coach-message"></p><div id="coach-week"></div></div>`);
   pendingClosure=null;
-  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();updatePreview();renderStats();renderPersonalization();renderCurriculum();renderCoachSummary();});
+  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();updatePreview();renderStats();renderPersonalization();renderKnowledgeReview();renderCurriculum();renderCoachSummary();});
   updatePreview();on('coach-start','click',()=>start('daily'));on('coach-diagnostic','click',()=>start('diagnostic'));
 }
 function resultPanel(t,r,extra=''){
@@ -120,7 +125,8 @@ function renderSession(s){
   </section><aside class="coach-panel card-paper space-y-3"><h2 class="font-serif text-xl">Votre programme</h2><p class="text-xs text-muted">~${route.remaining} min restantes</p><div class="coach-steps">${s.steps.map((x,i)=>{const item=taskFor(x.key),desc=describeStep(x);return `<div class="coach-step ${x.key===t.key?'coach-active':''}"><span class="coach-step-num">${x.status==='done'?'✓':x.status==='skipped'?'—':i+1}</span><div><p class="text-sm font-medium">${h(desc.title)}</p><p class="text-xs text-muted">${item.minutes} min · ${x.status==='done'?'Effectuée':x.status==='skipped'?'Passée':h(reasons[x.reason])}</p></div></div>`;}).join('')}</div>
   ${handled<s.steps.length?btn('coach-pause','Reprendre plus tard')+btn('coach-abandon','Abandonner la séance'):''}<div id="coach-confirm"></div></aside></div>`);
   if(reviewing){
-    setHTML('coach-task',resultPanel(t,review.result,review.extra));
+    setHTML('coach-task',resultPanel(t,review.result,review.extra)+(review.result.type==='objective'&&taskCapture(t)?'<button type="button" class="coach-secondary knowledge-inline" data-pixel="plus" id="coach-collect-correction">+ Fiche de correction</button>':''));
+    on('coach-collect-correction','click',e=>collectWithFeedback(taskCapture(t),e.currentTarget));
     bindFeedback($('coach-task'));
     if(t.domain)on('coach-open-original','click',()=>openCurriculum(t.domain==='oral'?t.key:t.lessonId||t.courseId||'watch',t.domain,t.chapter));
     motionValidation($('coach-task').querySelector('.coach-feedback'),['objective','knowledge'].includes(review.result.type)&&review.result.score===100,review.fresh);review.fresh=false;
@@ -239,9 +245,16 @@ function renderPersonalization(){
   const s=a().session;root.hidden=!!(s&&(!isFinished(s)||review?.session===s.id));if(root.hidden){root.innerHTML='';return;}
   mountPersonalization(root,{profile:appState.profile,onToggle:enabled=>{appState.profile.personalization={enabled};persist();updatePreview();renderCoachSummary();},onStart:()=>{review=null;persist();renderCoach();},onResource:g=>g.domain==='topic'?openPedagogyTopic(g.resource):openCurriculum(g.resource||g.exampleKey,g.domain)});
 }
+function renderKnowledgeReview(){
+ const root=$('coach-knowledge');if(!root)return;
+ const active=a().session&&!isFinished(a().session);if(active||review){root.innerHTML='';return;}
+ const s=knowledgeSummary(appState.profile,getFlashcards(),dayKey());
+ root.innerHTML=s.total?`<section class="card-paper coach-panel knowledge-shelf-heading"><div><h2 class="font-serif text-xl" data-pixel="cards">Réinvestir vos acquis</h2><p class="text-sm text-muted">${s.due?s.due+' fiche(s) collectée(s) à réviser avec SM-2.':'Aucune fiche collectée arrivée à échéance.'} Cette révision reste indépendante de la séance en cours.</p></div><button type="button" class="coach-secondary" id="coach-knowledge-review">${s.due?'Réviser mes acquis →':'Retrouver mes fiches →'}</button></section>`:'';
+ on('coach-knowledge-review','click',()=>openKnowledgeReview(s.due>0));
+}
 export function renderCoach(){
   if(!$('coach-workspace'))return;
   leaveCoach();const s=a().session;
   if(s&&(!isFinished(s)||review?.session===s.id))renderSession(s);else{review=null;renderSetup();}
-  renderStats();renderPersonalization();renderCurriculum();renderCoachSummary();
+  renderStats();renderPersonalization();renderKnowledgeReview();renderCurriculum();renderCoachSummary();
 }

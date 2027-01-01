@@ -1,3 +1,4 @@
+import {openFlashcardById} from '../pages/flashcards.js';
 import { SPACES, moduleForView, spaceForView } from '../config/spaces.js';
 import {allDocuments} from "../services/document-library.js";
 import {matchesDocument} from "../data/document-library.js";
@@ -35,7 +36,7 @@ export function runGlobalSearch() {
   getArticles().forEach((a,i)=>{if(q&&!a.id.startsWith('art')&&searchKey(a.title+' '+a.tag).includes(searchKey(q)))hits.push({tag:'Personnel',t:a.title,go:()=>{appState.artIdx=i;appState.cultureOpenId=null;appState.cultTab='essays';switchView('culture');$('cult-legacy').open=true;}});});
   TIMELINE.forEach(t=>{if(q&&searchKey(t.y+' '+t.t+' '+t.d).includes(searchKey(q)))hits.push({tag:'Histoire',t:t.y+' · '+t.t,go:()=>{appState.cultTab='timeline';switchView('culture');$('timeline-'+t.y)?.scrollIntoView({block:'center'});}});});
   getDictations().forEach(d => { if (q && `${d.title} ${d.cat}`.toLowerCase().includes(q)) hits.push({ tag:'Dictée', t:d.title, go:()=>{ appState.dictActiveId=d.id; switchView('dictation'); } }); });
-  getFlashcards().forEach(c => { if (q && `${c.en} ${c.fr}`.toLowerCase().includes(q)) hits.push({ tag:'Fiche', t:`${c.en} — ${c.fr}`, go:()=>{ appState.fcDeck=c.deck; appState.fcIdx=0; switchView('flashcards'); } }); });
+  getFlashcards().forEach(c => { if (q && `${c.en} ${c.fr}`.toLowerCase().includes(q)) hits.push({ tag:'Fiche', t:`${c.en} — ${c.fr}`, go:()=>openFlashcardById(c.id) }); });
   LANDMARK_CASES.forEach(c => { if (q && `${c.title} ${c.rule}`.toLowerCase().includes(q)) hits.push({ tag:'Arrêt', t:`${c.title} (${c.year})`, go:()=>switchView('rewards') }); });
   setHTML('sr-results', hits.slice(0, 14).map((h, i) => `<button type="button" data-hi="${i}" class="sr-hit w-full text-left px-3 py-2 rounded hover:bg-paper flex justify-between items-center"><span class="truncate">${escHtml(h.t)}</span><span class="font-mono text-[9px] uppercase text-oxford ml-2">${h.tag}</span></button>`).join('') || '<p class="text-muted text-center py-4">Aucun résultat.</p>');
   $$('.sr-hit').forEach(b => on(b, 'click', () => { $('modal-search')?.classList.add('hidden'); hits[Number(b.dataset.hi)]?.go(); }));

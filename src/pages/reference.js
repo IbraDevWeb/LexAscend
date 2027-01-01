@@ -1,6 +1,6 @@
+import {collectWithFeedback} from '../components/knowledge-capture.js';
 // LexAscend — pages/reference.js
 import { EMAIL_TEMPLATES, FR_UK_US_MAP, GRAMMAR_RULES, LEGAL_DICT, isMetaNote } from "../data/reference.js";
-import { addCardQuick } from "./culture.js";
 import { speakText } from "../services/audio.js";
 import { addXP } from "../services/progression.js";
 import { appState } from "../state/store.js";
@@ -18,7 +18,7 @@ export function renderLegalDict() {
   const rows = LEGAL_DICT.filter(([c, en, fr]) => (cat==='ALL'||c===cat) && (!q||`${en} ${fr}`.toLowerCase().includes(q)));
   setHTML('ldict-grid', rows.map(([c, en, fr]) => `<div class="p-3 rounded-lg border border-hairline bg-surface flex flex-col justify-between gap-2 text-xs card-paper"><div><span class="font-mono text-[9px] uppercase text-oxford font-semibold">${escHtml(c)}</span><p class="font-serif text-base font-medium">${escHtml(en)}</p><p class="text-muted">${escHtml(fr)}</p></div><div class="flex gap-2 pt-1 border-t border-hairline"><button type="button" data-dtts="${escHtml(en)}" class="font-mono text-[10px] text-oxford hover:underline">Écouter</button><button type="button" data-dcat="${escHtml(c)}" data-den="${escHtml(en)}" data-dfr="${escHtml(fr)}" class="btn-ld-add font-mono text-[10px] text-muted hover:text-oxford ml-auto">+ Fiche 3D</button></div></div>`).join(''));
   $$('[data-dtts]').forEach(b => on(b, 'click', () => speakText(b.dataset.dtts)));
-  $$('.btn-ld-add').forEach(b => on(b, 'click', () => addCardQuick(b.dataset.dcat, b.dataset.den, b.dataset.dfr, 'Ajouté depuis le Dictionnaire juridique')));
+  $$('.btn-ld-add').forEach(b => on(b, 'click', () => {const i=LEGAL_DICT.findIndex(([c,en,fr])=>c===b.dataset.dcat&&en===b.dataset.den&&fr===b.dataset.dfr);if(i>=0)collectWithFeedback({draft:{deck:b.dataset.dcat,en:b.dataset.den,fr:b.dataset.dfr,ex:'Dictionnaire juridique'},source:{type:'reference',id:'dictionary',part:String(i),label:'Dictionnaire juridique · '+b.dataset.den}},b);}));
 }
 
 export function renderMarketTable() {

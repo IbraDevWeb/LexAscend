@@ -34,7 +34,7 @@ test('Library, glossary, annotations, exercise, reload and local export',async({
  await expect(page.locator('#doc-progress-state')).toContainText('atelier réalisés');
  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  expect(saved.profile.documentLibrary.entries['magna-carta'].annotations.quote).toBe('My private note');
- expect(saved.customFlashcards.some(x=>x.deck==='Bibliothèque')).toBe(true);
+ const card=saved.profile.knowledge.cards.find(x=>x.deck==='Bibliothèque');expect(card).toBeTruthy();expect(saved.profile.knowledge.links[card.id][0]).toMatchObject({type:'document',id:'magna-carta'});
  const download=page.waitForEvent('download');await page.locator('[data-lib-action=export]').click();expect((await download).suggestedFilename()).toBe('LexAscend-magna-carta-notes.md');
  await page.reload();await expect(page.locator('#doc-general-notes')).toHaveValue('Medieval charter');await expect(page.locator('#doc-note-quote')).toHaveValue('My private note');
  await page.locator('[data-lib-action=related]').first().click();await expect(page.locator('#view-culture')).toBeVisible();

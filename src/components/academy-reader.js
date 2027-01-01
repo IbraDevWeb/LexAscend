@@ -1,10 +1,10 @@
+import {collectWithFeedback} from './knowledge-capture.js';
 import {relatedDocumentsHTML} from "../pages/library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {academyKey} from '../services/unified-curriculum.js';
 import { ACADEMY_SOURCES, duration } from '../data/academy.js';
 import { answerQuestion, chapterPassed, checkSequence, claimAcademyRewards, courseProgress, editCourse, legacyRead, optionOrder, readCourse } from '../services/academy-progress.js';
 import { appState } from '../state/store.js';
-import { getFlashcards } from '../state/content.js';
 import { saveState } from '../services/storage.js';
 import { addXP } from '../services/progression.js';
 import { refreshDueCounters } from '../services/spaced-repetition.js';
@@ -41,10 +41,8 @@ export function persistAcademy(c){
  if(rewards.length)rewards.forEach(r=>addXP(r.xp,r.skill,{cr:r.cr}));
  else saveState(true,{cloud:false});
 }
-function addVocabulary(c,term){
- if(getFlashcards().some(card=>card.en.toLowerCase()===term.en.toLowerCase()))return toast('Fiche déjà présente.', 'info');
- appState.customFlashcards.push({id:'academy-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),deck:'Culture & droit',en:term.en,fr:term.fr,ex:'Cours : '+c.title});
- saveState(true);refreshDueCounters();toast('Mot ajouté aux fiches de vocabulaire.', 'gold');
+function addVocabulary(c,term,chapter,b){
+ return collectWithFeedback({draft:{deck:'Culture & droit',en:term.en,fr:term.fr,ex:'Cours : '+c.title},source:{type:'academy',id:c.id,part:String(chapter),label:c.title+' · '+c.chapters[chapter].title}},b);
 }
 function downloadCourse(c,b){
  const p=readCourse(state(),c);
@@ -89,9 +87,10 @@ export function renderAcademyReader(root,c,{onClose}={}){
  function renderQuiz(l,j){
   const q=l.questions[j],choice=readCourse(state(),c).answers[index+':'+j],done=choice===0;
   return `<fieldset class="academy-question" data-question="${j}"><legend lang="en">${j+1}. ${e(q.prompt)}</legend><div class="academy-options">${optionOrder(c,index,j).map(k=>`<button type="button" data-quiz="${j}" data-option="${k}" class="academy-option ${choice===k?(done?'is-correct':'is-incorrect'):''}" aria-pressed="${choice===k}" ${done?'disabled':''} lang="en">${e(q.options[k])}${choice===k?(done?' ✓':' ×'):''}</button>`).join('')}</div>
-  ${choice!==undefined?`<div class="academy-feedback ${done?'is-correct':'is-incorrect'}" role="status" tabindex="-1"><strong>${done?'Exact.':'À revoir — réessayez.'}</strong> ${e(q.explanation)}</div>`:''}</fieldset>`;
+  ${choice!==undefined?`<div class="academy-feedback ${done?'is-correct':'is-incorrect'}" role="status" tabindex="-1"><strong>${done?'Exact.':'À revoir — réessayez.'}</strong> ${e(q.explanation)}</div>${button('+ Retenir ce repère',`data-knowledge-quiz="${j}" data-pixel="plus"`)}`:''}</fieldset>`;
  }
  function wireQuiz(l,scope=main){
+  bind('[data-knowledge-quiz]',b=>{const j=Number(b.dataset.knowledgeQuiz),q=l.questions[j];if(q)collectWithFeedback({draft:{kind:'recall',deck:'Culture & droit',en:q.prompt,fr:q.options[0],ex:q.explanation},source:{type:'academy',id:c.id,part:String(index),label:c.title+' · '+l.title+' · question '+(j+1)}},b);},scope);
   bind('[data-quiz]',b=>{
    const j=Number(b.dataset.quiz),k=Number(b.dataset.option);
    if(!answerQuestion(state(),c,index,j,k))return;
@@ -118,7 +117,7 @@ export function renderAcademyReader(root,c,{onClose}={}){
    const t=l.terms[Number(b.dataset.term)],pop=main.querySelector('[data-term-pop]');
    main.querySelectorAll('[data-term]').forEach(x=>x.setAttribute('aria-expanded',String(x===b)));
    pop.classList.remove('hidden');pop.innerHTML=`<strong lang="en">${e(t.en)}</strong><p>${e(t.fr)}</p><div>${button('Écouter','data-term-audio')} ${button('+ Fiche de révision','data-term-add')}</div>`;
-   bind('[data-term-audio]',()=>speakText(t.en),pop);bind('[data-term-add]',()=>addVocabulary(c,t),pop);
+   bind('[data-term-audio]',()=>speakText(t.en),pop);bind('[data-term-add]',b=>addVocabulary(c,t,index,b),pop);
   });
   wireQuiz(l);bind('[data-prev]',()=>go(index-1));bind('[data-next]',()=>go(index+1));
  }

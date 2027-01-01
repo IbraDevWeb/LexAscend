@@ -1,3 +1,4 @@
+import {collectWithFeedback} from '../components/knowledge-capture.js';
 import {plainArticle} from '../data/audio-text.js';
 import { ACADEMY_CULTURE, ACADEMY_COMMERCIAL, TIMELINE_DETAILS, matchesCourse, courseById } from "../data/academy.js";
 import { courseProgress } from "../services/academy-progress.js";
@@ -45,7 +46,7 @@ function renderLegacyArticle() {
     const en = b.dataset.gen, fr = b.dataset.gfr, pop = $('art-gloss-pop');
     if (pop) { pop.classList.remove('hidden'); pop.innerHTML = `<span><strong>${escHtml(en)}</strong> — ${escHtml(fr)}</span><div class="flex gap-2"><button type="button" id="btn-gl-tts" class="font-mono text-[10px] text-oxford hover:underline">Écouter</button><button type="button" id="btn-gl-add" class="px-2 py-1 rounded bg-oxford text-white font-mono text-[10px]">+ Fiche 3D</button></div>`; }
     on('btn-gl-tts', 'click', () => speakText(en));
-    on('btn-gl-add', 'click', () => addCardQuick('Culture C1', en, fr, `Extrait de : ${a.title}`));
+    on('btn-gl-add', 'click', e => collectWithFeedback({draft:{deck:'Culture C1',en,fr,ex:'Extrait de : '+a.title},source:{type:'culture',id:a.id,part:en.slice(0,100),label:a.title}},e.currentTarget));
     if (!essayGlossXP.has(en)) { essayGlossXP.add(en); addXP(2, 'culture'); }
   }));
   $$('.btn-aq', $('art-reader')).forEach(b => on(b, 'click', () => {
@@ -58,7 +59,7 @@ function renderLegacyArticle() {
 }
 
 export function addCardQuick(deck, en, fr, ex) {
-  if (getFlashcards().some(c => c.en.toLowerCase() === en.toLowerCase())) return toast('Fiche déjà présente.', 'info');
+  if (getFlashcards().some(c => c.kind!=='recall' && c.en.toLowerCase() === en.toLowerCase() && c.fr.toLowerCase()===fr.toLowerCase())) return toast('Fiche déjà présente.', 'info');
   appState.customFlashcards.push({ id:`cu-${Date.now()}-${Math.floor(Math.random()*999)}`, deck, en, fr, ex });
   saveState(true); refreshDueCounters(); toast(`« ${en} » ajouté aux Fiches SM-2 !`, 'gold');
 }

@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.30.0
+# LexAscend — Édition · v0.31.0
 
 **v0.29 — Immersion linguistique.** 12 conversations originales à embranchements, A2–C1, modes oral et écrit, reprise locale, aide facultative et voix Kokoro ; 24 nouvelles activités non notées. [Fonctionnement](IMMERSION_LINGUISTIQUE.md).
 
@@ -220,3 +220,7 @@ Nouvelle salle de lecture de droit, histoire, économie, recherche, littérature
 ### Personnalisation fondée sur les réponses (v0.30.0)
 
 Voir [Personnalisation des révisions](PERSONNALISATION.md) : analyse des difficultés par notion, exercices de réinvestissement et séances ciblées, sans API ni score de niveau supposé.
+
+### Capitalisation des connaissances (v0.31.0)
+
+Voir [Capitalisation des connaissances](CAPITALISATION.md) : collection de règles, repères, termes et corrections avec liens vers les sources et révisions SM-2 communes.

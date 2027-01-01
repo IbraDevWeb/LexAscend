@@ -94,6 +94,9 @@ test('Veille : édition, rubriques, recherche bilingue et fiche contextualisée'
   await expect(page.locator('#watch-list article').first()).toBeVisible();
   await page.locator('#watch-list .watch-action[data-watch-action="notes"]').first().click();
   await expect(page.locator('#watch-vocab')).toContainText('consumer price index');
+  await page.locator('#watch-vocab [data-knowledge-watch]').first().click();
+  const collected=await page.evaluate(()=>JSON.parse(localStorage.getItem('lexascend_state_v3')).profile.knowledge);
+  const captured=Object.values(collected.links).flat().find(s=>s.type==='watch');expect(captured.id).toMatch(/^https:\/\//);
   await expect(page.locator('#watch-note-questions')).toContainText('reference period');
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
   await page.locator('#watch-source-panel summary').click();

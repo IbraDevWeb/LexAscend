@@ -1,3 +1,5 @@
+import {collectWithFeedback} from '../components/knowledge-capture.js';
+import {switchView} from '../app/navigation.js';
 import {openLibraryImport} from "./library.js";
 import {trackPractice} from '../services/adaptive-tracking.js';
 import {adequateBrief,watchKey} from '../services/unified-curriculum.js';
@@ -153,10 +155,12 @@ function openNotebook(a){
  setText('watch-note-title',a.title);setText('watch-note-context','Fiche C1 · '+(desk?.label||s.topic));$('watch-note-link').href=a.url;
  $('watch-notes').value=entryFor(a).notes;
  setHTML('watch-note-questions',(desk?.questions||[]).map(q=>`<li>${h(q)}</li>`).join(''));
- setHTML('watch-vocab',terms.length?`<h3>Vocabulaire repéré dans le titre</h3><dl>${terms.map(v=>`<div><dt lang="en">${h(v.term)} <span>— ${h(v.fr)}</span></dt><dd lang="en">${h(v.definition)}</dd></div>`).join('')}</dl>`:'<h3>Vocabulaire</h3><p class="text-xs text-muted">Aucun terme du glossaire reconnu dans ce titre. Relevez trois expressions en lisant la source.</p>');
+ setHTML('watch-vocab',terms.length?`<h3>Vocabulaire repéré dans le titre</h3><dl>${terms.map((v,i)=>`<div><dt lang="en">${h(v.term)} <span>— ${h(v.fr)}</span></dt><dd lang="en">${h(v.definition)}</dd><button type="button" class="academy-button" data-knowledge-watch="${i}" data-pixel="plus">+ Fiche de vocabulaire</button></div>`).join('')}</dl>`:'<h3>Vocabulaire</h3><p class="text-xs text-muted">Aucun terme du glossaire reconnu dans ce titre. Relevez trois expressions en lisant la source.</p>');
  setText('watch-note-status','');setText('watch-note-read',entryFor(a).read?'✓ Déjà lu':'Marquer comme lu');
+ $('watch-vocab').querySelectorAll('[data-knowledge-watch]').forEach(b=>b.onclick=()=>{const v=terms[Number(b.dataset.knowledgeWatch)];if(!v)return;const r=collectWithFeedback({draft:{deck:'Veille anglophone',en:v.term,fr:v.fr,ex:v.definition},source:{type:'watch',id:a.id,part:v.term.slice(0,100),label:a.title}},b);if(r&&['created','linked','existing'].includes(r.status)&&!journal[a.id]?.collected)updateJournal(a,{collected:true});});
  $('watch-notebook').showModal();
 }
+export function openCollectedWatch(id){const a=lookup(id);if(!a)return false;switchView('watch');openNotebook(a);return true;}
 export function searchWatch(query){return filterArticles(articles(),{query},journal,snapshot).slice(0,8);}
 export function showWatchSearch(query){resetFilters({query});}
 export function initWatch(){
