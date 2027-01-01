@@ -10,7 +10,7 @@ export function renderDictationList() {
   const lvl = $('dict-lvl-filter')?.value || 'ALL', list = getDictations().filter(d => lvl==='ALL'||d.lvl===lvl);
   const doneCnt = Object.values(appState.profile.dictBest || {}).filter(v => v >= 70).length;
   setText('dict-done-cnt', `${doneCnt}/${getDictations().length}`);
-  setHTML('dict-list', list.map(d => { const b = appState.profile.dictBest[d.id]; return `<button type="button" data-did="${d.id}" class="w-full text-left p-2.5 rounded-md border ${d.id===appState.dictActiveId?'border-oxford/45 bg-oxford-pale/40':'border-transparent hover:bg-paper'} text-xs"><div class="flex justify-between font-mono text-[9.5px] uppercase text-muted"><span>${d.lvl} · ${escHtml(d.cat)}</span><span class="${b>=70?'text-oxford font-semibold':''}">${b!==undefined?`${b}%`:'—'}</span></div><p class="font-serif text-sm font-medium mt-0.5">${escHtml(d.title)}</p></button>`; }).join(''));
+  setHTML('dict-list', list.map(d => { const b = appState.profile.dictBest[d.id]; return `<button type="button" data-did="${escHtml(d.id)}" class="w-full text-left p-2.5 rounded-md border ${d.id===appState.dictActiveId?'border-oxford/45 bg-oxford-pale/40':'border-transparent hover:bg-paper'} text-xs"><div class="flex justify-between font-mono text-[9.5px] uppercase text-muted"><span>${escHtml(d.lvl)} · ${escHtml(d.cat)}</span><span class="${b>=70?'text-oxford font-semibold':''}">${b!==undefined?`${b}%`:'—'}</span></div><p class="font-serif text-sm font-medium mt-0.5">${escHtml(d.title)}</p></button>`; }).join(''));
   $$('[data-did]').forEach(b => on(b, 'click', () => loadDict(b.dataset.did)));
   loadDict(appState.dictActiveId, true);
 }

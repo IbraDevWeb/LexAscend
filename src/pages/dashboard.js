@@ -4,7 +4,7 @@ import { renderCoachSummary } from "./coach.js";
 import { switchView } from "../app/navigation.js";
 import { renderBadgeIcon } from "../components/badge.js";
 import { BADGES } from "../data/rewards.js";
-import { getTrainingTier, getGrade, getNextTrainingTier } from "../services/progression.js";
+import { getGrade, getNextTrainingTier } from "../services/progression.js";
 import { assessHistory, SKILLS, skillStatus } from "../services/assessment.js";
 import { refreshDueCounters } from "../services/spaced-repetition.js";
 import { saveState } from "../services/storage.js";
@@ -43,7 +43,7 @@ export function renderAnalyticsChart() {
 }
 
 export function syncUI() {
-  const p = appState.profile, g = getGrade(p.xp), training = getTrainingTier(p), nextTraining = getNextTrainingTier(p), assessment = assessHistory(p.assessmentHistory);
+  const p = appState.profile, g = getGrade(p.xp), nextTraining = getNextTrainingTier(p), assessment = assessHistory(p.assessmentHistory);
   setText('side-name', p.name); setText('side-firm', p.name==='Élève-Avocat'&&p.firm==='Clifford Chance'?'Profil personnel':p.firm); setText('side-initials', p.initials);
   setText('hdr-accent-lbl', p.accent === 'MIX' ? 'UK/US' : (p.accent || 'UK'));
   setText('hdr-grade', g.name); setText('hdr-credits', `${p.credits || 0} Cr`); renderCreditBalance(p.credits);
@@ -91,6 +91,7 @@ export function syncUI() {
   // Partner snapshot
   const partner = appState.allProfiles.find(x => x.uid !== p.uid) || null;
   setHTML('dash-partner', partner ? `<div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded bg-oxford-pale text-oxford font-mono text-[10px] font-semibold flex items-center justify-center">${escHtml(partner.initials||'CB')}</span><div><p class="font-medium">${escHtml(partner.name)}</p><p class="text-[10px] text-muted">${escHtml(partner.firm)}</p></div></div><span class="font-mono text-[11px] font-semibold">${(partner.xp||0).toLocaleString('fr-FR')} XP</span></div><div class="text-[11px] text-muted pt-1 border-t border-hairline flex justify-between"><span>Écart XP :</span><strong class="font-mono ${p.xp>=partner.xp?'text-oxford':'text-burgundy'}">${p.xp>=partner.xp?'+':''}${(p.xp-(partner.xp||0)).toLocaleString('fr-FR')}</strong></div>` : '<p class="text-muted">Invitez votre binôme avec le même code dans le profil.</p>');
+  if(appState.currentView==='rewards'){
   // Skills
   const sk = [['vocab','Vocabulaire juridique'],['grammar','Grammaire & QCM'],['oral','Oral & Dictées'],['mooc','MOOCs US & UK'],['culture','Culture & Commercial'],['writing','Rédaction BLUF / Redline']];
   const maxS = Math.max(100, ...sk.map(([k]) => p.stats?.[k] || 0));
@@ -106,7 +107,8 @@ export function syncUI() {
     ['T4 · Cabinet', '10 MOOCs + 2 Partner + 15 dictées', Math.min(100, Math.round(((Object.keys(p.moocDone).length/10)+((p.partnerHistory||[]).length/2))/2*100))]
   ];
   setHTML('dash-roadmap', qData.map(([t, d, pctQ]) => `<div class="p-3 rounded-lg border border-hairline bg-paper/45 space-y-1.5"><div class="flex justify-between font-mono text-[10px]"><span class="font-semibold text-oxford">${t}</span><span>${pctQ}%</span></div><p class="text-[11px] text-muted">${d}</p><div class="h-1.5 rounded-full bg-surface overflow-hidden"><div class="h-full bg-oxford" style="width:${pctQ}%"></div></div></div>`).join(''));
+  }
   if ((p.doubleXpUntil || 0) > Date.now()) { $('hdr-focus-pill')?.classList.remove('hidden'); setText('hdr-focus-pill', `×1.5 · ${fmtTime(Math.ceil((p.doubleXpUntil - Date.now()) / 1000))}`); } else $('hdr-focus-pill')?.classList.add('hidden');
   refreshDueCounters();
-  renderAnalyticsChart();
+  if(appState.currentView==='rewards')renderAnalyticsChart();
 }

@@ -1,6 +1,6 @@
 {
   "name": "lexascend",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "LexAscend — application d’apprentissage de l’anglais juridique",
   "scripts": {
     "dev": "vite",
@@ -9,12 +9,14 @@
     "start": "node scripts/serve-dist.mjs",
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
-    "prepare:pages": "npm run build && node scripts/prepare-pages.mjs",
+    "prepare:pages": "npm run build && node scripts/prepare-pages.mjs && npm run verify:release",
     "build:pixel": "node scripts/build-pixel-css.mjs",
     "studio:build": "node scripts/build-natural-studio.mjs",
     "studio:kokoro": "node scripts/build-kokoro-studio.mjs",
     "studio:catalog": "node scripts/kokoro-library.mjs catalog",
-    "studio:library": "node scripts/kokoro-library.mjs"
+    "studio:library": "node scripts/kokoro-library.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
+    "benchmark:startup": "node scripts/benchmark-startup.mjs"
   },
   "type": "module",
   "devDependencies": {

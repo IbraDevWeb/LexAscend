@@ -205,10 +205,15 @@ export function initMotion(){
   $('lex-global-header')?.append(rail,strip);
   initSidebar();
   const exportStatus=document.createElement('span');exportStatus.id='lex-export-status';exportStatus.className='sr-only';exportStatus.setAttribute('role','status');document.body.append(exportStatus);
-  let stamp=0,x=0,y=0;
+  let stamp=0,x=0,y=0,engravingFrame=0,lastPointer=null;
   document.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse'||!motionAllowed())return;
-    engraving(e);
+    lastPointer=e;
+    if(!engravingFrame)engravingFrame=requestAnimationFrame(()=>{
+      engravingFrame=0;
+      const pointer=lastPointer;lastPointer=null;
+      if(pointer&&pointer.target?.isConnected)engraving(pointer);
+    });
     const now=performance.now();if(now-stamp<70||Math.hypot(e.clientX-x,e.clientY-y)<15||!e.target.closest('#main-content'))return;
     x=e.clientX;y=e.clientY;stamp=now;pixel(x+5,y+5,-6,9,{size:2,duration:350});
   },{passive:true});

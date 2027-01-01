@@ -208,8 +208,6 @@ appState.podPreloadKey = '';
 // Activité et cache audio
 appState.lastActivityTs = Date.now();
 
-appState.ttsCache = new Map();
-
 appState.ttsSeqId = 0;
 
 appState.activeTTSAudio = null;

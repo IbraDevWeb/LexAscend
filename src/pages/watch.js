@@ -121,7 +121,10 @@ function renderPreview(){
  }).join('')||'<p class="text-sm text-muted">Les publications apparaîtront dès que la copie de veille sera disponible.</p>');
  setText('dash-watch-date',snapshot?'Collecte du '+fmtDate(snapshot.checkedAt):'Veille anglophone');
 }
-export function renderWatch(){renderStatus();renderEdition();renderSources();renderList();renderPreview();}
+export function renderWatch(){
+ renderPreview();
+ if(appViewVisible()){renderStatus();renderEdition();renderSources();renderList();}
+}
 async function getSnapshot(url){
  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000),credentials:'omit'});
  if(!r.ok)throw new Error('Watch HTTP '+r.status);const input=await r.text();
@@ -131,7 +134,7 @@ async function getSnapshot(url){
 let refreshing=null;
 function refresh(){if(!refreshing)refreshing=refreshImpl().finally(()=>{refreshing=null;});return refreshing;}
 async function refreshImpl(){
- if(busy)return;busy=true;message='';renderStatus();
+ if(busy)return;busy=true;message='';if(appViewVisible())renderStatus();
  // Fetch the two copies in parallel on GitHub Pages; choose the latest
  // actual collection, never the time at which the button was clicked.
  const requests=[{url:LOCAL,label:'Copie locale'},...(deployed&&!isOffline()?[{url:REMOTE,label:'Dépôt GitHub'}]:[])];

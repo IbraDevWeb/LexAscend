@@ -35,6 +35,7 @@
           <div class="offline-app-row"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span><div><strong>Audios</strong><p class="text-muted">Téléchargez les voix et préparez Kokoro pour les textes personnels.</p><button type="button" id="offline-app-audio" class="offline-studio-link">Voir mes téléchargements ↓</button></div></div>
           <div class="offline-app-row"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><div><strong>Progression locale</strong><p class="text-muted">Les réponses, acquis et fiches sont enregistrés sur cet appareil.</p><button type="button" id="offline-app-backup" class="offline-studio-link">Exporter ma progression</button></div></div>
         </div>
+        <button type="button" id="btn-pwa-install" class="hidden w-full py-2 rounded bg-oxford text-white font-medium text-xs hover:bg-oxford-hover transition">Installer LexAscend sur cet appareil</button>
         <p id="offline-app-storage" class="offline-studio-size"></p>
         <button type="button" id="offline-app-persist" class="offline-studio-secondary">Demander un stockage persistant</button>
         <p id="offline-app-message" role="status" aria-live="polite" class="text-muted"></p>
@@ -85,7 +86,6 @@
       <details class="p-3 rounded-lg border border-oxford/30 bg-oxford-pale/25 space-y-2">
         <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Kit PWA &amp; Déploiement GitHub Pages</summary>
         <p id="pwa-status" class="text-[10px] text-muted pt-1">Prêt pour export GitHub Pages.</p>
-        <button type="button" id="btn-pwa-install" class="hidden w-full py-2 rounded bg-oxford text-white font-medium text-xs hover:bg-oxford-hover transition">Installer LexAscend sur cet appareil</button>
         <div class="flex flex-wrap gap-1.5 pt-1">
           <button type="button" id="btn-dl-manifest" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">manifest.json</button>
           <button type="button" id="btn-dl-sw" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">sw.js</button>
@@ -99,6 +99,11 @@
         <button type="button" id="btn-save-profile" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Enregistrer</button>
         <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Exporter JSON</button>
         <label class="px-3.5 py-2 rounded border border-hairline hover:border-oxford cursor-pointer">Importer JSON<input id="inp-import-json" type="file" accept="application/json" class="hidden" /></label>
+      </div>
+      <p id="profile-storage-warning" class="text-xs text-muted" role="status"></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-export-recovery" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter la copie précédente</button>
+        <button type="button" id="btn-export-unreadable" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter l’original illisible</button>
       </div>
       <div class="pt-3 border-t border-hairline space-y-2">
         <button type="button" id="btn-reset-ask" class="px-3 py-1.5 rounded border border-burgundy/40 text-burgundy hover:bg-burgundy-pale/40">Réinitialiser ma progression (repartir à 0 XP)</button>

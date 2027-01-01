@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.32.0
+# LexAscend — Édition · v0.33.0
+
+**v0.33 — Consolidation technique.** Démarrage à la demande, mémoire audio plafonnée, sauvegardes validées et récupérables, vérification de la publication et tests de non-régression. [Documentation et mesures](CONSOLIDATION_TECHNIQUE.md).
 
 **v0.32 — Autonomie hors ligne.** Inventaire vérifiable du cache de l’application, réparation ciblée, séparation des téléchargements audio, conservation de la dernière veille lisible et indicateur de connexion ; les appels distants restent explicitement dépendants du réseau. [Guide](AUTONOMIE_HORS_LIGNE.md).
 

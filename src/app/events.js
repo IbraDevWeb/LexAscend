@@ -12,7 +12,7 @@ import { motionExport } from "../components/motion.js";
 import { shouldOnboard } from "../services/onboarding.js";
 import { isScore, isFeedback, isTrainingRating } from "../services/training-rating.js";
 // LexAscend — app/events.js
-import { switchView } from "./navigation.js";
+import { switchView,leaveCurrentView } from "./navigation.js";
 import { closeChrono, openChrono } from "../components/chrono.js";
 import { openDiagnostic, closeDiagnostic } from "../components/diagnostic.js";
 import { renderPlateInner } from "../components/media-plates.js";
@@ -41,12 +41,13 @@ import { callGemini, getApiKey } from "../services/gemini.js";
 import { addXP, logError, resolveError } from "../services/progression.js";
 import { downloadPwaAsset } from "../services/pwa.js";
 import { rateSM2 } from "../services/spaced-repetition.js";
-import { saveState } from "../services/storage.js";
+import { saveState,exportStateJSON,commitReplacement,recoveryJSON,renderStorageRecovery } from "../services/storage.js";
+import {decodeState,stateEnvelope,validCustomRecord,MAX_BACKUP_BYTES} from "../state/serialization.js";
 import { applyTheme } from "../services/theme.js";
-import { openWritingLab, leavePedagogy } from "../pages/pedagogy.js";
+import { openWritingLab } from "../pages/pedagogy.js";
 import { trackPractice } from "../services/adaptive-tracking.js";
 import { getDictations, getFlashcards, getArticles } from "../state/content.js";
-import { createFreshProfile, normalizeProfile } from "../state/profile.js";
+import { createFreshProfile } from "../state/profile.js";
 import { appState } from "../state/store.js";
 import { $, $$, escHtml, on, setHTML, setText, setVal } from "../utils/dom.js";
 import { copyText, playChime, setBtnLoading, spawnGoldParticles, toast } from "../utils/feedback.js";
@@ -115,7 +116,7 @@ export function bindEvents() {
   on('btn-fnd-next', 'click', () => { appState.fndIdx += 1; renderFoundation(); });
   on('btn-fnd-tts', 'click', () => { const list = appState.fndCat==='ALL'?FOUNDATIONS:FOUNDATIONS.filter(x=>x.cat===appState.fndCat); if (list[appState.fndIdx]) speakText(list[appState.fndIdx].ex); });
   // MOOCs & Culture
-  const toggleVis = () => { appState.visualMode = appState.visualMode==='photo'?'engraving':'photo'; saveState(true); renderMoocs(); renderArticle(); renderTimeline(); renderCommercial(); };
+  const toggleVis = () => { appState.visualMode = appState.visualMode==='photo'?'engraving':'photo'; saveState(true); if(appState.currentView==='moocs')renderMoocs();else if(appState.currentView==='culture')setCultureTab(appState.cultTab); };
   on('btn-mooc-style', 'click', toggleVis); on('btn-cult-style', 'click', toggleVis);
   on('mooc-filter-jur', 'change', renderMoocs); on('mooc-filter-state', 'change', renderMoocs); on('mooc-search', 'input', renderMoocs);
   on('btn-mooc-gen', 'click', async () => {
@@ -123,8 +124,8 @@ export function bindEvents() {
     setBtnLoading('btn-mooc-gen', true, 'Génération…');
     try {
       const raw = await callGemini({ parts:[{ text:`Crée un Mini-MOOC de droit anglo-saxon sur : "${topic}"` }], system:'Réponds STRICT JSON: {"title":"...","jur":"US|UK|Global","tag":"...","desc":"FR court","comp":"Comparaison FR/Common Law","lessons":[{"t":"1. ...","body":"EN 2-3 phrases"},{"t":"2. ...","body":"EN"},{"t":"3. ...","body":"EN"}],"quiz":{"q":"EN question","opts":["a","b","c"],"a":0}}', json:true });
-      const o = safeParseJSON(raw); if (!o?.lessons?.length) throw new Error('Format invalide.');
-      const id=`cm-${Date.now()}`; appState.customMoocs.unshift({ ...o, id }); appState.moocOpenId=id; setVal('mooc-gen-topic',''); saveState(); renderMoocs(); toast('Mini-MOOC généré (3 leçons) !', 'gold');
+      const o = safeParseJSON(raw),id=`cm-${Date.now()}`,item={...o,id}; if(!item.quiz||!validCustomRecord('customMoocs',item))throw new Error('Format du cours invalide.');
+      appState.customMoocs.unshift(item); appState.moocOpenId=id; setVal('mooc-gen-topic',''); saveState(); renderMoocs(); toast('Mini-MOOC généré (3 leçons) !', 'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-mooc-gen', false); }
   });
   $$('.culttab-btn').forEach(b => on(b, 'click', () => setCultureTab(b.dataset.culttab)));
@@ -140,8 +141,8 @@ export function bindEvents() {
     setBtnLoading('btn-art-gen', true, 'Génération…');
     try {
       const raw = await callGemini({ parts:[{ text:`Essai C1 court sur : "${topic}"` }], system:'Réponds STRICT JSON: {"tag":"...","title":"EN","body":"EN avec 2 termes [[term|FR]]","q":"EN question","opts":["ok","b","c"],"a":0}', json:true });
-      const o = safeParseJSON(raw); if (!o?.body) throw new Error('Format invalide.');
-      const id=`ca-${Date.now()}`; appState.customArticles.unshift({ ...o,id }); appState.artIdx=getArticles().findIndex(a=>a.id===id); appState.cultureOpenId=null; setVal('art-gen-topic',''); saveState(); setCultureTab('essays'); $('cult-legacy').open=true; toast('Fiche personnelle générée !', 'gold');
+      const o=safeParseJSON(raw),id=`ca-${Date.now()}`,item={...o,id};if(!validCustomRecord('customArticles',item))throw new Error('Format de la fiche invalide.');
+      appState.customArticles.unshift(item); appState.artIdx=getArticles().findIndex(a=>a.id===id); appState.cultureOpenId=null; setVal('art-gen-topic',''); saveState(); setCultureTab('essays'); $('cult-legacy').open=true; toast('Fiche personnelle générée !', 'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-art-gen', false); }
   });
   // Lightbox
@@ -161,7 +162,8 @@ export function bindEvents() {
     try {
       const raw = await callGemini({ parts:[{ text:`Génère 5 QCM juridiques C1 sur "${topic}"` }], system:'STRICT JSON array: [{"cat":"Contrats & M&A","lvl":"B2","q":"EN","opts":["a","b","c"],"a":0,"exp":"FR"}]', json:true });
       const arr = safeParseJSON(raw); if (!Array.isArray(arr) || !arr.length) throw new Error('Format invalide.');
-      arr.forEach((x,i) => appState.customExercises.push({ id:`cq-${Date.now()}-${i}`, ...x })); saveState(); renderExercise(); toast(`${arr.length} QCM ajoutés !`, 'gold');
+      const stamp=Date.now(),items=arr.map((x,i)=>({...x,id:`cq-${stamp}-${i}`}));if(!items.every(x=>validCustomRecord('customExercises',x)))throw new Error('QCM générés invalides : aucune modification.');
+      appState.customExercises.push(...items);saveState();renderExercise();toast(`${items.length} QCM ajoutés !`,'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-ex-gen', false); }
   });
   on('rl-mode-short', 'click', () => { appState.rlMode='short'; renderRedline(); });
@@ -202,7 +204,7 @@ export function bindEvents() {
   on('bluf-select', 'change', e => { appState.blufIdx = BLUF_TASKS.findIndex(x=>x.id===e.target.value); if (appState.blufIdx<0) appState.blufIdx=0; $('bluf-res')?.classList.add('hidden'); renderBluf(); });
   on('bluf-input', 'input', e => {
     const b = BLUF_TASKS[appState.blufIdx]; const v = String(e.target.value || '');
-    if (b) { appState.profile.blufDrafts[b.id] = v; saveState(true); }
+    if (b) { appState.profile.blufDrafts[b.id] = v; saveState(true,{cloud:false}); }
     const wc = v.trim().split(/\s+/).filter(Boolean).length; setText('bluf-word-cnt', `${wc} mot${wc>1?'s':''}`);
   });
   on('btn-bluf-model', 'click', () => {
@@ -309,8 +311,8 @@ export function bindEvents() {
     const topic = ($('dict-gen-topic')?.value || 'M&A').trim(); setBtnLoading('btn-dict-gen', true, '…');
     try {
       const raw = await callGemini({ parts:[{ text:`Rédige 1 phrase juridique anglaise (20-30 mots) sur "${topic}"` }], system:'STRICT JSON: {"lvl":"B2","cat":"IA","title":"FR court","text":"EN sentence"}', json:true });
-      const o = safeParseJSON(raw); if (!o?.text) throw new Error('Format invalide.');
-      const id = `cd-${Date.now()}`; appState.customDictations.unshift({ id, ...o }); appState.dictActiveId = id; setVal('dict-gen-topic',''); saveState(); renderDictationList(); toast('Dictée ajoutée !', 'gold');
+      const o=safeParseJSON(raw),id=`cd-${Date.now()}`,item={...o,id};if(!validCustomRecord('customDictations',item))throw new Error('Format de la dictée invalide.');
+      appState.customDictations.unshift(item); appState.dictActiveId = id; setVal('dict-gen-topic',''); saveState(); renderDictationList(); toast('Dictée ajoutée !', 'gold');
     } catch (e) { toast(e.message, 'err'); } finally { setBtnLoading('btn-dict-gen', false); }
   });
   // Conversation tabs
@@ -379,6 +381,7 @@ export function bindEvents() {
     const audioPrefs=readAudioPreferences();setVal('prof-audio-engine',audioPrefs.engine);
     for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}${STUDIO_VOICES.includes(v.id)?' · Studio fixe':''}</option>`).join(''));setVal(id,audioPrefs[region]);}
     setText('prof-kokoro-status',kokoroStatus().message);
+    renderStorageRecovery();
     refreshOfflineApp();
     refreshOfflineStudio();
     setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés ci-dessous.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.GB===c.total&&c.US===c.total?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
@@ -426,27 +429,42 @@ export function bindEvents() {
   on('btn-dl-svg', 'click', () => downloadPwaAsset('icon.svg'));
   on('btn-dl-png192', 'click', () => downloadPwaAsset('icon-192.png'));
   on('btn-dl-png512', 'click', () => downloadPwaAsset('icon-512.png'));
-  on('btn-export-json', 'click', () => {
-    const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), profile: appState.profile, visualMode: appState.visualMode, customMoocs: appState.customMoocs, customArticles: appState.customArticles, customExercises: appState.customExercises, customRedlines: appState.customRedlines, customFlashcards: appState.customFlashcards, customDictations: appState.customDictations }, null, 2)], { type:'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lexascend-${todayKey()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); motionExport($('btn-export-json')); toast('Téléchargement JSON lancé.', 'ok');
+  const downloadJSON=(text,filename,button)=>{
+    const blob=new Blob([text],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);
+    a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    motionExport($(button));toast('Téléchargement JSON lancé.','ok');
+  };
+  on('btn-export-json','click',()=>downloadJSON(exportStateJSON(),`lexascend-${todayKey()}.json`,'btn-export-json'));
+  on('btn-export-recovery','click',()=>{const raw=recoveryJSON();if(raw)downloadJSON(raw,`lexascend-copie-precedente-${todayKey()}.json`,'btn-export-recovery');});
+  on('btn-export-unreadable','click',()=>{const raw=recoveryJSON('unreadable');if(raw)downloadJSON(raw,`lexascend-original-illisible-${todayKey()}.json`,'btn-export-unreadable');});
+  function refreshReplacement(){
+    appState.libraryOpenId=appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null;
+    appState.fcOrder=[];appState.fcIdx=0;appState.fcDeck='ALL';appState.dictActiveId=getDictations()[0]?.id;
+    applyTheme(appState.profile.theme);
+    switchView(appState.currentView,{history:false});
+    $('modal-profile')?.classList.add('hidden');
+  }
+  on('inp-import-json','change',async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    let cleaned=false;
+    try{
+      if(f.size>MAX_BACKUP_BYTES)throw Error('Fichier trop volumineux (12 Mo maximum).');
+      const {data}=decodeState(await f.text(),{strict:true});
+      leaveCurrentView();stopAllAudio();cleaned=true;
+      commitReplacement(data);refreshReplacement();toast('Sauvegarde importée. Copie précédente conservée.','gold');
+    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});toast('Import impossible : '+error.message,'err');renderStorageRecovery();}
+    finally{e.target.value='';}
   });
-  on('inp-import-json', 'change', async e => {
-    const f = e.target.files?.[0]; if (!f) return;
-    try {
-      const data = JSON.parse(await f.text()); if (!data?.profile) throw new Error('Fichier invalide.');
-      const nextRv = (appState.profile.resetVersion || 0) + 1;
-      appState.profile = normalizeProfile({ ...data.profile, uid: appState.userId, resetVersion: nextRv });
-      appState.customMoocs = data.customMoocs || []; appState.customArticles = data.customArticles || []; appState.customExercises = data.customExercises || [];
-      appState.customRedlines = data.customRedlines || []; appState.customFlashcards = data.customFlashcards || []; appState.customDictations = data.customDictations || [];
-      appState.libraryOpenId=appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme(appState.profile.theme); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english','simulations','library'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Sauvegarde importée !', 'gold');
-    } catch (err) { toast(`Import impossible : ${err.message}`, 'err'); }
-  });
-  on('btn-reset-ask', 'click', () => $('reset-confirm-box')?.classList.remove('hidden'));
-  on('btn-reset-cancel', 'click', () => $('reset-confirm-box')?.classList.add('hidden'));
-  on('btn-reset-confirm', 'click', () => {
-    const nextRv = (appState.profile.resetVersion || 0) + 1;
-    appState.profile = createFreshProfile(appState.userId, { name:appState.profile.name, initials:appState.profile.initials, firm:appState.profile.firm, cohort:appState.profile.cohort, dailyGoal:appState.profile.dailyGoal, accent:appState.profile.accent, resetVersion:nextRv });
-    appState.libraryOpenId=appState.englishOpenId=appState.moocOpenId=appState.cultureOpenId=appState.commercialOpenId=null; applyTheme('oxford'); saveState(); if(appState.currentView==='pedagogy'){leavePedagogy();switchView('pedagogy',{history:false});}else if(['coach','moocs','culture','english','simulations','library'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.add('hidden'); toast('Progression remise à 0 XP.', 'info');
+  on('btn-reset-ask','click',()=>$('reset-confirm-box')?.classList.remove('hidden'));
+  on('btn-reset-cancel','click',()=>$('reset-confirm-box')?.classList.add('hidden'));
+  on('btn-reset-confirm','click',()=>{
+    let cleaned=false;
+    try{
+      const p=appState.profile;
+      const profile=createFreshProfile(appState.userId,{name:p.name,initials:p.initials,firm:p.firm,cohort:p.cohort,dailyGoal:p.dailyGoal,accent:p.accent});
+      leaveCurrentView();stopAllAudio();cleaned=true;commitReplacement({...stateEnvelope(appState),profile});
+      $('reset-confirm-box')?.classList.add('hidden');refreshReplacement();toast('Progression remise à 0 XP. Copie précédente conservée.','info');
+    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});toast('Réinitialisation impossible : '+error.message,'err');renderStorageRecovery();}
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {

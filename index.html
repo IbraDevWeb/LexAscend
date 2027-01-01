@@ -31,7 +31,7 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-DohWQc27.js"></script>
+  <script type="module" crossorigin src="./assets/index-TmWUcOSq.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-B9mjbkXw.js">
   <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
@@ -651,7 +651,7 @@
       <p>Les publications originales des institutions anglophones, pour lire l’actualité et enrichir votre anglais professionnel.</p>
       <div class="watch-masthead-actions"><button type="button" id="watch-refresh" class="watch-primary" data-pixel="refresh">↻ Actualiser la veille</button><button type="button" data-view="library" class="watch-secondary" data-pixel="folder">Bibliothèque documentaire</button><span id="watch-hero-count" class="hero-meta" aria-live="polite">Chargement…</span></div>
     </div>
-    <figure class="watch-masthead-image"><img src="./media/lexascend-briefing.webp" alt="Illustration éditoriale d’un journal et d’un café dans un espace de lecture." width="1200" height="800" loading="eager"></figure>
+    <figure class="watch-masthead-image"><img src="./media/lexascend-briefing.webp" alt="Illustration éditoriale d’un journal et d’un café dans un espace de lecture." width="1200" height="800" loading="lazy" decoding="async"></figure>
   </header>
   <div id="watch-status" class="watch-status" role="status">Chargement des publications…</div>
   <section class="watch-edition" aria-labelledby="watch-edition-heading">
@@ -1195,7 +1195,7 @@
       </section>
       <button type="button" data-open-guide class="guide-menu-entry"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Guide de découverte</span><span aria-hidden="true">→</span></button>
       <button type="button" id="btn-mob-profile" class="mob-drawer-btn lex-more-profile"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
-      <p class="lex-release">LexAscend · v0.32.0</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
+      <p class="lex-release">LexAscend · v0.33.0</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>
 
@@ -1236,6 +1236,7 @@
           <div class="offline-app-row"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span><div><strong>Audios</strong><p class="text-muted">Téléchargez les voix et préparez Kokoro pour les textes personnels.</p><button type="button" id="offline-app-audio" class="offline-studio-link">Voir mes téléchargements ↓</button></div></div>
           <div class="offline-app-row"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><div><strong>Progression locale</strong><p class="text-muted">Les réponses, acquis et fiches sont enregistrés sur cet appareil.</p><button type="button" id="offline-app-backup" class="offline-studio-link">Exporter ma progression</button></div></div>
         </div>
+        <button type="button" id="btn-pwa-install" class="hidden w-full py-2 rounded bg-oxford text-white font-medium text-xs hover:bg-oxford-hover transition">Installer LexAscend sur cet appareil</button>
         <p id="offline-app-storage" class="offline-studio-size"></p>
         <button type="button" id="offline-app-persist" class="offline-studio-secondary">Demander un stockage persistant</button>
         <p id="offline-app-message" role="status" aria-live="polite" class="text-muted"></p>
@@ -1286,7 +1287,6 @@
       <details class="p-3 rounded-lg border border-oxford/30 bg-oxford-pale/25 space-y-2">
         <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Kit PWA &amp; Déploiement GitHub Pages</summary>
         <p id="pwa-status" class="text-[10px] text-muted pt-1">Prêt pour export GitHub Pages.</p>
-        <button type="button" id="btn-pwa-install" class="hidden w-full py-2 rounded bg-oxford text-white font-medium text-xs hover:bg-oxford-hover transition">Installer LexAscend sur cet appareil</button>
         <div class="flex flex-wrap gap-1.5 pt-1">
           <button type="button" id="btn-dl-manifest" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">manifest.json</button>
           <button type="button" id="btn-dl-sw" class="px-2.5 py-1 rounded border border-hairline bg-surface hover:border-oxford font-mono text-[10px]">sw.js</button>
@@ -1300,6 +1300,11 @@
         <button type="button" id="btn-save-profile" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Enregistrer</button>
         <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Exporter JSON</button>
         <label class="px-3.5 py-2 rounded border border-hairline hover:border-oxford cursor-pointer">Importer JSON<input id="inp-import-json" type="file" accept="application/json" class="hidden" /></label>
+      </div>
+      <p id="profile-storage-warning" class="text-xs text-muted" role="status"></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-export-recovery" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter la copie précédente</button>
+        <button type="button" id="btn-export-unreadable" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter l’original illisible</button>
       </div>
       <div class="pt-3 border-t border-hairline space-y-2">
         <button type="button" id="btn-reset-ask" class="px-3 py-1.5 rounded border border-burgundy/40 text-burgundy hover:bg-burgundy-pale/40">Réinitialiser ma progression (repartir à 0 XP)</button>

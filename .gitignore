@@ -8,3 +8,6 @@ test-results/
 .DS_Store
 
 .studio-cache/
+
+__pycache__/
+*.py[cod]

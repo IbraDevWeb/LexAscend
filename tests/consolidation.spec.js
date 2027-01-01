@@ -1,0 +1,63 @@
+import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+const STORAGE='lexascend_state_v3',PREVIOUS='lexascend_state_recovery_v1',UNREADABLE='lexascend_state_unreadable_v1';
+test.beforeEach(async({page})=>{await page.route('https://**/*',r=>r.abort());await page.emulateMedia({reducedMotion:'reduce'});});
+const sendFile=(page,value)=>page.locator('#inp-import-json').setInputFiles({name:'save.json',mimeType:'application/json',buffer:Buffer.from(typeof value==='string'?value:JSON.stringify(value))});
+const read=page=>page.evaluate(key=>localStorage.getItem(key),STORAGE);
+test('Startup does not render invisible catalogues; first opening and invalid routes work',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/?view=constructor');
+ await expect(page.locator('#view-dashboard')).toBeVisible();
+ await expect(page.locator('.view-section:not(.hidden)')).toHaveCount(1);
+ await expect(page.locator('#mooc-grid [data-academy-open]')).toHaveCount(0);
+ await expect(page.locator('#ex-card .btn-ex-opt')).toHaveCount(0);
+ await expect(page.locator('#watch-list article')).toHaveCount(0);
+ await expect(page.locator('#dash-watch-list a')).toHaveCount(2);
+ await page.locator('#lex-sidebar-nav [data-space=academy]').click();
+ await expect(page.locator('#mooc-grid [data-academy-open]').first()).toBeVisible();
+ await page.locator('#lex-space-nav [data-view=watch]').click();
+ await expect(page.locator('#watch-list article')).toHaveCount(12);
+ await page.goBack();await expect(page.locator('#view-moocs')).toBeVisible();
+ await page.goBack();await expect(page.locator('#view-dashboard')).toBeVisible();
+ await page.goto('/?view=__proto__');await expect(page.locator('#view-dashboard')).toBeVisible();
+ expect(errors).toEqual([]);
+});
+test('Invalid and failed writes leave progress unchanged; valid import retains a recovery copy',async({page})=>{
+ await page.goto('/');
+ await page.locator('#btn-open-profile').click();await page.locator('#prof-name').fill('Profil à conserver');await page.locator('#btn-save-profile').click();
+ const prior=await read(page);
+ await page.locator('#btn-open-profile').click();
+ await sendFile(page,{profile:{name:'Invalide',xp:'x'},customFlashcards:'oops'});
+ await expect(page.locator('#toast-wrap')).toContainText('Import impossible');
+ await expect(page.locator('#modal-profile')).toBeVisible();expect(await read(page)).toBe(prior);
+ await expect(page.locator('#side-name')).toHaveText('Profil à conserver');
+ // Emulate a browser quota refusal only for the main key. The save must not
+ // replace in-memory data just because the recovery key was written.
+ await page.evaluate(key=>{const original=Storage.prototype.setItem;window.__restoreWrite=()=>{Storage.prototype.setItem=original;};Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('Quota','QuotaExceededError');return original.call(this,k,v);};},STORAGE);
+ await sendFile(page,{profile:{name:'Quota',xp:42}});
+ await expect(page.locator('#toast-wrap')).toContainText('Stockage insuffisant');
+ await expect(page.locator('#modal-profile')).toBeVisible();expect(await read(page)).toBe(prior);
+ await expect(page.locator('#side-name')).toHaveText('Profil à conserver');
+ await page.evaluate(()=>window.__restoreWrite());
+ await sendFile(page,{profile:{name:'Import valide',xp:42},visualMode:'engraving'});
+ await expect(page.locator('#side-name')).toHaveText('Import valide');
+ const old=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),PREVIOUS);
+ expect(old.profile.name).toBe('Profil à conserver');
+ await page.locator('#btn-open-profile').click();
+ const dl=page.waitForEvent('download');await page.locator('#btn-export-recovery').click();
+ const restored=JSON.parse(await readFile(await (await dl).path(),'utf8'));expect(restored.profile.name).toBe('Profil à conserver');
+ await page.reload();await expect(page.locator('#side-name')).toHaveText('Import valide');
+});
+test('Partially malformed local data preserves original and compatible progress',async({page})=>{
+ const original=JSON.stringify({profile:{name:'Profil récupéré',xp:123},customDictations:[{id:'cd-good',lvl:'B2',cat:'IA',title:'Texte conservé',text:'The parties agree.'},{id:'bad',text:5}]});
+ await page.addInitScript(({key,original})=>{if(!localStorage.getItem(key))localStorage.setItem(key,original);},{key:STORAGE,original});
+ await page.goto('/');
+ await expect(page.locator('#side-name')).toHaveText('Profil récupéré');
+ await expect(page.locator('#kpi-xp')).toHaveText('123');
+ await page.locator('#btn-open-profile').click();await expect(page.locator('#profile-storage-warning')).toContainText('partiellement réparée');
+ const recovered=await page.evaluate(key=>localStorage.getItem(key),UNREADABLE);expect(recovered).toBe(original);
+ const dl=page.waitForEvent('download');await page.locator('#btn-export-unreadable').click();expect(await readFile(await(await dl).path(),'utf8')).toBe(original);
+ await page.locator('#btn-close-profile').click();
+ await page.locator('#lex-sidebar-nav [data-space=practice]').click();await page.locator('#lex-space-nav [data-view=dictation]').click();
+ await expect(page.locator('#dict-list')).toContainText('Texte conservé');
+});

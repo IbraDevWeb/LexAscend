@@ -1,3 +1,4 @@
+import {isView} from './routes.js';
 import { syncSpaces } from './spaces.js';
 import { closeMobileMenu,compactLayout } from './mobile-runtime.js';
 import {renderLibrary,leaveLibrary} from "../pages/library.js";
@@ -25,44 +26,48 @@ import { renderRewards } from "../pages/rewards.js";
 import { appState } from "../state/store.js";
 import { $$ } from "../utils/dom.js";
 
+// A single lifecycle registry, used on both direct entry and navigation. The
+// markup is present for accessibility and stable event binding, but costly
+// readers and lists are rendered only when their section is requested.
+const enter = {
+  pedagogy:renderPedagogy, coach:renderCoach, watch:renderWatch, library:renderLibrary,
+  rewards:renderRewards, english:renderEnglish, simulations:renderSimulations,
+  foundations:renderFoundation, moocs:renderMoocs, culture:()=>setCultureTab(appState.cultTab),
+  reference:()=>{renderGrammar();renderLegalDict();renderMarketTable();renderTemplates();},
+  exercises:()=>{renderExercise();renderRedline();renderUpgrade();renderBluf();renderMatch();renderMockBox();},
+  flashcards:renderFlashcard, dictation:renderDictationList,
+  conversation:()=>{renderChat();renderPartnerBox();renderShadowCard();enterOralLab();},
+  errors:renderErrorLog, leaderboard:()=>{renderLeaderboard();renderDuels();renderNego();}
+};
+const leave = {
+  library:leaveLibrary, english:leaveEnglish, coach:leaveCoach, pedagogy:leavePedagogy,
+  simulations:leaveSimulations, conversation:()=>{leaveOralLab();if(appState.liveActive)stopLiveSession();}
+};
+let firstEntry=true;
+export function leaveCurrentView(){
+  const view=appState.currentView;
+  if(Object.hasOwn(leave,view))leave[view]();
+}
+
+
 export function switchView(id, {history = true} = {}) {
-  if (!VIEWS[id]) return;
-  const changed=id!==appState.currentView;
-  if (history && id !== appState.currentView) {
+  if (!isView(id)) return;
+  const previous=appState.currentView,changed=id!==previous;
+  if (history && changed) {
     const url = new URL(location.href);
     if (id === 'dashboard') url.searchParams.delete('view'); else url.searchParams.set('view', id);
     url.searchParams.delete('doc');
     window.history.pushState(null, '', url);
   }
-  if (appState.currentView==='library' && id!=='library') leaveLibrary();
-  if (appState.currentView==='english' && id!=='english') leaveEnglish();
-  if (appState.currentView==='coach' && id!=='coach') leaveCoach();
-  if (appState.currentView==='pedagogy' && id!=='pedagogy') leavePedagogy();
-  if (appState.currentView==='conversation' && id!=='conversation') { leaveOralLab(); if(appState.liveActive)stopLiveSession(); }
-  if (appState.currentView==='simulations' && id!=='simulations') leaveSimulations();
+  if(changed&&Object.hasOwn(leave,previous))leave[previous]();
   appState.currentView = id;
   $$('.view-section').forEach(s => s.classList.toggle('hidden', s.id !== `view-${id}`));
   syncSpaces(id);
   const closedMenu=closeMobileMenu({restoreFocus:false});
-  if (id === 'pedagogy') renderPedagogy();
-  if (id === 'coach') renderCoach();
-  if (id === 'watch') renderWatch();
-  if (id === 'library') renderLibrary();
-  if (id === 'rewards') renderRewards();
-  if (id === 'english') renderEnglish();
-  if (id === 'simulations') renderSimulations();
-  if (id === 'foundations') renderFoundation();
-  if (id === 'moocs') renderMoocs();
-  if (id === 'culture') setCultureTab(appState.cultTab);
-  if (id === 'reference') { renderGrammar(); renderLegalDict(); renderMarketTable(); renderTemplates(); }
-  if (id === 'exercises') { renderExercise(); renderRedline(); renderUpgrade(); renderBluf(); renderMatch(); renderMockBox(); }
-  if (id === 'flashcards') renderFlashcard();
-  if (id === 'dictation') renderDictationList();
-  if (id === 'conversation') { renderChat(); renderPartnerBox(); renderShadowCard(); enterOralLab(); }
-  if (id === 'errors') renderErrorLog();
-  if (id === 'leaderboard') { renderLeaderboard(); renderDuels(); renderNego(); }
+  if(Object.hasOwn(enter,id))enter[id]();
   syncUI();
   window.scrollTo({ top:0, behavior:'instant' });
-  motionView(id,VIEWS[id],changed);
+  motionView(id,VIEWS[id],changed||firstEntry);
+  firstEntry=false;
   if(closedMenu&&compactLayout()){const heading=document.querySelector('#view-'+id+' h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }

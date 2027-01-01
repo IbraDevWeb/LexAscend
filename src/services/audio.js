@@ -1,3 +1,4 @@
+import {AudioBlobCache} from './audio-blob-cache.js';
 import {requireNetwork} from './connectivity.js';
 // LexAscend — services/audio.js
 import { GEMINI_TTS_FALLBACK, GEMINI_TTS_MODEL } from "../config/settings.js";
@@ -121,23 +122,24 @@ export function planTTSPlayback(text,voice=null,options={}){
   const chunks=!clean?[]:route.localVoice?(hasStudioClip(clean,route.localVoice)?[clean]:studioChunks(clean)):splitTTSChunks(clean,1050);
   return {chunks,voice:route.localVoice?'kokoro-'+route.localVoice:route.chosen,options:{accent:route.region,provider:route.provider}};
 }
-export async function fetchTTSUrl(text, voice = null, signal = null, options = {}) {
+const clipCache=new AudioBlobCache();
+export async function fetchTTSBlob(text, voice = null, signal = null, options = {}) {
   const {provider,chosen,region,localVoice}=resolveTTSRoute(voice,options);
   const clean = String(text || '').trim();
   if (!clean) throw new Error('Texte vide.');
   if (clean.length>24000) throw Error('Texte trop long pour un extrait ; découpez-le en segments.');
   const key = localVoice?`${KOKORO_REVISION}::${localVoice}::${clean}`:`${TTS_REVISION}::${GEMINI_TTS_MODEL}::${region}::${chosen}::${clean}`;
   if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
-  if (appState.ttsCache.has(key)) return appState.ttsCache.get(key);
+  const memo=clipCache.get(key);if(memo)return memo;
   const cb = await idbGetTTS(key);
   if (signal?.aborted) throw new DOMException('Lecture arrêtée', 'AbortError');
-  if (cb) { const u = URL.createObjectURL(cb); appState.ttsCache.set(key, u); return u; }
+  if(cb){clipCache.set(key,cb);return cb;}
   if(localVoice){
     const studio=await getStudioClip(clean,localVoice,signal);
     const blob=studio||await synthesizeKokoro(clean,localVoice,signal);
     if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
     if(!blob||blob.size<=44)throw Error('Extrait Kokoro incomplet.');
-    const url=URL.createObjectURL(blob);appState.ttsCache.set(key,url);await idbSetTTS(key,blob);return url;
+    clipCache.set(key,blob);await idbSetTTS(key,blob);return blob;
   }
   requireNetwork('La création d’un nouvel audio Gemini');
   const apiKey=getApiKey();
@@ -158,9 +160,8 @@ export async function fetchTTSUrl(text, voice = null, signal = null, options = {
   const blob=b64ToAudioBlob(partData.data,partData.mimeType);
   if(blob.size<100)throw Error('Flux audio vide.');
   if(signal?.aborted)throw new DOMException('Lecture arrêtée','AbortError');
-  const url=URL.createObjectURL(blob);
-  appState.ttsCache.set(key,url);await idbSetTTS(key,blob);
-  return url;
+  clipCache.set(key,blob);await idbSetTTS(key,blob);
+  return blob;
 }
 
 export function stopAllAudio() {
@@ -178,11 +179,12 @@ export async function playTTSParts(text,voice=null,opts={}){
   const plan=opts.plan||planTTSPlayback(text,voice,opts);
   return playSegments(plan.chunks,{
     signal:opts.signal,onBuffering:opts.onBuffering,
-    fetchSegment:(part,signal)=>fetchTTSUrl(part,plan.voice,signal,plan.options),
-    playSegment:(url,signal,i,total)=>new Promise((resolve,reject)=>{
+    fetchSegment:(part,signal)=>fetchTTSBlob(part,plan.voice,signal,plan.options),
+    playSegment:(blob,signal,i,total)=>new Promise((resolve,reject)=>{
       if(signal.aborted){reject(audioAbort());return;}
-      const a=new Audio(url);a.playbackRate=opts.rate||1;a.preservesPitch=true;
-      let settled=false;const done=(ok)=>{if(settled)return;settled=true;signal.removeEventListener('abort',cancel);a.onended=null;a.onerror=null;resolve(ok);};
+      const url=URL.createObjectURL(blob);let a;
+      try{a=new Audio(url);a.playbackRate=opts.rate||1;a.preservesPitch=true;}catch(error){URL.revokeObjectURL(url);reject(error);return;}
+      let settled=false;const done=(ok)=>{if(settled)return;settled=true;signal.removeEventListener('abort',cancel);a.onended=null;a.onerror=null;URL.revokeObjectURL(url);resolve(ok);};
       const cancel=()=>{a.pause();done(false);};signal.addEventListener('abort',cancel,{once:true});
       a.onended=()=>done(true);a.onerror=()=>done(false);
       try{opts.onAudio?.(a,i,total);a.play().catch(()=>done(false));}catch{done(false);}

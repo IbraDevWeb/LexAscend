@@ -1,0 +1,59 @@
+name: LexAscend · quality gate
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'public/sw.js'
+      - 'public/manifest.json'
+      - 'package*.json'
+      - '*.config.js'
+      - '.github/workflows/quality.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'public/sw.js'
+      - 'public/manifest.json'
+      - 'package*.json'
+      - '*.config.js'
+      - '.github/workflows/quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lexascend-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build and verify committed Pages artifact
+        run: npm run build && npm run verify:release
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Production browser suite (no external paid API)
+        run: npm run test:e2e -- --workers=2
+      - name: Development-only audio tests
+        env:
+          LEX_TEST_DEV: '1'
+        run: npx playwright test tests/audio-performance.spec.js tests/kokoro-library.spec.js tests/studio-offline.spec.js --workers=1
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-diagnostics
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
