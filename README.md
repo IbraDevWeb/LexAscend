@@ -1,4 +1,4 @@
-# LexAscend — Édition · v0.29.0
+# LexAscend — Édition · v0.30.0
 
 **v0.29 — Immersion linguistique.** 12 conversations originales à embranchements, A2–C1, modes oral et écrit, reprise locale, aide facultative et voix Kokoro ; 24 nouvelles activités non notées. [Fonctionnement](IMMERSION_LINGUISTIQUE.md).
 
@@ -216,3 +216,7 @@ Les 17 rubriques partagent un vocabulaire original de pictogrammes et de six mic
 ### Bibliothèque documentaire (chantier 4 — v0.17)
 
 Nouvelle salle de lecture de droit, histoire, économie, recherche, littérature et contrats. Les documents authentiques sont référencés avec leur extrait, leur texte intégral à la source et leurs exercices originaux. Lecteur bilingue, annotations, fiches de vocabulaire, import personnel et export des notes fonctionnent sans API. Voir [BIBLIOTHEQUE_DOCUMENTAIRE.md](BIBLIOTHEQUE_DOCUMENTAIRE.md) pour les sources et les modalités de sauvegarde.
+
+### Personnalisation fondée sur les réponses (v0.30.0)
+
+Voir [Personnalisation des révisions](PERSONNALISATION.md) : analyse des difficultés par notion, exercices de réinvestissement et séances ciblées, sans API ni score de niveau supposé.

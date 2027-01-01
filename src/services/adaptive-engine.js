@@ -1,3 +1,4 @@
+import {conceptForTask,conceptInfo,personalizationReport} from './personalization.js';
 import { IMMERSION_TASKS } from '../data/immersion.js';
 import { SIM_TASKS } from "../data/simulations.js";
 // Local formative learning planner. Scores are practice evidence, never CEFR certification.
@@ -74,10 +75,11 @@ function cleanSession(s) {
   const steps=s.steps.map(x=>{
     const t=taskFor(x?.key); if(!t||['simulation','immersion'].includes(t.domain)||keys.has(x.key))return null; keys.add(x.key);
     const status=x.status==='done'&&validResult(t,x.result)?'done':x.status==='skipped'?'skipped':'pending';
-    return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
+    return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice','transfer'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
   });
   if(steps.some(x=>!x))return null;
-  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?'remediation':'daily',...(s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?{topic:s.topic}:{}),settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned,...(dateValid(s.closedDay)&&s.closedDay>=s.day&&(s.abandoned||steps.every(x=>x.status!=='pending'))?{closedDay:s.closedDay}:{})};
+  if(s.mode==='personalized'&&(!conceptInfo(s.concept)||steps.some(x=>conceptForTask(taskFor(x.key))!==s.concept)))return null;
+  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?'remediation':s.mode==='personalized'&&conceptInfo(s.concept)?'personalized':'daily',...(s.mode==='personalized'&&conceptInfo(s.concept)?{concept:s.concept}:{}),...(s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?{topic:s.topic}:{}),settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned,...(dateValid(s.closedDay)&&s.closedDay>=s.day&&(s.abandoned||steps.every(x=>x.status!=='pending'))?{closedDay:s.closedDay}:{})};
 }
 export function normalizeAdaptive(raw) {
   const next=freshAdaptive(); if(!raw||typeof raw!=='object')return next;
@@ -192,6 +194,26 @@ export function previewSession(state,profile={},day=dayKey(),mode='daily',option
     steps.push({key:choice.t.key,reason:choice.reason,status:'pending'});
     return true;
   }
+  // One different, not-yet-observed objective item from a documented concept.
+  // Do not turn the entire session into remediation or raise the chosen level.
+  const personal=diagnostic||profile?.personalization?.enabled===false?[]:personalizationReport(state,PLANNABLE_TASKS,day).priorities;
+  function transferCandidate(){
+    const budget=Math.min(remaining,Math.floor(settings.minutes*.35),4);
+    for(const g of personal){
+      if(!skills.includes(g.skill))continue;
+      const target=LEVELS.indexOf(settings.level);
+      const pool=PLANNABLE_TASKS.filter(t=>conceptForTask(t)===g.id&&!used.has(t.key)&&!saw(t)&&!statuses.get(t.key).weak&&t.minutes<=budget&&(!t.level||LEVELS.indexOf(t.level)<=target&&LEVELS.indexOf(t.level)>=Math.max(0,target-1)));
+      const base=LEVELS.indexOf(g.observedLevel||targetFor(g.skill));
+      pool.sort((a,b)=>Math.abs(LEVELS.indexOf(a.level||targetFor(g.skill))-base)-Math.abs(LEVELS.indexOf(b.level||targetFor(g.skill))-base)||a.minutes-b.minutes||a.key.localeCompare(b.key));
+      if(pool.length)return pool[0];
+    }
+    return null;
+  }
+  function reserveTransfer(){
+    const t=transferCandidate();if(!t)return;
+    used.add(t.key);remaining-=t.minutes;steps.push({key:t.key,reason:'transfer',status:'pending'});
+    if(t.kind==='english'&&!anchorLesson)anchorLesson=t.lessonId;
+  }
   // Reserve actual cross-section activities instead of a wall of QCMs. Rotate
   // cultural / legal / commercial chapters, with due mistakes taking precedence.
   if(balanced){
@@ -199,6 +221,7 @@ export function previewSession(state,profile={},day=dayKey(),mode='daily',option
     // letting an old backlog consume the entire session. Retain the mixed route.
     const revisionBudget=Math.floor(settings.minutes*.3);
     if(pick(null,null,true,revisionBudget)&&settings.minutes>=30){const spent=taskFor(steps[0].key).minutes;pick(null,null,true,revisionBudget-spent);}
+    reserveTransfer();
     if(!anchorLesson)pick('grammar','english');
     const academyDomains=['mooc','culture','commercial'];
     const due=d=>TASKS.some(t=>domainFor(t)===d&&statuses.get(t.key).dueNow&&!statuses.get(t.key).today&&statuses.get(t.key).weak);
@@ -209,6 +232,7 @@ export function previewSession(state,profile={},day=dayKey(),mode='daily',option
     if(!short&&!steps.some(x=>taskFor(x.key).kind==='watch'))pick('writing','watch');
     if(settings.minutes>=30){for(const domain of academyDomains)if(!steps.some(x=>domainFor(taskFor(x.key))===domain)&&pick('reading',domain))break;pick('writing','english');}
   }
+  if(!balanced&&!diagnostic&&transferCandidate()){pick(null,null,true,Math.floor(settings.minutes*.3));reserveTransfer();}
   for(const skill of order)if(!steps.some(x=>taskFor(x.key).skill===skill)){if(!(balanced&&['listening','speaking'].includes(skill)&&pick(skill,'oral')))pick(skill);}
   if(!diagnostic)while(remaining>0 && order.some(k=>TASKS.some(t=>t.skill===k&&t.minutes<=remaining&&!used.has(t.key)))) {
     let found=false; for(const skill of order)if(pick(skill))found=true;
@@ -243,6 +267,38 @@ export function planRemediation(state,topic,profile={},day=dayKey()) {
   for(const {t,s} of candidates){if(t.minutes>remaining)continue;steps.push({key:t.key,reason:s.weak?'error':s.dueNow?'due':s.last?'review':'new',status:'pending'});remaining-=t.minutes;if(remaining<=0)break;}
   if(!steps.length)return null;
   const session={id:day+'-topic-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),day,mode:'remediation',topic,settings:{...settingsOf(state.settings),focus:'balanced',minutes:10},steps,abandoned:false};
+  state.session=session;return session;
+}
+// A short, explicit concept-only session. The user can preview before launch.
+// New related items are distinct from the original failure; existing items are
+// only eligible at their real date. No selection mutates observations or settings.
+export function previewTargetedSession(state,concept,profile={},day=dayKey()){
+  const info=conceptInfo(concept);
+  if(!info||!dateValid(day)||state.session&&!isFinished(state.session))return null;
+  const evidence=personalizationReport(state,PLANNABLE_TASKS,day).groups.find(g=>g.id===concept);
+  if(!evidence||evidence.status==='observed')return null;
+  const target=LEVELS.indexOf(evidence.observedLevel||state.settings.level);
+  const items=PLANNABLE_TASKS.filter(t=>conceptForTask(t)===concept).map(t=>({t,s:statusFor(state,t,profile,day)}))
+    .filter(({s})=>!s.today&&(!s.due||s.due<=day))
+    .sort((a,b)=>Math.abs(LEVELS.indexOf(a.t.level||state.settings.level)-target)-Math.abs(LEVELS.indexOf(b.t.level||state.settings.level)-target)||a.t.minutes-b.t.minutes||a.t.key.localeCompare(b.t.key));
+  // Focus the repair on the observed difficulty rather than introducing a
+  // harder unrelated tier; old due items remain eligible.
+  const old=items.filter(x=>x.s.last).sort((a,b)=>Number(b.s.weak)-Number(a.s.weak)||a.s.due?.localeCompare(b.s.due||day)||0);
+  const fresh=items.filter(x=>!x.s.last&&!x.s.weak&&(!x.t.level||LEVELS.indexOf(x.t.level)<=target&&LEVELS.indexOf(x.t.level)>=Math.max(0,target-1)));
+  const steps=[],used=new Set();let remaining=10;
+  const add=({t,s})=>{if(used.has(t.key)||t.minutes>remaining)return false;used.add(t.key);remaining-=t.minutes;steps.push({key:t.key,status:'pending',reason:s.last?(s.weak?'error':'due'):'transfer'});return true;};
+  // Leave room for one new item whenever a pair fits.
+  const pair=old.find(o=>fresh.some(f=>f.t.minutes+o.t.minutes<=remaining));
+  if(pair){add(pair);const f=fresh.find(x=>x.t.minutes<=remaining);if(f)add(f);}
+  else if(fresh.length)add(fresh[0]);else if(old.length)add(old[0]);
+  for(const x of [...old,...fresh])add(x);
+  if(!steps.length)return null;
+  return {day,mode:'personalized',concept,settings:{...settingsOf(state.settings),focus:info.skill,minutes:10},steps,abandoned:false};
+}
+export function planTargetedSession(state,concept,profile={},day=dayKey()){
+  if(state.session&&!isFinished(state.session))return state.session;
+  const plan=previewTargetedSession(state,concept,profile,day);if(!plan)return null;
+  const session={...plan,id:day+'-focus-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};
   state.session=session;return session;
 }
 function archive(state,s,day=dayKey()) { if(isFinished(s)&&!state.history.some(h=>h.id===s.id)){if(dateValid(day)&&day>=s.day)s.closedDay=day;state.history=[...state.history,structuredClone(s)].slice(-30);} }

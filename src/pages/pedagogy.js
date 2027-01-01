@@ -1,3 +1,4 @@
+import {mountPersonalization} from '../components/personalization-panel.js';
 import {oralItemFor} from '../data/oral-lab.js';
 import {openCurriculum} from '../components/curriculum-panel.js';
 import { motionExport, motionTabs, setLoadingMotion } from "../components/motion.js";
@@ -66,6 +67,8 @@ function renderErrors(){
  <div class="ped-filters"><label>État<select id="ped-error-status">${[['open','À retravailler'],['review','En consolidation'],['consolidated','Consolidées'],['all','Tout l’historique']].map(([k,v])=>`<option value="${k}" ${k===errorStatus?'selected':''}>${v}</option>`).join('')}</select></label><label>Notion<select id="ped-error-topic"><option value="all">Toutes</option>${Object.entries(TOPICS).map(([k,t])=>`<option value="${k}" ${k===errorTopic?'selected':''}>${h(t.title)}</option>`).join('')}</select></label></div>
  <p class="text-xs text-muted">${filtered.length} item(s) · le carnet couvre l’historique conservé, indépendamment de la période sélectionnée.</p><div class="ped-errors-grid">${filtered.length?filtered.slice(page*per,(page+1)*per).map(errorCard).join(''):'<p class="text-sm text-muted">Aucune lacune pour ce filtre. Les erreurs issues des exercices suivis apparaîtront ici.</p>'}</div>
  ${filtered.length>per?`<div class="flex items-center justify-between">${btn('ped-error-prev','← Précédent',false,page===0?'disabled':'')}<span class="text-xs">${page+1} / ${Math.ceil(filtered.length/per)}</span>${btn('ped-error-next','Suivant →',false,(page+1)*per>=filtered.length?'disabled':'')}</div>`:''}</section>`);
+ $('ped-content').insertAdjacentHTML('afterbegin','<div id="ped-personalization" class="mb-4"></div>');
+ mountPersonalization($('ped-personalization'),{profile:appState.profile,onStart:()=>{saveState(true,{cloud:false});switchView('coach');},onResume:()=>switchView('coach'),onResource:g=>g.domain==='topic'?(topic=g.resource,setTab('lessons')):openCurriculum(g.resource||g.exampleKey,g.domain)});
  on('ped-error-status','change',e=>{errorStatus=e.target.value;page=0;renderErrors();});on('ped-error-topic','change',e=>{errorTopic=e.target.value;page=0;renderErrors();});on('ped-error-prev','click',()=>{page--;renderErrors();});on('ped-error-next','click',()=>{page++;renderErrors();});bindTopicLinks();
 }
 function renderLessons(){

@@ -1,22 +1,23 @@
 import {taskFor,SKILLS,dayKey,reviewSchedule,isComplete} from './adaptive-engine.js';
+import {conceptForTask,conceptInfo} from './personalization.js';
 import {TOPICS,topicForTask} from '../data/pedagogy.js';
 import {courseById} from '../data/academy.js';
 import {DOMAIN_LABELS} from './unified-curriculum.js';
 
 export const ACTIVITY_LABELS={choice:'Exercice',flash:'Fiche de vocabulaire',reading:'Lecture',dictation:'Dictée',writing:'Reformulation',speaking:'Brief oral',english:'Application du cours','english-writing':'Rédaction libre',academy:'Lecture & connaissances',watch:'Synthèse d’actualité','oral-pair':'Discrimination auditive','oral-listen':'Compréhension orale','oral-podcast':'Podcast interactif','oral-shadow':'Shadowing','oral-dialogue':'Dialogue oral'};
 const goals={choice:'Appliquer la règle ou retrouver le terme adapté.',flash:'Retrouver le sens du terme avant de retourner la fiche.',reading:'Comprendre le document et justifier sa réponse.',dictation:'Écouter puis retranscrire les mots dans leur ordre.',writing:'Reformuler sans modifier le sens.',speaking:'Structurer une réponse orale et la réécouter.',english:'Appliquer la règle du chapitre dans une phrase.','english-writing':'Rédiger puis comparer avec un modèle.',academy:'Lire le chapitre et vérifier sa compréhension.',watch:'Lire une publication et formuler une synthèse sourcée.','oral-pair':'Distinguer les sons à l’écoute.','oral-listen':'Identifier les informations entendues.','oral-podcast':'Écouter et répondre aux questions.','oral-shadow':'Répéter le modèle et comparer sa propre prononciation.','oral-dialogue':'Répondre oralement dans le contexte proposé.'};
-const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvelle activité',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Repérage de départ',practice:'Entraînement'};
+const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvelle activité',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Repérage de départ',practice:'Entraînement',transfer:'Autre exercice sur la même notion'};
 export function describeStep(step){
   const t=taskFor(step.key);if(!t)return null;
   let title=t.title;
   if(t.kind==='academy')title=courseById(t.courseId)?.chapters[t.chapter]?.title||title;
   if(t.kind==='flash')title='Vocabulaire · '+t.deck;
   if(!title)title=TOPICS[topicForTask(t)]?.title||t.label||SKILLS[t.skill];
-  return {key:t.key,title,context:[t.domain&&DOMAIN_LABELS[t.domain]||SKILLS[t.skill],t.level,ACTIVITY_LABELS[t.kind]].filter(Boolean).join(' · '),reason:reasons[step.reason]||reasons.practice,goal:goals[t.kind]||'Pratiquer la compétence.',minutes:t.minutes,status:step.status,reasonKey:step.reason};
+  return {key:t.key,title,context:[t.domain&&DOMAIN_LABELS[t.domain]||SKILLS[t.skill],t.level,ACTIVITY_LABELS[t.kind]].filter(Boolean).join(' · '),reason:reasons[step.reason]||reasons.practice,goal:step.reason==='transfer'?'Appliquer la notion « '+(conceptInfo(conceptForTask(t))?.title||title)+' » dans un exercice différent.':goals[t.kind]||'Pratiquer la compétence.',minutes:t.minutes,status:step.status,reasonKey:step.reason};
 }
 export function describePlan(plan){
   const rows=(plan?.steps||[]).map(describeStep).filter(Boolean);
-  return {rows,priority:rows.find(x=>x.status==='pending')||null,minutes:rows.reduce((n,x)=>n+x.minutes,0),remaining:rows.filter(x=>x.status==='pending').reduce((n,x)=>n+x.minutes,0),done:rows.filter(x=>x.status==='done').length,revisions:rows.filter(x=>['error','due'].includes(x.reasonKey)).length};
+  return {rows,priority:rows.find(x=>x.status==='pending')||null,minutes:rows.reduce((n,x)=>n+x.minutes,0),remaining:rows.filter(x=>x.status==='pending').reduce((n,x)=>n+x.minutes,0),done:rows.filter(x=>x.status==='done').length,revisions:rows.filter(x=>['error','due'].includes(x.reasonKey)).length,transfers:rows.filter(x=>x.reasonKey==='transfer').length};
 }
 export function completedToday(state,day=dayKey()){
   return state.history.some(s=>s.mode==='daily'&&isComplete(s)&&s.closedDay===day);

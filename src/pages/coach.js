@@ -1,3 +1,6 @@
+import {mountPersonalization} from '../components/personalization-panel.js';
+import {conceptInfo} from '../services/personalization.js';
+import {openPedagogyTopic} from './pedagogy.js';
 import { readAudioPreferences } from '../services/kokoro-policy.js';
 import { mountOralExercise } from '../components/oral-exercise.js';
 import { findEnglishLesson, englishCover } from '../data/english.js';
@@ -28,7 +31,7 @@ import { $, $$, escHtml as h, setHTML, setText, on } from '../utils/dom.js';
 import { safeParseJSON } from '../utils/format.js';
 import { diffLCS } from '../utils/text-analysis.js';
 
-const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvel exercice',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Prise de repères',practice:'Entraînement'};
+const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvel exercice',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Prise de repères',practice:'Entraînement',transfer:'Autre exercice sur la même notion'};
 const a=()=>appState.profile.adaptive;
 const btn=(id,label,primary=false,attrs='')=>`<button type="button" id="${id}" class="${primary?'coach-primary':'coach-secondary'}" ${attrs}>${label}</button>`;
 let oralDispose=null;
@@ -56,7 +59,7 @@ function renderStats(){
     const v=skillSummary(state,skill),lvl=recommendedLevel(state,skill);
     return `<div class="coach-skill"><p class="font-medium text-sm">${h(label)}</p><p class="coach-score">${v.score===null?'—':v.score+' %'}<span>${v.score===null?'Pas de note objective':v.scored+' item(s) noté(s)'}</span></p>${v.score===null?'':`<div class="coach-meter"><i style="width:${v.score}%"></i></div>`}<p class="text-xs text-muted">${v.count?v.count+' activité(s) observée(s)':'Aucune activité observée'}${v.self?' · '+v.self+' auto-évaluation(s)':''}${v.practiced?' · '+v.practiced+' sans note':''}${v.aiCount?' · IA : '+v.aiScore+'/100 ('+v.aiCount+')':''}</p>${['grammar','vocabulary','listening'].includes(skill)?`<p class="text-xs text-oxford">Exercices ciblés : ${h(lvl)}</p>`:''}</div>`;
   }).join(''));
-  setHTML('coach-history',state.history.length?state.history.slice(-8).reverse().map(s=>`<div class="coach-history-row"><span><strong>${s.day.split('-').reverse().join('/')}</strong> · ${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Séance ciblée · '+h(TOPICS[s.topic]?.title||'Révision'):'Séance du jour'}</span><span>${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} · ${statusText(s)}</span></div>`).join(''):'<p class="text-sm text-muted">Aucune séance enregistrée pour le moment.</p>');
+  setHTML('coach-history',state.history.length?state.history.slice(-8).reverse().map(s=>`<div class="coach-history-row"><span><strong>${s.day.split('-').reverse().join('/')}</strong> · ${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Séance ciblée · '+h(TOPICS[s.topic]?.title||'Révision'):s.mode==='personalized'?'Révision ciblée · '+h(conceptInfo(s.concept)?.title||'Notion'):'Séance du jour'}</span><span>${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} · ${statusText(s)}</span></div>`).join(''):'<p class="text-sm text-muted">Aucune séance enregistrée pour le moment.</p>');
 }
 const planOptions=()=>({watchDesks:[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))]});
 let previewContext=null;
@@ -82,7 +85,7 @@ function renderSetup(){
   <div class="coach-settings"><label>Temps disponible<select id="coach-minutes">${DURATIONS.map(v=>`<option value="${v}" ${v===sett.minutes?'selected':''}>${v} minutes</option>`).join('')}</select></label><label>Priorité<select id="coach-focus"><option value="balanced">Toutes les compétences</option>${Object.entries(SKILLS).map(([k,v])=>`<option value="${k}" ${k===sett.focus?'selected':''}>${h(v)}</option>`).join('')}</select></label><label>Palier des exercices<select id="coach-level">${LEVELS.map(v=>`<option ${v===sett.level?'selected':''}>${v}</option>`).join('')}</select></label><label>Objectif du programme<select id="coach-goal">${LEVELS.map(v=>`<option ${v===sett.goal?'selected':''}>${v}</option>`).join('')}</select></label></div>
   <div id="coach-plan-preview" class="daily-route"><div id="coach-plan-summary" aria-live="polite"></div><div class="flex flex-wrap gap-2 daily-launch">${btn('coach-start',todayDone?'Démarrer une séance supplémentaire →':'Démarrer ma séance →',true)}${btn('coach-diagnostic','Faire un bilan de départ')}</div><div id="coach-plan-list"></div></div><p class="text-xs text-muted">Bilan : jusqu’à 4 exercices de repérage en grammaire, vocabulaire, lecture et dictée. Il ne valide ni le niveau C1, ni l’expression écrite ou orale.</p><p class="text-xs text-burgundy" role="status" id="coach-message"></p><div id="coach-week"></div></div>`);
   pendingClosure=null;
-  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();updatePreview();renderStats();renderCurriculum();renderCoachSummary();});
+  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();updatePreview();renderStats();renderPersonalization();renderCurriculum();renderCoachSummary();});
   updatePreview();on('coach-start','click',()=>start('daily'));on('coach-diagnostic','click',()=>start('diagnostic'));
 }
 function resultPanel(t,r,extra=''){
@@ -110,7 +113,7 @@ function renderSession(s){
   const completed=s.steps.filter(x=>x.status==='done').length, handled=s.steps.filter(x=>x.status!=='pending').length;
   const duration=s.steps.reduce((n,x)=>n+taskFor(x.key).minutes,0), detail=describeStep(s.steps.find(x=>x.key===t.key)),route=describePlan(s);
   setHTML('coach-workspace',`<div class="coach-session-layout"><section class="coach-panel card-paper space-y-4" aria-label="Activité actuelle">
-    <div class="flex flex-wrap items-center justify-between gap-2"><p class="section-eyebrow">${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Révision · '+h(TOPICS[s.topic]?.title||'Notion'):'Séance personnalisée'} · ~${duration} min</p><span class="text-xs font-medium text-oxford">${completed}/${s.steps.length} effectuées</span></div>${sessionFriezeHTML(s.steps,t.key,reviewing&&review.fresh?review.key:null)}
+    <div class="flex flex-wrap items-center justify-between gap-2"><p class="section-eyebrow">${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Révision · '+h(TOPICS[s.topic]?.title||'Notion'):s.mode==='personalized'?'Révision ciblée · '+h(conceptInfo(s.concept)?.title||'Notion'):'Séance personnalisée'} · ~${duration} min</p><span class="text-xs font-medium text-oxford">${completed}/${s.steps.length} effectuées</span></div>${sessionFriezeHTML(s.steps,t.key,reviewing&&review.fresh?review.key:null)}
     <div id="coach-activity"><p class="text-xs font-medium text-oxford">${h(t.domain?DOMAIN_LABELS[t.domain]:SKILLS[t.skill])} · ${h(t.label)}</p><h2 class="font-serif text-2xl mt-2">${h(detail.title)}</h2><p class="text-sm text-muted mt-1">${h(detail.reason)} · ${h(detail.goal)}</p></div>
     <div id="coach-task"></div><p id="coach-message" class="text-xs text-muted" role="status" aria-live="polite"></p>
     <div id="coach-actions" class="flex flex-wrap gap-2"></div>
@@ -231,9 +234,14 @@ function renderSpeaking(s,t){
   });
   on('coach-stop','click',()=>{if(recorder?.state==='recording')recorder.stop();});
 }
+function renderPersonalization(){
+  const root=$('coach-personalization');if(!root)return;
+  const s=a().session;root.hidden=!!(s&&(!isFinished(s)||review?.session===s.id));if(root.hidden){root.innerHTML='';return;}
+  mountPersonalization(root,{profile:appState.profile,onToggle:enabled=>{appState.profile.personalization={enabled};persist();updatePreview();renderCoachSummary();},onStart:()=>{review=null;persist();renderCoach();},onResource:g=>g.domain==='topic'?openPedagogyTopic(g.resource):openCurriculum(g.resource||g.exampleKey,g.domain)});
+}
 export function renderCoach(){
   if(!$('coach-workspace'))return;
   leaveCoach();const s=a().session;
   if(s&&(!isFinished(s)||review?.session===s.id))renderSession(s);else{review=null;renderSetup();}
-  renderStats();renderCurriculum();renderCoachSummary();
+  renderStats();renderPersonalization();renderCurriculum();renderCoachSummary();
 }
