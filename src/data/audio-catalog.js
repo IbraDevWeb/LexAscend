@@ -15,7 +15,7 @@ import {PARTNER_DEALS,NEGO_CASES} from './roleplay.js';
 import {SHADOWING} from './conversation.js';
 import {FORMS} from './assessment.js';
 import {speechTexts} from './oral-lab.js';
-import {LEGACY_ENGLISH_LESSONS} from './english.js';
+import {ENGLISH_LESSONS,LEGACY_ENGLISH_LESSONS} from './english.js';
 import {normalizeAudioText,plainArticle,moocPodcastText,cardPodcastText,commercialPodcastText,partnerPrompts,CHAT_WELCOME,VOICE_PREVIEW} from './audio-text.js';
 export function fixedAudioCatalog(){
  const rows=new Map();
@@ -43,5 +43,13 @@ export function fixedAudioCatalog(){
  for(const c of COMMERCIAL_AWARENESS)add('podcasts économie',commercialPodcastText(c));
  for(const c of COURSES)for(const l of c.chapters){add('académie',l.paragraphs.join('\n\n'));for(const t of l.terms)add('académie',t.en);}
  add('aperçu voix',VOICE_PREVIEW);add('conversation',CHAT_WELCOME);
+ // Append rather than reorder the published catalogue. Podcasts have a title
+ // prefix, so their segment boundaries need not match the direct lesson reader.
+ for(const m of MOOCS)for(const l of m.lessons||[])add('écoute MOOCs',l.body);
+ const legacyIds=new Set(LEGACY_ENGLISH_LESSONS.map(l=>l.id));
+ for(const l of ENGLISH_LESSONS.filter(l=>l.audio&&!legacyIds.has(l.id))){
+  for(const rule of l.rules)add('anglais A2–C1',rule.example);
+  for(const q of l.items)if(q.type==='dictation')add('anglais A2–C1',q.answers[0]);
+ }
  return [...rows].map(([text,categories])=>({text,categories:[...categories]}));
 }

@@ -14,7 +14,7 @@ La correction locale reconnaît les réponses de référence et les variantes ex
 
 ## Audio et compatibilité
 
-Les exemples sonores et dictées des 40 chapitres initiaux sont inchangés. Le catalogue et les banques Kokoro hors ligne restent identiques. Les 32 nouveaux chapitres sont des cours écrits ; leurs exemples et les nouveaux commentaires ne sont pas encore préenregistrés. Aucun nouveau téléchargement audio n’est requis. Les identifiants historiques, réponses, brouillons et progrès restent valables.
+Les exemples sonores et dictées des 40 chapitres initiaux sont inchangés. Depuis la v0.33.1, les trois exemples de règles de chacun des 32 chapitres supplémentaires peuvent également être écoutés : 96 nouveaux exemples enregistrés avec Emma (UK) et Heart (US). Les commentaires et les exercices restent écrits, sans ajout de dictée. Les packs Kokoro hors ligne sont actualisables sans retélécharger les banques déjà validées. Les identifiants historiques, réponses, brouillons et progrès restent valables.
 
 ## Références
 

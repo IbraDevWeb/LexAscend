@@ -27,7 +27,7 @@ test('Nouveau manuel : syntaxe, schéma, lecture et exercice distincts',async({p
  await nav(page);await expect(page.locator('.english-lesson-link')).toHaveCount(18);
  await page.locator('[data-english-subject="syntax"]').click();await expect(page.locator('.english-category')).toHaveCount(1);
  await page.locator('[data-english-open="a2-sentence-order"]').click();await expect(page.locator('.english-syntax-diagram')).toBeVisible();
- await expect(page.locator('.english-worked-examples article')).toHaveCount(2);await expect(page.locator('[data-english-audio]')).toHaveCount(0);
+ await expect(page.locator('.english-worked-examples article')).toHaveCount(2);await expect(page.locator('[data-english-audio^="rule-"]')).toHaveCount(3);
  await page.locator('[data-english-read]').click();await expect(page.locator('[data-english-read]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#english-score')).toContainText('0/5');
  await page.locator('[data-english-back]').first().click();await expect(page.locator('.english-study-summary')).toContainText('1/18 chapitres marqués lus');
  await page.reload();await page.locator('[data-english-open="a2-sentence-order"]').first().click();await expect(page.locator('[data-english-read]')).toHaveAttribute('aria-pressed','true');

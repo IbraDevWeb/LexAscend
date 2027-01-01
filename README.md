@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.33.0
+# LexAscend — Édition · v0.33.1
+
+**v0.33.1 — Studio Kokoro étendu.** Les 72 chapitres d’anglais général proposent des exemples sonores ; les anciennes leçons MOOCs sont couvertes aussi en écoute directe. 262 extraits supplémentaires en deux accents, téléchargeables avec les packs existants. [Studio audio](KOKORO.md).
 
 **v0.33 — Consolidation technique.** Démarrage à la demande, mémoire audio plafonnée, sauvegardes validées et récupérables, vérification de la publication et tests de non-régression. [Documentation et mesures](CONSOLIDATION_TECHNIQUE.md).
 

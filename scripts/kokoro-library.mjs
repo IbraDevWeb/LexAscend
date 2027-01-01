@@ -18,11 +18,11 @@ const flags=Object.fromEntries(process.argv.slice(3).reduce((a,v,i,arr)=>{if(i%2
 const mode=process.argv[2]||'catalog';
 const getIndex=async(dir,voice)=>{try{const m=JSON.parse(await readFile(join(dir,voice+'.json'),'utf8'));return m.voice===voice&&m.revision===STUDIO_REVISION?m.entries||{}:{};}catch{return {};}};
 function shardPlan(count){
- // Contiguous text segments stay in neighbouring banks. Balance estimated
- // speech length rather than just clip count to avoid a single long job.
- const target=segments.reduce((n,t)=>n+t.length+45,0)/count;
- const out=Array.from({length:count},()=>[]);let i=0,weight=0;
- for(const t of segments){if(i<count-1&&out[i].length&&weight+t.length+45>target){i++;weight=0;}out[i].push(t);weight+=t.length+45;}
+ // Interleave the stable catalogue across shards. Appended course material
+ // is spread across the runners instead of overloading just the last shard.
+ // Published banks are always reused by exact text and checked hash.
+ const out=Array.from({length:count},()=>[]);
+ segments.forEach((text,i)=>out[i%count].push(text));
  return out;
 }
 const fileCache=new Map();

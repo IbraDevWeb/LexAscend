@@ -43,7 +43,7 @@ test('cours développés et conservation intégrale des anciens exemples et exer
  const original=(await Promise.all(['a2','b1','b2','c1'].map(async level=>(await import('../src/data/english-'+level+'.js'))[level.toUpperCase()]))).flat();
  assert.equal(LEGACY_ENGLISH_LESSONS.length,40);
  for(const l of original){const actual=findEnglishLesson(l.id);for(const field of ['rules','items','visual','writing','trap'])assert.deepEqual(actual[field],l[field]);assert.equal(actual.audio,true);assert.equal(actual.reading.sections.length,3);}
- for(const l of ENGLISH_LESSONS){assert.ok(l.reading.intro.length>80);assert.ok(l.reading.examples.length>=2);assert.ok(l.reading.method.length>50);assert.ok(lessonMinutes(l)>=2);if(!l.audio)assert.ok(l.items.every(q=>q.type!=='dictation'));}
+ for(const l of ENGLISH_LESSONS){assert.ok(l.reading.intro.length>80);assert.ok(l.reading.examples.length>=2);assert.ok(l.reading.method.length>50);assert.ok(lessonMinutes(l)>=2);assert.equal(l.audio,true);if(!original.some(o=>o.id===l.id))assert.ok(l.items.every(q=>q.type!=='dictation'));}
 });
 test('lecture indépendante des exercices et conservée au rechargement',()=>{
  const s=freshEnglish(),l=findEnglishLesson('a2-sentence-order'),before=levelProgress(s,'A2');

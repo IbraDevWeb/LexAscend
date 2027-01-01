@@ -1,4 +1,5 @@
 import {pinnedStudioIndex,pinnedStudioBank} from './studio-offline.js';
+import expected from '../data/kokoro-offline-catalog.json' with {type:'json'};
 import studio from '../data/kokoro-studio.json' with {type:'json'};
 import { KOKORO_REVISION } from './kokoro-policy.js';
 import {STUDIO_VOICES,STUDIO_REVISION,validStudioEntry} from './kokoro-library-policy.js';
@@ -67,6 +68,8 @@ export async function studioCoverage(){
  try{
   const c=await boundedFetch('kokoro-library/coverage.json',3500,{cache:'no-cache'},'json');
   if(!Number.isInteger(c.segments)||c.segments<=0||!Number.isInteger(c.coverage?.bf_emma)||!Number.isInteger(c.coverage?.af_heart)||Object.values(c.coverage).some(n=>n<0||n>c.segments))return null;
-  return {total:c.segments,GB:c.coverage.bf_emma,US:c.coverage.af_heart};
+  const total=expected.segments,GB=Math.min(total,c.coverage.bf_emma),US=Math.min(total,c.coverage.af_heart);
+  const complete=c.complete===true&&c.digest===expected.digest&&c.segments===total&&c.coverage.bf_emma===total&&c.coverage.af_heart===total;
+  return {total,GB,US,complete};
  }catch{return null;}
 }

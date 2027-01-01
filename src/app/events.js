@@ -384,7 +384,7 @@ export function bindEvents() {
     renderStorageRecovery();
     refreshOfflineApp();
     refreshOfflineStudio();
-    setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés ci-dessous.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.GB===c.total&&c.US===c.total?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
+    setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés ci-dessous.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.complete?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
     setVal('prof-fbcfg', getCustomFirebaseCfg());
     const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
     if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }
