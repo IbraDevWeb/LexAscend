@@ -1,3 +1,4 @@
+import {isOffline} from '../services/connectivity.js';
 import {partnerPrompts,CHAT_WELCOME} from '../data/audio-text.js';
 import { isTrainingRating } from "../services/training-rating.js";
 // LexAscend — pages/conversation.js
@@ -12,6 +13,7 @@ import { playChime, setBtnLoading, spawnGoldParticles, toast } from "../utils/fe
 import { safeParseJSON, todayKey } from "../utils/format.js";
 
 export function startLiveSession() {
+  if(isOffline()){setText('live-status','Internet requis pour Gemini. Utilisez les dialogues et exercices oraux locaux.');return;}
   appState.liveActive = true; appState.liveSessionId += 1; const mySid = appState.liveSessionId; appState.liveHist = [];
   if (appState.liveAbort) try { appState.liveAbort.abort(); } catch {} appState.liveAbort = new AbortController();
   $('btn-live-start').disabled = true; $('btn-live-talk').disabled = false; $('btn-live-stop').disabled = false; $('btn-live-bilan').disabled = false;

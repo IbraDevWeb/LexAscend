@@ -1,3 +1,5 @@
+import {isOffline} from '../services/connectivity.js';
+import {bindOfflineApp,refreshOfflineApp} from '../components/offline-app.js';
 import {bindOfflineStudio,refreshOfflineStudio} from '../components/offline-studio.js';
 import {studioCoverage} from '../services/kokoro-studio.js';
 import {STUDIO_VOICES} from '../services/kokoro-library-policy.js';
@@ -54,6 +56,7 @@ import { buildC1ChecklistHtml, diffLCS, tokNorm } from "../utils/text-analysis.j
 
 export function bindEvents() {
   bindOfflineStudio();
+  bindOfflineApp();
   ['click','keydown','touchstart','pointerdown'].forEach(ev => window.addEventListener(ev, () => { appState.lastActivityTs = Date.now(); }, { passive:true }));
   $$('[data-view]').forEach(b => on(b, 'click', () => switchView(b.dataset.view)));
   on('btn-go-lb', 'click', () => switchView('leaderboard'));
@@ -376,8 +379,9 @@ export function bindEvents() {
     const audioPrefs=readAudioPreferences();setVal('prof-audio-engine',audioPrefs.engine);
     for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}${STUDIO_VOICES.includes(v.id)?' · Studio fixe':''}</option>`).join(''));setVal(id,audioPrefs[region]);}
     setText('prof-kokoro-status',kokoroStatus().message);
+    refreshOfflineApp();
     refreshOfflineStudio();
-    setText('prof-studio-coverage','Vérification du studio fixe…');studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.GB===c.total&&c.US===c.total?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
+    setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés ci-dessous.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.GB===c.total&&c.US===c.total?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
     setVal('prof-fbcfg', getCustomFirebaseCfg());
     const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
     if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }

@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.31.0
+# LexAscend — Édition · v0.32.0
+
+**v0.32 — Autonomie hors ligne.** Inventaire vérifiable du cache de l’application, réparation ciblée, séparation des téléchargements audio, conservation de la dernière veille lisible et indicateur de connexion ; les appels distants restent explicitement dépendants du réseau. [Guide](AUTONOMIE_HORS_LIGNE.md).
 
 **v0.29 — Immersion linguistique.** 12 conversations originales à embranchements, A2–C1, modes oral et écrit, reprise locale, aide facultative et voix Kokoro ; 24 nouvelles activités non notées. [Fonctionnement](IMMERSION_LINGUISTIQUE.md).
 

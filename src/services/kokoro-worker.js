@@ -7,7 +7,7 @@ const runtimeBase='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/
 const status=(message,percent=null)=>self.postMessage({type:'progress',message,percent});
 async function runtimeFile(filename,type){
  const url=runtimeBase+filename;let cache;try{cache=await caches.open('lexascend-kokoro-runtime-3.8.1');}catch{}
- let res=await cache?.match(url);if(!res){res=await fetch(url);if(!res.ok)throw Error('Téléchargement du moteur vocal impossible ('+res.status+').');if(cache)try{await cache.put(url,res.clone());}catch{}}
+ let res=await cache?.match(url);if(!res){if(self.navigator.onLine===false)throw Error('Moteur non téléchargé : préparez Kokoro en ligne dans Profil & Sauvegarde.');res=await fetch(url);if(!res.ok)throw Error('Téléchargement du moteur vocal impossible ('+res.status+').');if(cache)try{await cache.put(url,res.clone());}catch{}}
  return URL.createObjectURL(new Blob([await res.arrayBuffer()],{type}));
 }
 let engine=null,chain=Promise.resolve();

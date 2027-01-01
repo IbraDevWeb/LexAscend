@@ -1,3 +1,4 @@
+import {refreshOfflineApp} from '../components/offline-app.js';
 // LexAscend — services/pwa.js
 import { appState } from "../state/store.js";
 import { $, setText } from "../utils/dom.js";
@@ -31,12 +32,12 @@ export function registerPWA() {
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault(); appState.pwaDeferredPrompt = e;
     $('btn-pwa-install')?.classList.remove('hidden');
-    setText('pwa-status', 'Installation PWA disponible sur cet appareil.');
+    // Installation availability does not attest to offline readiness.
   });
   if ('serviceWorker' in navigator && !isPreviewHost && window.isSecureContext) {
     navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
       .then(() => navigator.serviceWorker.ready)
-      .then(() => setText('pwa-status', 'Service Worker actif — mode hors ligne prêt.'))
+      .then(() => refreshOfflineApp())
       .catch(() => setText('pwa-status', 'Service Worker indisponible : vérifiez la compilation et HTTPS.'));
   } else {
     setText('pwa-status', 'PWA disponible sur HTTPS ou localhost.');

@@ -1,3 +1,4 @@
+import {requireNetwork} from './connectivity.js';
 // LexAscend — services/audio.js
 import { GEMINI_TTS_FALLBACK, GEMINI_TTS_MODEL } from "../config/settings.js";
 import { fetchWithBackoff, getApiKey } from "./gemini.js";
@@ -138,6 +139,7 @@ export async function fetchTTSUrl(text, voice = null, signal = null, options = {
     if(!blob||blob.size<=44)throw Error('Extrait Kokoro incomplet.');
     const url=URL.createObjectURL(blob);appState.ttsCache.set(key,url);await idbSetTTS(key,blob);return url;
   }
+  requireNetwork('La création d’un nouvel audio Gemini');
   const apiKey=getApiKey();
   if (!apiKey) throw Error('Ajoutez votre clé Gemini dans Profil & Sauvegarde.');
   const request=model=>fetchWithBackoff(GEMINI_INTERACTIONS_ENDPOINT, {

@@ -1,3 +1,4 @@
+import {isOffline} from './connectivity.js';
 import { kokoroSupported } from './kokoro-policy.js';
 let worker=null,sequence=0,state={message:'Kokoro · à préparer au premier usage.',percent:null},pending=new Map();
 export const kokoroStatus=()=>state;
@@ -12,7 +13,7 @@ function getWorker(){
   if(data.type==='progress'){report(data.message,data.percent);return;}
   const job=pending.get(data.id);if(!job)return;
   if(data.type==='done'){report('Kokoro · prêt.');job.finish(true,data.blob);}
-  else if(data.type==='error'){reset('Kokoro indisponible : '+data.message+' Réessayez en Wi-Fi ou choisissez Gemini.');}
+  else if(data.type==='error'){reset('Kokoro indisponible : '+data.message+(isOffline()?' Préparez le moteur et cette voix en ligne, ou utilisez les extraits téléchargés.':' Réessayez en Wi-Fi ou choisissez Gemini.'));}
  };
  worker.onerror=()=>reset('Le moteur Kokoro s’est interrompu. Réessayez ou choisissez Gemini.');return worker;
 }

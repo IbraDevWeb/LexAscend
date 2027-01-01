@@ -1,3 +1,4 @@
+import {isOffline} from '../services/connectivity.js';
 import {collectWithFeedback} from '../components/knowledge-capture.js';
 import {switchView} from '../app/navigation.js';
 import {openLibraryImport} from "./library.js";
@@ -133,7 +134,7 @@ async function refreshImpl(){
  if(busy)return;busy=true;message='';renderStatus();
  // Fetch the two copies in parallel on GitHub Pages; choose the latest
  // actual collection, never the time at which the button was clicked.
- const requests=[{url:LOCAL,label:'Copie locale'},...(deployed?[{url:REMOTE,label:'Dépôt GitHub'}]:[])];
+ const requests=[{url:LOCAL,label:'Copie locale'},...(deployed&&!isOffline()?[{url:REMOTE,label:'Dépôt GitHub'}]:[])];
  const results=await Promise.allSettled(requests.map(async x=>{
   const got=await getSnapshot(x.url),stamp=Date.parse(got.data.checkedAt),prior=Date.parse(snapshot?.checkedAt||'');
   if(!snapshot||stamp>prior||(stamp===prior&&(x.label==='Dépôt GitHub'||origin!=='Dépôt GitHub'))){

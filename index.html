@@ -31,12 +31,12 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-BsdVc4sV.js"></script>
+  <script type="module" crossorigin src="./assets/index-DohWQc27.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-B9mjbkXw.js">
   <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-5hGn69ZP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CXc6nziD.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-_eVaniF4.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -101,6 +101,11 @@
         <span id="hdr-streak" class="lex-legacy-header font-mono text-[10px] px-1.5 py-1 text-muted">1 j</span>
       </div>
     </header>
+
+    <div id="lex-offline-notice" class="lex-offline-notice" role="status" hidden>
+      <span><i aria-hidden="true"></i> Hors connexion · activités locales disponibles</span>
+      <button type="button" id="lex-offline-open">Téléchargements →</button>
+    </div>
 
     <!-- CONTENT -->
 
@@ -1190,7 +1195,7 @@
       </section>
       <button type="button" data-open-guide class="guide-menu-entry"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Guide de découverte</span><span aria-hidden="true">→</span></button>
       <button type="button" id="btn-mob-profile" class="mob-drawer-btn lex-more-profile"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
-      <p class="lex-release">LexAscend · v0.31.0</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
+      <p class="lex-release">LexAscend · v0.32.0</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>
 
@@ -1218,6 +1223,28 @@
         <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Accent audio par défaut</label><select id="prof-accent" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"><option value="UK">UK (Britannique)</option><option value="US">US (Américain)</option><option value="MIX">Alternance UK / US</option></select></div>
         <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 cursor-pointer"><input id="prof-sound" type="checkbox" checked class="accent-oxford" />Carillons de récompense</label></div>
       </div>
+      <section id="offline-app" class="offline-studio offline-app" aria-labelledby="offline-app-title">
+        <div class="offline-studio-heading">
+          <h3 id="offline-app-title" class="font-serif text-xl"><span class="px-icon" data-pixel="download" aria-hidden="true"></span> Étudier hors connexion</h3>
+          <button type="button" class="offline-studio-link" id="offline-app-check">Vérifier</button>
+        </div>
+        <p id="offline-app-network" class="offline-studio-size"></p>
+        <div class="offline-app-checklist">
+          <div class="offline-app-row"><span class="offline-studio-indicator" aria-hidden="true"></span><div><strong id="offline-app-status" role="status">Disponibilité à vérifier</strong><p id="offline-app-count" class="text-muted">Cours, activités, illustrations, application.</p></div></div>
+          <progress id="offline-app-progress" class="offline-studio-meter" value="0" max="1" aria-label="Ressources locales de l’application vérifiées"></progress>
+          <button type="button" id="offline-app-repair" class="offline-studio-secondary">Préparer / réparer l’application</button>
+          <div class="offline-app-row"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span><div><strong>Audios</strong><p class="text-muted">Téléchargez les voix et préparez Kokoro pour les textes personnels.</p><button type="button" id="offline-app-audio" class="offline-studio-link">Voir mes téléchargements ↓</button></div></div>
+          <div class="offline-app-row"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><div><strong>Progression locale</strong><p class="text-muted">Les réponses, acquis et fiches sont enregistrés sur cet appareil.</p><button type="button" id="offline-app-backup" class="offline-studio-link">Exporter ma progression</button></div></div>
+        </div>
+        <p id="offline-app-storage" class="offline-studio-size"></p>
+        <button type="button" id="offline-app-persist" class="offline-studio-secondary">Demander un stockage persistant</button>
+        <p id="offline-app-message" role="status" aria-live="polite" class="text-muted"></p>
+        <details class="offline-studio-details">
+          <summary>Ce qui nécessite encore Internet</summary>
+          <p>Les nouveaux articles et leurs sites sources, Gemini (dialogues, évaluations et synthèse distante), la synchronisation du binôme et le premier téléchargement des voix/modèles. Les textes libres sont lisibles avec Kokoro si le moteur et la voix sont déjà préparés.</p>
+          <p>Vérifiez les ressources avant le départ. Le navigateur peut supprimer ses données ; les fichiers JSON ne contiennent ni voix, ni clés API. Le carnet de veille possède son export dédié.</p>
+        </details>
+      </section>
       <section class="border-y border-hairline py-4 space-y-3" aria-labelledby="prof-audio-title">
         <h3 id="prof-audio-title" class="font-serif text-xl"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span> Voix &amp; écoute</h3>
         <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>

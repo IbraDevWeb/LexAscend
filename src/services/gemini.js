@@ -1,3 +1,4 @@
+import {requireNetwork} from './connectivity.js';
 // LexAscend — services/gemini.js
 import { APIKEY_STORAGE, GEMINI_TEXT_FALLBACK, GEMINI_TEXT_MODEL } from "../config/settings.js";
 
@@ -8,11 +9,12 @@ export const geminiEndpoint = (model) => `https://generativelanguage.googleapis.
 export async function fetchWithBackoff(url, opts, tries = 2) {
   let lastErr = null;
   for (let i = 0; i <= tries; i++) {
+    requireNetwork('Gemini');
     try {
       const res = await fetch(url, opts);
       if (res.status === 429 || res.status >= 500) { await new Promise(r => setTimeout(r, 600 * (i + 1))); lastErr = new Error(`HTTP ${res.status}`); continue; }
       return res;
-    } catch (e) { if (e.name === 'AbortError') throw e; lastErr = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); }
+    } catch (e) { if (e.name === 'AbortError') throw e; requireNetwork('Gemini'); lastErr = e; await new Promise(r => setTimeout(r, 400 * (i + 1))); }
   }
   throw lastErr || new Error('Réseau indisponible.');
 }

@@ -1,3 +1,4 @@
+import {isOffline} from '../services/connectivity.js';
 import {readAudioPreferences,saveAudioPreferences} from '../services/kokoro-policy.js';
 import {STUDIO_VOICES} from '../services/kokoro-library-policy.js';
 import {VOICE_INFO,OFFLINE_EXPECTED} from '../services/studio-offline-policy.js';
@@ -41,7 +42,7 @@ function row(voice){
    <div class="offline-studio-voice-text"><h5>${info.title}</h5><p>${info.speaker}</p></div><span class="offline-studio-indicator" data-state="${status}" aria-hidden="true"></span></div>
    <div class="offline-studio-state"><strong data-pack-status>${escHtml(title)}</strong><small>${escHtml(detail)}</small></div>
    <progress class="offline-studio-meter" value="${value}" max="${total}" aria-label="Banques audio ${info.speaker} vérifiées"></progress>
-   <div class="offline-studio-row-actions"><button type="button" class="offline-studio-secondary" data-offline-download="${voice}" ${disabled(!!busy||!mayDownload)}>${escHtml(button)}</button>
+   <div class="offline-studio-row-actions"><button type="button" class="offline-studio-secondary" data-offline-download="${voice}" ${disabled(!!busy||!mayDownload||isOffline())}>${escHtml(button)}</button>
    ${canUse?`<button type="button" class="offline-studio-link" data-offline-use="${voice}">Utiliser cette voix</button>`:''}
    ${canDelete?`<button type="button" class="offline-studio-link offline-studio-remove" data-offline-delete="${voice}">${confirmDelete===voice?'Confirmer la suppression':'Supprimer'}</button>`:''}</div>
  </article>`;
@@ -52,7 +53,7 @@ function render(){
  if(!supported){root.innerHTML='<p class="text-muted">Le stockage hors ligne nécessite un navigateur récent et une connexion HTTPS ou localhost.</p>';}
  else root.innerHTML=STUDIO_VOICES.map(row).join('');
  const all=$('offline-studio-all'),stop=$('offline-studio-stop'),refresh=$('offline-studio-refresh');
- if(all)all.disabled=!supported||!!busy||!STUDIO_VOICES.every(v=>states.get(v)?.plan?.banks.length||states.get(v)?.installedReady)||STUDIO_VOICES.every(v=>states.get(v)?.ready);
+ if(all)all.disabled=!supported||isOffline()||!!busy||!STUDIO_VOICES.every(v=>states.get(v)?.plan?.banks.length||states.get(v)?.installedReady)||STUDIO_VOICES.every(v=>states.get(v)?.ready);
  if(stop){stop.classList.toggle('hidden',!busy);stop.disabled=!!busy?.signal.aborted;}
  if(refresh)refresh.disabled=!!busy;
 }
@@ -70,13 +71,13 @@ export async function refreshOfflineStudio({quiet=false}={}){
  if(!quiet){setText('offline-studio-progress','Vérification de la bibliothèque…');render();}
  if(!offlineSupported()){render();setText('offline-studio-progress','Téléchargement hors ligne indisponible sur cet appareil.');return;}
  await Promise.all(STUDIO_VOICES.map(async voice=>{
-  let value;try{value=await inspectOfflineVoice(voice);}catch(e){value={voice,error:e.message};}
+  let value;try{value=await inspectOfflineVoice(voice,{refresh:!isOffline()});}catch(e){value={voice,error:e.message};}
   if(id===refreshId&&!busy){states.set(voice,value);render();}
  }));
  if(id===refreshId&&!busy){if(!quiet)setText('offline-studio-progress','');await storageSummary();}
 }
 async function download(voices){
- if(busy||!offlineSupported())return;
+ if(busy||!offlineSupported()||isOffline())return;
  // Request persistent storage directly in the user's click handler; a refusal
  // does not prevent normal downloads.
  const persistence=requestOfflinePersistence();
@@ -126,5 +127,6 @@ export function bindOfflineStudio(){
  on('offline-studio-refresh','click',()=>refreshOfflineStudio());
  on('offline-studio-all','click',()=>download(STUDIO_VOICES));
  on('offline-studio-stop','click',()=>{busy?.abort();setText('offline-studio-progress','Interruption…');render();});
+ for(const event of ['offline','online'])window.addEventListener(event,()=>{render();if(!$('modal-profile')?.classList.contains('hidden'))refreshOfflineStudio({quiet:true});});
  render();
 }

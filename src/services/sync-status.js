@@ -3,6 +3,7 @@
 let local='idle', cloud='idle', at='';
 export function syncStatusText(local,cloud,at=''){
   const time=at?' · '+at:'';
+  if(cloud==='offline')return (local==='saved'?'Local enregistré':local==='error'?'Échec de la sauvegarde locale':'Sauvegarde locale non confirmée')+' · cloud hors connexion';
   if(cloud==='pending')return (local==='saved'?'Local enregistré · ':'')+'Synchronisation…';
   if(cloud==='synced')return (local==='saved'?'Cloud + Local':'Cloud synchronisé'+(local==='error'?' · échec local':''))+time;
   if(cloud==='error')return (local==='saved'?'Local enregistré':'Sauvegarde locale non confirmée')+' · cloud indisponible';
