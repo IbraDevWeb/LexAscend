@@ -1,3 +1,4 @@
+import {selectSettingsTab} from './profile.js';
 import {isOffline} from '../services/connectivity.js';
 import {inspectOfflineApp,repairOfflineApp} from '../services/offline.js';
 import {offlineStorageInfo,requestOfflinePersistence} from '../services/studio-offline.js';
@@ -72,7 +73,7 @@ export function bindOfflineApp(){
   });
   on('offline-app-backup','click',()=>$('btn-export-json')?.click());
   on('offline-app-audio','click',()=>$('offline-studio-title')?.scrollIntoView({block:'start'}));
-  on('lex-offline-open','click',()=>{$('btn-open-profile')?.click();root.scrollIntoView({block:'start'});});
+  on('lex-offline-open','click',()=>{$('btn-open-profile')?.click();selectSettingsTab('audio',{focus:true});root.scrollIntoView({block:'start',behavior:'instant'});});
   for(const event of ['offline','online'])window.addEventListener(event,()=>{
     render();
     if(!$('modal-profile')?.classList.contains('hidden'))refreshOfflineApp();

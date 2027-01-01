@@ -86,10 +86,12 @@ test('Profil, sauvegarde JSON et import compatibles', async ({ page }) => {
   await page.goto('/');
   await page.locator('#btn-open-profile').click();
   await page.locator('#prof-name').fill('Test LexAscend');
+  await page.locator('#settings-tab-advanced').click();
   await page.locator('#prof-apikey').fill('CLE-TEST-LOCALE');
   await page.locator('#btn-save-profile').click();
   await expect(page.locator('#side-name')).toHaveText('Test LexAscend');
   await page.locator('#btn-open-profile').click();
+  await page.locator('#settings-tab-data').click();
   const [download] = await Promise.all([
     page.waitForEvent('download'), page.locator('#btn-export-json').click()
   ]);
@@ -210,6 +212,7 @@ test('Le kit PWA exporte le véritable service worker compilé', async ({ page }
   test.skip(process.env.LEX_TEST_DEV==='1','Le SW final est généré seulement au build');
   await page.goto('/');
   await page.locator('#btn-open-profile').click();
+  await page.locator('#settings-tab-advanced').click();
   await page.locator('#modal-profile summary').filter({hasText:'Kit PWA'}).click();
   const [download] = await Promise.all([page.waitForEvent('download'),page.locator('#btn-dl-sw').click()]);
   const data = await readFile(await download.path(),'utf8');

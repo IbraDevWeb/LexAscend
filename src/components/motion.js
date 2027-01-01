@@ -3,6 +3,8 @@ import { $, $$, setText } from '../utils/dom.js';
 import { tabMarkerGeometry } from '../services/mobile-layout.js';
 
 const readingViews = new Set(['watch','culture','moocs','reference','english','library']);
+const focusViews = new Set(['coach','foundations','exercises','flashcards','dictation','conversation','simulations']);
+const canFocus=view=>readingViews.has(view)||focusViews.has(view);
 const tabSelector = '.rwd-tab-btn,.culttab-btn,.reftab-btn,.extab-btn,.ctab-btn,.lb-tab-btn,.ped-tabs button,[data-watch-category]';
 let activeView='dashboard', reading=false, marker, tabMarkers=new Map(), initialized=false, lastCrumb='';
 export const motionAllowed = () => typeof window!=='undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,7 +137,7 @@ export function motionTabs(){
   updateBreadcrumb();
 }
 function updateReading(){
-  if(!readingViews.has(activeView))reading=false;
+  if(!canFocus(activeView))reading=false;
   const wasReading=document.body.classList.contains('lex-reading');
   const main=$('main-content'),before=main?.getBoundingClientRect();
   const anchor=[...($('view-'+activeView)?.children||[])].find(el=>{const r=el.getBoundingClientRect();return r.top<=100&&r.bottom>100;});
@@ -147,9 +149,9 @@ function updateReading(){
     animate(main,[{transform:'translateX('+(before.left-after.left)+'px)',opacity:.85},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.7,.25,1)'});
   }
   for(const el of $$('[data-lex-reading]')){
-    el.hidden=!readingViews.has(activeView);
+    el.hidden=!canFocus(activeView);
     el.setAttribute('aria-pressed',String(reading));
-    el.textContent=reading?'Quitter la lecture':'Mode lecture';
+    el.textContent=reading?(focusViews.has(activeView)?'Quitter le focus':'Quitter la lecture'):(focusViews.has(activeView)?'Concentration':'Mode lecture');
   }
   moveMarker();requestAnimationFrame(motionTabs);
 }
@@ -227,7 +229,7 @@ export function initMotion(){
     }
     requestAnimationFrame(()=>{motionTabs();observeSections();updateScroll();});
   });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reading){reading=false;updateReading();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reading&&!$('modal-profile')?.open&&!$('lex-guide')?.open){reading=false;updateReading();}});
   const modal=$('modal-search'),drawer=$('mob-drawer');
   for(const el of [modal,drawer])if(el)new MutationObserver(()=>{
     if(!el.classList.contains('hidden'))reveal(el.firstElementChild,5);

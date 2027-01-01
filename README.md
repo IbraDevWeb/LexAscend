@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.33.1
+# LexAscend — Édition · v0.34.0
+
+**v0.34.0 — Maturité visuelle.** Accueil guidé par la prochaine activité, paramètres par catégorie, accès direct aux packs audio, lecture et concentration. Les cours, illustrations, récompenses et bibliothèques audio sont conservés. [Ergonomie](MATURITE_VISUELLE.md).
 
 **v0.33.1 — Studio Kokoro étendu.** Les 72 chapitres d’anglais général proposent des exemples sonores ; les anciennes leçons MOOCs sont couvertes aussi en écoute directe. 262 extraits supplémentaires en deux accents, téléchargeables avec les packs existants. [Studio audio](KOKORO.md).
 

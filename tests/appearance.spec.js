@@ -13,7 +13,7 @@ test('desktop: dark switch, local persistence, course, light and system',async({
  await expect(page.locator('#view-english')).toBeVisible();
  await page.reload();await expect(root).toHaveAttribute('data-theme','edition-night');
  await toggle.click();await expect(root).toHaveAttribute('data-theme','oxford');
- await page.locator('#btn-open-profile').click();await page.locator('#prof-appearance').selectOption('system');
+ await page.locator('#btn-open-profile').click();await page.locator('#settings-tab-appearance').click();await page.locator('#prof-appearance').selectOption('system');
  await page.emulateMedia({colorScheme:'dark'});await expect(root).toHaveAttribute('data-theme','edition-night');
 });
 for(const width of [320,390]){

@@ -3,7 +3,7 @@ const skip=()=>test.skip(process.env.LEX_TEST_DEV==='1','Production worker requi
 async function ready(page){
  await page.goto('/');
  await page.waitForFunction(()=>navigator.serviceWorker.controller,{},{timeout:20000});
- await page.locator('#btn-open-profile').click();
+ await page.locator('#btn-open-profile').click();await page.locator('#settings-tab-audio').click();
  await expect(page.locator('#offline-app-status')).toHaveText('Cours et application prêts hors ligne',{timeout:20000});
 }
 const chapter='media/english/chapters/a2-nouns.webp';

@@ -31,12 +31,12 @@
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>LexAscend — Objectif C1 &amp; Anglais Juridique</title>
-  <script type="module" crossorigin src="./assets/index-DQ2jIk9M.js"></script>
+  <script type="module" crossorigin src="./assets/index-B12f72-N.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/english-corpus-Bjs3hm2g.js">
   <link rel="modulepreload" crossorigin href="./assets/document-corpus-CO_CYwRG.js">
   <link rel="modulepreload" crossorigin href="./assets/simulation-corpus-B-OfNFUq.js">
   <link rel="modulepreload" crossorigin href="./assets/academy-corpus-5hGn69ZP.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-_eVaniF4.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BAJpChIi.css">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
     <!-- SIDEBAR DESKTOP -->
@@ -57,7 +57,7 @@
           <p id="side-firm" class="text-[10px] text-muted truncate">Clifford Chance</p>
         </div>
       </div>
-      <button type="button" id="btn-open-profile" title="Profil &amp; Sauvegarde" class="p-1.5 rounded border border-transparent hover:border-hairline hover:bg-surface text-muted hover:text-ink transition">
+      <button type="button" id="btn-open-profile" title="Paramètres" aria-label="Ouvrir les paramètres" class="p-1.5 rounded border border-transparent hover:border-hairline hover:bg-surface text-muted hover:text-ink transition">
         <span class="px-icon" data-pixel="gear" aria-hidden="true"></span>
       </button>
     </div>
@@ -171,13 +171,13 @@
         </div>
         <p id="welcome-message" class="lex-welcome-note" role="status" aria-live="polite"></p>
       </div>
+      <div id="dash-plan-preview" hidden></div>
       <div id="dash-session-actions" class="lex-session-actions">
         <button type="button" id="btn-start-guided" class="lex-bright" data-pixel="right"><span id="dash-guided-label">Accéder au parcours</span> <span id="dash-guided-duration"></span><span aria-hidden="true">→</span></button>
         <button type="button" id="welcome-reopen" class="lex-hero-link" hidden>Configurer mon parcours</button>
       </div>
-      <div id="dash-plan-preview" hidden></div>
       <p id="dash-reco" class="lex-reco" aria-live="polite"></p>
-      <button type="button" id="guide-home-reopen" data-open-guide hidden class="guide-reopen"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Découvrir les espaces de LexAscend</button>
+
     </div>
     <figure class="lex-hero-art" aria-hidden="true">
       <img class="lex-editorial-image" src="./media/lexascend-architecture.webp" alt="" width="1200" height="900" fetchpriority="high">
@@ -187,17 +187,15 @@
 
   <div class="lex-home-main">
     <section class="lex-learning" aria-labelledby="dash-study-title">
-      <div class="lex-section-heading"><h2 id="dash-study-title" data-pixel="book" class="lex-section-title">Bibliothèque d’activités</h2><span class="px-vignette px-section-vignette" data-pixel-scene="study" aria-hidden="true"></span></div>
+      <div class="lex-section-heading"><h2 id="dash-study-title" class="lex-section-title">À votre rythme</h2><span class="px-vignette px-section-vignette" data-pixel-scene="study" aria-hidden="true"></span></div>
       <div class="dashboard-shortcuts">
-          <button type="button" data-view="moocs" class="shortcut-card"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span><strong>Se former</strong><small>MOOCs · Droit comparé</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="library" class="shortcut-card"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span><span><strong>Lire les sources</strong><small>Bibliothèque documentaire</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="exercises" class="shortcut-card"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="flashcards" class="shortcut-card"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="conversation" class="shortcut-card"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-        </div>
+        <button type="button" id="dash-english-resume" class="shortcut-card"><span class="px-icon" data-pixel="english" aria-hidden="true"></span><span><strong id="dash-english-label">Étudier l’anglais</strong><small id="dash-english-detail">Manuel · A2 à C1</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <button type="button" id="dash-review-shortcut" data-view="flashcards" class="shortcut-card"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span><strong>Réviser le vocabulaire</strong><small id="dash-review-detail">Fiches et mémorisation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <button type="button" data-view="conversation" class="shortcut-card"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span><span><strong>Pratiquer à l’oral</strong><small>Écoute, prononciation et conversation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+      </div>
     </section>
     <section class="lex-learning-summary" aria-labelledby="dash-learning-title">
-      <div class="lex-section-heading"><h2 id="dash-learning-title" data-pixel="progress" class="lex-section-title">Mon apprentissage</h2><span class="px-vignette px-section-vignette" data-pixel-scene="route" aria-hidden="true"></span></div>
+      <div class="lex-section-heading"><h2 id="dash-learning-title" class="lex-section-title">Mon apprentissage</h2><span class="px-vignette px-section-vignette" data-pixel-scene="route" aria-hidden="true"></span></div>
       <div id="dash-learning-evidence"></div>
       <button type="button" data-view="pedagogy" class="lex-outline lex-full">Voir mon bilan pédagogique <span aria-hidden="true">→</span></button>
       <p id="dash-placement-note" class="guide-placement-note" hidden></p>
@@ -212,15 +210,15 @@
           </div>
           <div id="dash-watch-list" class="dash-brief-grid"></div>
         </div>
-  <div class="lex-career-link">
-    <div><strong>Votre espace carrière</strong><p>XP, sceaux, défis, récompenses et binôme.</p></div>
-    <button type="button" data-view="rewards" class="lex-outline">Ouvrir la carrière →</button>
+  <div class="lex-home-footer">
+      <button type="button" id="guide-home-reopen" data-open-guide hidden class="guide-reopen"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Découvrir les espaces de LexAscend</button>
+    <button type="button" id="dash-downloads" class="lex-outline"><span class="px-icon" data-pixel="download" aria-hidden="true"></span>Étudier hors connexion →</button>
   </div>
 </section>
 
   <section id="view-coach" class="view-section hidden space-y-5">
   <header class="coach-header card-paper">
-    <div><p class="section-eyebrow">PERSONAL LEARNING PLAN</p><h1 class="font-serif text-3xl sm:text-4xl font-medium">Votre parcours personnalisé</h1><p class="text-sm text-muted mt-2">Des exercices choisis selon vos réponses, vos révisions et votre temps disponible.</p></div>
+    <div><h1 class="font-serif text-3xl sm:text-4xl font-medium">Votre parcours personnalisé</h1><p class="text-sm text-muted mt-2">Des exercices choisis selon vos réponses, vos révisions et votre temps disponible.</p></div>
     <div id="coach-header-counts" class="coach-header-counts"></div>
   </header>
   <div id="coach-workspace"></div>
@@ -241,7 +239,7 @@
 
   <section id="view-pedagogy" class="view-section hidden space-y-5">
   <header class="ped-header card-paper">
-    <div><p class="section-eyebrow">LEARNING REVIEW</p><h1 class="font-serif text-3xl sm:text-4xl font-medium">Excellence pédagogique</h1><p class="text-sm text-muted mt-2">Comprendre vos résultats, cibler vos lacunes et améliorer votre anglais juridique.</p></div>
+    <div><h1 class="font-serif text-3xl sm:text-4xl font-medium">Bilan &amp; progrès</h1><p class="text-sm text-muted mt-2">Comprendre vos résultats, cibler vos lacunes et améliorer votre anglais juridique.</p></div>
     <div class="ped-header-actions"><label for="ped-period">Période d’analyse</label><select id="ped-period"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select></div>
   </header>
   <div class="ped-tabs no-print" role="tablist" aria-label="Outils pédagogiques">
@@ -258,7 +256,7 @@
       <section id="view-rewards" class="view-section hidden space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-widest text-oxford">8 grades · 24 sceaux héraldiques · 12 Grands Arrêts · Boutique</p>
+
             <h1 class="font-serif text-3xl font-medium tracking-tight">Carrière &amp; Récompenses</h1>
           </div>
           <div class="lex-credit-balance"><span>Crédits disponibles</span><strong id="rwd-credits" aria-live="polite">— Cr</strong></div>
@@ -1194,35 +1192,83 @@
         </div>
       </section>
       <button type="button" data-open-guide class="guide-menu-entry"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Guide de découverte</span><span aria-hidden="true">→</span></button>
-      <button type="button" id="btn-mob-profile" class="mob-drawer-btn lex-more-profile"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Profil &amp; Sauvegarde</button>
-      <p class="lex-release">LexAscend · v0.33.1</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
+      <button type="button" id="btn-mob-profile" class="mob-drawer-btn lex-more-profile"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span>Paramètres</button>
+      <p class="lex-release">LexAscend · v0.34.0</p><p data-lex-sync role="status" aria-live="polite" class="lex-mobile-sync">Sauvegarde locale active</p>
     </div>
   </div>
 
-    <!-- MODALE PROFIL & SAUVEGARDE -->
-  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-surface border border-hairline rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 card-paper space-y-4 text-xs">
-      <div class="flex justify-between items-center pb-2 border-b border-hairline">
-        <h2 class="font-serif text-2xl font-medium">Profil &amp; Sauvegarde</h2>
-        <button type="button" id="btn-close-profile" class="px-2 py-1 text-muted hover:text-ink">✕</button>
-      </div>
+  <!-- Paramètres : catégories stables, une seule visible à la fois. -->
+<dialog id="modal-profile" class="hidden settings-dialog" aria-labelledby="settings-title">
+  <div class="settings-shell">
+    <header class="settings-heading"><h2 id="settings-title">Paramètres</h2><button type="button" id="btn-close-profile" class="settings-close" aria-label="Fermer les paramètres"><span class="px-icon" data-pixel="close" aria-hidden="true"></span></button></header>
+    <div class="settings-layout">
+      <nav class="settings-nav" role="tablist" aria-label="Catégories de paramètres" aria-orientation="vertical">
+<button type="button" id="settings-tab-identity" role="tab" aria-controls="settings-identity" aria-selected="true" tabindex="0" data-settings-tab="identity"><span class="px-icon" data-pixel="people" aria-hidden="true"></span><span>Profil</span></button>
+<button type="button" id="settings-tab-learning" role="tab" aria-controls="settings-learning" aria-selected="false" tabindex="-1" data-settings-tab="learning"><span class="px-icon" data-pixel="path" aria-hidden="true"></span><span>Apprentissage</span></button>
+<button type="button" id="settings-tab-appearance" role="tab" aria-controls="settings-appearance" aria-selected="false" tabindex="-1" data-settings-tab="appearance"><span class="px-icon" data-pixel="moon" aria-hidden="true"></span><span>Apparence</span></button>
+<button type="button" id="settings-tab-audio" role="tab" aria-controls="settings-audio" aria-selected="false" tabindex="-1" data-settings-tab="audio"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span><span>Audio et hors ligne</span></button>
+<button type="button" id="settings-tab-data" role="tab" aria-controls="settings-data" aria-selected="false" tabindex="-1" data-settings-tab="data"><span class="px-icon" data-pixel="archive" aria-hidden="true"></span><span>Données</span></button>
+<button type="button" id="settings-tab-advanced" role="tab" aria-controls="settings-advanced" aria-selected="false" tabindex="-1" data-settings-tab="advanced"><span class="px-icon" data-pixel="gear" aria-hidden="true"></span><span>Avancé</span></button>
+      </nav>
+      <div class="settings-content" id="settings-content">
+<section id="settings-identity" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-identity" tabindex="0"><header class="settings-panel-heading"><h3>Votre profil</h3><p>Votre identité et votre environnement professionnel.</p></header>
+<div class="settings-fields">        <div class="space-y-1"><label for="prof-name" class="font-mono text-[9.5px] uppercase text-muted">Prénom / Nom</label><input id="prof-name" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
+        <div class="space-y-1"><label for="prof-initials" class="font-mono text-[9.5px] uppercase text-muted">Initiales</label><input id="prof-initials" type="text" maxlength="3" class="w-full px-3 py-2 rounded border border-hairline bg-paper uppercase font-mono outline-none" /></div>
+        <div class="space-y-1 sm:col-span-2"><label for="prof-firm" class="font-mono text-[9.5px] uppercase text-muted">Cabinet cible</label><select id="prof-firm" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"></select></div>
+        <div id="prof-firm-custom-wrap" class="hidden sm:col-span-2 space-y-1"><label for="prof-firm-custom" class="font-mono text-[9.5px] uppercase text-muted">Nom du cabinet personnalisé</label><input id="prof-firm-custom" type="text" placeholder="Ex: Bredin Prat, Mayer Brown..." class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
+        <div class="space-y-1"><label for="prof-cohort" class="font-mono text-[9.5px] uppercase text-muted">Code binôme</label><input id="prof-cohort" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono uppercase outline-none" /></div></div>
+</section>
+<section id="settings-learning" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-learning" tabindex="0" hidden><header class="settings-panel-heading"><h3>Apprentissage</h3><p>Adaptez votre programme à votre rythme.</p></header>
+<div class="settings-fields">
+<label>Palier de travail<select id="prof-level"><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+<label>Objectif du parcours<select id="prof-target"><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+<label>Durée d’une séance<select id="prof-minutes"><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option></select></label>
+<label>Priorité<select id="prof-focus"><option value="balanced">Toutes les compétences</option><option value="grammar">Grammaire</option><option value="vocabulary">Vocabulaire</option><option value="reading">Compréhension écrite</option><option value="listening">Compréhension orale</option><option value="writing">Expression écrite</option><option value="speaking">Expression orale</option></select></label>
+</div><p class="settings-note">Ces choix s’appliquent aux prochaines séances ; ils ne modifient pas une séance en cours et ne certifient pas votre niveau.</p>
+<div class="settings-section"><h4>Objectifs et récompenses</h4><div class="settings-fields">        <div class="space-y-1"><label for="prof-goal" class="font-mono text-[9.5px] uppercase text-muted">Objectif quotidien (XP)</label><input id="prof-goal" type="number" min="30" max="500" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono outline-none" /></div>
+        <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 cursor-pointer"><input id="prof-sound" type="checkbox" checked class="accent-oxford" />Carillons de récompense</label></div></div></div>      <button type="button" data-open-guide class="guide-menu-entry"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Guide de découverte de LexAscend</span><span aria-hidden="true">→</span></button>
+
+</section>
+<section id="settings-appearance" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-appearance" tabindex="0" hidden><header class="settings-panel-heading"><h3>Apparence</h3><p>Choisissez le thème de lecture sur cet appareil.</p></header>
       <div class="lex-profile-appearance">
         <label for="prof-appearance"><span class="px-icon" data-pixel="moon" aria-hidden="true"></span>Apparence</label>
         <select id="prof-appearance" data-appearance-select class="bg-paper border border-hairline">
           <option value="light">Claire</option><option value="dark">Sombre</option><option value="system">Selon l’appareil</option>
         </select>
       </div>
-      <button type="button" data-open-guide class="guide-menu-entry"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span>Guide de découverte de LexAscend</span><span aria-hidden="true">→</span></button>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Prénom / Nom</label><input id="prof-name" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
-        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Initiales</label><input id="prof-initials" type="text" maxlength="3" class="w-full px-3 py-2 rounded border border-hairline bg-paper uppercase font-mono outline-none" /></div>
-        <div class="space-y-1 sm:col-span-2"><label class="font-mono text-[9.5px] uppercase text-muted">Cabinet cible</label><select id="prof-firm" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"></select></div>
-        <div id="prof-firm-custom-wrap" class="hidden sm:col-span-2 space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Nom du cabinet personnalisé</label><input id="prof-firm-custom" type="text" placeholder="Ex: Bredin Prat, Mayer Brown..." class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none" /></div>
-        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Code binôme</label><input id="prof-cohort" type="text" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono uppercase outline-none" /></div>
-        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Objectif quotidien (XP)</label><input id="prof-goal" type="number" min="30" max="500" class="w-full px-3 py-2 rounded border border-hairline bg-paper font-mono outline-none" /></div>
-        <div class="space-y-1"><label class="font-mono text-[9.5px] uppercase text-muted">Accent audio par défaut</label><select id="prof-accent" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"><option value="UK">UK (Britannique)</option><option value="US">US (Américain)</option><option value="MIX">Alternance UK / US</option></select></div>
-        <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 cursor-pointer"><input id="prof-sound" type="checkbox" checked class="accent-oxford" />Carillons de récompense</label></div>
-      </div>
+<p class="settings-note">Le changement de thème est immédiat. Les animations respectent le réglage de réduction des mouvements de votre appareil.</p>
+</section>
+<section id="settings-audio" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-audio" tabindex="0" hidden><header class="settings-panel-heading"><h3>Audio et hors ligne</h3><p>Préparez vos voix et vos cours avant de partir.</p></header>
+<nav class="settings-jumps" aria-label="Dans Audio et hors ligne"><button type="button" data-settings-jump="offline-studio-title">Packs audio</button><button type="button" data-settings-jump="prof-audio-title">Voix</button><button type="button" data-settings-jump="offline-app-title">Application</button></nav>
+        <section class="offline-studio" aria-labelledby="offline-studio-title">
+          <div class="offline-studio-heading">
+            <h4 id="offline-studio-title" class="font-serif text-lg"><span class="px-icon" data-pixel="download" aria-hidden="true"></span> Bibliothèque hors ligne</h4>
+            <button type="button" class="offline-studio-link" id="offline-studio-refresh">Vérifier</button>
+          </div>
+          <p class="text-muted">Choisissez une voix ou les deux. Les extraits enregistrés sur cet appareil ne nécessitent plus de réseau ni de synthèse locale.</p>
+          <div id="offline-studio-voices" class="offline-studio-voices"></div>
+          <div class="offline-studio-actions">
+            <button type="button" id="offline-studio-all" class="offline-studio-primary">Télécharger les deux voix</button>
+            <button type="button" id="offline-studio-stop" class="offline-studio-secondary hidden">Interrompre</button>
+          </div>
+          <p id="offline-studio-progress" role="status" aria-live="polite" class="text-xs text-muted"></p>
+          <p id="offline-studio-storage" class="offline-studio-size"></p>
+          <details class="offline-studio-details">
+            <summary>À savoir pour étudier hors ligne</summary>
+            <p>Pour utiliser ces packs, sélectionnez Kokoro avec Emma (UK) ou Heart (US) dans Voix &amp; écoute, puis enregistrez les paramètres. Les téléchargements sont conservés séparément du cache de lecture. En cas d’interruption, les banques déjà vérifiées sont réutilisées. Gardez cette page ouverte pendant le téléchargement. Le navigateur peut libérer son stockage : vérifiez la bibliothèque avant de partir.</p>
+            <p>Pour les textes personnels, préparez aussi le moteur local Kokoro. Gemini et les nouveaux articles de veille nécessitent toujours Internet.</p>
+          </details>
+        </section>
+      <section class="settings-section space-y-3" aria-labelledby="prof-audio-title">
+        <h4 id="prof-audio-title" class="font-serif text-xl"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span> Voix &amp; écoute</h4>
+<div class="settings-fields">        <div class="space-y-1"><label for="prof-accent" class="font-mono text-[9.5px] uppercase text-muted">Accent audio par défaut</label><select id="prof-accent" class="w-full px-3 py-2 rounded border border-hairline bg-paper outline-none"><option value="UK">UK (Britannique)</option><option value="US">US (Américain)</option><option value="MIX">Alternance UK / US</option></select></div></div>
+        <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="block space-y-1">Voix britannique<select id="prof-kokoro-gb" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label><label class="block space-y-1">Voix américaine<select id="prof-kokoro-us" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label></div>
+        <p class="text-muted">Les contenus fixes sont préenregistrés avec Emma (UK) et Heart (US) ; ils sont téléchargés à la demande. Pour un texte personnel ou une autre voix, Kokoro calcule localement (première préparation : environ 115 Mo). Préférez le Wi-Fi pour cette préparation.</p>
+        <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer le moteur local</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
+        <p id="prof-studio-coverage" class="text-muted font-mono text-[10px]" role="status"></p>
+        <p id="prof-kokoro-status" class="text-muted" role="status" aria-live="polite"></p>
+      </section>
       <section id="offline-app" class="offline-studio offline-app" aria-labelledby="offline-app-title">
         <div class="offline-studio-heading">
           <h3 id="offline-app-title" class="font-serif text-xl"><span class="px-icon" data-pixel="download" aria-hidden="true"></span> Étudier hors connexion</h3>
@@ -1246,43 +1292,41 @@
           <p>Vérifiez les ressources avant le départ. Le navigateur peut supprimer ses données ; les fichiers JSON ne contiennent ni voix, ni clés API. Le carnet de veille possède son export dédié.</p>
         </details>
       </section>
-      <section class="border-y border-hairline py-4 space-y-3" aria-labelledby="prof-audio-title">
-        <h3 id="prof-audio-title" class="font-serif text-xl"><span class="px-icon" data-pixel="headphones" aria-hidden="true"></span> Voix &amp; écoute</h3>
-        <label class="block space-y-1">Moteur de lecture par défaut<select id="prof-audio-engine" class="w-full px-3 py-2 border border-hairline bg-paper"><option value="kokoro">Kokoro · sur cet appareil, sans quota API</option><option value="gemini">Gemini · clé et réseau requis</option></select></label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><label class="block space-y-1">Voix britannique<select id="prof-kokoro-gb" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label><label class="block space-y-1">Voix américaine<select id="prof-kokoro-us" class="w-full px-3 py-2 bg-paper border border-hairline"></select></label></div>
-        <p class="text-muted">Les contenus fixes sont préenregistrés progressivement avec Emma (UK) et Heart (US) ; ils sont téléchargés à la demande. Pour un texte personnel ou une autre voix, Kokoro calcule localement (première préparation : environ 115 Mo). Préférez le Wi-Fi pour cette préparation.</p>
-        <div class="flex flex-wrap gap-2"><button type="button" id="btn-kokoro-prepare" class="px-3 py-2 border border-oxford text-oxford">Préparer le moteur local</button><button type="button" id="btn-kokoro-preview-gb" class="px-3 py-2 border border-hairline">Écouter UK</button><button type="button" id="btn-kokoro-preview-us" class="px-3 py-2 border border-hairline">Écouter US</button></div>
-        <p id="prof-studio-coverage" class="text-muted font-mono text-[10px]" role="status"></p>
-        <p id="prof-kokoro-status" class="text-muted" role="status" aria-live="polite"></p>
-        <section class="offline-studio" aria-labelledby="offline-studio-title">
-          <div class="offline-studio-heading">
-            <h4 id="offline-studio-title" class="font-serif text-lg"><span class="px-icon" data-pixel="download" aria-hidden="true"></span> Bibliothèque hors ligne</h4>
-            <button type="button" class="offline-studio-link" id="offline-studio-refresh">Vérifier</button>
+
+</section>
+<section id="settings-data" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-data" tabindex="0" hidden><header class="settings-panel-heading"><h3>Données et sauvegardes</h3><p>Gardez une copie locale de votre progression.</p></header>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Exporter ma progression</button>
+        <label class="px-3.5 py-2 rounded border border-hairline hover:border-oxford cursor-pointer">Importer une sauvegarde<input id="inp-import-json" type="file" accept="application/json" class="hidden" /></label>
+      </div>
+      <p id="profile-storage-warning" class="text-xs text-muted" role="status"></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-export-recovery" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter la copie précédente</button>
+        <button type="button" id="btn-export-unreadable" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter l’original illisible</button>
+      </div>
+      <details class="settings-reset"><summary>Réinitialiser la progression</summary><div class="space-y-2 pt-3">
+        <button type="button" id="btn-reset-ask" class="px-3 py-1.5 rounded border border-burgundy/40 text-burgundy hover:bg-burgundy-pale/40">Réinitialiser ma progression (repartir à 0 XP)</button>
+        <div id="reset-confirm-box" class="hidden p-3 rounded border border-burgundy/40 bg-burgundy-pale/35 flex flex-wrap items-center justify-between gap-2">
+          <span>Remise à zéro complète (0 XP, A2, stats et sceaux) ?</span>
+          <div class="flex gap-2">
+            <button type="button" id="btn-reset-cancel" class="px-2.5 py-1 rounded border border-hairline bg-surface">Annuler</button>
+            <button type="button" id="btn-reset-confirm" class="px-2.5 py-1 rounded bg-burgundy text-white font-medium">Oui, repartir à 0 XP</button>
           </div>
-          <p class="text-muted">Choisissez une voix ou les deux. Les extraits enregistrés sur cet appareil ne nécessitent plus de réseau ni de synthèse locale.</p>
-          <div id="offline-studio-voices" class="offline-studio-voices"></div>
-          <div class="offline-studio-actions">
-            <button type="button" id="offline-studio-all" class="offline-studio-primary">Télécharger les deux voix</button>
-            <button type="button" id="offline-studio-stop" class="offline-studio-secondary hidden">Interrompre</button>
-          </div>
-          <p id="offline-studio-progress" role="status" aria-live="polite" class="text-xs text-muted"></p>
-          <p id="offline-studio-storage" class="offline-studio-size"></p>
-          <details class="offline-studio-details">
-            <summary>À savoir pour étudier hors ligne</summary>
-            <p>Pour utiliser ces packs, sélectionnez Kokoro avec Emma (UK) ou Heart (US) ci-dessus, puis enregistrez le profil. Les téléchargements sont conservés séparément du cache de lecture. En cas d’interruption, les banques déjà vérifiées sont réutilisées. Gardez cette page ouverte pendant le téléchargement. Le navigateur peut libérer son stockage : vérifiez la bibliothèque avant de partir.</p>
-            <p>Pour les textes personnels, préparez aussi le moteur local Kokoro. Gemini et les nouveaux articles de veille nécessitent toujours Internet.</p>
-          </details>
-        </section>
-      </section>
+        </div>
+      </div>
+</details>
+
+</section>
+<section id="settings-advanced" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-advanced" tabindex="0" hidden><header class="settings-panel-heading"><h3>Intégrations et maintenance</h3><p>Réglages techniques facultatifs. Les cours fixes et Kokoro fonctionnent sans clé API.</p></header>
       <div class="p-3 rounded-lg border border-hairline bg-paper/55 space-y-1.5">
-        <label class="font-mono text-[9.5px] uppercase text-muted">Clé API Gemini personnelle (optionnelle · mode hors Canvas)</label>
+        <label for="prof-apikey" class="font-mono text-[9.5px] uppercase text-muted">Clé API Gemini personnelle (facultative)</label>
         <input id="prof-apikey" type="password" placeholder="AIza... (stockée uniquement dans ce navigateur)" class="w-full px-3 py-1.5 rounded border border-hairline bg-surface font-mono text-[11px] outline-none" />
-        <p class="text-[10px] text-muted">Jamais exportée dans le JSON ni envoyée au cloud.</p>
+        <p class="text-[10px] text-muted">Stockée sur cet appareil, exclue de la sauvegarde JSON et de la synchronisation du binôme.</p>
       </div>
       <details class="p-3 rounded-lg border border-hairline bg-paper/45 space-y-2">
         <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Sync binôme hors Canvas (Firebase perso · optionnel)</summary>
         <p class="text-[10px] text-muted pt-1">Collez ici l’objet JSON <code class="font-mono">firebaseConfig</code> de votre projet Firebase gratuit pour synchroniser vos classements en temps réel sur GitHub Pages. Stocké uniquement localement.</p>
-        <textarea id="prof-fbcfg" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-2.5 py-1.5 rounded border border-hairline bg-surface font-mono text-[10px] outline-none"></textarea>
+        <textarea aria-label="Configuration Firebase JSON" id="prof-fbcfg" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-2.5 py-1.5 rounded border border-hairline bg-surface font-mono text-[10px] outline-none"></textarea>
       </details>
       <details class="p-3 rounded-lg border border-oxford/30 bg-oxford-pale/25 space-y-2">
         <summary class="cursor-pointer font-mono text-[10px] uppercase text-oxford font-semibold select-none">Kit PWA &amp; Déploiement GitHub Pages</summary>
@@ -1296,29 +1340,14 @@
         </div>
         <p class="text-[10px] text-muted">Compilez le projet avec <code class="font-mono">npm run build</code>, puis publiez le contenu complet de <code class="font-mono">dist/</code> (HTML, JS, CSS et ressources PWA).</p>
       </details>
-      <div class="flex flex-wrap gap-2 pt-1">
-        <button type="button" id="btn-save-profile" class="px-4 py-2 rounded bg-oxford hover:bg-oxford-hover text-white font-medium">Enregistrer</button>
-        <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded border border-hairline hover:border-oxford">Exporter JSON</button>
-        <label class="px-3.5 py-2 rounded border border-hairline hover:border-oxford cursor-pointer">Importer JSON<input id="inp-import-json" type="file" accept="application/json" class="hidden" /></label>
-      </div>
-      <p id="profile-storage-warning" class="text-xs text-muted" role="status"></p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="btn-export-recovery" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter la copie précédente</button>
-        <button type="button" id="btn-export-unreadable" class="hidden px-3 py-2 border border-hairline text-oxford">Exporter l’original illisible</button>
-      </div>
-      <div class="pt-3 border-t border-hairline space-y-2">
-        <button type="button" id="btn-reset-ask" class="px-3 py-1.5 rounded border border-burgundy/40 text-burgundy hover:bg-burgundy-pale/40">Réinitialiser ma progression (repartir à 0 XP)</button>
-        <div id="reset-confirm-box" class="hidden p-3 rounded border border-burgundy/40 bg-burgundy-pale/35 flex flex-wrap items-center justify-between gap-2">
-          <span>Remise à zéro complète (0 XP, A2, stats et sceaux) ?</span>
-          <div class="flex gap-2">
-            <button type="button" id="btn-reset-cancel" class="px-2.5 py-1 rounded border border-hairline bg-surface">Annuler</button>
-            <button type="button" id="btn-reset-confirm" class="px-2.5 py-1 rounded bg-burgundy text-white font-medium">Oui, repartir à 0 XP</button>
-          </div>
-        </div>
+
+</section>
+
       </div>
     </div>
+    <footer class="settings-footer"><p id="settings-save-note" role="status">Enregistrer applique les réglages de toutes les catégories.</p><button type="button" id="btn-save-profile" class="lex-bright">Enregistrer</button></footer>
   </div>
-
+</dialog>
 
     <!-- MODALE DÉFI CHRONO -->
   <div id="modal-chrono" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">

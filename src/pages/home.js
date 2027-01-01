@@ -1,3 +1,7 @@
+import {findEnglishLesson} from '../data/english.js';
+import {getFlashcards} from '../state/content.js';
+import {todayKey} from '../utils/format.js';
+import {selectSettingsTab} from '../components/profile.js';
 import {coachWatchCandidates} from './watch.js';
 import {articleSource} from '../services/watch.js';
 import { motionOnboarding } from "../components/motion.js";
@@ -53,6 +57,8 @@ function begin() {
 }
 export function bindHome() {
   document.addEventListener('lex:watch-ready',()=>{if(appState.currentView==='dashboard')renderHome();});
+  on('dash-english-resume','click',()=>{appState.englishOpenId=findEnglishLesson(appState.profile.english?.lastLesson)?.id||null;switchView('english');});
+  on('dash-downloads','click',()=>{$('btn-open-profile')?.click();selectSettingsTab('audio',{focus:true});});
   on('welcome-config-direct','click',()=>{directConfiguration=true;renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
   on('welcome-back-to-guide','click',()=>{directConfiguration=false;renderHome();$('welcome-guide-start')?.focus();});
   on('welcome-next','click',()=>{if(!selected('welcome-level'))return;step=2;renderStep();motionOnboarding(step);$('welcome-step-two').querySelector('input:checked')?.focus();});
@@ -86,11 +92,16 @@ export function renderHome() {
     const counts=reviewCounts(p.adaptive,p);
     setText('dash-reco',counts.due?counts.due+' révision(s) à échéance. Le programme sélectionne celles qui tiennent dans votre séance.':p.adaptive.attempts.length?'Votre parcours s’appuie sur vos réponses observées.':started?'Prêt à construire votre prochain programme.':'Choisissez une durée et commencez à votre rythme.');
   }
+  const lastLesson=findEnglishLesson(p.english?.lastLesson);
+  setText('dash-english-label',lastLesson?'Reprendre mon cours':'Étudier l’anglais');
+  setText('dash-english-detail',lastLesson?lastLesson.level+' · '+lastLesson.title:'Manuel · A2 à C1');
+  const due=getFlashcards().filter(card=>{const state=p.fcSM2?.[card.id];return !!state?.due&&state.due<=todayKey();}).length;
+  setText('dash-review-detail',due?due+' fiche'+(due>1?'s':'')+' à réviser':'Fiches et mémorisation');
   const todayDone=completedToday(p.adaptive,dayKey());
-  show('dash-plan-preview',!welcome&&started);
+  show('dash-plan-preview',!welcome);
   renderStep();
   if(appState.currentView==='dashboard'){
-    if(!welcome&&started){
+    if(!welcome){
       const plan=active||previewSession(p.adaptive,p,dayKey(),'daily',{watchDesks:[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))]});
       setHTML('dash-plan-preview',dailyPlanHTML(plan,{compact:true}));
       if(!active&&todayDone){setText('dash-hero-title','Votre séance du jour est terminée.');setText('dash-guided-label','Préparer une séance supplémentaire');setText('dash-kicker','Objectif quotidien atteint');}

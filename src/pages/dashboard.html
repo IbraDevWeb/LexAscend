@@ -56,13 +56,13 @@
         </div>
         <p id="welcome-message" class="lex-welcome-note" role="status" aria-live="polite"></p>
       </div>
+      <div id="dash-plan-preview" hidden></div>
       <div id="dash-session-actions" class="lex-session-actions">
         <button type="button" id="btn-start-guided" class="lex-bright" data-pixel="right"><span id="dash-guided-label">Accéder au parcours</span> <span id="dash-guided-duration"></span><span aria-hidden="true">→</span></button>
         <button type="button" id="welcome-reopen" class="lex-hero-link" hidden>Configurer mon parcours</button>
       </div>
-      <div id="dash-plan-preview" hidden></div>
       <p id="dash-reco" class="lex-reco" aria-live="polite"></p>
-      <button type="button" id="guide-home-reopen" data-open-guide hidden class="guide-reopen"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Découvrir les espaces de LexAscend</button>
+
     </div>
     <figure class="lex-hero-art" aria-hidden="true">
       <img class="lex-editorial-image" src="/media/lexascend-architecture.webp" alt="" width="1200" height="900" fetchpriority="high">
@@ -72,17 +72,15 @@
 
   <div class="lex-home-main">
     <section class="lex-learning" aria-labelledby="dash-study-title">
-      <div class="lex-section-heading"><h2 id="dash-study-title" data-pixel="book" class="lex-section-title">Bibliothèque d’activités</h2><span class="px-vignette px-section-vignette" data-pixel-scene="study" aria-hidden="true"></span></div>
+      <div class="lex-section-heading"><h2 id="dash-study-title" class="lex-section-title">À votre rythme</h2><span class="px-vignette px-section-vignette" data-pixel-scene="study" aria-hidden="true"></span></div>
       <div class="dashboard-shortcuts">
-          <button type="button" data-view="moocs" class="shortcut-card"><span class="px-icon" data-pixel="book" aria-hidden="true"></span><span><strong>Se former</strong><small>MOOCs · Droit comparé</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="library" class="shortcut-card"><span class="px-icon" data-pixel="folder" aria-hidden="true"></span><span><strong>Lire les sources</strong><small>Bibliothèque documentaire</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="exercises" class="shortcut-card"><span class="px-icon" data-pixel="pencil" aria-hidden="true"></span><span><strong>S’entraîner</strong><small>Exercices et rédaction</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="flashcards" class="shortcut-card"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span><strong>Réviser</strong><small>Vocabulaire et fiches SM-2</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-          <button type="button" data-view="conversation" class="shortcut-card"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span><span><strong>Pratiquer à l’oral</strong><small>Conversation et prononciation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
-        </div>
+        <button type="button" id="dash-english-resume" class="shortcut-card"><span class="px-icon" data-pixel="english" aria-hidden="true"></span><span><strong id="dash-english-label">Étudier l’anglais</strong><small id="dash-english-detail">Manuel · A2 à C1</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <button type="button" id="dash-review-shortcut" data-view="flashcards" class="shortcut-card"><span class="px-icon" data-pixel="cards" aria-hidden="true"></span><span><strong>Réviser le vocabulaire</strong><small id="dash-review-detail">Fiches et mémorisation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+        <button type="button" data-view="conversation" class="shortcut-card"><span class="px-icon" data-pixel="mic" aria-hidden="true"></span><span><strong>Pratiquer à l’oral</strong><small>Écoute, prononciation et conversation</small></span><span class="shortcut-arrow" aria-hidden="true">→</span></button>
+      </div>
     </section>
     <section class="lex-learning-summary" aria-labelledby="dash-learning-title">
-      <div class="lex-section-heading"><h2 id="dash-learning-title" data-pixel="progress" class="lex-section-title">Mon apprentissage</h2><span class="px-vignette px-section-vignette" data-pixel-scene="route" aria-hidden="true"></span></div>
+      <div class="lex-section-heading"><h2 id="dash-learning-title" class="lex-section-title">Mon apprentissage</h2><span class="px-vignette px-section-vignette" data-pixel-scene="route" aria-hidden="true"></span></div>
       <div id="dash-learning-evidence"></div>
       <button type="button" data-view="pedagogy" class="lex-outline lex-full">Voir mon bilan pédagogique <span aria-hidden="true">→</span></button>
       <p id="dash-placement-note" class="guide-placement-note" hidden></p>
@@ -97,8 +95,8 @@
           </div>
           <div id="dash-watch-list" class="dash-brief-grid"></div>
         </div>
-  <div class="lex-career-link">
-    <div><strong>Votre espace carrière</strong><p>XP, sceaux, défis, récompenses et binôme.</p></div>
-    <button type="button" data-view="rewards" class="lex-outline">Ouvrir la carrière →</button>
+  <div class="lex-home-footer">
+      <button type="button" id="guide-home-reopen" data-open-guide hidden class="guide-reopen"><span class="px-icon" data-pixel="book" aria-hidden="true"></span>Découvrir les espaces de LexAscend</button>
+    <button type="button" id="dash-downloads" class="lex-outline"><span class="px-icon" data-pixel="download" aria-hidden="true"></span>Étudier hors connexion →</button>
   </div>
 </section>

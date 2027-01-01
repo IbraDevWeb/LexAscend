@@ -17,7 +17,7 @@ import { closeChrono, openChrono } from "../components/chrono.js";
 import { openDiagnostic, closeDiagnostic } from "../components/diagnostic.js";
 import { renderPlateInner } from "../components/media-plates.js";
 import { buildPodcastQueue, playPodcastItem, pausePodcast, stopPodcast } from "../components/podcast.js";
-import { populateFirms } from "../components/profile.js";
+import { populateFirms,bindSettings,showSettings,closeSettings,selectSettingsTab } from "../components/profile.js";
 import { runGlobalSearch } from "../components/search.js";
 import { POD_SPEEDS } from "../config/preferences.js";
 import { APIKEY_STORAGE, FIREBASE_CFG_STORAGE } from "../config/settings.js";
@@ -56,6 +56,7 @@ import { printSection } from "../utils/print.js";
 import { buildC1ChecklistHtml, diffLCS, tokNorm } from "../utils/text-analysis.js";
 
 export function bindEvents() {
+  bindSettings();
   bindOfflineStudio();
   bindOfflineApp();
   ['click','keydown','touchstart','pointerdown'].forEach(ev => window.addEventListener(ev, () => { appState.lastActivityTs = Date.now(); }, { passive:true }));
@@ -372,9 +373,20 @@ export function bindEvents() {
   on('btn-open-chrono', 'click', openChrono); on('btn-close-chrono', 'click', closeChrono);
   on('btn-duel-new', 'click', () => startDuel(`CH-${Math.floor(1000 + Math.random() * 9000)}`));
   on('btn-duel-join', 'click', () => { const c = ($('duel-code-in')?.value||'').trim().toUpperCase(); if (!/^CH-\d{4}$/.test(c)) return toast('Format attendu : CH-XXXX', 'err'); startDuel(c); });
-  // Profile Modal
+  // Settings — verify large local libraries only when opening their tab.
+  let audioChecked=false;
+  on('modal-profile','lex:settings-tab',e=>{
+    if(e.detail!=='audio'||audioChecked)return;audioChecked=true;
+    refreshOfflineApp();
+    refreshOfflineStudio();
+    setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés dans la bibliothèque.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.complete?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
+  });
   on('btn-open-profile', 'click', () => {
+    if($('modal-profile').open)return;
+    audioChecked=false;
     populateFirms();
+    const settings=appState.profile.adaptive.settings;
+    for(const [id,key] of [['prof-level','level'],['prof-target','goal'],['prof-minutes','minutes'],['prof-focus','focus']])setVal(id,settings[key]);
     setVal('prof-name', appState.profile.name); setVal('prof-initials', appState.profile.initials); setVal('prof-cohort', appState.profile.cohort);
     setVal('prof-goal', appState.profile.dailyGoal); setVal('prof-accent', appState.profile.accent || 'UK'); $('prof-sound').checked = !!appState.profile.soundOn;
     setVal('prof-apikey', getApiKey());
@@ -382,41 +394,43 @@ export function bindEvents() {
     for(const region of ['GB','US']){const id='prof-kokoro-'+region.toLowerCase();setHTML(id,KOKORO_VOICES.filter(v=>v.region===region).map(v=>`<option value="${v.id}">${v.name} · ${v.gender}${STUDIO_VOICES.includes(v.id)?' · Studio fixe':''}</option>`).join(''));setVal(id,audioPrefs[region]);}
     setText('prof-kokoro-status',kokoroStatus().message);
     renderStorageRecovery();
-    refreshOfflineApp();
-    refreshOfflineStudio();
-    setText('prof-studio-coverage',isOffline()?'Catalogue en ligne indisponible · vérifiez les packs enregistrés ci-dessous.':'Vérification du studio fixe…');if(!isOffline())studioCoverage().then(c=>setText('prof-studio-coverage',c?(c.complete?'Studio fixe complet · UK et US':`Studio fixe : UK ${c.GB}/${c.total} · US ${c.US}/${c.total} segments disponibles`):'Studio fixe : état non disponible.'));
     setVal('prof-fbcfg', getCustomFirebaseCfg());
     const sel = $('prof-firm'), inList = Array.from(sel.options).some(o => o.value === appState.profile.firm);
     if (inList) { sel.value = appState.profile.firm; $('prof-firm-custom-wrap')?.classList.add('hidden'); }
     else { sel.value = '__CUSTOM__'; setVal('prof-firm-custom', appState.profile.firm); $('prof-firm-custom-wrap')?.classList.remove('hidden'); }
-    $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile')?.classList.remove('hidden');
+    $('reset-confirm-box')?.classList.add('hidden'); $('modal-profile').querySelector('.settings-reset').open=false; showSettings();
   });
   window.addEventListener('lex-kokoro-status',e=>{setText('prof-kokoro-status',e.detail.message+(e.detail.percent===null?'':` ${e.detail.percent} %`));});
   on('btn-kokoro-prepare','click',async()=>{const b=$('btn-kokoro-prepare');b.disabled=true;try{await prepareKokoro([$('prof-kokoro-gb').value,$('prof-kokoro-us').value]);setText('prof-kokoro-status','Kokoro et les deux voix sélectionnées sont prêts. Testez leur prononciation.');}catch(e){setText('prof-kokoro-status',e.message);}finally{b.disabled=false;}});
   for(const region of ['gb','us'])on('btn-kokoro-preview-'+region,'click',()=>speakText(VOICE_PREVIEW, 'kokoro-'+$('prof-kokoro-'+region).value));
   on('prof-firm', 'change', e => $('prof-firm-custom-wrap')?.classList.toggle('hidden', e.target.value !== '__CUSTOM__'));
-  on('btn-close-profile', 'click', () => $('modal-profile')?.classList.add('hidden'));
+  on('btn-close-profile', 'click', closeSettings);
+  on('prof-level','change',()=>{if($('prof-target').selectedIndex<$('prof-level').selectedIndex)$('prof-target').value=$('prof-level').value;});
   on('btn-save-profile', 'click', () => {
+    const fbRaw = ($('prof-fbcfg')?.value||'').trim();
+    let config=null;
+    try { if(fbRaw){config=JSON.parse(fbRaw);if(!config?.apiKey||!config?.projectId)throw Error('apiKey et projectId requis.');} }
+    catch(err){selectSettingsTab('advanced');$('prof-fbcfg').closest('details').open=true;$('prof-fbcfg').focus();setText('settings-save-note','Config Firebase invalide : '+err.message);return;}
+    const levels=['A2','B1','B2','C1'],level=$('prof-level').value,goal=$('prof-target').value;
+    appState.profile.adaptive.settings={...appState.profile.adaptive.settings,level,goal:levels[Math.max(levels.indexOf(level),levels.indexOf(goal))],minutes:Number($('prof-minutes').value),focus:$('prof-focus').value};
     appState.profile.name = ($('prof-name')?.value||'Élève-Avocat').trim();
     appState.profile.initials = ($('prof-initials')?.value||'EA').trim().toUpperCase().slice(0,3);
     const fSel = $('prof-firm')?.value; appState.profile.firm = fSel === '__CUSTOM__' ? (($('prof-firm-custom')?.value||'Cabinet').trim()) : fSel;
     appState.profile.cohort = ($('prof-cohort')?.value||'EFB-2026').trim().toUpperCase();
-    appState.profile.dailyGoal = Math.max(30, Number($('prof-goal')?.value) || 100);
+    appState.profile.dailyGoal = Math.min(500,Math.max(30, Number($('prof-goal')?.value) || 100));
     appState.profile.accent = $('prof-accent')?.value || 'UK'; appState.profile.soundOn = !!$('prof-sound')?.checked;
     try { const ak = ($('prof-apikey')?.value||'').trim(); if (ak) localStorage.setItem(APIKEY_STORAGE, ak); else localStorage.removeItem(APIKEY_STORAGE); } catch {}
     try {
-      const fbRaw = ($('prof-fbcfg')?.value||'').trim();
       const prevFb = getCustomFirebaseCfg();
       if (fbRaw) {
-        const parsed = JSON.parse(fbRaw);
-        if (!parsed?.apiKey || !parsed?.projectId) throw new Error('JSON Firebase incomplet (apiKey et projectId requis).');
-        localStorage.setItem(FIREBASE_CFG_STORAGE, JSON.stringify(parsed));
+        localStorage.setItem(FIREBASE_CFG_STORAGE, JSON.stringify(config));
         if (!appState.cloudReady) initCloud();
         else if (fbRaw !== prevFb) toast('Config Firebase modifiée — rechargez la page.', 'info');
       } else localStorage.removeItem(FIREBASE_CFG_STORAGE);
-    } catch (err) { return toast(`Config Firebase invalide : ${err.message}`, 'err'); }
+    } catch (err) { setText('settings-save-note','Impossible de sauvegarder la configuration Firebase.');return; }
     saveAudioPreferences({engine:$('prof-audio-engine')?.value,GB:$('prof-kokoro-gb')?.value,US:$('prof-kokoro-us')?.value});
-    saveState(); if(['coach','pedagogy','library','conversation'].includes(appState.currentView))switchView(appState.currentView,{history:false}); $('modal-profile')?.classList.add('hidden'); toast('Profil enregistré.', 'ok');
+    if(!saveState()){setText('settings-save-note','Sauvegarde locale indisponible. Exportez votre progression depuis Données.');return;}
+    closeSettings();if(['coach','pedagogy','library','conversation'].includes(appState.currentView))switchView(appState.currentView,{history:false});toast('Paramètres enregistrés.', 'ok');
   });
   on('btn-pwa-install', 'click', async () => {
     if (!appState.pwaDeferredPrompt) return;
@@ -442,7 +456,7 @@ export function bindEvents() {
     appState.fcOrder=[];appState.fcIdx=0;appState.fcDeck='ALL';appState.dictActiveId=getDictations()[0]?.id;
     applyTheme(appState.profile.theme);
     switchView(appState.currentView,{history:false});
-    $('modal-profile')?.classList.add('hidden');
+    closeSettings();
   }
   on('inp-import-json','change',async e=>{
     const f=e.target.files?.[0];if(!f)return;
@@ -452,7 +466,7 @@ export function bindEvents() {
       const {data}=decodeState(await f.text(),{strict:true});
       leaveCurrentView();stopAllAudio();cleaned=true;
       commitReplacement(data);refreshReplacement();toast('Sauvegarde importée. Copie précédente conservée.','gold');
-    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});toast('Import impossible : '+error.message,'err');renderStorageRecovery();}
+    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});setText('settings-save-note','Import impossible : '+error.message);toast('Import impossible : '+error.message,'err');renderStorageRecovery();}
     finally{e.target.value='';}
   });
   on('btn-reset-ask','click',()=>$('reset-confirm-box')?.classList.remove('hidden'));
@@ -464,13 +478,14 @@ export function bindEvents() {
       const profile=createFreshProfile(appState.userId,{name:p.name,initials:p.initials,firm:p.firm,cohort:p.cohort,dailyGoal:p.dailyGoal,accent:p.accent});
       leaveCurrentView();stopAllAudio();cleaned=true;commitReplacement({...stateEnvelope(appState),profile});
       $('reset-confirm-box')?.classList.add('hidden');refreshReplacement();toast('Progression remise à 0 XP. Copie précédente conservée.','info');
-    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});toast('Réinitialisation impossible : '+error.message,'err');renderStorageRecovery();}
+    }catch(error){if(cleaned)switchView(appState.currentView,{history:false});setText('settings-save-note','Réinitialisation impossible : '+error.message);toast('Réinitialisation impossible : '+error.message,'err');renderStorageRecovery();}
   });
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
+    if($('modal-profile')?.open||$('lex-guide')?.open)return;
     const inInput = /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('modal-search')?.classList.remove('hidden'); $('sr-input')?.focus(); runGlobalSearch(); return; }
-    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } if(closeMobileMenu())return; closeChrono(); ['modal-profile','modal-search','lex-lightbox'].forEach(id=>$(id)?.classList.add('hidden')); return; }
+    if (e.key === 'Escape') { if(!$('modal-diag')?.classList.contains('hidden')) { closeDiagnostic(); return; } if(closeMobileMenu())return; closeChrono(); ['modal-search','lex-lightbox'].forEach(id=>$(id)?.classList.add('hidden')); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playDictation(appState.dictSpeed); return; }
     if (appState.currentView === 'dictation' && e.altKey && e.key.toLowerCase() === 'p') { e.preventDefault(); $('btn-dict-pause')?.click(); return; }
     if (inInput) return;

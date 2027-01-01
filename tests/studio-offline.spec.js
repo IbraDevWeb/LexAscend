@@ -31,7 +31,7 @@ test('download, interrupt, resume verified banks; offline read without model; de
  });
  await page.addInitScript(()=>{window.kokoroWorkers=0;window.Worker=class{constructor(){window.kokoroWorkers++;throw Error('No Kokoro worker expected.');}};});
  await page.goto('/?view=dashboard');
- await page.locator('#btn-open-profile').click();
+ await page.locator('#btn-open-profile').click();await page.locator('#settings-tab-audio').click();
  const row=page.locator('[data-offline-voice="'+voice+'"]');
  await expect(row.locator('[data-offline-download]')).toBeEnabled();
  await row.locator('[data-offline-download]').click();
@@ -64,7 +64,7 @@ test('production PWA: actual published pack survives an offline reload on mobile
  await page.evaluate(()=>navigator.serviceWorker.ready);
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  // Desktop profile shortcut is hidden on mobile; use the actual tab menu.
- await page.locator('#btn-mob-more').click();await page.locator('#btn-mob-profile').click();
+ await page.locator('#btn-mob-more').click();await page.locator('#btn-mob-profile').click();await page.locator('#settings-tab-audio').click();
  const row=page.locator('[data-offline-voice="'+voice+'"]');
  await expect(row.locator('[data-offline-download]')).toBeEnabled({timeout:15000});
  await row.locator('[data-offline-download]').click();
@@ -72,7 +72,7 @@ test('production PWA: actual published pack survives an offline reload on mobile
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await context.setOffline(true);
  await page.reload();
- await page.locator('#btn-mob-more').click();await page.locator('#btn-mob-profile').click();
+ await page.locator('#btn-mob-more').click();await page.locator('#btn-mob-profile').click();await page.locator('#settings-tab-audio').click();
  await expect(row.locator('[data-pack-status]')).toContainText(/Prêt hors ligne|Pack partiel prêt/,{timeout:15000});
  const n=await page.evaluate(async()=>{
   const keys=(await caches.keys()).filter(k=>k.startsWith('lexascend-offline-studio-v1:')&&k.endsWith(':af_heart'));

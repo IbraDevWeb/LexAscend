@@ -27,6 +27,7 @@ test('Invalid and failed writes leave progress unchanged; valid import retains a
  await page.locator('#btn-open-profile').click();await page.locator('#prof-name').fill('Profil à conserver');await page.locator('#btn-save-profile').click();
  const prior=await read(page);
  await page.locator('#btn-open-profile').click();
+ await page.locator('#settings-tab-data').click();
  await sendFile(page,{profile:{name:'Invalide',xp:'x'},customFlashcards:'oops'});
  await expect(page.locator('#toast-wrap')).toContainText('Import impossible');
  await expect(page.locator('#modal-profile')).toBeVisible();expect(await read(page)).toBe(prior);
@@ -44,6 +45,7 @@ test('Invalid and failed writes leave progress unchanged; valid import retains a
  const old=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),PREVIOUS);
  expect(old.profile.name).toBe('Profil à conserver');
  await page.locator('#btn-open-profile').click();
+ await page.locator('#settings-tab-data').click();
  const dl=page.waitForEvent('download');await page.locator('#btn-export-recovery').click();
  const restored=JSON.parse(await readFile(await (await dl).path(),'utf8'));expect(restored.profile.name).toBe('Profil à conserver');
  await page.reload();await expect(page.locator('#side-name')).toHaveText('Import valide');
@@ -54,7 +56,7 @@ test('Partially malformed local data preserves original and compatible progress'
  await page.goto('/');
  await expect(page.locator('#side-name')).toHaveText('Profil récupéré');
  await expect(page.locator('#kpi-xp')).toHaveText('123');
- await page.locator('#btn-open-profile').click();await expect(page.locator('#profile-storage-warning')).toContainText('partiellement réparée');
+ await page.locator('#btn-open-profile').click();await page.locator('#settings-tab-data').click();await expect(page.locator('#profile-storage-warning')).toContainText('partiellement réparée');
  const recovered=await page.evaluate(key=>localStorage.getItem(key),UNREADABLE);expect(recovered).toBe(original);
  const dl=page.waitForEvent('download');await page.locator('#btn-export-unreadable').click();expect(await readFile(await(await dl).path(),'utf8')).toBe(original);
  await page.locator('#btn-close-profile').click();
