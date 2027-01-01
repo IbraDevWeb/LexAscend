@@ -1,4 +1,6 @@
-# LexAscend — Édition · v0.27.1
+# LexAscend — Édition · v0.28.0
+
+**v0.28 — Excellence du parcours.** Plan détaillé avant le lancement, objectif du jour, priorité aux révisions réellement dues, reprise, calendrier hebdomadaire et bilan de séance. [Fonctionnement](EXCELLENCE_PARCOURS.md).
 
 **v0.27.1 — Manuel illustré.** Une illustration originale pour chacun des 72 chapitres, vignettes dans le sommaire, images WebP locales et disponibles hors ligne ; les 12 couvertures historiques demeurent.
 

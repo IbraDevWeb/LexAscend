@@ -73,7 +73,7 @@ function cleanSession(s) {
     return {key:x.key,reason:['error','due','new','weak','review','diagnostic','practice'].includes(x.reason)?x.reason:'practice',status,...(status==='done'?{result:cleanResult(x.result)}:{})};
   });
   if(steps.some(x=>!x))return null;
-  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?'remediation':'daily',...(s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?{topic:s.topic}:{}),settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned};
+  return {id:s.id.slice(0,100),day:s.day,mode:s.mode==='diagnostic'?'diagnostic':s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?'remediation':'daily',...(s.mode==='remediation'&&Object.hasOwn(TOPICS,s.topic)?{topic:s.topic}:{}),settings:settingsOf(s.settings),steps,abandoned:!!s.abandoned,...(dateValid(s.closedDay)&&s.closedDay>=s.day&&(s.abandoned||steps.every(x=>x.status!=='pending'))?{closedDay:s.closedDay}:{})};
 }
 export function normalizeAdaptive(raw) {
   const next=freshAdaptive(); if(!raw||typeof raw!=='object')return next;
@@ -143,53 +143,66 @@ export function reviewCounts(state,profile={},day=dayKey()) {
   TASKS.forEach(t=>{const s=statusFor(state,t,profile,day);if(s.dueNow&&!s.today)due++;if(s.weak)errors++;});
   return {due,errors};
 }
-export function planSession(state,profile={},day=dayKey(),mode='daily',options={}) {
-  if(state.session&&!isFinished(state.session))return state.session;
+export function reviewSchedule(state,profile={},day=dayKey(),options={}) {
+  return TASKS.filter(t=>t.domain!=='simulation'&&(t.kind!=='watch'||!options.watchDesks||options.watchDesks.includes(t.desk))).map(t=>{
+    const s=statusFor(state,t,profile,day);
+    return {key:t.key,due:s.due,weak:s.weak,today:s.today,eligible:!s.today&&(s.dueNow||s.weak&&!s.last)};
+  }).filter(x=>x.due||x.eligible).sort((a,b)=>Number(b.eligible)-Number(a.eligible)||Number(b.weak)-Number(a.weak)||(a.due||day).localeCompare(b.due||day)||a.key.localeCompare(b.key));
+}
+export function previewSession(state,profile={},day=dayKey(),mode='daily',options={}) {
+  if(state.session&&!isFinished(state.session))return structuredClone(state.session);
   if(!dateValid(day))throw new Error('Invalid day');
-  const settings=settingsOf(state.settings);state.settings=settings;
+  const settings=settingsOf(state.settings);
   const diagnostic=mode==='diagnostic';
   let remaining=diagnostic?12:settings.minutes;
   const skills=Object.keys(SKILLS).filter(k=>diagnostic?['grammar','vocabulary','reading','listening'].includes(k):settings.focus==='balanced'||settings.focus===k);
   // Rotate ties by recent evidence and calendar, not by random generation.
   const dayIndex=Math.floor(Date.parse(day+'T12:00:00Z')/86400000);
   const assessment=assessHistory(profile?.assessmentHistory).latest.filter(Boolean);
+  const statuses=new Map(TASKS.map(t=>[t.key,statusFor(state,t,profile,day)]));
   const order=skills.slice().sort((a,b)=>{
-    const priority=k=>{const q=skillSummary(state,k); const pending=TASKS.filter(t=>t.skill===k&&statusFor(state,t,profile,day).dueNow&&!statusFor(state,t,profile,day).today).length;const c1=assessment.some(r=>['below','review'].includes(skillStatus(r,k)))?25:0; return (pending?100:0) + (q.score===null?45:100-q.score) + c1 - Math.min(q.count,30);};
+    const priority=k=>{const q=skillSummary(state,k); const pending=TASKS.filter(t=>t.skill===k&&statuses.get(t.key).dueNow&&!statuses.get(t.key).today).length;const c1=assessment.some(r=>['below','review'].includes(skillStatus(r,k)))?25:0; return (pending?100:0) + (q.score===null?45:100-q.score) + c1 - Math.min(q.count,30);};
     return priority(b)-priority(a)||((skills.indexOf(a)+dayIndex)%skills.length)-((skills.indexOf(b)+dayIndex)%skills.length);
   });
   const steps=[],used=new Set();
-  const statuses=new Map(TASKS.map(t=>[t.key,statusFor(state,t,profile,day)]));
   const balanced=!diagnostic&&settings.focus==='balanced';
-  const phase=programPlan(state,day);
-  const targetFor=skill=>LEVELS[Math.min(LEVELS.indexOf(recommendedLevel(state,skill,settings.level)),LEVELS.indexOf(phase.phases[phase.stage].level))];
+  const phase=programPlan({...state,settings},day);
+  const targets=Object.fromEntries(skills.map(k=>[k,recommendedLevel(state,k,settings.level)]));
+  const targetFor=skill=>balanced?LEVELS[Math.min(LEVELS.indexOf(targets[skill]||settings.level),LEVELS.indexOf(phase.phases[phase.stage].level))]:targets[skill]||settings.level;
   const nextLessons=new Set(recommendLessons(state,profile,day,targetFor('grammar')).map(l=>l.id));
   function saw(t){return !!statuses.get(t.key).last;}
-  function pick(skill,domain=null) {
-    const target=balanced?targetFor(skill):recommendedLevel(state,skill,settings.level);
-    const candidates=TASKS.filter(t=>t.domain!=="simulation"&&(!t.key.startsWith('transfer:')||itemStatus(state,t.key).last)&&t.skill===skill&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=remaining&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
-      const s=statuses.get(t.key), distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
+  let anchorLesson=null;
+  function pick(skill,domain=null,dueOnly=false,maxCost=remaining) {
+    const candidates=TASKS.filter(t=>t.domain!=="simulation"&&(!t.key.startsWith('transfer:')||saw(t))&&(skill?t.skill===skill:skills.includes(t.skill))&&(!domain||domainFor(t)===domain)&&(!options.watchDesks||t.kind!=='watch'||options.watchDesks.includes(t.desk))&&(!['academy','watch'].includes(t.kind)||balanced)&&(!diagnostic||!t.domain)&&(!t.domain||balanced||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&saw(t))&&(!balanced||domain||dueOnly||!['academy','watch'].includes(t.kind))&&!used.has(t.key)&&t.minutes<=Math.min(remaining,maxCost)&&(!diagnostic||['choice','reading','dictation'].includes(t.kind))).map(t=>{
+      const s=statuses.get(t.key),target=targetFor(t.skill),distance=t.level?Math.abs(LEVELS.indexOf(t.level)-LEVELS.indexOf(target)):0;
+      if(dueOnly&&!s.dueNow&&!(s.weak&&!s.last))return null;
       // Do not schedule items before the next review date, or repeat the same item on the same day.
       if(s.today||(!s.dueNow&&s.due&&s.due>day)||(['english','english-writing'].includes(t.kind)||t.domain==='oral')&&!s.last&&t.level!==target)return null;
       const reason=diagnostic?'diagnostic':s.weak?'error':s.dueNow?'due':!s.last?'new':'review';
-      const score=(s.weak?180:s.dueNow?115:35)-distance*25+(t.level===target?15:0)+(t.kind==='flash'?0:5)+(t.lessonId&&nextLessons.has(t.lessonId)?10:0)+curriculumPriority(profile,t);
+      const score=(s.weak?180:s.dueNow?115:35)-distance*25+(t.level===target?15:0)+(t.kind==='flash'?0:5)+(t.lessonId&&nextLessons.has(t.lessonId)?10:0)+(t.lessonId&&t.lessonId===anchorLesson?35:0)+curriculumPriority(profile,t);
       return {t,reason,score};
     }).filter(Boolean).sort((a,b)=>b.score-a.score||((TASKS.indexOf(a.t)+dayIndex)%TASKS.length)-((TASKS.indexOf(b.t)+dayIndex)%TASKS.length));
     const choice=candidates[0]; if(!choice)return false;
     used.add(choice.t.key); remaining-=choice.t.minutes;
+    if(choice.t.kind==='english'&&!anchorLesson)anchorLesson=choice.t.lessonId;
     steps.push({key:choice.t.key,reason:choice.reason,status:'pending'});
     return true;
   }
   // Reserve actual cross-section activities instead of a wall of QCMs. Rotate
   // cultural / legal / commercial chapters, with due mistakes taking precedence.
   if(balanced){
-    pick('grammar','english');
+    // Give genuinely due observations a reserved place before new work, without
+    // letting an old backlog consume the entire session. Retain the mixed route.
+    const revisionBudget=Math.floor(settings.minutes*.3);
+    if(pick(null,null,true,revisionBudget)&&settings.minutes>=30){const spent=taskFor(steps[0].key).minutes;pick(null,null,true,revisionBudget-spent);}
+    if(!anchorLesson)pick('grammar','english');
     const academyDomains=['mooc','culture','commercial'];
     const due=d=>TASKS.some(t=>domainFor(t)===d&&statuses.get(t.key).dueNow&&!statuses.get(t.key).today&&statuses.get(t.key).weak);
     academyDomains.sort((a,b)=>Number(due(b))-Number(due(a))||((['mooc','culture','commercial'].indexOf(a)+dayIndex)%3)-((['mooc','culture','commercial'].indexOf(b)+dayIndex)%3));
     const short=settings.minutes===10,watchFirst=short&&dayIndex%3===0;
-    if(watchFirst)pick('writing','watch');
+    if(watchFirst&&!steps.some(x=>taskFor(x.key).kind==='watch'))pick('writing','watch');
     if(!watchFirst||!steps.some(x=>domainFor(taskFor(x.key))==='watch'))for(const domain of academyDomains)if(pick('reading',domain))break;
-    if(!short)pick('writing','watch');
+    if(!short&&!steps.some(x=>taskFor(x.key).kind==='watch'))pick('writing','watch');
     if(settings.minutes>=30){for(const domain of academyDomains)if(!steps.some(x=>domainFor(taskFor(x.key))===domain)&&pick('reading',domain))break;pick('writing','english');}
   }
   for(const skill of order)if(!steps.some(x=>taskFor(x.key).skill===skill)){if(!(balanced&&['listening','speaking'].includes(skill)&&pick(skill,'oral')))pick(skill);}
@@ -198,8 +211,17 @@ export function planSession(state,profile={},day=dayKey(),mode='daily',options={
     if(!found)break;
   }
   if(!steps.length)return null;
-  const session={id:day+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),day,mode:diagnostic?'diagnostic':'daily',settings,steps,abandoned:false};
-  if(!diagnostic&&!state.programStart)state.programStart=day;
+  return {day,mode:diagnostic?'diagnostic':'daily',settings,steps,abandoned:false};
+}
+// Preview and launch use the same local selection rules. Reading the preview
+// does not create a session, a programme start date or any evidence.
+export function planSession(state,profile={},day=dayKey(),mode='daily',options={}) {
+  if(state.session&&!isFinished(state.session))return state.session;
+  const plan=previewSession(state,profile,day,mode,options);
+  if(!plan)return null;
+  const session={...plan,id:day+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)};
+  state.settings=plan.settings;
+  if(plan.mode==='daily'&&!state.programStart)state.programStart=day;
   state.session=session;return session;
 }
 // Targeted remediation uses new transfer exercises as well as due observed items.
@@ -219,17 +241,17 @@ export function planRemediation(state,topic,profile={},day=dayKey()) {
   const session={id:day+'-topic-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),day,mode:'remediation',topic,settings:{...settingsOf(state.settings),focus:'balanced',minutes:10},steps,abandoned:false};
   state.session=session;return session;
 }
-function archive(state,s) { if(isFinished(s)&&!state.history.some(h=>h.id===s.id))state.history=[...state.history,structuredClone(s)].slice(-30); }
+function archive(state,s,day=dayKey()) { if(isFinished(s)&&!state.history.some(h=>h.id===s.id)){if(dateValid(day)&&day>=s.day)s.closedDay=day;state.history=[...state.history,structuredClone(s)].slice(-30);} }
 export function finishStep(state,sessionId,key,result,day=dayKey()) {
   const s=state.session, step=currentStep(s);
   if(!s||s.id!==sessionId||step?.key!==key||!dateValid(day)||!validResult(taskFor(key),result))return false;
-  step.status='done';step.result=cleanResult(result);recordAttempt(state,key,result,day);archive(state,s);return true;
+  step.status='done';step.result=cleanResult(result);recordAttempt(state,key,result,day);archive(state,s,day);return true;
 }
-export function skipStep(state,sessionId,key) {
+export function skipStep(state,sessionId,key,day=dayKey()) {
   const s=state.session,step=currentStep(s);if(!s||s.id!==sessionId||step?.key!==key)return false;
-  step.status='skipped';archive(state,s);return true;
+  step.status='skipped';archive(state,s,day);return true;
 }
-export function abandonSession(state) {
+export function abandonSession(state,day=dayKey()) {
   if(!state.session||isFinished(state.session))return false;
-  state.session.abandoned=true;archive(state,state.session);return true;
+  state.session.abandoned=true;archive(state,state.session,day);return true;
 }

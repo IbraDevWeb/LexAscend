@@ -135,7 +135,7 @@ async function refreshImpl(){
  const results=await Promise.allSettled(requests.map(async x=>{
   const got=await getSnapshot(x.url),stamp=Date.parse(got.data.checkedAt),prior=Date.parse(snapshot?.checkedAt||'');
   if(!snapshot||stamp>prior||(stamp===prior&&(x.label==='Dépôt GitHub'||origin!=='Dépôt GitHub'))){
-   snapshot=got.data;origin=got.offline?'Copie hors connexion':x.label;renderWatch();
+   snapshot=got.data;origin=got.offline?'Copie hors connexion':x.label;renderWatch();document.dispatchEvent(new Event('lex:watch-ready'));
   }
  }));
  const failed=requests.filter((_,i)=>results[i].status==='rejected').map(x=>x.label);

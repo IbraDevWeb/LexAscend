@@ -11,10 +11,13 @@ import { WATCH_DESKS } from '../data/watch-learning.js';
 import { articleSource } from '../services/watch.js';
 import { coachWatchCandidates, coachWatchContext, refreshCoachWatch, saveCoachWatchBrief } from './watch.js';
 import { sessionFriezeHTML, bookGlyphHTML, motionValidation, animatePaper, setLoadingMotion } from "../components/motion.js";
+import { dailyPlanHTML, weekHTML, outcomeHTML } from '../components/daily-route.js';
+import { describeStep, describePlan, completedToday } from '../services/daily-route.js';
+import { switchView } from '../app/navigation.js';
 import { renderHome } from "./home.js";
 import { feedbackHTML, bindFeedback } from "../components/pedagogical-feedback.js";
 import { TOPICS } from "../data/pedagogy.js";
-import { SKILLS,LEVELS,DURATIONS,taskFor,planSession,skillSummary,recommendedLevel,reviewCounts,isFinished,isComplete,currentStep,finishStep,skipStep,abandonSession,itemStatus,dayKey } from '../services/adaptive-engine.js';
+import { SKILLS,LEVELS,DURATIONS,taskFor,planSession,previewSession,skillSummary,recommendedLevel,reviewCounts,isFinished,isComplete,currentStep,finishStep,skipStep,abandonSession,itemStatus,dayKey } from '../services/adaptive-engine.js';
 import { appState } from '../state/store.js';
 import { saveState } from '../services/storage.js';
 import { rateSM2, refreshDueCounters } from '../services/spaced-repetition.js';
@@ -26,7 +29,6 @@ import { safeParseJSON } from '../utils/format.js';
 import { diffLCS } from '../utils/text-analysis.js';
 
 const reasons={error:'Erreur à retravailler',due:'Révision arrivée à échéance',new:'Nouvel exercice',weak:'Compétence prioritaire',review:'Consolidation',diagnostic:'Prise de repères',practice:'Entraînement'};
-const kinds={choice:'QCM',flash:'Fiche de vocabulaire',reading:'Lecture',dictation:'Dictée',writing:'Rédaction',speaking:'Oral',english:'Exercice rédigé','english-writing':'Rédaction libre',academy:'Lecture & connaissances',watch:'Synthèse d’actualité','oral-pair':'Discrimination auditive','oral-listen':'Compréhension orale','oral-podcast':'Podcast interactif','oral-shadow':'Shadowing','oral-dialogue':'Dialogue oral'};
 const a=()=>appState.profile.adaptive;
 const btn=(id,label,primary=false,attrs='')=>`<button type="button" id="${id}" class="${primary?'coach-primary':'coach-secondary'}" ${attrs}>${label}</button>`;
 let oralDispose=null;
@@ -56,16 +58,32 @@ function renderStats(){
   }).join(''));
   setHTML('coach-history',state.history.length?state.history.slice(-8).reverse().map(s=>`<div class="coach-history-row"><span><strong>${s.day.split('-').reverse().join('/')}</strong> · ${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Séance ciblée · '+h(TOPICS[s.topic]?.title||'Révision'):'Séance du jour'}</span><span>${s.steps.filter(x=>x.status==='done').length}/${s.steps.length} · ${statusText(s)}</span></div>`).join(''):'<p class="text-sm text-muted">Aucune séance enregistrée pour le moment.</p>');
 }
-async function start(mode){const profile=appState.profile;if(mode==='daily'&&a().settings.focus==='balanced'&&!coachWatchCandidates().length){const button=$('coach-start');button.disabled=true;status('Recherche des publications disponibles…');await refreshCoachWatch();if(profile!==appState.profile||appState.currentView!=='coach')return;button.disabled=false;}review=null;const desks=[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))];const s=planSession(a(),appState.profile,dayKey(),mode,{watchDesks:desks});persist();renderCoach();if(!s)status('Aucun nouvel item disponible pour ces réglages. Changez de compétence ou revenez après la prochaine échéance.');}
+const planOptions=()=>({watchDesks:[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))]});
+let previewContext=null;
+function updatePreview(){
+  if(!$('coach-plan-preview'))return;
+  const day=dayKey(),options=planOptions(),state=a(),p=appState.profile;
+  const plan=previewSession(state,p,day,'daily',options);
+  previewContext={day,options};
+  setHTML('coach-plan-summary',dailyPlanHTML(plan,{part:'summary'}));
+  setHTML('coach-plan-list',dailyPlanHTML(plan,{part:'list'}));
+  setHTML('coach-week',weekHTML(state,p,day,options));
+  $('coach-start').disabled=!plan;
+}
+document.addEventListener('lex:watch-ready',()=>{if(appState.currentView==='coach')updatePreview();});
+function start(mode){
+  if(!previewContext||previewContext.day!==dayKey()){updatePreview();if(mode==='daily'){status('Le programme a été actualisé pour aujourd’hui. Vérifiez-le avant de démarrer.');return;}}
+  review=null;const s=planSession(a(),appState.profile,dayKey(),mode,previewContext?.options||planOptions());persist();renderCoach();if(!s)status('Aucun nouvel item disponible pour ces réglages.');
+}
 function renderSetup(){
-  const state=a(),s=state.session,sett=state.settings;
-  const complete=s&&isFinished(s)?`<div class="coach-completed">${isComplete(s)?bookGlyphHTML(pendingClosure===s.id):''}<p class="font-serif text-xl">${isComplete(s)?'Séance terminée !':s.abandoned?'Séance abandonnée':'Séance partielle'}</p><p class="text-sm">${s.steps.filter(x=>x.status==='done').length} activité(s) effectuée(s) sur ${s.steps.length}. ${isComplete(s)?'Les résultats serviront à préparer la suite.':'Les étapes non effectuées ne sont pas comptabilisées.'}</p></div>`:'';
-  setHTML('coach-workspace',`<div class="coach-panel card-paper space-y-4">${complete}<div><h2 class="font-serif text-2xl">Préparer ma séance</h2><p class="text-xs text-muted mt-1">La durée est une estimation. Un exercice non disponible ne bloque pas la séance.</p></div>
+  const state=a(),s=state.session,sett=state.settings,day=dayKey(),todayDone=completedToday(state,day);
+  const complete=s&&isFinished(s)?`<div class="coach-completed">${isComplete(s)?bookGlyphHTML(pendingClosure===s.id):''}<p class="font-serif text-xl">${isComplete(s)?'Séance terminée !':s.abandoned?'Séance abandonnée':'Séance partielle'}</p><p class="text-sm">${s.steps.filter(x=>x.status==='done').length} activité(s) effectuée(s) sur ${s.steps.length}. ${isComplete(s)?'Les résultats serviront à préparer la suite.':'Les étapes non effectuées ne sont pas comptabilisées.'}</p>${outcomeHTML(s,state,appState.profile,day,planOptions())}</div>`:'';
+  setHTML('coach-workspace',`<div class="coach-panel card-paper space-y-4">${complete}<div><h2 class="font-serif text-2xl">${todayDone?'Séance du jour effectuée':'Préparer ma séance'}</h2><p class="text-xs text-muted mt-1">La durée est une estimation. Un exercice non disponible ne bloque pas la séance.</p></div>
   <div class="coach-settings"><label>Temps disponible<select id="coach-minutes">${DURATIONS.map(v=>`<option value="${v}" ${v===sett.minutes?'selected':''}>${v} minutes</option>`).join('')}</select></label><label>Priorité<select id="coach-focus"><option value="balanced">Toutes les compétences</option>${Object.entries(SKILLS).map(([k,v])=>`<option value="${k}" ${k===sett.focus?'selected':''}>${h(v)}</option>`).join('')}</select></label><label>Palier des exercices<select id="coach-level">${LEVELS.map(v=>`<option ${v===sett.level?'selected':''}>${v}</option>`).join('')}</select></label><label>Objectif du programme<select id="coach-goal">${LEVELS.map(v=>`<option ${v===sett.goal?'selected':''}>${v}</option>`).join('')}</select></label></div>
-  <div class="flex flex-wrap gap-2">${btn('coach-start','Démarrer ma séance →',true)}${btn('coach-diagnostic','Faire un bilan de départ')}</div><p class="text-xs text-muted">Bilan : jusqu’à 4 exercices de repérage en grammaire, vocabulaire, lecture et dictée. Il ne valide ni le niveau C1, ni l’expression écrite ou orale.</p><p class="text-xs text-burgundy" role="status" id="coach-message"></p></div>`);
+  <div id="coach-plan-preview" class="daily-route"><div id="coach-plan-summary" aria-live="polite"></div><div class="flex flex-wrap gap-2 daily-launch">${btn('coach-start',todayDone?'Démarrer une séance supplémentaire →':'Démarrer ma séance →',true)}${btn('coach-diagnostic','Faire un bilan de départ')}</div><div id="coach-plan-list"></div></div><p class="text-xs text-muted">Bilan : jusqu’à 4 exercices de repérage en grammaire, vocabulaire, lecture et dictée. Il ne valide ni le niveau C1, ni l’expression écrite ou orale.</p><p class="text-xs text-burgundy" role="status" id="coach-message"></p><div id="coach-week"></div></div>`);
   pendingClosure=null;
-  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();renderStats();renderCurriculum();renderCoachSummary();});
-  on('coach-start','click',()=>start('daily'));on('coach-diagnostic','click',()=>start('diagnostic'));
+  for(const [id,key] of [['coach-minutes','minutes'],['coach-focus','focus'],['coach-level','level'],['coach-goal','goal']])on(id,'change',e=>{sett[key]=key==='minutes'?Number(e.target.value):e.target.value;if(LEVELS.indexOf(sett.goal)<LEVELS.indexOf(sett.level)){sett.goal=sett.level;$('coach-goal').value=sett.goal;}persist();updatePreview();renderStats();renderCurriculum();renderCoachSummary();});
+  updatePreview();on('coach-start','click',()=>start('daily'));on('coach-diagnostic','click',()=>start('diagnostic'));
 }
 function resultPanel(t,r,extra=''){
   if(t.domain==='oral'){const due=itemStatus(a(),t.key).due;return `<div class="coach-feedback" role="status"><p class="font-medium text-oxford">${h(r.type==='objective'?resultText(r):'Entraînement effectué · non noté')}</p>${extra}${due?`<p class="text-xs text-muted mt-3">Prochaine révision : ${h(due.split('-').reverse().join('/'))}</p>`:''}<button class="curriculum-link" id="coach-open-original" type="button">Ouvrir le laboratoire →</button></div>`;}
@@ -90,14 +108,14 @@ function complete(s,t,r,extra=''){
 function renderSession(s){
   const step=currentStep(s), reviewing=review?.session===s.id, t=taskFor(reviewing?review.key:step?.key);
   const completed=s.steps.filter(x=>x.status==='done').length, handled=s.steps.filter(x=>x.status!=='pending').length;
-  const duration=s.steps.reduce((n,x)=>n+taskFor(x.key).minutes,0);
+  const duration=s.steps.reduce((n,x)=>n+taskFor(x.key).minutes,0), detail=describeStep(s.steps.find(x=>x.key===t.key)),route=describePlan(s);
   setHTML('coach-workspace',`<div class="coach-session-layout"><section class="coach-panel card-paper space-y-4" aria-label="Activité actuelle">
     <div class="flex flex-wrap items-center justify-between gap-2"><p class="section-eyebrow">${s.mode==='diagnostic'?'Bilan de départ':s.mode==='remediation'?'Révision · '+h(TOPICS[s.topic]?.title||'Notion'):'Séance personnalisée'} · ~${duration} min</p><span class="text-xs font-medium text-oxford">${completed}/${s.steps.length} effectuées</span></div>${sessionFriezeHTML(s.steps,t.key,reviewing&&review.fresh?review.key:null)}
-    <div id="coach-activity"><p class="text-xs font-medium text-oxford">${h(t.domain?DOMAIN_LABELS[t.domain]:SKILLS[t.skill])} · ${h(t.label)}</p><h2 class="font-serif text-2xl mt-2">${h(kinds[t.kind])}</h2></div>
+    <div id="coach-activity"><p class="text-xs font-medium text-oxford">${h(t.domain?DOMAIN_LABELS[t.domain]:SKILLS[t.skill])} · ${h(t.label)}</p><h2 class="font-serif text-2xl mt-2">${h(detail.title)}</h2><p class="text-sm text-muted mt-1">${h(detail.reason)} · ${h(detail.goal)}</p></div>
     <div id="coach-task"></div><p id="coach-message" class="text-xs text-muted" role="status" aria-live="polite"></p>
     <div id="coach-actions" class="flex flex-wrap gap-2"></div>
-  </section><aside class="coach-panel card-paper space-y-3"><h2 class="font-serif text-xl">Votre programme</h2><div class="coach-steps">${s.steps.map((x,i)=>{const item=taskFor(x.key);return `<div class="coach-step ${x.key===t.key?'coach-active':''}"><span class="coach-step-num">${x.status==='done'?'✓':x.status==='skipped'?'—':i+1}</span><div><p class="text-sm font-medium">${h(item.domain?DOMAIN_LABELS[item.domain]:SKILLS[item.skill])} · ${h(kinds[item.kind])}</p><p class="text-xs text-muted">${item.minutes} min · ${x.status==='done'?'Effectuée':x.status==='skipped'?'Passée':h(reasons[x.reason])}</p></div></div>`;}).join('')}</div>
-  ${handled<s.steps.length?btn('coach-abandon','Abandonner la séance'):''}<div id="coach-confirm"></div></aside></div>`);
+  </section><aside class="coach-panel card-paper space-y-3"><h2 class="font-serif text-xl">Votre programme</h2><p class="text-xs text-muted">~${route.remaining} min restantes</p><div class="coach-steps">${s.steps.map((x,i)=>{const item=taskFor(x.key),desc=describeStep(x);return `<div class="coach-step ${x.key===t.key?'coach-active':''}"><span class="coach-step-num">${x.status==='done'?'✓':x.status==='skipped'?'—':i+1}</span><div><p class="text-sm font-medium">${h(desc.title)}</p><p class="text-xs text-muted">${item.minutes} min · ${x.status==='done'?'Effectuée':x.status==='skipped'?'Passée':h(reasons[x.reason])}</p></div></div>`;}).join('')}</div>
+  ${handled<s.steps.length?btn('coach-pause','Reprendre plus tard')+btn('coach-abandon','Abandonner la séance'):''}<div id="coach-confirm"></div></aside></div>`);
   if(reviewing){
     setHTML('coach-task',resultPanel(t,review.result,review.extra));
     bindFeedback($('coach-task'));
@@ -110,6 +128,7 @@ function renderSession(s){
     on('coach-skip','click',()=>{setHTML('coach-actions',`<p class="text-xs w-full">Cette activité restera non effectuée.</p><div class="flex gap-2 mt-2">${btn('coach-confirm-skip','Confirmer')}${btn('coach-cancel-skip','Annuler')}</div>`);on('coach-confirm-skip','click',()=>{if(skipStep(a(),s.id,t.key)){persist();renderCoach();}});on('coach-cancel-skip','click',()=>renderCoach());});
     renderTask(s,t);
   }
+  on('coach-pause','click',()=>{setHTML('coach-confirm',`<p class="text-xs">Les réponses validées sont conservées. Les brouillons et enregistrements non validés ne sont pas sauvegardés.</p>${btn('coach-confirm-pause','Mettre en pause →',true)}`);on('coach-confirm-pause','click',()=>switchView('dashboard'));});
   on('coach-abandon','click',()=>{setHTML('coach-confirm',`<p class="text-xs">Les activités effectuées seront conservées, les autres resteront non réalisées.</p>${btn('coach-confirm-abandon','Confirmer l’abandon')}`);on('coach-confirm-abandon','click',()=>{if(abandonSession(a())){review=null;persist();renderCoach();}});});
 }
 function renderTask(s,t){

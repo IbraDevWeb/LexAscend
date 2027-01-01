@@ -6,8 +6,10 @@ import { $, $$, setText, setHTML, on } from '../utils/dom.js';
 import { switchView } from '../app/navigation.js';
 import { saveState } from '../services/storage.js';
 import { learningReport } from '../services/learning-analytics.js';
-import { planSession, reviewCounts, dayKey } from '../services/adaptive-engine.js';
+import { planSession, previewSession, reviewCounts, dayKey } from '../services/adaptive-engine.js';
 import { activeSession, hasLearningActivity, shouldOnboard, onboardingSelection } from '../services/onboarding.js';
+import { dailyPlanHTML } from '../components/daily-route.js';
+import { completedToday } from '../services/daily-route.js';
 import { placementReport } from '../services/guide.js';
 
 let step=1, lastProfile=null, directConfiguration=false;
@@ -50,6 +52,7 @@ function begin() {
   switchView('coach');
 }
 export function bindHome() {
+  document.addEventListener('lex:watch-ready',()=>{if(appState.currentView==='dashboard')renderHome();});
   on('welcome-config-direct','click',()=>{directConfiguration=true;renderHome();$('welcome-step-one').querySelector('input:checked')?.focus();});
   on('welcome-back-to-guide','click',()=>{directConfiguration=false;renderHome();$('welcome-guide-start')?.focus();});
   on('welcome-next','click',()=>{if(!selected('welcome-level'))return;step=2;renderStep();motionOnboarding(step);$('welcome-step-two').querySelector('input:checked')?.focus();});
@@ -81,10 +84,17 @@ export function renderHome() {
   else if(active) setText('dash-reco',active.steps.filter(x=>x.status==='done').length+' activité(s) effectuée(s) sur '+active.steps.length+'.');
   else {
     const counts=reviewCounts(p.adaptive,p);
-    setText('dash-reco',counts.due?counts.due+' révision(s) à échéance, intégrées à votre prochain programme.':p.adaptive.attempts.length?'Votre parcours s’appuie sur vos réponses observées.':started?'Prêt à construire votre prochain programme.':'Choisissez une durée et commencez à votre rythme.');
+    setText('dash-reco',counts.due?counts.due+' révision(s) à échéance. Le programme sélectionne celles qui tiennent dans votre séance.':p.adaptive.attempts.length?'Votre parcours s’appuie sur vos réponses observées.':started?'Prêt à construire votre prochain programme.':'Choisissez une durée et commencez à votre rythme.');
   }
+  const todayDone=completedToday(p.adaptive,dayKey());
+  show('dash-plan-preview',!welcome&&started);
   renderStep();
   if(appState.currentView==='dashboard'){
+    if(!welcome&&started){
+      const plan=active||previewSession(p.adaptive,p,dayKey(),'daily',{watchDesks:[...new Set(coachWatchCandidates().map(x=>articleSource(x).desk))]});
+      setHTML('dash-plan-preview',dailyPlanHTML(plan,{compact:true}));
+      if(!active&&todayDone){setText('dash-hero-title','Votre séance du jour est terminée.');setText('dash-guided-label','Préparer une séance supplémentaire');setText('dash-kicker','Objectif quotidien atteint');}
+    }
     const r=learningReport(p,30);
     setHTML('dash-learning-evidence',r.total.observations?
       '<div class="lex-learning-metrics"><div><strong>'+r.total.distinct+'</strong><span>Activités pratiquées</span></div><div><strong>'+r.activeDays+'</strong><span>Jours actifs</span></div>'+(r.total.objectiveCount>=3?'<div><strong>'+r.total.score+' %</strong><span>Score objectif · n='+r.total.objectiveCount+'</span></div>':'')+'</div><p class="lex-summary-note">Observations des 30 derniers jours. '+(r.total.objectiveCount<3?'Encore quelques réponses pour afficher un score objectif.':'Les notes IA restent à part.')+'</p>':
