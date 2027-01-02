@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T21:40:56Z",
+  "checkedAt": "2027-01-02T13:47:00Z",
   "sources": {
     "bea": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "bls-jobs": {
@@ -19,27 +19,27 @@
     },
     "boe": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "cma": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "doj-antitrust": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "ecb": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "fed": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "ftc": {
@@ -49,7 +49,7 @@
     },
     "judiciary": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 10
     },
     "legislation": {
@@ -59,12 +59,12 @@
     },
     "sec": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 12
     },
     "wto": {
       "status": "ok",
-      "lastSuccess": "2027-01-01T21:40:56Z",
+      "lastSuccess": "2027-01-02T13:47:00Z",
       "feedCount": 10
     }
   },
@@ -75,7 +75,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
       "published": "2026-12-30T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -83,7 +83,7 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
       "published": "2026-12-29T09:52:26Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -91,7 +91,7 @@
       "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
       "published": "2026-12-24T07:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -99,7 +99,7 @@
       "url": "https://www.judiciary.uk/judgments/kerry-brown-v-justice-secretary/",
       "published": "2026-12-23T16:37:21Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -107,7 +107,7 @@
       "url": "https://www.judiciary.uk/judgments/r-v-mark-tyrrell/",
       "published": "2026-12-23T14:08:19Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -115,7 +115,7 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
       "published": "2026-12-23T14:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -123,7 +123,7 @@
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
       "published": "2026-12-23T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -131,7 +131,7 @@
       "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd",
       "published": "2026-12-23T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -139,7 +139,7 @@
       "url": "https://www.judiciary.uk/judgments/in-the-matter-of-thames-water-utilities-holdings-ltd/",
       "published": "2026-12-23T10:42:54Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -147,7 +147,7 @@
       "url": "https://www.judiciary.uk/judgments/witness-iia126-v-chair-of-the-independent-inquiry-relating-to-afghanistan-2/",
       "published": "2026-12-22T12:20:56Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -155,7 +155,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-department-files-statement-interest-explaining-seed-patents-do-not-shield",
       "published": "2026-12-22T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -171,7 +171,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc",
       "published": "2026-12-22T09:10:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -179,7 +179,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/tech_22dec26_591_e.htm",
       "published": "2026-12-22T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -187,7 +187,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/jssdr_22dec26_592_e.htm",
       "published": "2026-12-22T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "legislation",
@@ -203,7 +203,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
       "published": "2026-12-21T16:52:41Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -211,7 +211,7 @@
       "url": "https://www.judiciary.uk/judgments/justice-secretary-v-ratcliffe/",
       "published": "2026-12-21T16:03:53Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -219,7 +219,7 @@
       "url": "https://www.judiciary.uk/judgments/r-v-liam-ohagan-and-sean-ohagan/",
       "published": "2026-12-21T15:48:08Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -227,7 +227,7 @@
       "url": "https://www.judiciary.uk/judgments/reiter-v-bauer-reiter/",
       "published": "2026-12-21T15:41:02Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -235,7 +235,7 @@
       "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
       "published": "2026-12-21T12:38:39Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -243,7 +243,7 @@
       "url": "https://www.judiciary.uk/judgments/save-wimbledon-park-limited-v-mayor-of-london/",
       "published": "2026-12-21T12:25:04Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -259,7 +259,7 @@
       "url": "https://www.judiciary.uk/judgments/mcintyre-brown-v-millington-cotes/",
       "published": "2026-12-21T11:45:22Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -267,7 +267,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
       "published": "2026-12-21T11:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -275,7 +275,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
       "published": "2026-12-21T11:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -283,7 +283,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/serv_21dec26_590_e.htm",
       "published": "2026-12-21T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -291,7 +291,7 @@
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
       "published": "2026-12-21T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -299,7 +299,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
       "published": "2026-12-18T21:12:39Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "judiciary",
@@ -307,7 +307,7 @@
       "url": "https://www.judiciary.uk/judgments/r-v-a-and-b/",
       "published": "2026-12-18T16:01:51Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -315,7 +315,7 @@
       "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
       "published": "2026-12-18T14:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -323,7 +323,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
       "published": "2026-12-18T13:50:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -331,7 +331,7 @@
       "url": "https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026",
       "published": "2026-12-18T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -339,7 +339,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
       "published": "2026-12-18T10:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -347,7 +347,7 @@
       "url": "https://www.gov.uk/government/news/cma-provisionally-finds-13-businesses-involved-in-illegal-construction-cartel",
       "published": "2026-12-18T09:30:11Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -355,7 +355,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
       "published": "2026-12-18T09:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -363,7 +363,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/stdf_18dec26_589_e.htm",
       "published": "2026-12-18T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -371,7 +371,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026",
       "published": "2026-12-17T15:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -379,7 +379,7 @@
       "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
       "published": "2026-12-17T14:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -387,7 +387,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
       "published": "2026-12-17T13:15:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -395,7 +395,7 @@
       "url": "https://www.gov.uk/government/news/healthcare-ireland-to-sell-all-hutchinson-homes-sites-to-resolve-competition-concerns",
       "published": "2026-12-17T12:00:02Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -403,7 +403,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-department-and-federal-trade-commission-issue-joint-statement-hsr-reportability",
       "published": "2026-12-17T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -419,7 +419,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
       "published": "2026-12-17T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -427,7 +427,7 @@
       "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
       "published": "2026-12-17T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -435,7 +435,7 @@
       "url": "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026",
       "published": "2026-12-17T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -443,7 +443,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/dsb_17dec26_587_e.htm",
       "published": "2026-12-17T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -451,7 +451,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
       "published": "2026-12-16T14:30:24Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -459,7 +459,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026",
       "published": "2026-12-16T14:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -499,7 +499,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
       "published": "2026-12-16T10:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -507,7 +507,7 @@
       "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_usa_16dec26_e.htm",
       "published": "2026-12-16T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -515,7 +515,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/fish_16dec26_588_e.htm",
       "published": "2026-12-16T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -523,7 +523,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
       "published": "2026-12-15T18:00:14Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -531,7 +531,7 @@
       "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
       "published": "2026-12-14T18:11:24Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -539,7 +539,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
       "published": "2026-12-14T16:45:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -547,7 +547,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
       "published": "2026-12-14T16:40:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -555,7 +555,7 @@
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
       "published": "2026-12-14T15:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -563,7 +563,7 @@
       "url": "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
       "published": "2026-12-14T07:00:38Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -571,7 +571,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
       "published": "2026-12-14T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -579,7 +579,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
       "published": "2026-12-11T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -587,7 +587,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
       "published": "2026-12-11T17:39:07Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -595,7 +595,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
       "published": "2026-12-11T16:18:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -603,7 +603,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
       "published": "2026-12-11T15:20:46Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -611,7 +611,7 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance",
       "published": "2026-12-11T10:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -619,7 +619,7 @@
       "url": "https://www.gov.uk/government/news/postcode-lottery-at-the-pump-costing-some-drivers-hundreds-a-year",
       "published": "2026-12-11T07:01:00Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -627,7 +627,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
       "published": "2026-12-11T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "wto",
@@ -635,7 +635,7 @@
       "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
       "published": "2026-12-11T00:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "sec",
@@ -643,7 +643,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
       "published": "2026-12-10T14:57:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -651,7 +651,7 @@
       "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
       "published": "2026-12-10T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-prices",
@@ -667,7 +667,7 @@
       "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
       "published": "2026-12-10T07:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -675,7 +675,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
       "published": "2026-12-09T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -683,7 +683,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "published": "2026-12-09T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ecb",
@@ -691,7 +691,7 @@
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
       "published": "2026-12-09T17:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -699,7 +699,7 @@
       "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
       "published": "2026-12-09T15:13:07Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "boe",
@@ -723,7 +723,7 @@
       "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
       "published": "2026-12-08T14:06:33Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -731,7 +731,7 @@
       "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
       "published": "2026-12-08T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-jobs",
@@ -747,7 +747,7 @@
       "url": "https://www.gov.uk/government/publications/cma-response-to-lord-president-of-the-court-of-sessions-draft-regulatory-statement",
       "published": "2026-12-04T12:02:36Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -755,7 +755,7 @@
       "url": "https://www.justice.gov/opa/pr/contractor-pleads-guilty-conspiracy-involving-wire-fraud-money-laundering-bribery-and-bid",
       "published": "2026-12-04T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -771,7 +771,7 @@
       "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
       "published": "2026-12-02T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -787,7 +787,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-department-obtains-remedies-restore-competition-critical-construction-products",
       "published": "2026-12-01T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -795,7 +795,7 @@
       "url": "https://www.gov.uk/government/publications/cma-correspondence-in-relation-to-private-provision-in-the-dentistry-market",
       "published": "2026-11-26T07:00:26Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -803,7 +803,7 @@
       "url": "https://www.gov.uk/government/news/cma-study-reveals-catalogue-of-concerns-in-private-dentistry-market",
       "published": "2026-11-26T07:00:20Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -811,7 +811,7 @@
       "url": "https://www.gov.uk/government/news/major-fragrance-suppliers-fined-85-million-by-the-cma-for-illegal-collusion",
       "published": "2026-11-25T14:00:13Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -819,7 +819,7 @@
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
       "published": "2026-11-25T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -843,7 +843,7 @@
       "url": "https://www.gov.uk/government/news/cma-considers-remedies-to-resolve-coatings-merger-concerns",
       "published": "2026-11-25T07:31:35Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "cma",
@@ -851,7 +851,7 @@
       "url": "https://www.gov.uk/government/news/mccormick-offers-remedies-to-resolve-competition-concerns-in-unilever-foods-deal",
       "published": "2026-11-25T07:02:33Z",
       "dateKind": "updated",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -859,7 +859,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
       "published": "2026-11-24T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -867,7 +867,7 @@
       "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
       "published": "2026-11-20T13:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -875,7 +875,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-departments-statement-closing-its-investigation-nexteras-acquisition-dominion",
       "published": "2026-11-19T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -883,7 +883,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "published": "2026-11-18T19:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -891,7 +891,7 @@
       "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
       "published": "2026-11-18T15:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -907,7 +907,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
       "published": "2026-11-12T17:45:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-prices",
@@ -931,7 +931,7 @@
       "url": "https://www.justice.gov/opa/pr/statement-department-justice-antitrust-division-closing-its-investigation-merger-fox-and",
       "published": "2026-11-06T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "legislation",
@@ -955,7 +955,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-departments-statement-its-investigation-vistras-acquisition-cogentrix",
       "published": "2026-10-30T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bea",
@@ -963,7 +963,7 @@
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026",
       "published": "2026-10-29T12:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -971,7 +971,7 @@
       "url": "https://www.justice.gov/opa/pr/justice-department-provides-update-collaboration-state-attorneys-general-review-local",
       "published": "2026-10-29T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -979,7 +979,7 @@
       "url": "https://www.justice.gov/opa/pr/antitrust-division-announces-successful-referrals-two-local-asphalt-merger-investigations",
       "published": "2026-10-29T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -987,7 +987,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "published": "2026-10-28T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -995,7 +995,7 @@
       "url": "https://www.justice.gov/opa/pr/former-army-official-pleads-guilty-conspiracy-bribery-and-major-fraud-related-hawaii-defense",
       "published": "2026-10-28T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -1003,7 +1003,7 @@
       "url": "https://www.justice.gov/opa/pr/contractor-pleads-guilty-paying-kickbacks-related-us-postal-service-facilities-repair",
       "published": "2026-10-27T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "ftc",
@@ -1035,7 +1035,7 @@
       "url": "https://www.justice.gov/opa/speech/deputy-assistant-attorney-general-stephanie-greco-delivers-remarks-2026-antitrust-tech",
       "published": "2026-10-15T12:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-prices",
@@ -1051,7 +1051,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
       "published": "2026-10-13T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "doj-antitrust",
@@ -1067,7 +1067,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
       "published": "2026-10-07T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-jobs",
@@ -1083,7 +1083,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
       "published": "2026-09-16T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -1091,7 +1091,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
       "published": "2026-09-16T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "bls-prices",
@@ -1115,7 +1115,7 @@
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-july-2026",
       "published": "2026-08-26T12:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -1123,7 +1123,7 @@
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
       "published": "2026-08-25T18:00:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "fed",
@@ -1155,7 +1155,7 @@
       "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026",
       "published": "2026-07-30T12:30:00Z",
       "dateKind": "published",
-      "lastSeen": "2027-01-01T21:40:56Z"
+      "lastSeen": "2027-01-02T13:47:00Z"
     },
     {
       "source": "legislation",
